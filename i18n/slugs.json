@@ -1,0 +1,161 @@
+{
+ "_zweck": "Zuordnung der deutschen Seiten zu den englischen (scripts/gen-en.mjs). Startseite: Schlüssel \"\" -> en.html (/en). Unterseiten: <de-slug> -> en/<en>.html (/en/<en>). aktiv = gen-en erzeugt die Seite (Phase 2 schaltet Bereich für Bereich frei); ziel = App-Bereich, den die Seite beim Laden öffnet (wie gen-seo); title/desc/h1 = englischer Seitenkopf, {n} wird durch die Anzahl aus den Daten ersetzt (zaehle: Konstante).",
+ "": {
+  "en": "",
+  "de": "/",
+  "aktiv": true,
+  "ziel": "",
+  "title": "Crimson Desert Wiki: Bosses, Weapons, Quests & Guides",
+  "desc": "The Crimson Desert wiki: bosses, {n} weapons, main and side quests, ruin solutions, crafting, patch notes and a True Ending checklist. Free.",
+  "zaehle": "WEAPONS",
+  "h1": "Crimson Desert Wiki: bosses, weapons, quests and guides"
+ },
+ "bosse": {
+  "en": "bosses",
+  "de": "/bosse",
+  "aktiv": false,
+  "ziel": "sec=bosses"
+ },
+ "waffen": {
+  "en": "weapons",
+  "de": "/waffen",
+  "aktiv": true,
+  "ziel": "sec=weapons",
+  "title": "Crimson Desert Weapons: All {n} Weapons with Stats & Locations",
+  "desc": "All {n} weapons in Crimson Desert with Attack, Critical Rate, Abyss Gear sockets, Refinement +0/+10 and where to find each one, plus vendors and recipes.",
+  "zaehle": "WEAPONS",
+  "h1": "Crimson Desert weapons: stats, Refinement and locations"
+ },
+ "true-ending": {
+  "en": "true-ending",
+  "de": "/true-ending",
+  "aktiv": false,
+  "ziel": "sec=quests&tab=te"
+ },
+ "ruestungen": {
+  "en": "armor",
+  "de": "/ruestungen",
+  "aktiv": false,
+  "ziel": "sec=armor"
+ },
+ "crafting": {
+  "en": "crafting",
+  "de": "/crafting",
+  "aktiv": false,
+  "ziel": "sec=crafting"
+ },
+ "bestiarium": {
+  "en": "bestiary",
+  "de": "/bestiarium",
+  "aktiv": false,
+  "ziel": "sec=bestiary"
+ },
+ "side-quests": {
+  "en": "side-quests",
+  "de": "/side-quests",
+  "aktiv": false,
+  "ziel": "sec=quests&tab=sq"
+ },
+ "trophaeen": {
+  "en": "trophies",
+  "de": "/trophaeen",
+  "aktiv": false,
+  "ziel": "sec=achievements"
+ },
+ "hauptquests": {
+  "en": "main-quests",
+  "de": "/hauptquests",
+  "aktiv": false,
+  "ziel": "sec=quests&tab=mq"
+ },
+ "fraktionen": {
+  "en": "faction-quests",
+  "de": "/fraktionen",
+  "aktiv": false,
+  "ziel": "sec=quests&tab=fac"
+ },
+ "patch-notes": {
+  "en": "patch-notes",
+  "de": "/patch-notes",
+  "aktiv": false,
+  "ziel": "sec=patches"
+ },
+ "patch-notes-1": {
+  "en": "patch-notes-1",
+  "de": "/patch-notes-1",
+  "aktiv": false,
+  "ziel": "sec=patches"
+ },
+ "npcs": {
+  "en": "npcs",
+  "de": "/npcs",
+  "aktiv": false,
+  "ziel": "sec=npcs"
+ },
+ "skills": {
+  "en": "skills",
+  "de": "/skills",
+  "aktiv": false,
+  "ziel": "sec=skills"
+ },
+ "hexen": {
+  "en": "witches",
+  "de": "/hexen",
+  "aktiv": false,
+  "ziel": "sec=witches"
+ },
+ "abyss-cores": {
+  "en": "abyss-cores",
+  "de": "/abyss-cores",
+  "aktiv": false,
+  "ziel": "sec=cores"
+ },
+ "accessoires": {
+  "en": "accessories",
+  "de": "/accessoires",
+  "aktiv": false,
+  "ziel": "sec=accessories"
+ },
+ "kapitel-guide": {
+  "en": "chapter-guide",
+  "de": "/kapitel-guide",
+  "aktiv": false,
+  "ziel": "sec=chapters"
+ },
+ "mounts": {
+  "en": "mounts",
+  "de": "/mounts",
+  "aktiv": false,
+  "ziel": "sec=mounts"
+ },
+ "pets": {
+  "en": "pets",
+  "de": "/pets",
+  "aktiv": false,
+  "ziel": "sec=pets"
+ },
+ "ruinen": {
+  "en": "ruins",
+  "de": "/ruinen",
+  "aktiv": false,
+  "ziel": "sec=ruins"
+ },
+ "raetsel": {
+  "en": "puzzles",
+  "de": "/raetsel",
+  "aktiv": false,
+  "ziel": "sec=puzzles"
+ },
+ "geheimnisse": {
+  "en": "secrets",
+  "de": "/geheimnisse",
+  "aktiv": false,
+  "ziel": "sec=secrets"
+ },
+ "charting-the-unknown": {
+  "en": "charting-the-unknown",
+  "de": "/charting-the-unknown",
+  "aktiv": false,
+  "ziel": "sec=dlc"
+ }
+}

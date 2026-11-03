@@ -1,0 +1,472 @@
+{
+ "paket": "171-skills",
+ "bereich": "skills",
+ "art": "kurz",
+ "eintraege": [
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Flying Kick].effect",
+   "de": "△ in der Luft halten → auf Gegner zustürzen + treten",
+   "hash": "1cbccf0f43ee",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Meteor Kick].effect",
+   "de": "△ hoch in der Luft → präziser Sturzflug-Kick",
+   "hash": "5e7fd8ba1298",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Flurry of Kicks].effect",
+   "de": "△ halten → Energie sammeln, kraftvolle Kick-Combo",
+   "hash": "5cc70d942e3a",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Scissor Kick].effect",
+   "de": "△ halten → kraftvoller Über-Kreuz-Kick mit Stagger",
+   "hash": "21ec36a61834",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Tornado Kick].effect",
+   "de": "△ halten → Wirbel-Kick, schleudert Gegner weg",
+   "hash": "1d1f1562c725",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Spinning Scissors Throw].prereq",
+   "de": "Watch & Learn oder 1 AA",
+   "hash": "61b587e8a73b",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Spinning Scissors Throw].effect",
+   "de": "X+☐ beim Laufen → Beine um Gegner schlingen + durch die Luft werfen",
+   "hash": "d44b14f418d6",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Keen Senses].effect",
+   "de": "Verstärkt flinke Aktionen - Gateway für Counter/Parry/Dodge",
+   "hash": "1e3f62cbeaa1",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Counter].effect",
+   "de": "Kurz vor Treffer angreifen → Gegnerangriff unterbrechen",
+   "hash": "cb0e5796db2b",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Counter].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Parry].effect",
+   "de": "Kurz vor Treffer blocken → Angriff abwehren",
+   "hash": "9db060aeafef",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Dodge].effect",
+   "de": "〇 kurz vor Treffer → der Gefahr entkommen",
+   "hash": "0fecd880d842",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Dodge].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Evasive Roll].effect",
+   "de": "〇 nach Treffer → schnell wegrollen",
+   "hash": "4386642fe8b0",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Evasive Roll].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Double Jump].effect",
+   "de": "☐ 2x → Extra-Sprung in der Luft",
+   "hash": "8d8cd2e2166a",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Vault].effect",
+   "de": "R1+☐ → über Gegnerrücken springen",
+   "hash": "2f2d00fdc577",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Nature's Grasp].effect",
+   "de": "△+〇 auf Ziel → schwere Objekte heben/bewegen",
+   "hash": "3dab0c1f9098",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Nature's Grasp].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Axiom Force].cost",
+   "de": "nicht erfasst (bei Kliff 1 AA/Lv)",
+   "hash": "9744533a64de",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Axiom Force].cost"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Axiom Force].effect",
+   "de": "Axiom Force halten und loslassen → Telekinese-Energie (wie bei Kliff)",
+   "hash": "d3b1e64f6743",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Axiom Force].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Ambush].cost",
+   "de": "nicht erfasst (bei Kliff 1 AA)",
+   "hash": "cac5e1d71df7",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Ambush].cost"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Ambush].effect",
+   "de": "Angriff halten, während Axiom Force abgefeuert wird → sofort zum Zielgegner bewegen und zuschlagen",
+   "hash": "fb377a52f71f",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Ambush].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Nature's Snare].cost",
+   "de": "nicht erfasst (bei Kliff 1 AA oder Watch & Learn)",
+   "hash": "d600b152d3d3",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Nature's Snare].cost"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Nature's Snare].effect",
+   "de": "Im Focus-Modus → Windbarriere, die Angriffe von vorn blockt; seit Patch 1.12.00 auch im Flug platzierbar",
+   "hash": "503bcd8cf39c",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Nature's Snare].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Blinding Flash].effect",
+   "de": "L1+R1 → Licht reflektieren, Gegner kurz blenden",
+   "hash": "2c68b61ffaa9",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Blinding Flash].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Reckoning].prereq",
+   "de": "Blinding Flash (neu seit Patch 1.09.00; Freischaltweg nicht erfasst)",
+   "hash": "b7f97d0911b9",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Devastation].prereq"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Reckoning].effect",
+   "de": "Schwerer Angriff während Blinding Flash → wiederholt Lichtspeere auf geblendete Gegner herabrufen (Gegenstück zu Kliffs Blinding Flash Finisher)",
+   "hash": "5780c43a6e49",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Shield Toss].effect",
+   "de": "R3 → Schild fliegt geradeaus, prallt bis zu 3x zwischen Gegnern ab",
+   "hash": "eda6db862d98",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Shield Toss Proficiency].effect",
+   "de": "Schild prallt jetzt bis zu 5x von Gegnern ab",
+   "hash": "9d3f44879b53",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Shield Toss Expertise].effect",
+   "de": "Schild prallt jetzt bis zu 7x ab",
+   "hash": "10a8ddbe6bb7",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Blade Sentinel].effect",
+   "de": "Im Focus-Modus → ein Wächter greift einen markierten Ort an (Taste laut Fextralife R3, laut questlog-Beschreibung „Sub Attack“ – nicht einheitlich belegt)",
+   "hash": "065cfe427b8d",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Focused Shield Bash].prereq",
+   "de": "Shield Toss (Freischaltweg nicht erfasst)",
+   "hash": "3b9a2fd545dd",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Flight (Glider)].effect",
+   "de": "Mechanischer Glider statt Magie-Flug (☐ in der Luft)",
+   "hash": "a7d4b6c115e9",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Swift Flight].effect",
+   "de": "X → Luftwiderstand verringern, schneller fliegen",
+   "hash": "686362b697e6",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Aerial Stab].prereq",
+   "de": "Patch 1.07 (Luft-Mobility)",
+   "hash": "7aea25de28d2",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Aerial Stab].prereq"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Aerial Stab].effect",
+   "de": "In der Luft vorwärts stoßen (Eingabe wie Piercing Light); bei wiederholtem Einsatz steigt der Stamina-Verbrauch",
+   "hash": "d3eb65f016f3",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Flame Rush].effect",
+   "de": "R2+△ → Flammen-Charge-Faust nach vorne",
+   "hash": "4b2028cc6992",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Frost Mantle].effect",
+   "de": "R2+☐ → Frost-Barriere um Damiane",
+   "hash": "778dccec367d",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Lightning Strike].effect",
+   "de": "R2+〇 → elektrischer Ausbruch aus der Schwertspitze",
+   "hash": "f3463155acb6",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Storm Pillar].prereq",
+   "de": "Element Wind (Spire of Clockwork, danach Riddle Square); geteilter Elementfortschritt",
+   "hash": "ac8e2634ffd7",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Storm Pillar].effect",
+   "de": "R2+X → Gegner in tobenden Wirbelwind ziehen",
+   "hash": "9ed3b22560d2",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Imbue Element].prereq",
+   "de": "Flame Rush / Frost Mantle / Lightning Strike / Storm Pillar (1 davon)",
+   "hash": "0b79397969f7",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Imbue Element].effect",
+   "de": "Element auf Skills anwenden (Charged Shot, Shield Toss, Smiting Strike, Meteor Kick)",
+   "hash": "5f79bbcb6bf9",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Elemental Smiting Strike].effect",
+   "de": "L2+R2 während Smiting Strike → Element hinzufügen",
+   "hash": "1ef983fd0c9e",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Elemental Charged Shot].effect",
+   "de": "Charged Shot mit einem Element aufladen",
+   "hash": "9360f7a209a6",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Elemental Charged Shot].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Elemental Shield Toss].effect",
+   "de": "L2+R2 während Shield Toss → Element hinzufügen",
+   "hash": "fc478c58ecbd",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Elemental Meteor Kick].effect",
+   "de": "L2+R2 während Meteor Kick → Element hinzufügen",
+   "hash": "2e9243098510",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Elemental Meteor Kick].effect"
+   ]
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Armed Combat].cost",
+   "de": "1 AA/Lv (mindestens bis Lv 5: Quick Swap laut game8)",
+   "hash": "ad90e16e92fc",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Armed Combat].effect",
+   "de": "R1 → Basis-Nahkampfangriff; weitere Stufen erhöhen den Nahkampfschaden. Gateway für Leaping Smash, Charge, Dual Wielding Mastery und Quick Swap",
+   "hash": "82b0a304feba",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Quick Swap].prereq",
+   "de": "Armed Combat Lv 5 (laut game8; Fextralife führt den Skill als Default)",
+   "hash": "6c96b2e136dc",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Quick Swap].effect",
+   "de": "L1+L2 → schneller Wechsel zwischen Haupt- und Zweitwaffe mit Angriff",
+   "hash": "bc4119d39831",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Leaping Smash].prereq",
+   "de": "Armed Combat Lv 2 (laut game8; Fextralife: Default)",
+   "hash": "916cc7887572",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Leaping Smash].effect",
+   "de": "R1+〇 → hoch springen und hart aufschlagen, trifft umstehende Gegner",
+   "hash": "16819599d779",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Charge].prereq",
+   "de": "Armed Combat Lv 3 oder Watch & Learn",
+   "hash": "33430a4c9dd0",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Charge].effect",
+   "de": "Beim Blocken 2× X → vorwärts stürmen und Gegner rammen; seit Patch 1.12.00 mit allen Waffen Mehrfachtreffer",
+   "hash": "ea47ee1b6899",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Dual Wielding Mastery].effect",
+   "de": "Zweihänder können einhändig geführt werden — Oongka exklusiv. Ein Greathammer als Zweitwaffe erhöht den Schaden von Rampage und Raging Lightning",
+   "hash": "1d8e6e29e3e3",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Rampage].effect",
+   "de": "R2 → vorwärts stürmen und Gegner im Weg niederstrecken; mehr Schaden mit Greathammer als Zweitwaffe (Dual Wielding Mastery)",
+   "hash": "e855aa5a20ab",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Rampage Proficiency].prereq",
+   "de": "Rampage Lv 2 oder Watch & Learn",
+   "hash": "b70c375a4afb",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Rampage Proficiency].effect",
+   "de": "Rampage-Folgeangriff: Abwärtsschlag plus Finisher (Eingabe laut Fextralife R1+R2 nach einem Treffer)",
+   "hash": "2c5c2f57b5c2",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Rampage Sure Hit].effect",
+   "de": "Rampage kann nicht mehr verfehlen",
+   "hash": "448b0bf57b76",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Raging Lightning].effect",
+   "de": "R1+X → Körper schnell drehen und alle Gegner ringsum treffen",
+   "hash": "132fc377ea76",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Raging Lightning Proficiency].effect",
+   "de": "R1+X halten → größere Bewegungsdistanz während Raging Lightning",
+   "hash": "1e7bc787e067",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d03:OONGKA_SKILLS[name=Quaking Fury].cost",
+   "de": "1 AA/Lv (mindestens bis Lv 3: Rend Armor)",
+   "hash": "29c09e8a2fd0",
+   "art": "kurz",
+   "en": null
+  }
+ ]
+}
