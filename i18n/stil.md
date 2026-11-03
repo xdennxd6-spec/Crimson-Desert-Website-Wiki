@@ -28,12 +28,13 @@ wie sie im englischen Spiel heißen.
 8. **Amerikanisches Englisch** (armor, color, gray nur wo das Spiel es so schreibt; Spielnamen wie „Greymane“ bleiben).
 9. **Abkürzungen:** `Kap. 5` → `Ch. 5`, `Kapitel 5` → `Chapter 5`, `z. B.` → `e.g.`, `u. a.` → `among others`,
    `ca.`/`~` → `approx.`/`~`, `NO-Pailune` → `NE Pailune`, `SW von Hernand` → `SW of Hernand`.
-10. **Typische Begriffe:** Händler → Vendor, Schmied → Blacksmith, Truhe → chest, Bauplan → blueprint,
+10. **Typische Begriffe:** Händler → Vendor (mehrere Namen: „Vendors: A, B“), Schmied → Blacksmith, Truhe → chest, Bauplan → blueprint,
     Rezept → recipe, Belohnung → reward, Fundort → location, Beute → loot, Drop bleibt drop, Questreihe → questline,
-    Nebenquest → side quest, Fraktion → faction, Sockel → socket, Verfeinerung → Refinement, Silber → Silver,
+    Nebenquest → side quest, Fraktion → faction, Sockel → socket (Abyss-Ausrüstung; ein Sockel als Podest in Rätseln ist „pedestal“), Verfeinerung → Refinement, Silber → Silver,
     Abyss-Sockel → Abyss Gear socket, Krit.-Rate → Critical Rate, Angriffstempo → Attack Speed,
     „nicht erfasst“ → „not recorded“, „nicht belegt“ → „not confirmed“, „unbestätigt“ → „unconfirmed“,
-    „laut questlog“ → „per questlog“, „geprüft 01.11.2026“ → „checked 01.11.2026“.
+    „laut questlog“ → „per questlog“, „geprüft 01.11.2026“ → „checked 01.11.2026“, „Bauplan nicht erfasst“ → „blueprint not recorded“,
+    „Fundort des Bauplans nicht erfasst“ → „blueprint location not recorded“.
 11. **Quellen- und Pflegevermerke** (z. B. „Am 07.10.2026 von … umbenannt“) werden mitübersetzt, nicht gestrichen.
 12. **Keine Gedankenstriche erfinden.** Steht im Deutschen ` — `, darf er bleiben; neue Sätze ohne Gedankenstrich.
 
@@ -43,9 +44,9 @@ wie sie im englischen Spiel heißen.
 |---|---|
 | Drop: Draven the Crowcaller (Kap. 5) | Drop: Draven the Crowcaller (Ch. 5) |
 | ATK nach Refinement: +0 = 10, +10 = 30 (questlog-Item 200072; Fextralife-Tabelle identisch). | ATK after Refinement: +0 = 10, +10 = 30 (questlog item 200072; Fextralife table matches). |
-| Händler: Kathor, Tranan (questlog) | Vendor: Kathor, Tranan (questlog) |
+| Händler: Kathor, Tranan (questlog) | Vendors: Kathor, Tranan (questlog) |
 | Crafting: Iron Ore ×14 + Copper Ore ×4 (Rezeptstufe +3) | Crafting: Iron Ore ×14 + Copper Ore ×4 (recipe tier +3) |
-| Rezept: 10x Iron Ore + 2x Copper Ore (Rezeptstufe +2); Bauplan nicht erfasst (questlog) | Recipe: 10x Iron Ore + 2x Copper Ore (recipe tier +2); blueprint location not recorded (questlog) |
+| Rezept: 10x Iron Ore + 2x Copper Ore (Rezeptstufe +2); Bauplan nicht erfasst (questlog) | Recipe: 10x Iron Ore + 2x Copper Ore (recipe tier +2); blueprint not recorded (questlog) |
 | Missionsbelohnung: 'Chaos Forest' (Quest 'The Abyss') (questlog) | Mission reward: 'Chaos Forest' (Quest 'The Abyss') (questlog) |
 | Truhe im Valgrind Tomb (am Eingang rechts ducken, Pfad bis zum Ende; Fextralife) | Chest in Valgrind Tomb (crouch to the right at the entrance, follow the path to the end; Fextralife) |
 | Standard-Startwaffe (Kliff) | Default starting weapon (Kliff) |

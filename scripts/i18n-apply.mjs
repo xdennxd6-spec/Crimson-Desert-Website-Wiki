@@ -6,9 +6,10 @@
 // ausgetauscht sind, für die es eine Übersetzung gibt. Alles andere (Kommentare, Reihenfolge, Code-Zeilen) bleibt
 // Byte für Byte gleich. Nicht übersetzte Texte bleiben deutsch (Fallback), damit die Seite immer vollständig ist.
 //
-// Welche Übersetzung gilt: jeder Eintrag mit nicht leerem "en" aus Paketen, die in i18n/STATUS.json nicht auf
-// "fehler" stehen. Ersetzt wird nur an den Fundstellen des Eintrags (id und dub) und nur, wenn der deutsche Text dort
-// noch genau dem Eintrag entspricht (Hash). Texte, die nach dem letzten i18n-extract geändert wurden, bleiben also
+// Welche Übersetzung gilt: jeder Eintrag mit nicht leerem "en", außer den Einträgen, die i18n-check wegen eines
+// Qualitätsfehlers in i18n/STATUS.json unter "gesperrt" vermerkt hat (nur diese bleiben deutsch, nicht das ganze Paket).
+// Ersetzt wird nur an den Fundstellen des Eintrags (id und dub) und nur, wenn der deutsche Text dort noch genau dem
+// Eintrag entspricht (Hash). Texte, die nach dem letzten i18n-extract geändert wurden, bleiben also
 // deutsch, bis das Paket nachgezogen ist.
 
 import fs from "fs";
@@ -24,9 +25,10 @@ export function applyEn({ leise = false } = {}) {
   const ueb = new Map(); // id -> {hash, en}
   let nEintraege = 0, nGesperrt = 0;
   for (const p of allePakete()) {
-    if (status.pakete[p.name] === "fehler") { nGesperrt++; continue; }
+    const sperre = new Set((status.gesperrt || {})[p.name] || []);
     for (const e of p.eintraege) {
       if (e.en == null || String(e.en).trim() === "") continue;
+      if (sperre.has(e.hash)) { nGesperrt++; continue; }
       nEintraege++;
       for (const id of [e.id, ...(e.dub || [])]) ueb.set(id, { hash: e.hash, en: e.en });
     }
@@ -55,9 +57,9 @@ export function applyEn({ leise = false } = {}) {
   }
   // Verwaiste Dateien entfernen (eine data-Datei wurde umbenannt oder gelöscht)
   for (const f of fs.readdirSync(DATA_EN)) if (f.endsWith(".js") && !soll.has(f)) { fs.unlinkSync(path.join(DATA_EN, f)); nGeschrieben++; }
-  const bericht = { eintraege: nEintraege, ersetzt: nErsetzt, veraltet: nVeraltet, gesperrtePakete: nGesperrt, geschrieben: nGeschrieben };
+  const bericht = { eintraege: nEintraege, ersetzt: nErsetzt, veraltet: nVeraltet, gesperrt: nGesperrt, geschrieben: nGeschrieben };
   if (!leise) console.log(`i18n-apply: ${nEintraege} übersetzte Einträge, ${nErsetzt} Fundstellen ersetzt, ${nVeraltet} veraltet (deutsch gelassen), `
-    + `${nGesperrt} Paket(e) mit Status fehler übersprungen, ${nGeschrieben} Datei(en) in data-en/ geschrieben`);
+    + `${nGesperrt} gesperrte(r) Eintrag/Einträge übersprungen, ${nGeschrieben} Datei(en) in data-en/ geschrieben`);
   return bericht;
 }
 

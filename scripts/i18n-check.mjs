@@ -14,7 +14,13 @@
 //             längere Begriffe zuerst, Werte mit ?-Präfix werden nicht erzwungen)
 //   laenge    en/de zwischen 0,5 und 2,0 (erst ab 12 Zeichen de, darunter sind Wortlängen zu zufällig)
 //   rest      keine deutschen Restwörter (Liste häufiger Wörter); Umlaute in en nur als Warnung (Eigennamen)
-// Danach setzt der Lauf in i18n/STATUS.json je Paket "fertig" (ohne Fehler, alles übersetzt), "fehler" oder "offen".
+// Zwei Arten von Befunden:
+//   offen   en fehlt, oder der deutsche Text an einer Fundstelle hat sich geändert (dann zuerst i18n-extract). Mit einem
+//           Paketnamen sind das Fehler (das Paket soll fertig sein), mit --alle nur Zählung: das Paket bleibt "offen",
+//           seine übrigen Übersetzungen bleiben in Gebrauch.
+//   fehler  Qualitätsfehler einer vorhandenen Übersetzung (Zahlen, Tags, Glossar, Länge, Restwörter, Hash). Exit 1.
+//           Der Eintrag wird in STATUS.json unter "gesperrt" vermerkt; i18n-apply lässt nur ihn deutsch, nicht das Paket.
+// Danach setzt der Lauf in i18n/STATUS.json je Paket "fertig" (alles übersetzt, keine Befunde), "fehler" oder "offen".
 
 import fs from "fs";
 import path from "path";
@@ -49,16 +55,17 @@ verteidigung wert werte erhält besiegen besiegt kaufen nördlich südlich östl
 hinter oben unten links rechts zwischen danach dann zuerst immer jeder jede alle mehr weniger erst zweite dritte letzte neue neu
 teil teile oben eisenerz kupfererz bauplan questreihe startwaffe startausrüstung missionsbelohnung nachbau erfasst`.split(/\s+/).filter(Boolean));
 
-function pruefeEintrag(e, fehler, warn) {
+function pruefeEintrag(e, fehler, warn, offen) {
   const F = (t) => fehler.push(`${e.id}: ${t}`);
+  const O = (t) => offen.push(`${e.id}: ${t}`);
   if (!e.id || !e.de || !e.hash || !e.art) { F("Pflichtfeld fehlt (id/de/hash/art)"); return; }
   if (sha12(e.de) !== e.hash) F(`Hash passt nicht zu de (${e.hash} != ${sha12(e.de)})`);
   for (const id of [e.id, ...(e.dub || [])]) {
-    if (!AKTUELL.has(id)) F(`Fundstelle ${id} gibt es in data/ nicht mehr (i18n-extract laufen lassen)`);
-    else if (AKTUELL.get(id) !== e.de) F(`deutscher Text an ${id} hat sich geändert (i18n-extract laufen lassen)`);
+    if (!AKTUELL.has(id)) O(`Fundstelle ${id} gibt es in data/ nicht mehr (i18n-extract laufen lassen)`);
+    else if (AKTUELL.get(id) !== e.de) O(`deutscher Text an ${id} hat sich geändert (i18n-extract laufen lassen)`);
   }
   const en = e.en;
-  if (en == null || String(en).trim() === "") { F("en leer"); return; }
+  if (en == null || String(en).trim() === "") { O("en leer"); return; }
   const zd = zahlen(e.de).join(" "), ze = zahlen(en).join(" ");
   if (zd !== ze) F(`Zahlen weichen ab: de [${zd}] en [${ze}]`);
   if (htmlTags(e.de).join() !== htmlTags(en).join()) F(`HTML-Tags weichen ab: de [${htmlTags(e.de)}] en [${htmlTags(en)}]`);
@@ -92,23 +99,32 @@ if (!auswahl.length) { console.error(`Paket nicht gefunden: ${ziel}`); process.e
 
 const STATUS_DATEI = path.join(I18N, "STATUS.json");
 const status = leseJson(STATUS_DATEI, { pakete: {}, details: {} });
-let nFehler = 0, nWarn = 0, nGeprueft = 0, nOffen = 0;
+let nFehler = 0, nWarn = 0, nGeprueft = 0, nOffen = 0, nOffenPunkte = 0;
 for (const p of auswahl) {
   const uebersetzt = p.eintraege.filter((e) => e.en != null && String(e.en).trim() !== "").length;
   if (ALLE && uebersetzt === 0) { nOffen++; if (status.pakete[p.name] !== "offen") status.pakete[p.name] = "offen"; continue; }
   nGeprueft++;
-  const fehler = [], warn = [];
+  const fehler = [], warn = [], offen = [], gesperrt = [];
   // Paketregeln
   const arten = new Set(p.eintraege.map((e) => e.art));
   if (arten.size > 1) fehler.push(`${p.name}: kurz und lang gemischt`);
   if (p.eintraege.length > (p.art === "lang" ? 15 : 60)) fehler.push(`${p.name}: ${p.eintraege.length} Einträge, erlaubt ${p.art === "lang" ? 15 : 60}`);
-  for (const e of p.eintraege) pruefeEintrag(e, fehler, warn);
-  const st = fehler.length ? "fehler" : "fertig";
+  for (const e of p.eintraege) {
+    const vorher = fehler.length;
+    pruefeEintrag(e, fehler, warn, offen);
+    if (fehler.length > vorher) gesperrt.push(e.hash);
+  }
+  // Mit Paketnamen soll das Paket fertig sein: offene Punkte zählen als Fehler
+  if (!ALLE) { fehler.push(...offen); }
+  const st = fehler.length ? "fehler" : offen.length ? "offen" : "fertig";
   status.pakete[p.name] = st;
+  status.gesperrt = status.gesperrt || {};
+  if (gesperrt.length) status.gesperrt[p.name] = gesperrt; else delete status.gesperrt[p.name];
   if (status.details && status.details[p.name]) status.details[p.name].uebersetzt = uebersetzt;
-  nFehler += fehler.length; nWarn += warn.length;
-  console.log(`${p.name}: ${st} (${uebersetzt}/${p.eintraege.length} übersetzt, ${fehler.length} Fehler, ${warn.length} Warnungen)`);
+  nFehler += fehler.length; nWarn += warn.length; nOffenPunkte += ALLE ? offen.length : 0;
+  console.log(`${p.name}: ${st} (${uebersetzt}/${p.eintraege.length} übersetzt, ${fehler.length} Fehler, ${ALLE ? offen.length : 0} offen, ${warn.length} Warnungen)`);
   for (const f of fehler) console.log("  FEHLER " + f);
+  if (ALLE) for (const o of offen) console.log("  offen  " + o);
   for (const w of warn) console.log("  warn   " + w);
 }
 // Bereichssummen nachziehen
@@ -123,5 +139,5 @@ if (status.bereiche && status.details) {
   if (status.gesamt) status.gesamt.uebersetzt = Object.values(status.details).reduce((a, d) => a + (d.uebersetzt || 0), 0);
 }
 if (!OHNE_STATUS) { status.stand = new Date().toISOString(); schreibeJson(STATUS_DATEI, status); }
-console.log(`\ni18n-check: ${nGeprueft} Paket(e) geprüft, ${nOffen} unberührt offen, ${nFehler} Fehler, ${nWarn} Warnungen`);
+console.log(`\ni18n-check: ${nGeprueft} Paket(e) geprüft, ${nOffen} unberührt offen, ${nFehler} Fehler, ${nOffenPunkte} offene Punkte, ${nWarn} Warnungen`);
 process.exit(nFehler ? 1 : 0);

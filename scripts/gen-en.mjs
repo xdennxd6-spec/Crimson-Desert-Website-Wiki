@@ -72,13 +72,17 @@ for (const f of datenDateien()) ersetzeGenau(`<script src="data/${f}"`, `<script
 
 // 2b Oberflächentexte
 const UI = leseJson(path.join(I18N, "ui-en.json"), {});
-const jsMask = (s, q) => String(s).replace(/\\/g, "\\\\").split(q).join("\\" + q).replace(q === "`" ? /\$\{/g : /$^/g, "\\${");
+// Maskiert en für den umgebenden JS-String. ${…}-Platzhalter bleiben im Template-String lebendig (sie müssen in de und en
+// gleich sein, siehe Prüfung unten); nur Backslash und das Anführungszeichen selbst werden maskiert.
+const jsMask = (s, q) => String(s).replace(/\\/g, "\\\\").split(q).join("\\" + q);
+const platzh = (s) => (String(s).match(/\$\{[^}]*\}/g) || []).sort().join("|");
 let uiAngewandt = 0, uiOffen = 0, uiVerwaist = 0;
 for (const [id, e] of Object.entries(UI)) {
   if (id.startsWith("_")) continue;
   if (e.en == null || e.en === "") { uiOffen++; continue; }
   const vor = e.vor || "", nach = e.nach || "";
   const alt = vor + e.de + nach;
+  if (platzh(e.de) !== platzh(e.en)) { fehler.push(`ui-en ${id}: Platzhalter \${…} in de und en verschieden`); continue; }
   const en = e.js ? jsMask(e.en, e.js) : e.en;
   const anz = app.split(alt).length - 1;
   const soll = e.n == null ? 1 : e.n;

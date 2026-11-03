@@ -15099,7 +15099,7 @@ function renderWeapons(){
     if(searching||pages<=1){ pg.innerHTML=''; }
     else {
       const shownEnd=Math.min(end,total);
-      pg.innerHTML=`<button class="wpg-btn"${_wepPage<=0?' disabled':''} onclick="changeWepPage(-1)">‹ Back</button><span class="wpg-info">${start+1}–${shownEnd} of \${total} weapons · page ${_wepPage+1}/${pages}</span><button class="wpg-btn"${_wepPage>=pages-1?' disabled':''} onclick="changeWepPage(1)">Next ›</button>`;
+      pg.innerHTML=`<button class="wpg-btn"${_wepPage<=0?' disabled':''} onclick="changeWepPage(-1)">‹ Back</button><span class="wpg-info">${start+1}–${shownEnd} of ${total} weapons · page ${_wepPage+1}/${pages}</span><button class="wpg-btn"${_wepPage>=pages-1?' disabled':''} onclick="changeWepPage(1)">Next ›</button>`;
     }
   }
   drSelSync('wf-type');

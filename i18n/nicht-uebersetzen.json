@@ -76,7 +76,8 @@
   "de": "Ausdrücklich deutscher Zweitname (Ruinen, Gegner, DLC). Englischer Name steht in name; der Code zeigt de nur, wenn es von name abweicht.",
   "char": "Figurenkennung (Kliff/Damiane/Oongka), Filterwert.",
   "reg": "Regionswert, der Code vergleicht x.reg===r und x.reg==='Pailune'.",
-  "lbl": "Bezeichner, an dem der Code die Herkunft eines Rüstungswerts erkennt (ARMOR_PROV)."
+  "lbl": "Bezeichner, an dem der Code die Herkunft eines Rüstungswerts erkennt (ARMOR_PROV).",
+  "region": "Regionswert, Schlüssel für Farben und Gruppen (REGION_COLORS[normReg(o.region)], Nebenquest-Bahnen q.region===r). Vorsorglich ausgeschlossen (Gegenprüfung 03.11.2026); Phase 2 kann einzelne Konstanten nach Code-Prüfung über felder_erlaubt_je_konstante freigeben und die Anzeige per Code-Patch übersetzen."
  },
  "felder_je_konstante": {
   "_grund": "Feldnamen, die nur in einzelnen Konstanten Schlüssel sind.",
@@ -138,5 +139,15 @@
    "RESSORTS": "Kategorietexte (label, short, tag). Code vergleicht nur id; geprüft 03.11.2026."
   },
   "liste": []
+ },
+ "code_regex_stellen": {
+  "_grund": "Stellen in index.html, an denen Code deutsche Datentexte per Regex auswertet. Bevor das jeweilige Feld übersetzt wird, braucht gen-en einen Code-Patch (CODE_PATCHES), der auch die englische Form erkennt. Stand 03.11.2026, nicht vollständig: neue Stellen beim Übersetzen eines Bereichs ergänzen.",
+  "_itkRefWeapon": "Waffen-Notiz 'ATK/DEF nach Refinement: +0 = X, +10 = Y' -> Code-Patch vorhanden (after Refinement).",
+  "_itkRefArmor": "Rüstungs-Notiz 'Höchststufe (+10)' -> Code-Patch vorhanden (max level (+10)); Glossar erzwingt die Formel.",
+  "extractMapSearch": "Herkunft (source) wird an Wörtern wie Händler/Gebiet abgeschnitten -> Code-Patch ergänzt Vendor/Faction/Exclusive/Area.",
+  "_r2b1Kind und Rezept-Kurven": "/nicht erfasst/i auf Crafting-Effekttexten (index.html ca. Z. 15424, 15524) -> vor dem Übersetzen von CRAFTING.effect Code-Patch für 'not recorded'.",
+  "_locKap": "/Kap\\.\\s*(\\d+)/ auf LOCATIONS.desc (ca. Z. 16524) -> vor dem Übersetzen Code-Patch für 'Ch.'.",
+  "_locSplit": "teilt LOCATIONS-Texte an deutschen Abkürzungen (ca. Z. 16526) -> beim Übersetzen prüfen.",
+  "stationIcon, witchSvcIcon": "Symbolwahl per Regex auf deutsche Stations- und Dienstnamen (Kessel, Synthese ...) -> Werte sind derzeit per Kollision ausgeschlossen; bei Freigabe englische Alternativen ergänzen."
  }
 }
