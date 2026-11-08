@@ -27,11 +27,11 @@
 const DLC_META = {
   name: "Charting the Unknown",
   full: "Crimson Desert Enhanced: Charting the Unknown",
-  release: "29.10.2026, 22:00 UTC (in Deutschland 23:00 MEZ)",
+  release: "29.10.2026, 22:00 UTC (23:00 CET in Germany)",
   patch: "2.04.00",
-  hotfixes: "Hotfix zu 2.04.00 sowie 2.04.02 bis 2.04.05 (Fehlerbehebungen, unter anderem zu Erschließung, Tauchen, Romanze und Einrichtungen; 2.04.04 und 2.04.05 am 01.11.2026)",
-  price: "24,99 € im Steam-Shop (Pearl Abyss nennt selbst keinen Preis)",
-  platforms: "Steam (Windows und macOS), PlayStation 5, Xbox Series X|S, Epic Games Store; laut Pearl Abyss auch im Mac App Store, das Spiel-Update 2.04.00 ist dort aber noch in Vorbereitung",
+  hotfixes: "Hotfix for 2.04.00 and 2.04.02 to 2.04.05 (bug fixes, among others for Development, diving, romance, and facilities; 2.04.04 and 2.04.05 on 01.11.2026)",
+  price: "€24.99 in the Steam store (Pearl Abyss does not state a price itself)",
+  platforms: "Steam (Windows and macOS), PlayStation 5, Xbox Series X|S, Epic Games Store; per Pearl Abyss also on the Mac App Store, but game update 2.04.00 is still in preparation there",
   checked: "02.11.2026",
   recheck: "01.11.2026",
   // Garten der Pruefungen: hoechstens so viele spielbare Charaktere je Lauf (offiziell, Patch-Notes 2.04.00)
@@ -40,32 +40,32 @@ const DLC_META = {
 
 // Zugang Schritt fuer Schritt. d = belegt, u = Zusatz mit eigener Quellenlage.
 const DLC_ACCESS = [
-  {t: "DLC kaufen und Spiel aktualisieren", d: "Gekauft und geladen wird der DLC über das Menü „DLC kaufen“ im Titelbildschirm. Vorher das Spiel auf die neueste Version bringen (Patch 2.04.00). Steam setzt das Basisspiel Crimson Desert Enhanced voraus."},
-  {t: "Ozean und Schiffe", d: "Die Ozean-Quest „Auf in eine größere Welt“ (A Wider World) beginnt nach der Hauptquest „Heulender Hügel“ und ausreichendem Ausbau des Graumähnen-Camps. Laut Guides heißt das konkret: die Questreihe „Gathered Will“ samt dem späteren „Expanding the Camp“ abschließen (nicht die gleichnamige frühere Quest in „Embers of Return“)."},
-  {t: "Tauchen", d: "Tauchen geht ohne besondere Voraussetzung, auch an der Küste und in Binnenseen.", u: {v: "Game8 verlangt Kapitel 3, Camp-Ausbau und das Schiff; das gilt nur für die tiefen Tauchplätze im Ozean.", c: "unb", q: "Game8"}},
-  {t: "Neue Geschichten für Kliff, Oongka und Damiane", d: "Je eine eigene Questreihe nach der Hauptquest „Ende der Reise“ (Journey's End), zu finden im Abenteuertagebuch."},
-  {t: "Garten der Prüfungen und Burg Drachensturz", d: "Beides nach der Hauptquest „Ende der Reise“; für die Burg zusätzlich den Stützpunkt befreien."},
-  {t: "Freies Bauen", d: "Nach fertigem Camp am Heulenden Hügel und der Graumähnen-Fraktionsquest „Anfrage von Luke“ (Luke's Request) in „Gründe des Sonnenaufgangs“. Menü: Dekorieren, Hausgrundriss, Freies Bauen."},
-  {t: "Einrichtungen verwalten", d: "Region befreien, deren Fraktionsquest abschließen, Camp errichtet. Dann erscheint eine lila Pacht-Meldung; gepachtet wird über Karte, Reiter „Einrichtung“, Lease."}
+  {t: "Buy the DLC and update the game", d: "The DLC is bought and downloaded via the \"Buy DLC\" menu on the title screen. Update the game to the latest version first (Patch 2.04.00). Steam requires the base game Crimson Desert Enhanced."},
+  {t: "Ocean and ships", d: "The ocean quest \"A Wider World\" starts after the main quest \"Howling Hill\" and sufficient expansion of the Greymanes' Greymane Camp. Per guides, this specifically means: complete the questline \"Gathered Will\" including the later \"Expanding the Camp\" (not the earlier quest of the same name in \"Embers of Return\")."},
+  {t: "Tauchen", d: "Diving has no special requirements, also on the coast and in inland lakes.", u: {v: "Game8 requires Chapter 3, camp expansion, and the ship; this only applies to the deep diving spots in the ocean.", c: "unb", q: "Game8"}},
+  {t: "New stories for Kliff, Oongka and Damiane", d: "One separate questline each after the main quest \"Journey's End\", found in the Adventure Journal."},
+  {t: "Garden of Trials and Dragonfall Castle", d: "Both after the main quest \"End of the Journey\"; for the castle, also liberate the outpost."},
+  {t: "Free building", d: "After finishing the camp at Howling Hill and the Greymanes faction quest \"Luke's Request\" in \"Grounds of Sunrise\". Menu: Decorate, House Layout, Free Building."},
+  {t: "Manage facilities", d: "Liberate the region, complete its faction quest, camp built. Then a purple lease notification appears; leasing is done via map, \"Facility\" tab, Lease."}
 ];
 const DLC_WARN = [
-  {t: "Nur als Kliff", d: "Graumähnen-Fraktionsquests lassen sich mit Damiane oder Oongka nicht zuverlässig fortsetzen (offiziell bekannter Fehler). Die DLC-Reihe „Auf in eine größere Welt“ daher als Kliff spielen."},
-  {t: "Spielstände", d: "Spielstände aus einer Umgebung mit DLC lassen sich ohne DLC weder laden noch per Cross-Save nutzen."}
+  {t: "Kliff only", d: "Greymanes faction quests cannot be reliably continued with Damiane or Oongka (officially known bug). Therefore play the DLC questline \"A Wider World\" as Kliff."},
+  {t: "Save files", d: "Save files from an environment with the DLC can be neither loaded without the DLC nor used via Cross-Save."}
 ];
 
 // C1 Schiffe. stats = Health / Inventar / Tempo / Beschleunigung / Handling.
 const DLC_SHIPS = [
-  {name: "Humble Rowboat", price: ["2.000 Camp Funds in Vellua", {v: "6.000 in Stoneward Harbor, 8.000 in Delesyia, 10.000 im Demeniss Port", c: "unb", q: "th.gl"}], vendor: "Schiffsverwalter in Vellua, Demeniss Port, Delesyia und Stoneward Harbor", obtain: ["Kauf beim Schiffsverwalter", {v: "In den Spieldaten heißt das Boot nur „Rowboat“.", c: "unb", q: "th.gl"}], stats: {v: "100 / 6 / 1 / 1 / 1", c: "unb", q: "Power Up Gaming"}},
-  {name: "Small Greymane Ship", price: "kein Kaufpreis", vendor: {v: "kein Händler", c: "nb"}, obtain: "Eigenbau: Entsendung „Small Shipbuilding“ in Vellua, Quest „A Call from Beyond the Horizon“", stats: {v: "5.100 / 14 / 3 / 1 / 1", c: "unb", q: "Power Up Gaming; in der Quelltabelle fehlt in dieser Zeile ein Wert, die Spaltenzuordnung ist unsicher"}},
-  {name: "Small Hernandian Ship", price: "40.000 Camp Funds", vendor: "Hopkins, Schiffsverwalter in Vellua (Grace Estate)", obtain: "Kauf beim Schiffsverwalter", stats: {v: "5.000 / 14 / 1 / 1 / 1", c: "unb", q: "Power Up Gaming"}},
-  {name: "Medium Hernandian Ship", price: "1.200.000 Camp Funds", vendor: "Hopkins, Schiffsverwalter in Vellua (Grace Estate)", obtain: "Kauf beim Schiffsverwalter", stats: {v: "7.500 / 22 / 2 / 1 / 1", c: "unb", q: "Power Up Gaming"}},
-  {name: "Large Hernandian Ship", price: "6.000.000 Camp Funds", vendor: "Hopkins, Schiffsverwalter in Vellua (Grace Estate)", obtain: "Kauf beim Schiffsverwalter", stats: [{v: "10.000 / 36 / 2 / 2 / 1", c: "unb", q: "Power Up Gaming"}, {v: "laut GameRant in allen Werten und bei den Besatzungsplätzen das beste Schiff", c: "unb", q: "GameRant"}]},
-  {name: "Small Demenissian Ship", c: "unb", q: "th.gl", price: "40.000 Camp Funds", vendor: "Schiffsverwalter im Demeniss Port", obtain: "Kauf beim Schiffsverwalter", stats: {v: "nicht belegt", c: "nb"}},
-  {name: "Medium Demenissian Ship", c: "unb", q: "th.gl", price: "1.200.000 Camp Funds", vendor: "Schiffsverwalter im Demeniss Port", obtain: "Kauf beim Schiffsverwalter", stats: {v: "nicht belegt", c: "nb"}},
-  {name: "Large Demenissian Ship", c: "unb", q: "th.gl", price: "6.000.000 Camp Funds", vendor: "Schiffsverwalter im Demeniss Port", obtain: "Kauf beim Schiffsverwalter", stats: {v: "nicht belegt", c: "nb"}},
-  {name: "Small Delesyian Ship", price: {v: "40.000 Camp Funds", c: "unb", q: "th.gl"}, vendor: "Schiffsverwalter in Stoneward Harbor (südlich von Dewhaven)", obtain: "Kauf beim Schiffsverwalter", stats: {v: "nicht belegt", c: "nb"}, c: "unb", q: "nur laut th.gl"},
-  {name: "Medium Delesyian Ship", c: "unb", q: "th.gl", price: "1.200.000 Camp Funds", vendor: "Schiffsverwalter in Delesyia", obtain: "Kauf beim Schiffsverwalter", stats: {v: "nicht belegt", c: "nb"}},
-  {name: "Large Delesyian Ship", c: "unb", q: "th.gl", price: "6.000.000 Camp Funds", vendor: "Schiffsverwalter in Delesyia", obtain: "Kauf beim Schiffsverwalter", stats: {v: "nicht belegt", c: "nb"}},
+  {name: "Humble Rowboat", price: ["2.000 Camp Funds in Vellua", {v: "6,000 in Stoneward Harbor, 8,000 in Delesyia, 10,000 in Demeniss Port", c: "unb", q: "th.gl"}], vendor: "Ship managers in Vellua, Demeniss Port, Delesyia and Stoneward Harbor", obtain: ["Purchase from the ship manager", {v: "In the game data, the boat is only called \"Rowboat\".", c: "unb", q: "th.gl"}], stats: {v: "100 / 6 / 1 / 1 / 1", c: "unb", q: "Power Up Gaming"}},
+  {name: "Small Greymane Ship", price: "no purchase price", vendor: {v: "no vendor", c: "nb"}, obtain: "Self-built: dispatch \"Small Shipbuilding\" in Vellua, quest \"A Call from Beyond the Horizon\"", stats: {v: "5.100 / 14 / 3 / 1 / 1", c: "unb", q: "Power Up Gaming; in the source table a value is missing in this row, the column assignment is uncertain"}},
+  {name: "Small Hernandian Ship", price: "40.000 Camp Funds", vendor: "Hopkins, ship manager in Vellua (Grace Estate)", obtain: "Purchase from the ship manager", stats: {v: "5.000 / 14 / 1 / 1 / 1", c: "unb", q: "Power Up Gaming"}},
+  {name: "Medium Hernandian Ship", price: "1.200.000 Camp Funds", vendor: "Hopkins, ship manager in Vellua (Grace Estate)", obtain: "Purchase from the ship manager", stats: {v: "7.500 / 22 / 2 / 1 / 1", c: "unb", q: "Power Up Gaming"}},
+  {name: "Large Hernandian Ship", price: "6.000.000 Camp Funds", vendor: "Hopkins, ship manager in Vellua (Grace Estate)", obtain: "Purchase from the ship manager", stats: [{v: "10.000 / 36 / 2 / 2 / 1", c: "unb", q: "Power Up Gaming"}, {v: "per GameRant the best ship in all stats and in crew slots", c: "unb", q: "GameRant"}]},
+  {name: "Small Demenissian Ship", c: "unb", q: "th.gl", price: "40.000 Camp Funds", vendor: "Ship manager in Demeniss Port", obtain: "Purchase from the ship manager", stats: {v: "nicht belegt", c: "nb"}},
+  {name: "Medium Demenissian Ship", c: "unb", q: "th.gl", price: "1.200.000 Camp Funds", vendor: "Ship manager in Demeniss Port", obtain: "Purchase from the ship manager", stats: {v: "nicht belegt", c: "nb"}},
+  {name: "Large Demenissian Ship", c: "unb", q: "th.gl", price: "6.000.000 Camp Funds", vendor: "Ship manager in Demeniss Port", obtain: "Purchase from the ship manager", stats: {v: "nicht belegt", c: "nb"}},
+  {name: "Small Delesyian Ship", price: {v: "40.000 Camp Funds", c: "unb", q: "th.gl"}, vendor: "Ship manager in Stoneward Harbor (south of Dewhaven)", obtain: "Purchase from the ship manager", stats: {v: "nicht belegt", c: "nb"}, c: "unb", q: "only per th.gl"},
+  {name: "Medium Delesyian Ship", c: "unb", q: "th.gl", price: "1.200.000 Camp Funds", vendor: "Ship manager in Delesyia", obtain: "Purchase from the ship manager", stats: {v: "nicht belegt", c: "nb"}},
+  {name: "Large Delesyian Ship", c: "unb", q: "th.gl", price: "6.000.000 Camp Funds", vendor: "Ship manager in Delesyia", obtain: "Purchase from the ship manager", stats: {v: "nicht belegt", c: "nb"}},
   // 02.11.2026: sieben Schiffe nur aus den Spieldaten (Riding_*-Datensätze in characterinfo.dlc_01), ohne Händler; Erwerb nicht belegt.
   {name: "Medium Greymane Ship", c: "unb", q: "Spieldaten", price: {v: "nicht belegt", c: "nb"}, vendor: {v: "nicht belegt", c: "nb"}, obtain: {v: "nicht belegt", c: "nb"}, stats: {v: "nicht belegt", c: "nb"}},
   {name: "Large Greymane Ship", c: "unb", q: "Spieldaten", price: {v: "nicht belegt", c: "nb"}, vendor: {v: "nicht belegt", c: "nb"}, obtain: {v: "nicht belegt", c: "nb"}, stats: {v: "nicht belegt", c: "nb"}},
@@ -76,80 +76,80 @@ const DLC_SHIPS = [
   {name: "Large Delesyian Naval Ship", c: "unb", q: "Spieldaten", price: {v: "nicht belegt", c: "nb"}, vendor: {v: "nicht belegt", c: "nb"}, obtain: {v: "nicht belegt", c: "nb"}, stats: {v: "nicht belegt", c: "nb"}}
 ];
 const DLC_SHIP_NOTES = [
-  "Kaufen lassen sich Schiffe erst nach dem eigenen Small Greymane Ship. Jeder Hafen verkauft die Schiffe seiner Region: Hernandian ships in Vellua, Demenissian ships im Demeniss Port, Delesyian ships in Delesyia und das kleine in Stoneward Harbor.",
-  {v: "Die letzten sieben Schiffskarten (Medium und Large Greymane Ship, Phantom Ship, Assault Ship of the East, Flagship of the East, The Drunken Catfish und das Large Delesyian Naval Ship der Marine) stehen nur in den Spieldaten, ohne Händler. Wie man sie bekommt, ist nicht belegt.", c: "unb", q: "th.gl, Spieldaten"},
-  {v: "Werte der Demenissian und Delesyian ships und Besatzungsplätze je Schiff", c: "nb"}
+  "Ships can only be bought after your own Small Greymane Ship. Each port sells the ships of its region: Hernandian ships in Vellua, Demenissian ships in Demeniss Port, Delesyian ships in Delesyia, and the small one in Stoneward Harbor.",
+  {v: "The last seven ship cards (Medium and Large Greymane Ship, Phantom Ship, Assault Ship of the East, Flagship of the East, The Drunken Catfish, and the navy's Large Delesyian Naval Ship) appear only in the game data, with no vendor. How to obtain them is not confirmed.", c: "unb", q: "th.gl, Spieldaten"},
+  {v: "Stats of the Demenissian and Delesyian ships and crew slots per ship", c: "nb"}
 ];
 // C2 Haendler, Waehrung, Folgequest
 const DLC_SHIP_FACTS = [
-  ["Was sind Schiffe?", "Ein neues Transportmittel. Ein Segelschiff baut man per Schiffsbau-Entsendung selbst oder kauft es bei Schiffsverwaltern; Schiffsausrüstung gibt es bei den Schiffsverwaltern in Demeniss und Delesyia."],
-  ["Währung", "Schiffe kosten Camp Funds, nicht Silber oder Kupfer."],
-  ["Vellua", "Hopkins im Grace Estate verkauft und repariert Schiffe und holt verlorene Schiffe zurück."],
-  ["Demeniss und Delesyia", ["Schiffsverwalter im Port of Demeniss und im Port of Delesyia, daneben je ein Händler für Schiffsausrüstung (Ship Outfitter); im Demeniss Port ist das Juan.", {v: "Der Ausrüster im Port Delesyia heißt Joaquin.", c: "unb", q: "Game8"}]],
-  ["Stoneward Harbor", "Südlich von Dewhaven (Delesyia): ein weiterer Schiffsverwalter mit dem Small Delesyian Ship und dem Rowboat."],
-  ["Ab wann kaufen?", ["Erst nach dem eigenen Small Greymane Ship.", {v: "Die Händler verkaufen, sobald in „A Wider World“ die Entsendung zum Small Shipbuilding in Vellua erledigt ist (th.gl); Game8 nennt dafür die Folgequest „Where the Wind Blows“.", c: "unb", q: "th.gl, Game8"}]],
-  ["Seekampf", "Kanonen feuern nur mit Gunner an Bord; das Schiff hat eine eigene Lebensanzeige."],
-  ["Sea trade", ["Mit dem Segelschiff lässt sich Seehandel mit neuen Handelswaren betreiben.", {v: "Auf Xamaca Island, Satyros Island und Samora Island verkauft je ein Island Trading Post verpackte Inselwaren gegen Camp Funds (Tabelle unten).", c: "unb", q: "th.gl"}, {v: "Wo und zu welchem Preis man die Waren verkauft", c: "nb"}]],
-  ["Wagenwerkstatt", "In Hafengebieten gibt es jetzt eine Wagenwerkstatt."]
+  ["What are ships?", "A new means of transport. A sailing ship is built yourself via the shipbuilding dispatch or bought from ship managers; ship equipment is available from the ship managers in Demeniss and Delesyia."],
+  ["Currency", "Ships cost Camp Funds, not Silver or Copper."],
+  ["Vellua", "Hopkins at Grace Estate sells and repairs ships and retrieves lost ships."],
+  ["Demeniss and Delesyia", ["Ship manager in the Port of Demeniss and the Port of Delesyia, plus a vendor for ship equipment (Ship Outfitter) at each; in Demeniss Port this is Juan.", {v: "The outfitter in Port Delesyia is called Joaquin.", c: "unb", q: "Game8"}]],
+  ["Stoneward Harbor", "South of Dewhaven (Delesyia): another ship manager with the Small Delesyian Ship and the Rowboat."],
+  ["When to buy?", ["Only after your own Small Greymane Ship.", {v: "The vendors sell once the dispatch for Small Shipbuilding in Vellua is completed in \"A Wider World\" (th.gl); Game8 names the follow-up quest \"Where the Wind Blows\" for this.", c: "unb", q: "th.gl, Game8"}]],
+  ["Naval combat", "Cannons only fire with a Gunner on board; the ship has its own health bar."],
+  ["Sea trade", ["With the sailing ship, you can engage in sea trade with new trade goods.", {v: "On Xamaca Island, Satyros Island, and Samora Island, one Island Trading Post each sells packaged island goods for Camp Funds (table below).", c: "unb", q: "th.gl"}, {v: "Where and at what price to sell the goods", c: "nb"}]],
+  ["Wagon workshop", "Harbor areas now have a wagon workshop."]
 ];
 // C3 Besatzung
 const DLC_CREW = [
-  {role: "First Mate", d: "Übernimmt das Steuer, wenn es im Kampf unbesetzt ist."},
-  {role: "Rigger", d: "Stellt die Segel, wenn du das Tempo wechselst."},
-  {role: "Lookout", d: "Markiert Riffe und Fischschwärme auf der Karte."},
-  {role: "Carpenter", d: "Repariert das Schiff; mehr Carpenter reparieren schneller."},
-  {role: "Gunner", d: "Nötig zum Feuern der Kanonen; jeder weitere Gunner bedient eine Kanone mehr."},
-  {role: "Deckhand", d: "Angelt, wenn das Schiff steht; für Erschließungs-Missionen auf Inseln nötig."}
+  {role: "First Mate", d: "Takes the helm if it is unoccupied in combat."},
+  {role: "Rigger", d: "Sets the sails when you change speed."},
+  {role: "Lookout", d: "Marks reefs and fish schools on the map."},
+  {role: "Carpenter", d: "Repairs the ship; more Carpenters repair faster."},
+  {role: "Gunner", d: "Required to fire the cannons; each additional Gunner operates one more cannon."},
+  {role: "Deckhand", d: "Fishes while the ship is stationary; required for development missions on islands."}
 ];
-const DLC_CREW_NOTES = ["Die Besatzung lässt sich nur im Hafen ändern. Es zählt nur, dass eine Rolle besetzt ist, nicht wer sie besetzt."];
+const DLC_CREW_NOTES = ["The crew can only be changed in port. Only the fact that a role is filled counts, not who fills it."];
 // C4 Schiffsbau per Entsendung
 const DLC_SHIPBUILD = [
-  ["Small Shipbuilding", "Die Entsendung ergibt das Small Greymane Ship. Nötig ist ein Gefährte mit Engineering."],
-  ["Startort", ["Vellua (Game8; die Spieldaten nennen die Entsendung „small shipbuilding mission in Vellua“).", {v: "Output Lag nennt abweichend Pailune.", c: "unb", q: "Output Lag"}]],
-  ["Kosten und Dauer", {v: "Vier Quellen nennen vier verschiedene Werte; deshalb stehen hier keine Zahlen.", c: "nb"}],
-  ["Large Shipbuilding", {v: "2 Tage 10 Std.; 500.000 Camp Funds, 12.000 Camp Wood, 12.000 Camp Stone, 25.000 Camp Provisions; 20 Gefährten (1 mit Engineering); Shiny Ore x100, Malachite x50, Hydrothermal Mineral Deposit x45, Manganese x20. Welches Schiff dabei entsteht, nennt die Quelle nicht.", c: "unb", q: "Game8"}],
-  ["Eigenbau oder Kauf", {v: "Der Eigenbau kostet weniger Camp Funds, braucht aber mehr Material und Zeit.", c: "unb", q: "Output Lag"}],
-  ["Ausrüstung ab Werft", {v: "Alle Kaufschiffe und die Greymane ships tragen ab Werft die Steel Naval Cannon und ein Segel ihrer Bauart (z. B. Small Hernandian Sail). Das Phantom Ship fährt mit Gloom Dead Naval Cannon, Gloom Dead Prow Cannon und Large Wraithdrift Sail, die beiden Schiffe des Ostens mit der Dragon Naval Cannon.", c: "unb", q: "th.gl"}]
+  ["Small Shipbuilding", "The dispatch yields the Small Greymane Ship. A companion with Engineering is required."],
+  ["Starting location", ["Vellua (Game8; the game data calls the dispatch \"small shipbuilding mission in Vellua\").", {v: "Output Lag names Pailune instead.", c: "unb", q: "Output Lag"}]],
+  ["Cost and duration", {v: "Four sources give four different values; therefore no numbers are listed here.", c: "nb"}],
+  ["Large Shipbuilding", {v: "2 days 10 hrs; 500,000 Camp Funds, 12,000 Camp Wood, 12,000 Camp Stone, 25,000 Camp Provisions; 20 companions (1 with Engineering); Shiny Ore x100, Malachite x50, Hydrothermal Mineral Deposit x45, Manganese x20. The source does not say which ship is produced.", c: "unb", q: "Game8"}],
+  ["Build or buy", {v: "Building it yourself costs fewer Camp Funds, but requires more materials and time.", c: "unb", q: "Output Lag"}],
+  ["Shipyard gear", {v: "All purchasable ships and the Greymane ships come from the shipyard with the Steel Naval Cannon and a sail of their own type (e.g. Small Hernandian Sail). The Phantom Ship sails with Gloom Dead Naval Cannon, Gloom Dead Prow Cannon and Large Wraithdrift Sail, the two ships of the east with the Dragon Naval Cannon.", c: "unb", q: "th.gl"}]
 ];
 
 // D Schiffsteile. Kaufpreise doppelt belegt: Game8 in Silver, th.gl in Copper (1 Silver = 100 Copper). Boni nur laut Game8.
 const DLC_SHIP_PARTS = [
-  {name: "Bright Iron Prow Cannon", type: "Front Cannon", size: "Large", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "30 Silver (3.000 Copper)", bonus: {v: "keine genannt", c: "unb", q: "Game8"}},
-  {name: "Captain's Bow Cannon", type: "Front Cannon", size: "Large", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "240 Silver (24.000 Copper)", bonus: {v: "keine genannt", c: "unb", q: "Game8"}},
-  {name: "Iron Naval Cannon", type: "Side Cannon", size: "Large", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "30 Silver (3.000 Copper)", bonus: {v: "keine genannt", c: "unb", q: "Game8"}},
-  {name: "Gilded Naval Cannon", type: "Side Cannon", size: "Large", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "240 Silver (24.000 Copper)", bonus: {v: "keine genannt", c: "unb", q: "Game8"}},
-  {name: "Small Tideblessed Sail", type: "Sail", size: "Small", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "70 Silver (7.000 Copper)", bonus: {v: "Health +100, Speed +1", c: "unb", q: "Game8"}},
-  {name: "Medium Tideblessed Sail", type: "Sail", size: "Medium", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "140 Silver (14.000 Copper)", bonus: {v: "Health +100, Speed +1", c: "unb", q: "Game8"}},
-  {name: "Large Tideblessed Sail", type: "Sail", size: "Large", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "175 Silver (17.500 Copper)", bonus: {v: "Health +100, Speed +1", c: "unb", q: "Game8"}},
-  {name: "Small Demenissian Sail", type: "Sail", size: "Small", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "110 Silver (11.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
-  {name: "Medium Demenissian Sail", type: "Sail", size: "Medium", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "220 Silver (22.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
-  {name: "Large Demenissian Sail", type: "Sail", size: "Large", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "275 Silver (27.500 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
+  {name: "Bright Iron Prow Cannon", type: "Front Cannon", size: "Large", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "30 Silver (3.000 Copper)", bonus: {v: "none given", c: "unb", q: "Game8"}},
+  {name: "Captain's Bow Cannon", type: "Front Cannon", size: "Large", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "240 Silver (24.000 Copper)", bonus: {v: "none given", c: "unb", q: "Game8"}},
+  {name: "Iron Naval Cannon", type: "Side Cannon", size: "Large", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "30 Silver (3.000 Copper)", bonus: {v: "none given", c: "unb", q: "Game8"}},
+  {name: "Gilded Naval Cannon", type: "Side Cannon", size: "Large", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "240 Silver (24.000 Copper)", bonus: {v: "none given", c: "unb", q: "Game8"}},
+  {name: "Small Tideblessed Sail", type: "Sail", size: "Small", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "70 Silver (7.000 Copper)", bonus: {v: "Health +100, Speed +1", c: "unb", q: "Game8"}},
+  {name: "Medium Tideblessed Sail", type: "Sail", size: "Medium", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "140 Silver (14.000 Copper)", bonus: {v: "Health +100, Speed +1", c: "unb", q: "Game8"}},
+  {name: "Large Tideblessed Sail", type: "Sail", size: "Large", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "175 Silver (17.500 Copper)", bonus: {v: "Health +100, Speed +1", c: "unb", q: "Game8"}},
+  {name: "Small Demenissian Sail", type: "Sail", size: "Small", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "110 Silver (11.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
+  {name: "Medium Demenissian Sail", type: "Sail", size: "Medium", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "220 Silver (22.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
+  {name: "Large Demenissian Sail", type: "Sail", size: "Large", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "275 Silver (27.500 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
   {name: "Small Delesyian Sail", type: "Sail", size: "Small", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "110 Silver (11.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
   {name: "Medium Delesyian Sail", type: "Sail", size: "Medium", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "220 Silver (22.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
   {name: "Large Delesyian Sail", type: "Sail", size: "Large", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "275 Silver (27.500 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
   {name: "Small Tidesworn Sail", type: "Sail", size: "Small", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "110 Silver (11.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
   {name: "Medium Tidesworn Sail", type: "Sail", size: "Medium", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "220 Silver (22.000 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
   {name: "Large Tidesworn Sail", type: "Sail", size: "Large", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "275 Silver (27.500 Copper)", bonus: {v: "Health +100, Speed +2", c: "unb", q: "Game8"}},
-  {name: "Giant Golden Compass Sail", type: "Sail", size: "Special", vendor: "nur herstellbar: Handbuch aus der Truhe hinter dem Wasserfall in Castaway's Shelter (Ocula Island), dann an einer Werkbank", price: "Material: Natural Pearl x1, Shiny Ore x30, „Giant Hydrothermal Salam“ (so geschrieben, Menge fehlt), Flawless Timber x200, Fleece x90", bonus: "Health +200, Speed +2", c: "unb", q: "Game8; Größe „Special“ bezieht sich auf den Schiffstyp „Special Ship“, Bezug offen"},
+  {name: "Giant Golden Compass Sail", type: "Sail", size: "Special", vendor: "craftable only: manual from the chest behind the waterfall in Castaway's Shelter (Ocula Island), then at a workbench", price: "Materials: Natural Pearl x1, Shiny Ore x30, \"Giant Hydrothermal Salam\" (spelled this way, amount missing), Flawless Timber x200, Fleece x90", bonus: "Health +200, Speed +2", c: "unb", q: "Game8; size \"Special\" refers to the ship type \"Special Ship\", relation unclear"},
   {name: "Medium Gentle Wave Figurehead", type: "Figurehead", size: "Medium", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "125 Silver (12.500 Copper)", bonus: {v: "Health +400", c: "unb", q: "Game8"}},
-  {name: "Large Gentle Wave Figurehead", type: "Figurehead", size: "Large", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "156 Silver (15.600 Copper)", bonus: {v: "Health +400", c: "unb", q: "Game8"}},
+  {name: "Large Gentle Wave Figurehead", type: "Figurehead", size: "Large", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "156 Silver (15.600 Copper)", bonus: {v: "Health +400", c: "unb", q: "Game8"}},
   {name: "Medium Gentle Wave Stern", type: "Stern", size: "Medium", vendor: ["Ship Outfitter, Port Delesyia", {v: "Joaquin", c: "unb", q: "Game8"}], price: "140 Silver (14.000 Copper)", bonus: {v: "Health +100, Handling +1", c: "unb", q: "Game8"}},
-  {name: "Large Gentle Wave Stern", type: "Stern", size: "Large", vendor: "Juan, Ship Outfitter im Demeniss Port", price: "175 Silver (17.500 Copper)", bonus: {v: "Health +100, Handling +1", c: "unb", q: "Game8"}},
-  {name: "Large Fair Wind Figurehead", type: "Figurehead", size: "Large", vendor: "beide Ship Outfitter (Demeniss Port und Port Delesyia)", price: "250 Silver (25.000 Copper)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
-  {name: "Large Fair Wind Stern", type: "Stern", size: "Large", vendor: "beide Ship Outfitter (Demeniss Port und Port Delesyia)", price: "275 Silver (27.500 Copper)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
-  {name: "Long-Horned Fish Figurehead", type: "Figurehead", size: {v: "nicht belegt", c: "nb"}, vendor: "Blaupause bei Rafi (Relic Exchange, Port Delesyia) ab Vertrauen 100, dann herstellen", price: "50 Ancient Relics (Blaupause)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
-  {name: "Long-Horned Fish Stern", type: "Stern", size: {v: "nicht belegt", c: "nb"}, vendor: "Blaupause bei Rafi (Relic Exchange, Port Delesyia) ab Vertrauen 100, dann herstellen", price: "50 Ancient Relics (Blaupause)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
-  {name: "Large Tidewish Sail", type: "Sail", size: "Large", vendor: "Blaupause bei Rafi (Relic Exchange, Port Delesyia), dann herstellen", price: "12 Ancient Relics (Blaupause)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
-  {name: "Chain-Breaking Wolf Figurehead", type: "Figurehead", size: {v: "nicht belegt", c: "nb"}, vendor: "Blaupause in einer Truhe der Höhle hinter einem Wasserfall an der Südseite von Samora Island (Eingang per Stoßangriff), dann herstellen", price: {v: "nicht belegt", c: "nb"}, bonus: "Schiffs-Health +1.000", c: "unb", q: "Mobalytics"},
-  {name: "Medium Fair Wind Figurehead", type: "Figurehead", size: "Medium", vendor: "Twitch-Drop Woche 2 (nur mit DLC)", price: "Twitch-Drop", bonus: {v: "nicht belegt", c: "nb"}},
-  {name: "Medium Fair Wind Stern", type: "Stern", size: "Medium", vendor: "Twitch-Drop Woche 2 (nur mit DLC)", price: "Twitch-Drop", bonus: {v: "nicht belegt", c: "nb"}},
-  {name: "Medium Fair Wind Sail", type: "Sail", size: "Medium", vendor: "Twitch-Drop Woche 2 (nur mit DLC)", price: "Twitch-Drop", bonus: {v: "nicht belegt", c: "nb"}}
+  {name: "Large Gentle Wave Stern", type: "Stern", size: "Large", vendor: "Juan, Ship Outfitter in Demeniss Port", price: "175 Silver (17.500 Copper)", bonus: {v: "Health +100, Handling +1", c: "unb", q: "Game8"}},
+  {name: "Large Fair Wind Figurehead", type: "Figurehead", size: "Large", vendor: "both Ship Outfitters (Demeniss Port and Port Delesyia)", price: "250 Silver (25.000 Copper)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
+  {name: "Large Fair Wind Stern", type: "Stern", size: "Large", vendor: "both Ship Outfitters (Demeniss Port and Port Delesyia)", price: "275 Silver (27.500 Copper)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
+  {name: "Long-Horned Fish Figurehead", type: "Figurehead", size: {v: "nicht belegt", c: "nb"}, vendor: "Blueprint from Rafi (Relic Exchange, Port Delesyia) at trust 100, then craft", price: "50 Ancient Relics (blueprint)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
+  {name: "Long-Horned Fish Stern", type: "Stern", size: {v: "nicht belegt", c: "nb"}, vendor: "Blueprint from Rafi (Relic Exchange, Port Delesyia) at trust 100, then craft", price: "50 Ancient Relics (blueprint)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
+  {name: "Large Tidewish Sail", type: "Sail", size: "Large", vendor: "Blueprint from Rafi (Relic Exchange, Port Delesyia), then craft", price: "12 Ancient Relics (blueprint)", bonus: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl"},
+  {name: "Chain-Breaking Wolf Figurehead", type: "Figurehead", size: {v: "nicht belegt", c: "nb"}, vendor: "Blueprint in a chest in the cave behind a waterfall on the south side of Samora Island (entrance via dash attack), then craft", price: {v: "nicht belegt", c: "nb"}, bonus: "Ship Health +1,000", c: "unb", q: "Mobalytics"},
+  {name: "Medium Fair Wind Figurehead", type: "Figurehead", size: "Medium", vendor: "Twitch drop week 2 (DLC only)", price: "Twitch drop", bonus: {v: "nicht belegt", c: "nb"}},
+  {name: "Medium Fair Wind Stern", type: "Stern", size: "Medium", vendor: "Twitch drop week 2 (DLC only)", price: "Twitch drop", bonus: {v: "nicht belegt", c: "nb"}},
+  {name: "Medium Fair Wind Sail", type: "Sail", size: "Medium", vendor: "Twitch drop week 2 (DLC only)", price: "Twitch drop", bonus: {v: "nicht belegt", c: "nb"}}
 ];
 const DLC_PART_NOTES = [
-  "Offiziell belegt ist, dass Schiffsausrüstung bei den Schiffsverwaltern in Demeniss und Delesyia verkauft wird. Bevor man Teile anlegen kann, braucht man ein Schiff. Die Kaufpreise nennen Game8 in Silver und die Spieldaten-Datenbank th.gl in Copper übereinstimmend (1 Silver = 100 Copper).",
-  {v: "Die Boni der Kaufteile nennt nur Game8 (Seitenstand 31.10.2026).", c: "unb", q: "Game8"},
-  {v: "Beim Relic-Händler Rafi im Port Delesyia gibt es Blaupausen für Schiffsteile (Long-Horned Fish Figurehead und Stern, Large Tidewish Sail).", c: "unb", q: "th.gl"},
-  "Die Fair-Wind-Teile in Größe Medium sind Twitch-Drops; die Large-Fassungen von Galionsfigur und Heck verkaufen die Ausrüster."
+  "It is officially confirmed that ship equipment is sold by the ship managers in Demeniss and Delesyia. A ship is required before parts can be equipped. Game8 gives the purchase prices in Silver and the game data database th.gl in Copper, and they match (1 Silver = 100 Copper).",
+  {v: "Only Game8 lists the bonuses of the purchasable parts (page version 31.10.2026).", c: "unb", q: "Game8"},
+  {v: "Relic Vendor Rafi in Port Delesyia sells blueprints for ship parts (Long-Horned Fish Figurehead and Stern, Large Tidewish Sail).", c: "unb", q: "th.gl"},
+  "The Fair Wind parts in size Medium are Twitch drops; the Large versions of the figurehead and stern are sold by the outfitters."
 ];
 
 // E Inseln. Namen aus der Regionsliste der MapGenie-Karte und den Spieldaten (th.gl); eine zweite Quelle hebt
@@ -158,85 +158,85 @@ const DLC_PART_NOTES = [
 // Winding Island bewusst NICHT als Insel: nur aus einem Questnamen bekannt. Slugs nicht aendern
 // (Abhakliste cd_r2_dlc_inseln haengt daran).
 const DLC_ISLANDS = [
-  {name: "Auronui Island", where: "Südöstlich von Vellua", unlock: "Erste unerschlossene Insel der Reihe „A Wider World“; Erschließungs-Mission „Footsteps in Unfamiliar Lands“ am Ankerplatz", info: ["Relic-Händler Reyard (Archäologe, kehrt nach jeder Expedition hierher zurück).", "Höhle mit der Forgotten Treasure Map (Quest „Secret of the Winding Island“).", {v: "Ausgedehnte Korallenriffe.", c: "unb", q: "th.gl"}]},
-  {name: "Samora Island", info: ["Relic-Händler Cartaine mit Beruf- und Haustier-Outfits.", "Fundort des Naval Officer's Hat; Wasserfallhöhlen.", "Piratenschiff „The Siren's Cry“ (Quest „Outlaws of the Ocean“).", {v: "Island Trading Post (Harris); die Gewässer ringsum sind voller Piraten. Ocean Ruins der Herausforderung „Ocean Ruins“.", c: "unb", q: "th.gl"}]},
-  {name: "Satyros Island", where: {v: "Laut Mobalytics die südliche von zwei eng benachbarten Inseln im äußersten Südwesten, mit einem Dorf am Wasserfall.", c: "unb", q: "Mobalytics"}, info: ["Relic-Händler mit Abyss-Gear-Blaupausen und Haustierkleidung.", {v: "Inselboss Satyros, Häuptling der Satyrn (Quest „Isolated Island Chief“), mit dem Satyros Spear als Beute. Der Relic-Händler heißt Evander; dazu ein Island Trading Post (Killiian) und Ocean Ruins.", c: "unb", q: "th.gl"}]},
-  {name: "Ocula Island", where: "Im südöstlichen Ozean", info: [{v: "Castaway's Shelter mit dem Handbuch für das Giant Golden Compass Sail; Fundort des Spiral Spear.", c: "unb", q: "Game8, Mobalytics (je ein Detail)"}]},
-  {name: "Cloven Hoof Isle", where: {v: "Östlich von Delesyia, zwei Landmassen", c: "unb", q: "Mobalytics"}, info: [{v: "Treppen hinauf zu den Felsgipfeln, deren Herkunft niemand kennt.", c: "unb", q: "th.gl"}, {v: "Vergrabene Truhe mit dem Guardian's Horn.", c: "unb", q: "Mobalytics"}]},
-  {name: "Navra Island", c: "unb", q: "Mobalytics gegen MapGenie", info: ["Die Karte von MapGenie schreibt „Navrah Island“.", "Ostküste: vergrabene Truhe mit dem Silverwave Longsword."]},
-  {name: "Razanui Island", info: [{v: "Verlassene Insel des Inselbosses Reggis the Isleguard, eines menschenfressenden Riesen-Imps (Quest „Predator of the Abandoned Island“); Ocean Ruins.", c: "unb", q: "th.gl"}]},
-  {name: "Bergel Island", info: [{v: "Cave of Sorrow mit dem Boss Rohan Cooper (gleichnamige Quest); Ocean Ruins.", c: "unb", q: "th.gl"}]},
-  {name: "Iliya Island", info: [{v: "Zwei Ocean Ruins (am felsigen Hügel und an der Klippe).", c: "unb", q: "th.gl"}]},
+  {name: "Auronui Island", where: "Southeast of Vellua", unlock: "First undeveloped island of the \"A Wider World\" series; development mission \"Footsteps in Unfamiliar Lands\" at the anchorage", info: ["Relic Vendor Reyard (archaeologist, returns here after every expedition).", "Cave with the Forgotten Treasure Map (quest \"Secret of the Winding Island\").", {v: "Extensive coral reefs.", c: "unb", q: "th.gl"}]},
+  {name: "Samora Island", info: ["Relic Vendor Cartaine with occupation and pet outfits.", "Location of the Naval Officer's Hat; waterfall caves.", "Pirate ship \"The Siren's Cry\" (quest \"Outlaws of the Ocean\").", {v: "Island Trading Post (Harris); the surrounding waters are full of pirates. Ocean Ruins of the challenge \"Ocean Ruins\".", c: "unb", q: "th.gl"}]},
+  {name: "Satyros Island", where: {v: "Per Mobalytics, the southern of two closely neighboring islands in the far southwest, with a village at the waterfall.", c: "unb", q: "Mobalytics"}, info: ["Relic Vendor with Abyss Gear blueprints and pet clothing.", {v: "Island boss Satyros, chief of the Satyrs (quest \"Isolated Island Chief\"), with the Satyros Spear as loot. The Relic Vendor is Evander; also an Island Trading Post (Killiian) and Ocean Ruins.", c: "unb", q: "th.gl"}]},
+  {name: "Ocula Island", where: "In the southeastern ocean", info: [{v: "Castaway's Shelter with the manual for the Giant Golden Compass Sail; location of the Spiral Spear.", c: "unb", q: "Game8, Mobalytics (one detail each)"}]},
+  {name: "Cloven Hoof Isle", where: {v: "East of Delesyia, two landmasses", c: "unb", q: "Mobalytics"}, info: [{v: "Stairs up to the rock peaks, whose origin nobody knows.", c: "unb", q: "th.gl"}, {v: "Buried chest with the Guardian's Horn.", c: "unb", q: "Mobalytics"}]},
+  {name: "Navra Island", c: "unb", q: "Mobalytics versus MapGenie", info: ["The MapGenie map spells it \"Navrah Island\".", "East coast: buried chest with the Silverwave Longsword."]},
+  {name: "Razanui Island", info: [{v: "Abandoned island of the island boss Reggis the Isleguard, a man-eating giant imp (quest \"Predator of the Abandoned Island\"); Ocean Ruins.", c: "unb", q: "th.gl"}]},
+  {name: "Bergel Island", info: [{v: "Cave of Sorrow with the boss Rohan Cooper (quest of the same name); Ocean Ruins.", c: "unb", q: "th.gl"}]},
+  {name: "Iliya Island", info: [{v: "Two Ocean Ruins (at the rocky hill and at the cliff).", c: "unb", q: "th.gl"}]},
   {name: "Phragma Island", info: [{v: "Ocean Ruins.", c: "unb", q: "th.gl"}]},
   {name: "Carcano Island", info: [{v: "Ocean Ruins.", c: "unb", q: "th.gl"}]},
   {name: "Nirakan Island", info: [{v: "Ocean Ruins.", c: "unb", q: "th.gl"}]},
-  {name: "Xamaca Island", info: [{v: "Abgelegene Insel weit vom Festland mit einem Island Trading Post (Ludic).", c: "unb", q: "th.gl"}]},
-  {name: "Drangar Island", c: "unb", q: "MapGenie", info: ["Bisher nur als Name auf der Karte belegt."]},
-  {name: "Estra Island", c: "unb", q: "MapGenie", info: ["Bisher nur als Name auf der Karte belegt."]},
-  {name: "Saeon Island", c: "unb", q: "MapGenie", info: ["Bisher nur als Name auf der Karte belegt."]},
-  {name: "Spagnola Island", c: "unb", q: "MapGenie", info: ["Bisher nur als Name auf der Karte belegt."]}
+  {name: "Xamaca Island", info: [{v: "Remote island far from the mainland with an Island Trading Post (Ludic).", c: "unb", q: "th.gl"}]},
+  {name: "Drangar Island", c: "unb", q: "MapGenie", info: ["So far only confirmed as a name on the map."]},
+  {name: "Estra Island", c: "unb", q: "MapGenie", info: ["So far only confirmed as a name on the map."]},
+  {name: "Saeon Island", c: "unb", q: "MapGenie", info: ["So far only confirmed as a name on the map."]},
+  {name: "Spagnola Island", c: "unb", q: "MapGenie", info: ["So far only confirmed as a name on the map."]}
 ];
 const DLC_ISLAND_FACTS = [
-  ["Pywels Großer Ozean", ["Neue Meeresregion im Süden und Südosten (Great Ocean of Pywel) mit den Teilgebieten East Sea of Pywel und South Sea of Pywel.", "Offiziell gibt es dort „mehrere noch unerschlossene Inseln“ mit Erschließungs-Missionen; eine Zahl nennt Pearl Abyss nicht."]],
-  ["Anzahl der Inseln", "17 neue Inseln: so viele führt die DLC-Regionsdatei der Spieldaten, Game8 nennt ebenfalls 17 (nicht zu verwechseln mit den 17 neuen Wohnsitzen). Die Karte von MapGenie zählt zusätzlich Red Hangs Island mit, die laut Spieldaten zum Hauptspiel gehört."],
-  ["Red Hangs Island (Hauptspiel)", ["Keine DLC-Insel, liegt aber im Haigebiet nahe der Küste von Delesyia.", {v: "In der South Sea of Pywel; die Haie halten sich bei den Hydrothermalquellen auf, gut zum Zähmen eines Hais.", c: "unb", q: "Sportskeeda"}, {v: "Fundort des Wailing Sea Greathammer.", c: "unb", q: "Mobalytics"}]],
-  ["Erschließung", "Insel befreien, dann Graumähnen per Entsendung hinschicken; die Insel erscheint danach im Kartenreiter „Einrichtung“."],
-  ["Erschließung im Detail", {v: "3 Deckhands an Bord, Schiff im Kreis der Einrichtung, Auronui dauert 12 Std.; abschließen lässt sich die Mission nur auf der Insel oder dem Schiff, sonst bleibt sie bei 100 % hängen.", c: "unb", q: "Output Lag"}],
-  ["Hotfixes", "„Footsteps in Unfamiliar Lands“ lässt sich seit dem Hotfix zu 2.04.00 vom Startort aus beginnen; seit 2.04.02 startet die Erschließungs-Benachrichtigung Missionen direkt aus dem Menü."],
-  ["Piraten-Inseln", ["Von Piraten gehaltene Inseln bei Delesyia lassen sich befreien und als Stützpunkt beanspruchen.", {v: "Dazu gehört die Questreihe „Remote Islands“: ein von Piraten überranntes Inseldorf befreien und die Bewohner in Sicherheit bringen.", c: "unb", q: "th.gl"}]],
-  ["Abyss Nexus und Cressets", ["Auch im Ozean gibt es Abyss Nexus zum Schnellreisen und Abyss-Rätsel.", {v: "Auf jeder Insel mindestens ein Abyss Nexus, dazu Abyss Cressets.", c: "unb", q: "Game8"}]],
-  ["Ocean Ruins", {v: "Herausforderung „Ocean Ruins“ (Ties of the Waves) mit 9 Ruinen auf Samora, Iliya (zwei), Razanui, Phragma, Bergel, Carcano, Satyros und Nirakan Island; jede bringt 2 bis 3 Abyss Artifacts und Ancient Relics.", c: "unb", q: "th.gl"}],
-  ["Schatzkarten", ["Offiziell „zahlreiche Schatzkarten“; für vergrabene Truhen braucht man eine Schaufel.", {v: "Die Forgotten Treasure Maps sind nummeriert (mindestens bis #39). Es gibt sie in Quests, auf den Piratenschiffen von „Outlaws of the Ocean“ und bei den Relic-Händlern, teils erst ab Vertrauen 100.", c: "unb", q: "th.gl"}]],
-  ["Häfen", "Vellua (südlich von Hernand), Port of Demeniss, Port of Delesyia und Stoneward Harbor (südlich von Dewhaven)."],
-  ["Unterwasser-Gebiete", ["Great Trench, Great Rocky Reef und Rocky Reef, Sea Serpent Kelp Forest, Hydrothermalquellen, Great Coral Reef.", {v: "Weitere Namen der Karte: Belcross Kelp Forest, Central Waters, Coral Reef, Coral Reef Colony, Coral Sea, Dead Coral Sea, Great Hydrothermal Vents, Sea of Silence (bei Mobalytics „Silent Sea“), Seafloor Plain, Trench. Dazu Forgotten Ocean Ruins und Great Ocean's Scar Cave.", c: "unb", q: "MapGenie, Mobalytics"}]],
-  ["Winding Island", {v: "Kennt man nur aus dem Questnamen „Secret of the Winding Island“; IGN verortet die Quest auf Auronui. Auf der Karte gibt es keine Insel dieses Namens, hier deshalb nicht als eigene Insel geführt.", c: "unb", q: "IGN, MapGenie"}]
+  ["Pywel's Great Ocean", ["New sea region in the south and southeast (Great Ocean of Pywel) with the sub-areas East Sea of Pywel and South Sea of Pywel.", "Officially there are \"several yet undeveloped islands\" with development missions; Pearl Abyss does not give a number."]],
+  ["Number of islands", "17 new islands: that is how many the DLC region file of the game data lists, and Game8 also gives 17 (not to be confused with the 17 new residences). The MapGenie map additionally counts Red Hangs Island, which belongs to the base game according to the game data."],
+  ["Red Hangs Island (base game)", ["Not a DLC island, but located in the Shark area near the coast of Delesyia.", {v: "In the South Sea of Pywel; the Sharks stay near the hydrothermal vents, good for taming a Shark.", c: "unb", q: "Sportskeeda"}, {v: "Location of the Wailing Sea Greathammer.", c: "unb", q: "Mobalytics"}]],
+  ["Erschließung", "Liberate the island, then send the Greymanes there via dispatch; the island then appears in the \"Facilities\" map tab."],
+  ["Development in detail", {v: "3 Deckhands on board, ship within the facility's range, Auronui takes 12 hrs; the mission can only be completed on the island or the ship, otherwise it gets stuck at 100%.", c: "unb", q: "Output Lag"}],
+  ["Hotfixes", "\"Footsteps in Unfamiliar Lands\" can be started from the starting location since the hotfix to 2.04.00; since 2.04.02 the exploration notification starts missions directly from the menu."],
+  ["Pirate islands", ["Islands near Delesyia held by pirates can be liberated and claimed as a base.", {v: "This includes the questline \"Remote Islands\": liberate an island village overrun by pirates and bring the residents to safety.", c: "unb", q: "th.gl"}]],
+  ["Abyss Nexus and Cressets", ["The ocean also has Abyss Nexus for fast travel and Abyss puzzles.", {v: "At least one Abyss Nexus on each island, plus Abyss Cressets.", c: "unb", q: "Game8"}]],
+  ["Ocean Ruins", {v: "Challenge \"Ocean Ruins\" (Ties of the Waves) with 9 ruins on Samora, Iliya (two), Razanui, Phragma, Bergel, Carcano, Satyros and Nirakan Island; each yields 2 to 3 Abyss Artifacts and Ancient Relics.", c: "unb", q: "th.gl"}],
+  ["Treasure Maps", ["Officially \"numerous treasure maps\"; a shovel is needed for buried chests.", {v: "The Forgotten Treasure Maps are numbered (at least up to #39). They are available in quests, on the pirate ships of \"Outlaws of the Ocean\" and from Relic Vendors, partly only from trust 100.", c: "unb", q: "th.gl"}]],
+  ["Ports", "Vellua (south of Hernand), Port of Demeniss, Port of Delesyia and Stoneward Harbor (south of Dewhaven)."],
+  ["Underwater Areas", ["Great Trench, Great Rocky Reef and Rocky Reef, Sea Serpent Kelp Forest, hydrothermal vents, Great Coral Reef.", {v: "Other names on the map: Belcross Kelp Forest, Central Waters, Coral Reef, Coral Reef Colony, Coral Sea, Dead Coral Sea, Great Hydrothermal Vents, Sea of Silence (\"Silent Sea\" per Mobalytics), Seafloor Plain, Trench. Also Forgotten Ocean Ruins and Great Ocean's Scar Cave.", c: "unb", q: "MapGenie, Mobalytics"}]],
+  ["Winding Island", {v: "Known only from the quest name \"Secret of the Winding Island\"; IGN places the quest on Auronui. There is no island of this name on the map, so it is not listed here as a separate island.", c: "unb", q: "IGN, MapGenie"}]
 ];
 
 // F Tauchen
 const DLC_DIVE = [
-  ["Atemanzeige", "Neu ist eine Atemanzeige. Das maximale Atemvolumen bestimmt, wie lange du tauchen kannst."],
-  ["Atem erhöhen", "Tauchanzug verfeinern; neue Gerichte regenerieren den Atem kurzzeitig."],
-  ["Charter's Helm und Suit", ["Je +120 maximaler Atem (Vorbesteller-Set „Tauchanzug-Set des Entdeckers“).", {v: "Als Zeit: je 2 Minuten, zusammen 4 (Mobalytics, Sportskeeda) gegen „fast 5 Minuten“ (GameRant); in der Tiefe verbraucht man schneller.", c: "unb", q: "Quellen widersprechen sich"}]],
-  ["Tauchanzug ohne Vorbestellung", ["Bei Relic-Händlern gibt es fertige Teile und Blaupausen: Sulivan im Demeniss Port verkauft das Marine Charter's Diving Set.", {v: "Sulivan führt die normale und die leichte Fassung (Light) von Helm, Anzug, Handschuhen und Stiefeln für 5 bzw. 7 Ancient Relics; Reyard auf Auronui verkauft Blaupausen für Charter Assistant's Diving Helm und Suit (je 7).", c: "unb", q: "th.gl"}]],
-  ["A.T.A.G.", ["Neue Meereserkundungsausrüstung lässt den A.T.A.G. tauchen.", {v: "Name und Rezept", c: "nb"}]],
-  ["Atemgeräte", ["Explorer's Breathing Device als Blaupause bei Reyard (Auronui), das stärkere Propulsion Breathing Device bei Sulivan (Demeniss Port); Wirkung in der Tabelle „Weitere Ausrüstung“.", {v: "Die Blaupausen kosten 3 bzw. 30 Ancient Relics.", c: "unb", q: "th.gl"}]],
-  ["Ancient Relics", "Neue Währung aus Wracks, Truhen, Ozean-Bossen und Inselbefreiungen; Anzeige wie Silber oben rechts. In den offiziellen Notes nicht erwähnt."],
-  ["Shattered Ancient Relic", {v: "2 Stück ergeben an einer Schmiede 1 Ancient Relic.", c: "unb", q: "Game8"}],
-  ["Relic-Händler", ["Fünf Relic Exchanges: Reyard (Auronui), Sulivan (Demeniss Port), Rafi (Port Delesyia), Cartaine (Samora), dazu einer auf Satyros Island; Sortiment in der Tabelle unten.", {v: "Freigeschaltet nach „A Wider World“ und der Befreiung von Auronui, am Ankerplatz.", c: "unb", q: "Game8"}]],
-  ["Unterwasser-Ortung", {v: "Beim Segeln: weiße Impulse, gelb bei Beute, blauer Kreis am Fundort.", c: "unb", q: "Game8"}],
-  ["Unterwasserwelt", "Ruinen, Schatztruhen, Kreaturen und Wracks unter Wasser."],
-  ["Luftblasen", "Air Pockets in Ruinen und Höhlen füllen den Atem auf."],
-  ["Gefahren", ["Quallen, darunter elektrische und giftige Arten. Wer zu tief oder über die Grenze taucht, sieht „Cannot enter this region“ mit Countdown.", {v: "Läuft der Countdown ab, zieht ein Kraken den Charakter in einer Zwischensequenz in die Tiefe.", c: "unb", q: "TheGamer"}, {v: "Wirbel.", c: "unb", q: "Output Lag"}]],
-  ["Herausforderung „Swimming“", {v: "„Into the Deep“ mit 10 Zielen unter Wasser; jedes bringt ein Sealed Abyss Artifact und Ancient Relics.", c: "unb", q: "th.gl"}],
-  ["Karte", "Die Karte zeigt, wo Transportmittel und Haustiere gerufen werden können (Luft, Land, Wasser)."],
-  ["Hotfix 2.04.02", "Interaktionen beim Tauchen mit Laterne repariert."]
+  ["Breath Gauge", "A breath gauge is new. Maximum breath capacity determines how long you can dive."],
+  ["Increase Breath", "Refine the diving suit; new dishes briefly regenerate breath."],
+  ["Charter's Helm and Suit", ["+120 maximum breath each (pre-order set \"Explorer's Diving Suit Set\").", {v: "As duration: 2 minutes each, 4 in total (Mobalytics, Sportskeeda) versus \"almost 5 minutes\" (GameRant); you use it up faster at depth.", c: "unb", q: "Sources contradict each other"}]],
+  ["Diving suit without pre-order", ["Relic vendors sell finished pieces and blueprints: Sulivan in Demeniss Port sells the Marine Charter's Diving Set.", {v: "Sulivan sells the normal and the light version (Light) of helmet, suit, gloves and boots for 5 and 7 Ancient Relics respectively; Reyard on Auronui sells blueprints for Charter Assistant's Diving Helm and Suit (7 each).", c: "unb", q: "th.gl"}]],
+  ["A.T.A.G.", ["New sea exploration gear lets the A.T.A.G. dive.", {v: "Name and recipe", c: "nb"}]],
+  ["Breathing Apparatus", ["Explorer's Breathing Device as a blueprint from Reyard (Auronui), the stronger Propulsion Breathing Device from Sulivan (Demeniss Port); effect in the \"Other equipment\" table.", {v: "The blueprints cost 3 and 30 Ancient Relics respectively.", c: "unb", q: "th.gl"}]],
+  ["Ancient Relics", "New currency from wrecks, chests, ocean bosses and island liberations; displayed at the top right like Silver. Not mentioned in the official notes."],
+  ["Shattered Ancient Relic", {v: "2 pieces make 1 Ancient Relic at a forge.", c: "unb", q: "Game8"}],
+  ["Relic-Händler", ["Five Relic Exchanges: Reyard (Auronui), Sulivan (Demeniss Port), Rafi (Port Delesyia), Cartaine (Samora), plus one on Satyros Island; inventory in the table below.", {v: "Unlocked after \"A Wider World\" and the liberation of Auronui, at the anchorage.", c: "unb", q: "Game8"}]],
+  ["Underwater Detection", {v: "While sailing: white pulses, yellow for loot, blue circle at the location.", c: "unb", q: "Game8"}],
+  ["Underwater World", "Ruins, treasure chests, creatures and wrecks underwater."],
+  ["Air Bubbles", "Air Pockets in ruins and caves refill breath."],
+  ["Hazards", ["Jellyfish, including electric and poisonous types. Diving too deep or past the boundary shows \"Cannot enter this region\" with a countdown.", {v: "When the countdown runs out, a Kraken pulls the character into the depths in a cutscene.", c: "unb", q: "TheGamer"}, {v: "Whirlpools.", c: "unb", q: "Output Lag"}]],
+  ["Challenge \"Swimming\"", {v: "\"Into the Deep\" with 10 underwater objectives; each gives a Sealed Abyss Artifact and Ancient Relics.", c: "unb", q: "th.gl"}],
+  ["Karte", "The map shows where vehicles and pets can be summoned (air, land, water)."],
+  ["Hotfix 2.04.02", "Interactions while diving with lantern repaired."]
 ];
 
 // G Reittiere
 const DLC_MOUNTS = [
-  {name: "Shark", de: "Hai", where: ["Häufig rund um die Inseln, etwa bei Red Hangs Island.", {v: "Auch südöstlich vor Delesyia.", c: "unb", q: "Sportskeeda"}], how: ["Mit Force Palm betäuben, aufsteigen, Zähm-Minispiel wie beim Pferd, dann registrieren. Harpoon Gun (aus „Where the Wind Blows“) und Tauchausrüstung mitnehmen; Füttern zähmt Haie nicht.", {v: "Mit der Harpoon Gun nur ermüden, nicht töten; im Minispiel der echten Schwanzflosse folgen, nicht dem Symbol. Sind alle Haie tot, wegreisen und zurückkommen.", c: "unb", q: "Sportskeeda"}]},
-  {name: "Orca", de: "Orca", where: "Seltener als Haie, in denselben Gebieten", how: ["Zähmen wie den Hai (Force Palm)."]},
-  {name: "Sea Turtle", de: "Meeresschildkröte", where: {v: "nicht belegt", c: "nb"}, how: ["Als Reittier belegt.", {v: "Zähmmethode", c: "nb"}]},
-  {name: "Sun Fish", de: "Mondfisch", where: {v: "nicht belegt", c: "nb"}, how: ["Als Reittier belegt.", {v: "Wird laut Output Lag gefüttert statt bezwungen; passend dazu verkauft Sulivan das Schriftstück „Sunfish Feed and Preferences“. Welches Futter, ist nicht belegt.", c: "unb", q: "Output Lag, th.gl"}]},
-  {name: "Electric Ray", de: "Zitterrochen", c: "unb", q: "Game8", where: {v: "nicht belegt", c: "nb"}, how: ["Aufsteigen und mit Fish Fillet füttern, bis das Vertrauen 100 erreicht."]},
-  {name: "Golden Shark", de: "Goldener Hai (legendär)", where: [{v: "Südlich von Dewhaven, östlich des Sea Serpent Kelp Forest, etwa 220 m tief.", c: "unb", q: "GameRant"}], how: ["Legendäres Meerestier in den tiefen Gewässern des Ozeans.", {v: "Mit Axiom Force auf den Kopf, dann Reit-Minispiel.", c: "unb", q: "GameRant"}]}
+  {name: "Shark", de: "Hai", where: ["Common around the islands, e.g. at Red Hangs Island.", {v: "Also southeast off Delesyia.", c: "unb", q: "Sportskeeda"}], how: ["Stun with Force Palm, climb on, taming minigame as with the horse, then register. Bring the Harpoon Gun (from \"Where the Wind Blows\") and diving gear; feeding does not tame Sharks.", {v: "Only tire with the Harpoon Gun, do not kill; in the minigame follow the real tail fin, not the icon. If all Sharks are dead, travel away and come back.", c: "unb", q: "Sportskeeda"}]},
+  {name: "Orca", de: "Orca", where: "Rarer than Sharks, in the same areas", how: ["Tame like the Shark (Force Palm)."]},
+  {name: "Sea Turtle", de: "Meeresschildkröte", where: {v: "nicht belegt", c: "nb"}, how: ["Confirmed as a mount.", {v: "Taming method", c: "nb"}]},
+  {name: "Sun Fish", de: "Mondfisch", where: {v: "nicht belegt", c: "nb"}, how: ["Confirmed as a mount.", {v: "Per Output Lag, it is fed instead of subdued; fittingly, Sulivan sells the document \"Sunfish Feed and Preferences\". Which feed is not confirmed.", c: "unb", q: "Output Lag, th.gl"}]},
+  {name: "Electric Ray", de: "Zitterrochen", c: "unb", q: "Game8", where: {v: "nicht belegt", c: "nb"}, how: ["Mount and feed Fish Fillet until trust reaches 100."]},
+  {name: "Golden Shark", de: "Goldener Hai (legendär)", where: [{v: "South of Dewhaven, east of the Sea Serpent Kelp Forest, approx. 220 m deep.", c: "unb", q: "GameRant"}], how: ["Legendary sea creature in the deep waters of the ocean.", {v: "Axiom Force on the head, then riding minigame.", c: "unb", q: "GameRant"}]}
 ];
 const DLC_MOUNT_FACTS = [
-  ["Offiziell", "Verschiedene Unterwassertiere: je nach Art bezwingen oder füttern, um Vertrauen zu gewinnen, dann als Transportmittel registrieren. Eine offizielle Liste gibt es nicht."],
-  ["Schiffe und kleine Boote", "Zählen ebenfalls als Transportmittel (Kauf mit Camp Funds, siehe Schiffe)."],
-  ["Kartennebel", "Wie weit sich der Kartennebel lichtet, hängt jetzt vom Transportmittel ab."],
-  ["Hai im Einsatz", {v: "Haie schwimmen unter Wasser sehr schnell, beißen andere Fische, und die Beute lässt sich direkt vom Rücken einsammeln.", c: "unb", q: "Sportskeeda"}],
-  ["Twitch-Drops Woche 1", "Pet Parrot (180 Min. Zuschauzeit) und Braised Meat x10 (60 Min.); Parrot Pirate Hat und Pirate Lantern stehen in der Tabelle „Weitere Ausrüstung“."],
-  ["Reittier-Ausrüstung", "Ausrüstung für Transportmittel und Haustiere (z. B. die Bear Dverkhan Armor) steht im Abschnitt „Neue DLC-Ausrüstung“."]
+  ["Official", "Various underwater animals: subdue or feed depending on species to gain trust, then register as a mount. No official list exists."],
+  ["Ships and small boats", "Also count as vehicles (bought with Camp Funds, see Ships)."],
+  ["Map Fog", "How far the map fog clears now depends on the vehicle."],
+  ["Shark in action", {v: "Sharks swim very fast underwater, bite other fish, and the catch can be collected directly from their back.", c: "unb", q: "Sportskeeda"}],
+  ["Twitch Drops Week 1", "Pet Parrot (180 min watch time) and Braised Meat x10 (60 min); Parrot Pirate Hat and Pirate Lantern are in the \"Other Gear\" table."],
+  ["Reittier-Ausrüstung", "Gear for vehicles and pets (e.g. the Bear Dverkhan Armor) is in the \"New DLC Gear\" section."]
 ];
 
 // H Quests. subs = Unterquests in Reihenfolge laut Game8. steps = dieselben Schritte mit Belohnung; Belohnungen je Schritt
 // nennen Game8 und die Spieldaten-Datenbank th.gl (th.gl fuehrt nur Schritte mit Belohnung). Schritt ohne c = in beiden.
 const DLC_QUESTS = [
-  {name: "Beyond the Margins", who: "Kliff", start: "Taverne in Pailune City", req: "Hauptquest „Ende der Reise“", subs: {v: "A Moment's Respite; Familiar Faces; Teachings to Light the Way; Where Rumors Gather; Witches of the East; Beyond the Sandstorm; The Buried Neighbors; The Lost Child; The Missing Calf; Village in Darkness; Distorted Light; Veil of Darkness; Path of the Mapmaker", c: "unb", q: "Game8"}, steps: [
+  {name: "Beyond the Margins", who: "Kliff", start: "Tavern in Pailune City", req: "Main quest \"End of the Journey\"", subs: {v: "A Moment's Respite; Familiar Faces; Teachings to Light the Way; Where Rumors Gather; Witches of the East; Beyond the Sandstorm; The Buried Neighbors; The Lost Child; The Missing Calf; Village in Darkness; Distorted Light; Veil of Darkness; Path of the Mapmaker", c: "unb", q: "Game8"}, steps: [
     {name: "A Moment's Respite", c: "unb", q: "Game8"},
-    {name: "Familiar Faces", d: {v: "Kampf gegen Matthias auf der Treppe von Pailune Castle.", c: "unb", q: "Game8"}, reward: "Greymane Apprentice Combat Armor"},
-    {name: "Teachings to Light the Way", d: {v: "Kampf gegen T'rukan in der Arena im Serpent Marsh.", c: "unb", q: "Game8"}, reward: "Ascended Incarnate (Abyss Gear)"},
+    {name: "Familiar Faces", d: {v: "Fight against Matthias on the stairs of Pailune Castle.", c: "unb", q: "Game8"}, reward: "Greymane Apprentice Combat Armor"},
+    {name: "Teachings to Light the Way", d: {v: "Fight against T'rukan in the arena in Serpent Marsh.", c: "unb", q: "Game8"}, reward: "Ascended Incarnate (Abyss Gear)"},
     {name: "Where Rumors Gather", c: "unb", q: "Game8"},
     {name: "Witches of the East", reward: "Glowing Seed x100"},
     {name: "Beyond the Sandstorm", c: "unb", q: "Game8"},
@@ -245,21 +245,21 @@ const DLC_QUESTS = [
     {name: "The Missing Calf", reward: {v: "Hazran Survey Records", c: "unb", q: "th.gl"}},
     {name: "Village in Darkness", reward: {v: "Yasmin Survey Records", c: "unb", q: "th.gl"}},
     {name: "Distorted Light", reward: {v: "Remnants of Paradise Survey Records", c: "unb", q: "th.gl"}},
-    {name: "Veil of Darkness", d: {v: "Kampf gegen Kharzek im Silent Burial Ground westlich des Sandsturmgebiets.", c: "unb", q: "Game8"}, reward: ["Revelation's End (Abyss Gear), Abyss Artifact", {v: "dazu Silent Burial Ground Survey Records", c: "unb", q: "th.gl"}]},
+    {name: "Veil of Darkness", d: {v: "Fight against Kharzek in Silent Burial Ground west of the sandstorm area.", c: "unb", q: "Game8"}, reward: ["Revelation's End (Abyss Gear), Abyss Artifact", {v: "plus Silent Burial Ground Survey Records", c: "unb", q: "th.gl"}]},
     {name: "Path of the Mapmaker", c: "unb", q: "Game8"}
-  ], rewards: ["Greymane Apprentice Combat Armor, Ascended Incarnate, Glowing Seed x100, Revelation's End, Abyss Artifact, dazu Survey Records der durchreisten Orte", {v: "Matthias als entsendbarer Gefährte.", c: "unb", q: "Game8"}]},
-  {name: "From the Ashes", who: "Damiane", start: {v: "Countess Azerian am Osttor von Demeniss", c: "unb", q: "Game8"}, req: "Hauptquest „Ende der Reise“", subs: {v: "Reclaimed and Remaining; Demeniss in Upheaval; Countess Azerian's Whereabouts; Judgement of Fire; Schemes; Wavering Sentiment; Chasing a Shadow; Secret Summons; Path of the Politician", c: "unb", q: "Game8 (schreibt „Upheaveal“)"}, steps: [
+  ], rewards: ["Greymane Apprentice Combat Armor, Ascended Incarnate, Glowing Seed x100, Revelation's End, Abyss Artifact, plus Survey Records of the locations passed through", {v: "Matthias as a dispatchable companion.", c: "unb", q: "Game8"}]},
+  {name: "From the Ashes", who: "Damiane", start: {v: "Countess Azerian at the east gate of Demeniss", c: "unb", q: "Game8"}, req: "Main quest \"End of the Journey\"", subs: {v: "Reclaimed and Remaining; Demeniss in Upheaval; Countess Azerian's Whereabouts; Judgement of Fire; Schemes; Wavering Sentiment; Chasing a Shadow; Secret Summons; Path of the Politician", c: "unb", q: "Game8 (spells it \"Upheaveal\")"}, steps: [
     {name: "Reclaimed and Remaining", c: "unb", q: "Game8"},
-    {name: "Demeniss in Upheaval", c: "unb", q: "Game8 (schreibt „Upheaveal“)"},
+    {name: "Demeniss in Upheaval", c: "unb", q: "Game8 (spells it \"Upheaveal\")"},
     {name: "Countess Azerian's Whereabouts", c: "unb", q: "Game8"},
     {name: "Judgement of Fire", c: "unb", q: "Game8"},
-    {name: "Schemes", reward: {v: "Secret Orders, Assembly Sabotage Plan (Schriftstücke)", c: "unb", q: "th.gl"}},
+    {name: "Schemes", reward: {v: "Secret Orders, Assembly Sabotage Plan (documents)", c: "unb", q: "th.gl"}},
     {name: "Wavering Sentiment", c: "unb", q: "Game8"},
-    {name: "Chasing a Shadow", d: {v: "Kampf gegen Geago the Flamecrazed in Scorchrock Castle.", c: "unb", q: "Game8"}, reward: "Ashen Blitz (Abyss Gear), Abyss Artifact"},
-    {name: "Secret Summons", reward: ["Demenissian Council Set", {v: "einzeln: Robes, Cloak, Boots, Gloves, dazu das Schriftstück Edict of King Thorel", c: "unb", q: "th.gl"}]},
+    {name: "Chasing a Shadow", d: {v: "Fight against Geago the Flamecrazed in Scorchrock Castle.", c: "unb", q: "Game8"}, reward: "Ashen Blitz (Abyss Gear), Abyss Artifact"},
+    {name: "Secret Summons", reward: ["Demenissian Council Set", {v: "individually: Robes, Cloak, Boots, Gloves, plus the document Edict of King Thorel", c: "unb", q: "th.gl"}]},
     {name: "Path of the Politician", c: "unb", q: "Game8"}
-  ], rewards: "Ashen Blitz, Abyss Artifact, Demenissian Council Set", note: {v: "Ob die offizielle Quest „Politiker“ (Voraussetzung der Burg der Flammenritter) „Path of the Politician“ ist, ist offen.", c: "nb"}},
-  {name: "Forged Resolve", who: "Oongka", start: {v: "Werkstatt im Graumähnen-Camp, Wynstan", c: "unb", q: "Game8"}, req: "Hauptquest „Ende der Reise“", subs: {v: "A New Path; To Scholastone; Unfamiliar Workshop; Faltering Hands, Iron Will; Fractured Door; Fateful Encounter; The Scattered Pieces; Twisted Fate; Path of the Engineer; Unidentified Attack", c: "unb", q: "Game8"}, steps: [
+  ], rewards: "Ashen Blitz, Abyss Artifact, Demenissian Council Set", note: {v: "Whether the official quest \"Politiker\" (prerequisite for the Flame Knights' Castle) is \"Path of the Politician\" is open.", c: "nb"}},
+  {name: "Forged Resolve", who: "Oongka", start: {v: "Workshop in Greymane Camp, Wynstan", c: "unb", q: "Game8"}, req: "Main quest \"End of the Journey\"", subs: {v: "A New Path; To Scholastone; Unfamiliar Workshop; Faltering Hands, Iron Will; Fractured Door; Fateful Encounter; The Scattered Pieces; Twisted Fate; Path of the Engineer; Unidentified Attack", c: "unb", q: "Game8"}, steps: [
     {name: "A New Path", c: "unb", q: "Game8"},
     {name: "To Scholastone", c: "unb", q: "Game8"},
     {name: "Unfamiliar Workshop", c: "unb", q: "Game8"},
@@ -267,42 +267,42 @@ const DLC_QUESTS = [
     {name: "Fractured Door", c: "unb", q: "Game8"},
     {name: "Fateful Encounter", reward: {v: "Enhanced Blaster Blueprint", c: "unb", q: "th.gl"}},
     {name: "The Scattered Pieces", reward: "Enhanced Fatum Blaster"},
-    {name: "Twisted Fate", d: {v: "Kampf gegen Goyen am Thron von Pailune Castle, zwei Phasen.", c: "unb", q: "Game8"}, reward: ["Storm's Echo", {v: "Game8 schreibt „Storm Echo“.", c: "unb", q: "Game8 gegen th.gl"}]},
+    {name: "Twisted Fate", d: {v: "Fight against Goyen at the throne of Pailune Castle, two phases.", c: "unb", q: "Game8"}, reward: ["Storm's Echo", {v: "Game8 spells it \"Storm Echo\".", c: "unb", q: "Game8 vs. th.gl"}]},
     {name: "Path of the Engineer", c: "unb", q: "Game8"},
-    {name: "Unidentified Attack", d: {v: "Bei Yanns verlassenem Wagen nordöstlich der Region Crimson Desert: Kampf gegen die Scrap Metal Queen Stoneback Crab und danach Iron Tyrant Harkan.", c: "unb", q: "Game8"}, reward: "Radiant Flash, Abyss Artifact"}
+    {name: "Unidentified Attack", d: {v: "At Yann's abandoned wagon northeast of the Crimson Desert region: fight against the Scrap Metal Queen Stoneback Crab and then Iron Tyrant Harkan.", c: "unb", q: "Game8"}, reward: "Radiant Flash, Abyss Artifact"}
   ], rewards: "Enhanced Fatum Blaster, Storm's Echo, Radiant Flash, Abyss Artifact"},
-  {name: "A Wider World", de: "Auf in eine größere Welt", who: "Graumähnen, Ozean", start: "nach „Heulender Hügel“ und Camp-Ausbau", subs: "A Call from Beyond the Horizon; Where the Wind Blows; A Beginning Beyond the Waves; Footsteps in Unfamiliar Lands; Secret of the Winding Island", steps: [
-    {name: "A Call from Beyond the Horizon", d: "Entsendung „Small Shipbuilding“ in Vellua, dafür ein Gefährte mit Engineering.", reward: "Small Greymane Ship"},
+  {name: "A Wider World", de: "Auf in eine größere Welt", who: "Greymanes, Ocean", start: "after \"Howling Hill\" and Camp expansion", subs: "A Call from Beyond the Horizon; Where the Wind Blows; A Beginning Beyond the Waves; Footsteps in Unfamiliar Lands; Secret of the Winding Island", steps: [
+    {name: "A Call from Beyond the Horizon", d: "Dispatch \"Small Shipbuilding\" in Vellua, requires a companion with Engineering.", reward: "Small Greymane Ship"},
     {name: "Where the Wind Blows", reward: "Harpoon Gun"},
     {name: "A Beginning Beyond the Waves"},
-    {name: "Footsteps in Unfamiliar Lands", d: "Erschließungs-Mission auf Auronui Island; seit dem Hotfix zu 2.04.00 vom Startort aus beginnbar."},
-    {name: "Secret of the Winding Island", d: "Höhle auf Auronui Island.", reward: "Forgotten Treasure Map"},
-    {name: "Signpost of the Great Ocean", reward: "5 Ancient Relics", c: "unb", q: "th.gl; Stelle in der Reihe nicht belegt"}
+    {name: "Footsteps in Unfamiliar Lands", d: "Development mission on Auronui Island; since the hotfix to 2.04.00 it can be started from the starting location."},
+    {name: "Secret of the Winding Island", d: "Cave on Auronui Island.", reward: "Forgotten Treasure Map"},
+    {name: "Signpost of the Great Ocean", reward: "5 Ancient Relics", c: "unb", q: "th.gl; position in the sequence not confirmed"}
   ], rewards: "Small Greymane Ship, Harpoon Gun, Forgotten Treasure Map, Ancient Relics"},
-  {name: "Remote Islands", who: "Fraktionsquest, Ozean", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
-    {name: "Inseldorf befreien", d: "Ein von Piraten überranntes Inseldorf befreien und die verängstigten Bewohner in Sicherheit bringen."}
+  {name: "Remote Islands", who: "Faction quest, Ocean", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
+    {name: "Inseldorf befreien", d: "Liberate an island village overrun by pirates and bring the frightened residents to safety."}
   ], rewards: "Abyss Artifact, 5 Ancient Relics, Trial by Fire"},
-  {name: "Mistbound Sea", who: "Fraktionsquest, Ozean", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
-    {name: "Die mechanische Seeschlange", d: "Eine uralte Waffe ist in der Tiefe erwacht: dem metallischen Brüllen über die Insel folgen und Leviakan besiegen."}
+  {name: "Mistbound Sea", who: "Faction quest, Ocean", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
+    {name: "Die mechanische Seeschlange", d: "An ancient weapon has awakened in the depths: follow the metallic roar across the island and defeat Leviakan."}
   ], rewards: "Abyss Artifact, 20 Ancient Relics, Guardian's Gaze"},
-  {name: "Isolated Island Chief", who: "Fraktionsquest, Satyros Island", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
-    {name: "Häuptling der Satyrn", d: "Auf der Insel, die jeden Fremden abweist, den Häuptling Satyros besiegen, den stärksten Krieger seines Stammes."}
+  {name: "Isolated Island Chief", who: "Faction quest, Satyros Island", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
+    {name: "Häuptling der Satyrn", d: "On the island that turns away every stranger, defeat Chief Satyros, the strongest warrior of his tribe."}
   ], rewards: "Satyros Spear, 5 Ancient Relics, Abyss Artifact"},
-  {name: "Predator of the Abandoned Island", who: "Fraktionsquest, Razanui Island", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
-    {name: "Der Menschenfresser", d: "Das menschenfressende Ungeheuer Reggis the Isleguard besiegen."}
+  {name: "Predator of the Abandoned Island", who: "Faction quest, Razanui Island", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
+    {name: "Der Menschenfresser", d: "Defeat the man-eating monster Reggis the Isleguard."}
   ], rewards: "Abyss Artifact, 5 Ancient Relics, Unfurled Feathers"},
-  {name: "Cave of Sorrow", who: "Fraktionsquest, Bergel Island", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
-    {name: "Klagen in der Höhle", d: "Dem Klagen in der dunklen, feuchten Höhle folgen und Rohan Cooper besiegen."}
-  ], rewards: "Naval Officer's Armor, Mirage Cascade, 5 Ancient Relics, Abyss Artifact, Notiz von Rohan Cooper"},
-  {name: "Vestiges of the Void", who: "Fraktionsquest, Region Crimson Desert", c: "unb", q: "th.gl (Questname)", subs: {v: "nicht belegt", c: "nb"}, steps: [
-    {name: "Der Ritter der Leere", d: "Tief in den Ruinen (Buried Corridor) den Knight of Void besiegen."}
-  ], rewards: ["Longsword of Void, Abyss Artifact", {v: "Die Void-Rüstung liegt in einer Truhe im Boss-Bereich.", c: "unb", q: "Mobalytics, GameRant"}]},
-  {name: "Shield of Hernand", who: "Graumähnen", c: "unb", q: "Game8", subs: "Guardian of Peace; Cornerstone of Peace", rewards: "Burg Drachensturz (Schenkung durch Duke Celeste)"},
-  {name: "Renewed Vitality", who: "Graumähnen", c: "unb", q: "Game8", subs: "The Stilled Saw; The Saw Turns Again", rewards: "Pacht der Timberham Sawmill"},
-  {name: "Garden of Trials", de: "Garten der Prüfungen", who: "Graumähnen", subs: "At the Threshold of a New Ordeal", rewards: "Zugang zum Garten der Prüfungen"},
-  {name: "A Memory Beyond Ashes", who: "Fraktion Charting the Unknown", c: "unb", q: "Game8", subs: {v: "nicht belegt", c: "nb"}, rewards: "Schaltet die Burgbau-Entsendung der Burg der Flammenritter frei"},
-  {name: "Outlaws of the Ocean", who: "Great Ocean, Piratenschiffe", c: "unb", q: "Game8, th.gl", subs: "Pirate Ship: The Siren's Cry; Pirate Ship: The Black Bloom; Pirate Ship: The Crimson Shield; Pirate Ship: The Vengeance; Pirate Ship: Faunus; Pirate Ship: The Grim Wind; Pirate Ship: The Scarlet Widow; Pirate Ship: The Bloodied Stake; Pirate Ship: The Devils' Plunder; Pirate Ship: The Black Curved Blade", steps: [
-    {name: "Pirate Ship: The Siren's Cry", d: "Bei Samora Island.", c: "unb", q: "Game8"},
+  {name: "Cave of Sorrow", who: "Faction quest, Bergel Island", c: "unb", q: "th.gl", subs: {v: "nicht belegt", c: "nb"}, steps: [
+    {name: "Klagen in der Höhle", d: "Follow the wailing in the dark, damp cave and defeat Rohan Cooper."}
+  ], rewards: "Naval Officer's Armor, Mirage Cascade, 5 Ancient Relics, Abyss Artifact, note from Rohan Cooper"},
+  {name: "Vestiges of the Void", who: "Faction quest, Crimson Desert region", c: "unb", q: "th.gl (Questname)", subs: {v: "nicht belegt", c: "nb"}, steps: [
+    {name: "Der Ritter der Leere", d: "Deep in the ruins (Buried Corridor), defeat the Knight of Void."}
+  ], rewards: ["Longsword of Void, Abyss Artifact", {v: "The Void armor lies in a chest in the boss area.", c: "unb", q: "Mobalytics, GameRant"}]},
+  {name: "Shield of Hernand", who: "Graumähnen", c: "unb", q: "Game8", subs: "Guardian of Peace; Cornerstone of Peace", rewards: "Dragonfall Castle (gift from Duke Celeste)"},
+  {name: "Renewed Vitality", who: "Graumähnen", c: "unb", q: "Game8", subs: "The Stilled Saw; The Saw Turns Again", rewards: "Lease of the Timberham Sawmill"},
+  {name: "Garden of Trials", de: "Garten der Prüfungen", who: "Graumähnen", subs: "At the Threshold of a New Ordeal", rewards: "Access to the Garden of Trials"},
+  {name: "A Memory Beyond Ashes", who: "Faction Charting the Unknown", c: "unb", q: "Game8", subs: {v: "nicht belegt", c: "nb"}, rewards: "Unlocks the castle-building dispatch of the Flame Knights' Castle"},
+  {name: "Outlaws of the Ocean", who: "Great Ocean, pirate ships", c: "unb", q: "Game8, th.gl", subs: "Pirate Ship: The Siren's Cry; Pirate Ship: The Black Bloom; Pirate Ship: The Crimson Shield; Pirate Ship: The Vengeance; Pirate Ship: Faunus; Pirate Ship: The Grim Wind; Pirate Ship: The Scarlet Widow; Pirate Ship: The Bloodied Stake; Pirate Ship: The Devils' Plunder; Pirate Ship: The Black Curved Blade", steps: [
+    {name: "Pirate Ship: The Siren's Cry", d: "Near Samora Island.", c: "unb", q: "Game8"},
     {name: "Pirate Ship: The Black Bloom", reward: "Forgotten Treasure Map #1"},
     {name: "Pirate Ship: The Crimson Shield", reward: "Forgotten Treasure Map #2"},
     {name: "Pirate Ship: The Vengeance", reward: "Forgotten Treasure Map #3"},
@@ -312,9 +312,9 @@ const DLC_QUESTS = [
     {name: "Pirate Ship: The Bloodied Stake", reward: "Forgotten Treasure Map #23"},
     {name: "Pirate Ship: The Devils' Plunder", reward: "Forgotten Treasure Map #24"},
     {name: "Pirate Ship: The Black Curved Blade", reward: "Forgotten Treasure Map #36"}
-  ], rewards: "Je Piratenschiff eine Forgotten Treasure Map"},
+  ], rewards: "One Forgotten Treasure Map per pirate ship"},
   {name: "Tales of the Ocean Residents", who: "Great Ocean", c: "unb", q: "th.gl, Game8", subs: "Ronnie's Bar Snack; Food from the Heart; The Secret to Rich Flavors; The Ingredient of Inspiration; For a Better Tomorrow; The Heart That Couldn't Leave", steps: [
-    {name: "Ronnie's Bar Snack", d: "Der Koch Ronnie braucht Jakobsmuscheln für neue Bar-Snacks (Game8 schreibt „Ronnie's Special Bar Snack“).", reward: "Medium Bag"},
+    {name: "Ronnie's Bar Snack", d: "The cook Ronnie needs scallops for new bar snacks (Game8 writes \"Ronnie's Special Bar Snack\").", reward: "Medium Bag"},
     {name: "Food from the Heart", reward: "Medium Bag, Forgotten Treasure Map #31"},
     {name: "The Secret to Rich Flavors", reward: "Medium Bag"},
     {name: "The Ingredient of Inspiration", reward: "Medium Bag"},
@@ -323,163 +323,163 @@ const DLC_QUESTS = [
   ], rewards: "Medium Bags, Forgotten Treasure Map #31"}
 ];
 const DLC_QUEST_NOTES = [
-  "Offiziell: je eine eigene Quest für Kliff, Oongka und Damiane nach „Ende der Reise“ im Abenteuertagebuch. Die Namen der drei Reihen nennen die Patch-Notes nicht; sie stammen aus den Guides und stehen so auch in den Spieldaten.",
-  "Schritte ohne grauen Vermerk nennen Game8 und die Spieldaten-Datenbank th.gl übereinstimmend; th.gl führt nur Schritte mit Belohnung, die übrigen Schritte nennt bisher nur Game8.",
-  {v: "Neue Herausforderungen im Abenteuertagebuch: Voyage („Beyond the Horizon“, 8 Ziele auf See), Swimming („Into the Deep“, 10 Ziele unter Wasser), Scenic View („Echoes of the Deep“, 20 Aussichtspunkte), Ocean Ruins („Ties of the Waves“, 9 Ruinen) und Management („The Fruits of Endeavor“, 6 Ziele für Einrichtungen). Voyage und Swimming bringen zusammen 18 neue Sealed Abyss Artifacts.", c: "unb", q: "th.gl"},
-  {v: "Eine Journal-Kategorie „Charting the Unknown“ mit 14 Quests nennt nur games.gg.", c: "unb", q: "games.gg"}
+  "Official: a separate quest each for Kliff, Oongka and Damiane after \"End of the Journey\" in the Adventure Journal. The patch notes do not name the three lines; the names come from the guides and appear the same way in the game data.",
+  "Steps without a gray note are named by both Game8 and the game data database th.gl; th.gl lists only steps with a reward, the remaining steps have so far been named only by Game8.",
+  {v: "New challenges in the Adventure Journal: Voyage (\"Beyond the Horizon\", 8 objectives at sea), Swimming (\"Into the Deep\", 10 underwater objectives), Scenic View (\"Echoes of the Deep\", 20 viewpoints), Ocean Ruins (\"Ties of the Waves\", 9 ruins) and Management (\"The Fruits of Endeavor\", 6 facility objectives). Voyage and Swimming together give 18 new Sealed Abyss Artifacts.", c: "unb", q: "th.gl"},
+  {v: "Only games.gg mentions a journal category \"Charting the Unknown\" with 14 quests.", c: "unb", q: "games.gg"}
 ];
 
 // I Bosse. w = Name im Boss-Bestand des Wikis, falls vorhanden.
 const DLC_BOSSES = [
-  {name: "Knight of Void", where: "Buried Corridor (laut Mobalytics im Trivana Sound): versteckte Höhle hinter einer Illusionswand in der Region Crimson Desert, nördlich des „R“ in „Crimson“ auf der Karte. Quest „Vestiges of the Void“.", drop: ["Longsword of Void, Abyss Artifact; Plate Armor in einer Truhe im Boss-Bereich", {v: "Schreibweise der Spieldaten „of Void“ (th.gl, GameRant), Mobalytics schreibt „of the Void“.", c: "unb", q: "th.gl, GameRant gegen Mobalytics"}]},
-  {name: "Satyros", where: ["Inselboss, Häuptling der Satyrn: die südliche von zwei eng benachbarten Inseln im äußersten Südwesten (Dorf am Wasserfall); auf der nördlichen Insel ein Knochennest mit einer weiteren Begegnung.", {v: "Name, Satyros Island und die Quest „Isolated Island Chief“ nennt th.gl.", c: "unb", q: "th.gl"}], drop: "Satyros Spear, 5 Ancient Relics, 1 Abyss Artifact"},
-  {name: "Leviakan", where: ["Gegner des Großen Ozeans, im Hotfix 2.04.02 erwähnt („Leviakan would stop moving“).", {v: "Eine uralte mechanische Seeschlange, auf einer nebligen Insel erwacht und einst in einem versunkenen Tempel eingeschlossen; Quest „Mistbound Sea“.", c: "unb", q: "th.gl"}], drop: {v: "Guardian's Gaze, 20 Ancient Relics, Abyss Artifact (Questbelohnung)", c: "unb", q: "th.gl"}},
-  {name: "Reggis the Isleguard", c: "unb", q: "th.gl", where: "Razanui Island: ein menschenfressender Riesen-Imp, den Piraten einst zähmten; greift auch Schiffe an. Quest „Predator of the Abandoned Island“.", drop: "Unfurled Feathers, 5 Ancient Relics, Abyss Artifact (Questbelohnung)"},
-  {name: "Rohan Cooper", c: "unb", q: "th.gl", where: "Cave of Sorrow auf Bergel Island: der ruhelose Geist des Sohns eines Marineoffiziers aus Demeniss. Quest „Cave of Sorrow“.", drop: "Naval Officer's Armor, Mirage Cascade, 5 Ancient Relics, Abyss Artifact (Questbelohnung)"},
-  {name: "The Dancing Catfish Crusher", c: "unb", q: "th.gl", where: "Boss des Großen Ozeans: eine Zerstörungsmaschine, die Sir Catfish mit der Technik der Helms bauen ließ. Ort nicht belegt.", drop: {v: "nicht belegt", c: "nb"}},
-  {name: "Matthias", w: "Matthias", c: "unb", q: "Game8", where: "Pailune Castle, Treppe; Kliffs Quest „Familiar Faces“", drop: "Danach entsendbarer Gefährte", note: {v: "Matthias ist schon Boss im Hauptspiel (Kapitel 2, „For Honor“); ob es eine eigene DLC-Variante oder nur eine erneute Begegnung ist, ist nicht belegt.", c: "nb"}},
-  {name: "T'rukan", c: "unb", q: "Game8", where: "Arena im Serpent Marsh; Kliffs Quest „Teachings to Light the Way“", drop: "Ascended Incarnate (Questbelohnung)"},
-  {name: "Kharzek, Archon of Antumbra", where: [{v: "Silent Burial Ground westlich des Sandsturmgebiets; Kliffs Quest „Veil of Darkness“.", c: "unb", q: "Game8"}, {v: "Die Spieldaten schreiben „Archon of Antumbra, Kharzek“.", c: "unb", q: "th.gl"}], drop: "Revelation's End, Abyss Artifact (Questbelohnung)"},
-  {name: "Geago the Flamecrazed", where: {v: "Scorchrock Castle; Damianes Quest „Chasing a Shadow“", c: "unb", q: "Game8"}, drop: "Ashen Blitz, Abyss Artifact (Questbelohnung)"},
-  {name: "Goyen", w: "Goyen", c: "unb", q: "Game8", where: "Pailune Castle (Thron), zwei Phasen; Oongkas Quest „Twisted Fate“", drop: "Storm's Echo (Questbelohnung)", note: {v: "Den Namen gibt es auch als Boss im Hauptspiel; ob es dieselbe Variante ist, ist unklar.", c: "nb"}},
-  {name: "Scrap Metal Queen Stoneback Crab", where: [{v: "Eine Kriegsmaschine, die Harkan nach dem Vorbild der Queen Stoneback Crab aus Schrott baute.", c: "unb", q: "th.gl"}, {v: "Bei Yanns verlassenem Wagen nordöstlich der Region Crimson Desert; Oongkas Quest „Unidentified Attack“.", c: "unb", q: "Game8"}], drop: {v: "nicht belegt", c: "nb"}},
-  {name: "Iron Tyrant Harkan", where: {v: "Direkt nach der Scrap Metal Queen Stoneback Crab, gleiche Quest", c: "unb", q: "Game8"}, drop: "Radiant Flash, Abyss Artifact (Questbelohnung von „Unidentified Attack“)"},
-  {name: "Sea serpents (Seeschlangen)", where: "Gegnerklasse im Ozean, im Hotfix 2.04.02 erwähnt.", drop: {v: "nicht belegt", c: "nb"}}
+  {name: "Knight of Void", where: "Buried Corridor (per Mobalytics in Trivana Sound): hidden cave behind an illusion wall in the Crimson Desert region, north of the \"R\" in \"Crimson\" on the map. Quest \"Vestiges of the Void\".", drop: ["Longsword of Void, Abyss Artifact; Plate Armor in a chest in the boss area", {v: "Spelling in the game data \"of Void\" (th.gl, GameRant), Mobalytics spells it \"of the Void\".", c: "unb", q: "th.gl, GameRant vs. Mobalytics"}]},
+  {name: "Satyros", where: ["Island boss, chief of the Satyrs: the southern of two closely spaced islands in the far southwest (village by the waterfall); on the northern island a bone nest with another encounter.", {v: "Name, Satyros Island and the quest \"Isolated Island Chief\" are given by th.gl.", c: "unb", q: "th.gl"}], drop: "Satyros Spear, 5 Ancient Relics, 1 Abyss Artifact"},
+  {name: "Leviakan", where: ["Great Ocean enemy, mentioned in hotfix 2.04.02 (\"Leviakan would stop moving\").", {v: "An ancient mechanical sea serpent, awakened on a foggy island and once sealed in a sunken temple; quest \"Mistbound Sea\".", c: "unb", q: "th.gl"}], drop: {v: "Guardian's Gaze, 20 Ancient Relics, Abyss Artifact (quest reward)", c: "unb", q: "th.gl"}},
+  {name: "Reggis the Isleguard", c: "unb", q: "th.gl", where: "Razanui Island: a man-eating giant imp that pirates once tamed; also attacks ships. Quest \"Predator of the Abandoned Island\".", drop: "Unfurled Feathers, 5 Ancient Relics, Abyss Artifact (quest reward)"},
+  {name: "Rohan Cooper", c: "unb", q: "th.gl", where: "Cave of Sorrow on Bergel Island: the restless ghost of the son of a naval officer from Demeniss. Quest \"Cave of Sorrow\".", drop: "Naval Officer's Armor, Mirage Cascade, 5 Ancient Relics, Abyss Artifact (quest reward)"},
+  {name: "The Dancing Catfish Crusher", c: "unb", q: "th.gl", where: "Great Ocean boss: a destruction machine that Sir Catfish had built with Helm technology. Location not confirmed.", drop: {v: "nicht belegt", c: "nb"}},
+  {name: "Matthias", w: "Matthias", c: "unb", q: "Game8", where: "Pailune Castle, stairs; Kliff's quest 'Familiar Faces'", drop: "Companion that can be dispatched afterward", note: {v: "Matthias is already a boss in the main game (Chapter 2, \"For Honor\"); whether there is a separate DLC variant or just a repeat encounter is not confirmed.", c: "nb"}},
+  {name: "T'rukan", c: "unb", q: "Game8", where: "Arena in Serpent Marsh; Kliff's quest 'Teachings to Light the Way'", drop: "Ascended Incarnate (quest reward)"},
+  {name: "Kharzek, Archon of Antumbra", where: [{v: "Silent Burial Ground west of the sandstorm area; Kliff's quest 'Veil of Darkness'.", c: "unb", q: "Game8"}, {v: "The game data spells it 'Archon of Antumbra, Kharzek'.", c: "unb", q: "th.gl"}], drop: "Revelation's End, Abyss Artifact (quest reward)"},
+  {name: "Geago the Flamecrazed", where: {v: "Scorchrock Castle; Damiane's quest 'Chasing a Shadow'", c: "unb", q: "Game8"}, drop: "Ashen Blitz, Abyss Artifact (quest reward)"},
+  {name: "Goyen", w: "Goyen", c: "unb", q: "Game8", where: "Pailune Castle (throne), two phases; Oongka's quest 'Twisted Fate'", drop: "Storm's Echo (quest reward)", note: {v: "The name also exists as a boss in the main game; whether it is the same variant is unclear.", c: "nb"}},
+  {name: "Scrap Metal Queen Stoneback Crab", where: [{v: "A war machine that Harkan built from scrap, modeled on the Queen Stoneback Crab.", c: "unb", q: "th.gl"}, {v: "At Yann's abandoned wagon northeast of the Crimson Desert region; Oongka's quest \"Unidentified Attack\".", c: "unb", q: "Game8"}], drop: {v: "nicht belegt", c: "nb"}},
+  {name: "Iron Tyrant Harkan", where: {v: "Directly after the Scrap Metal Queen Stoneback Crab, same quest", c: "unb", q: "Game8"}, drop: "Radiant Flash, Abyss Artifact (quest reward from 'Unidentified Attack')"},
+  {name: "Sea serpents (Seeschlangen)", where: "Enemy class in the ocean, mentioned in Hotfix 2.04.02.", drop: {v: "nicht belegt", c: "nb"}}
 ];
 const DLC_BOSS_NOTES = [
-  "Offiziell: „mehrere neue, mächtige Bosse“, gegen einige ist über ein Erinnerungsfragment eine Revanche möglich. Namen nennt Pearl Abyss nicht; hier stehen die Namen, die Guides und die Spieldaten-Datenbank th.gl belegen.",
-  {v: "th.gl führt eine eigene Gruppe „Bosses: Great Ocean“ mit Leviakan, Satyros, Reggis the Isleguard, Rohan Cooper und The Dancing Catfish Crusher.", c: "unb", q: "th.gl"},
-  "Im Garten der Prüfungen kämpft man nur gegen bereits bekannte Bosse aus dem Hauptspiel."
+  "Official: \"several new, powerful bosses\", a rematch against some of them is possible via a memory fragment. Pearl Abyss does not name them; listed here are the names confirmed by guides and the th.gl game data database.",
+  {v: "th.gl lists its own group \"Bosses: Great Ocean\" with Leviakan, Satyros, Reggis the Isleguard, Rohan Cooper and The Dancing Catfish Crusher.", c: "unb", q: "th.gl"},
+  "In the Garden of Trials, you only fight bosses already known from the main game."
 ];
 
 // J Garten der Pruefungen. b = Bossnamen laut GameRant, Schreibweise hier wie im Boss-Bestand des Wikis.
 const DLC_GARDEN_RULES = [
-  ["Freischaltung", "Nach der Hauptquest „Ende der Reise“; Einstiegsquest „Garden of Trials: At the Threshold of a New Ordeal“."],
-  ["Ort", ["Im Abyss nahe dem Archiv des Axioms: Abyss Nexus Axiom Archive (Path of Providence oberhalb von Hernand), dort an Sockel oder Würfel die Gruppe wählen.", {v: "Ansprechpartner White Crow.", c: "unb", q: "GameRant"}]],
-  ["Regeln", "10 Gruppen in frei wählbarer Reihenfolge, allein oder mit bis zu 3 Charakteren (Kliff, Oongka, Damiane). Fällt einer, kämpft der nächste weiter. Gerichte heilen nicht."],
-  ["Belohnung je Gruppe", "Jede abgeschlossene Gruppe verbessert eine bestehende Fähigkeit."],
-  ["Abschlussbelohnung", "Lumen Longsword am hinteren Pfeiler, nachdem alle 10 Gruppen geschafft sind."],
-  ["Gruppe wählbar?", {v: "Eine Gruppe soll erst wählbar sein, wenn ihre Bosse in der Oberwelt besiegt sind; Output Lag nennt das ausdrücklich eine Vermutung.", c: "unb", q: "Output Lag"}],
-  ["Skill tree", {v: "Alle 10 verbesserten Fähigkeiten schalten „Ascend“ im Skillbaum frei.", c: "unb", q: "Games Horizon"}],
+  ["Freischaltung", "After the main quest 'End of the Journey'; entry quest 'Garden of Trials: At the Threshold of a New Ordeal'."],
+  ["Ort", ["In the Abyss near the Axiom Archive: Abyss Nexus Axiom Archive (Path of Providence above Hernand), choose the group there at a pedestal or cube.", {v: "Contact: White Crow.", c: "unb", q: "GameRant"}]],
+  ["Rules", "10 groups in freely selectable order, solo or with up to 3 characters (Kliff, Oongka, Damiane). If one falls, the next keeps fighting. Dishes do not heal."],
+  ["Reward per group", "Each completed group improves an existing ability."],
+  ["Completion reward", "Lumen Longsword at the rear pillar after all 10 groups are completed."],
+  ["Group selectable?", {v: "A group is supposedly selectable only once its bosses in the open world are defeated; Output Lag explicitly calls this a guess.", c: "unb", q: "Output Lag"}],
+  ["Skill tree", {v: "All 10 improved abilities unlock 'Ascend' in the skill tree.", c: "unb", q: "Games Horizon"}],
   ["Achievement", {v: "„Trial by flower“.", c: "unb", q: "Output Lag"}]
 ];
 const DLC_GARDEN = [
-  {n: 1, name: "Battlefield Piercers", b: ["Gwen Kraber", "Half Moon Reaper", "Antumbra's Spear"], reward: "Ascend Stab (kürzere Ladezeit von Slash)"},
+  {n: 1, name: "Battlefield Piercers", b: ["Gwen Kraber", "Half Moon Reaper", "Antumbra's Spear"], reward: "Ascend Stab (shorter cooldown for Slash)"},
   {n: 2, name: "The Deathbringers", b: ["Walter Lanford", "The Crimson Warden", "Samara the Sandwatcher"], reward: "Ascended Evasive Slash", bc: "ok"},
-  {n: 3, name: "Marni's Relics", b: ["Marni's Clockwork Mantis", "Mechanicus", "Dreadnought"], reward: "Ascended Elements (weniger Spirit-Kosten beim Element-Imbuen)"},
-  {n: 4, name: "Earth-Trampling Giants", b: ["The Raging Tempest", "Bradie Gu", "Mazzul, the Dark Justiciar"], reward: "Ascended Lariat (weniger Spirit-Kosten)"},
-  {n: 5, name: "Harbingers of Death", b: ["Reed Devil", "Draven the Crowcaller", "Hexe Marie"], reward: "Ascended Flight (weniger Ausdauer im Flug)"},
-  {n: 6, name: "The Ironbound Warriors", b: ["Saigord the Staglord", "White Bearclaw", "Cassius Morten"], reward: "Ascended Turning Slash (weniger Spirit-Kosten)"},
-  {n: 7, name: "Anomalous Beings", b: ["Kailok the Hornsplitter", "Sizlek the Insatiable", "Master Du"], reward: "Ascended Evasive Roll (weniger Spirit-Kosten)"},
-  {n: 8, name: "Earth-Shattering Beasts", b: ["Kearush the Slayer", "White Horn", "Ogre"], reward: "Regeneration (HP und Spirit bei unbewaffneten Treffern)"},
+  {n: 3, name: "Marni's Relics", b: ["Marni's Clockwork Mantis", "Mechanicus", "Dreadnought"], reward: "Ascended Elements (lower Spirit cost when imbuing elements)"},
+  {n: 4, name: "Earth-Trampling Giants", b: ["The Raging Tempest", "Bradie Gu", "Mazzul, the Dark Justiciar"], reward: "Ascended Lariat (lower Spirit cost)"},
+  {n: 5, name: "Harbingers of Death", b: ["Reed Devil", "Draven the Crowcaller", "Hexe Marie"], reward: "Ascended Flight (less stamina while flying)"},
+  {n: 6, name: "The Ironbound Warriors", b: ["Saigord the Staglord", "White Bearclaw", "Cassius Morten"], reward: "Ascended Turning Slash (lower Spirit cost)"},
+  {n: 7, name: "Anomalous Beings", b: ["Kailok the Hornsplitter", "Sizlek the Insatiable", "Master Du"], reward: "Ascended Evasive Roll (lower Spirit cost)"},
+  {n: 8, name: "Earth-Shattering Beasts", b: ["Kearush the Slayer", "White Horn", "Ogre"], reward: "Regeneration (HP and Spirit on unarmed hits)"},
   {n: 9, name: "The Soul-Consumed", b: ["Awakened Ludvig", "Awakened Lucian Bastier", "Lava Myurdin (Phase 2)"], reward: "Ascended Blinding Flash Finisher"},
-  {n: 10, name: "The Apparition Bearers", b: ["Giath", "Fortain the Cursed Knight", "Antumbra's Sword"], reward: "Ascended Forward Slash (weniger Ausdauer)"}
+  {n: 10, name: "The Apparition Bearers", b: ["Giath", "Fortain the Cursed Knight", "Antumbra's Sword"], reward: "Ascended Forward Slash (less stamina)"}
 ];
-const DLC_GARDEN_NOTE = {v: "Gruppennamen und Belohnungen sind belegt. Die Bossnamen der Gruppen nennt nur GameRant (Gruppe 2 auch Sportskeeda); sie sind deshalb außer bei Gruppe 2 unbestätigt. Abweichende Schreibweisen der Quelle (z. B. „Crowcaller“, „White Horn, Shepherd of Souls“, „Lava Myurdin“) stehen hier unter dem Namen aus der Bossliste des Wikis.", c: "unb", q: "GameRant"};
+const DLC_GARDEN_NOTE = {v: "Group names and rewards are confirmed. Only GameRant names the bosses of the groups (Sportskeeda also for group 2); they are therefore unconfirmed except for group 2. Spellings that differ in the source (e.g. \"Crowcaller\", \"White Horn, Shepherd of Souls\", \"Lava Myurdin\") are listed here under the name from the wiki's boss list.", c: "unb", q: "GameRant"};
 
 // K Burgen, Wohnen, Verwaltung, Soziales. g = Gruppe.
 const DLC_LIVING = [
-  {g: "Burgen", t: "Burg Drachensturz (Drakesfall Castle)", d: ["Selbst gestaltbar; nach „Ende der Reise“ und der Befreiung des Stützpunkts.", {v: "Schenkung durch Duke Celeste über „Shield of Hernand“; Burgbau-Entsendung 30.000 Camp Funds, 20 Gefährten (1 mit Construction), 15 Spieltage. Ort nicht genannt.", c: "unb", q: "Game8"}]},
-  {g: "Burgen", t: "Burg der Flammenritter (Flame Knight's Castle)", d: ["Selbst gestaltbar; nach Damianes Quest „Politiker“ und der Befreiung des Stützpunkts.", {v: "Liegt in Demeniss; die Befreiung schaltet „A Memory Beyond Ashes“ frei; Burgbau 100.000 Camp Funds, 10.000 Camp Weapons, 40.000 Camp Stone, 40.000 Camp Wood, 10.000 Camp Provisions, 20 Gefährten (1 mit Construction), 15 Spieltage.", c: "unb", q: "Game8 (schreibt wie th.gl „Flame Knights' Castle“)"}]},
-  {g: "Burgen", t: "Dritte Burg?", d: {v: "Die Feature-Übersicht spricht von drei Burgen, die Patch-Notes nennen zwei, kein Guide findet eine dritte. Scorchrock Castle ist nur Questort, keine gestaltbare Burg.", c: "nb"}},
-  {g: "Housing", t: "Freies Bauen", d: "Grundriss selbst entwerfen, Wände und Fenster frei setzen (Dekorieren, Hausgrundriss, Freies Bauen); Voraussetzung siehe Zugang."},
-  {g: "Housing", t: "17 neue Wohnsitze", d: ["Werden per Entsendung errichtet; der Ehepartner lebt im zugewiesenen Wohnsitz, die Karte zeigt das Symbol des Besitzers.", {v: "Namen und Orte der Wohnsitze", c: "nb"}]},
-  {g: "Housing", t: "Neue Wohnobjekte", d: "Wege, Bäume, Blumenbeete, Katzenwachtürme, Hundekissen; Katzenwachtürme beim neuen Katzenwachturm-Händler."},
-  {g: "Verwaltung", t: "Kartenreiter „Einrichtung“", d: "Befreite Stützpunkte pachten und als Restaurant, Sägewerk, Schmiede oder Schneiderei betreiben. Die Einrichtungen laufen auch weiter, wenn du weit weg bist; gelegentlich kommen besondere Kunden. Graumähnen-Stützpunkte sind auf der Karte jetzt blau."},
-  {g: "Verwaltung", t: "Beispiele", d: ["Restaurant in Vellua, Schmiede in der Zargan-Panzerfabrik (Zargan Tankworks), Sägewerk Timberham Sawmill (Hernand).", {v: "Die Pacht des Sägewerks läuft laut Game8 über „Renewed Vitality“ bzw. „The Stilled Saw“.", c: "unb", q: "Game8"}, {v: "Ort der Schneiderei", c: "nb"}]},
-  {g: "Verwaltung", t: "Betrieb", d: "Personal mit passenden Fähigkeiten zuweisen, Waren und Preise festlegen, Einrichtungsgegenstände platzieren; ein steigender Recognition Level schaltet Rezepte frei."},
-  {g: "Verwaltung", t: "Herausforderung „Management“", d: {v: "„The Fruits of Endeavor“ mit 6 Zielen für Einrichtungen; die Belohnungen sind Einrichtungsgegenstände: Fisherman's Pride, Rowboat Bookshelf, Captain's Bed of Dignity, Captain's Chair of Dignity, Golden Bottled Ship und Fancy Gilded Ship's Wheel.", c: "unb", q: "th.gl"}},
-  {g: "Verwaltung", t: "Miete und Ertrag", d: ["Hotfix 2.04.02 korrigierte abnormal steigende Erträge.", {v: "Zahlen zu Miete und Ertrag", c: "nb"}]},
-  {g: "Soziales", t: "Romanze und Ehe", d: "Über „Interagieren“ und „Flirten“; bei Vertrauen 100 auf der erweiterten Stufe ist ein Heiratsantrag möglich. Hexen brauchen dafür ihre abgeschlossenen Sanktum-Quests. Der Ehepartner reist mit, schenkt regelmäßig etwas und lässt sich beim Friseur anpassen. Scheidung ist möglich, „hat jedoch seinen Preis“."},
-  {g: "Soziales", t: "Kandidaten", d: ["Die Hexen sind als Partnerinnen möglich.", {v: "Namentlich Elowen, Bari, Lyselia und Areciel, nur Kliff kann sie heiraten; weitere NPCs mit Herzsymbol. Flirten unter dem Maximum kostet je 10 Vertrauen; mehrere Romanzen, aber nur eine Ehe; Oongka und Damiane brauchen erst einen Wohnsitz.", c: "unb", q: "Game8"}]},
-  {g: "Soziales", t: "Romanze-Hotfixes", d: "2.04.02: Ehepartner folgte ins Wasser und verhielt sich im Kampf abnormal. 2.04.03: keine Geschenke nach der Hochzeit, Mehrfachauswahl bei „Gift“."},
-  {g: "Soziales", t: "Fest im Camp", d: "Mission für ein Fest: NPCs mit genug Vertrauen besuchen das Camp, bestimmte Besucher lassen sich als Ehrengraumähnen anheuern."},
-  {g: "Soziales", t: "Würfelspiel (Banker's Dice)", d: ["Neues Minispiel in Demeniss und Delesyia.", {v: "Regeln, genaue Orte und Einsätze", c: "nb"}]},
-  {g: "Soziales", t: "Legendäre Insekten", d: ["Drei neue legendäre Insekten samt eigenem Insektenlager.", {v: "Golden Butterfly (nahe einem Tempel mitten in einer zerklüfteten Felsregion), Golden Jewel Beetle und Golden Rhinoceros Beetle (sehr selten, an Orten mit alter mystischer Energie).", c: "unb", q: "th.gl"}, {v: "Genaue Fundorte", c: "nb"}]},
-  {g: "Soziales", t: "Friseur und Outfits", d: "Friseure in größeren Städten; das Graumähnen-Outfit wechselst du im Graumähnen-Verwaltungsbüro."}
+  {g: "Castles", t: "Drakesfall Castle (Dragonfall Castle)", d: ["Customizable; after 'End of the Journey' and liberating the outpost.", {v: "Gifted by Duke Celeste via \"Shield of Hernand\"; castle construction dispatch 30,000 Camp Funds, 20 companions (1 with Construction), 15 game days. Location not stated.", c: "unb", q: "Game8"}]},
+  {g: "Castles", t: "Flame Knight's Castle (Castle of the Flame Knights)", d: ["Customizable; after Damiane's quest 'Politiker' and liberating the outpost.", {v: "Located in Demeniss; liberating it unlocks \"A Memory Beyond Ashes\"; castle construction 100,000 Camp Funds, 10,000 Camp Weapons, 40,000 Camp Stone, 40,000 Camp Wood, 10,000 Camp Provisions, 20 companions (1 with Construction), 15 game days.", c: "unb", q: "Game8 (spells it 'Flame Knights' Castle' like th.gl)"}]},
+  {g: "Castles", t: "Third castle?", d: {v: "The feature overview mentions three castles, the patch notes name two, no guide finds a third. Scorchrock Castle is only a quest location, not a customizable castle.", c: "nb"}},
+  {g: "Housing", t: "Free building", d: "Design the floor plan yourself, place walls and windows freely (decorating, house layout, free building); for the requirement see Access."},
+  {g: "Housing", t: "17 new residences", d: ["Built via dispatch; the spouse lives in the assigned residence, the map shows the owner's icon.", {v: "Names and locations of the residences", c: "nb"}]},
+  {g: "Housing", t: "New housing objects", d: "Paths, trees, flower beds, cat watchtowers, dog cushions; cat watchtowers from the new cat watchtower Vendor."},
+  {g: "Management", t: "Map tab 'Furnishing'", d: "Lease liberated outposts and run them as a restaurant, sawmill, blacksmith or tailor shop. The facilities keep running even when you are far away; special customers occasionally show up. Greymanes outposts are now blue on the map."},
+  {g: "Management", t: "Examples", d: ["Restaurant in Vellua, blacksmith in the Zargan Tankworks, sawmill Timberham Sawmill (Hernand).", {v: "Per Game8, the sawmill lease runs via 'Renewed Vitality' or 'The Stilled Saw'.", c: "unb", q: "Game8"}, {v: "Tailor shop location", c: "nb"}]},
+  {g: "Management", t: "Operation", d: "Assign staff with matching skills, set goods and prices, place facility items; a rising Recognition Level unlocks recipes."},
+  {g: "Management", t: "Challenge 'Management'", d: {v: "\"The Fruits of Endeavor\" with 6 facility objectives; the rewards are facility items: Fisherman's Pride, Rowboat Bookshelf, Captain's Bed of Dignity, Captain's Chair of Dignity, Golden Bottled Ship and Fancy Gilded Ship's Wheel.", c: "unb", q: "th.gl"}},
+  {g: "Management", t: "Rent and yield", d: ["Hotfix 2.04.02 fixed abnormally rising yields.", {v: "Rent and yield figures", c: "nb"}]},
+  {g: "Social", t: "Romance and marriage", d: "Via \"Interact\" and \"Flirt\"; at Trust 100 on the advanced tier a marriage proposal is possible. Witches need their completed Sanctum quests for this. The spouse travels with you, regularly gives gifts and can be adjusted at the hairdresser. Divorce is possible, \"but it comes at a price\"."},
+  {g: "Social", t: "Candidates", d: ["The witches are possible partners.", {v: "Namely Elowen, Bari, Lyselia and Areciel, only Kliff can marry them; more NPCs with a heart icon. Flirting below the maximum costs 10 Trust each; multiple romances, but only one marriage; Oongka and Damiane first need a residence.", c: "unb", q: "Game8"}]},
+  {g: "Social", t: "Romance hotfixes", d: "2.04.02: spouse followed into the water and behaved abnormally in combat. 2.04.03: no gifts after the wedding, multiple selection on \"Gift\"."},
+  {g: "Social", t: "Festival at camp", d: "Mission for a festival: NPCs with enough Trust visit the camp, certain visitors can be hired as honorary Greymanes."},
+  {g: "Social", t: "Dice game (Banker's Dice)", d: ["New minigame in Demeniss and Delesyia.", {v: "Rules, exact locations and stakes", c: "nb"}]},
+  {g: "Social", t: "Legendary insects", d: ["Three new legendary insects including their own insect camp.", {v: "Golden Butterfly (near a temple in the middle of a rugged rock region), Golden Jewel Beetle and Golden Rhinoceros Beetle (very rare, in places with ancient mystical energy).", c: "unb", q: "th.gl"}, {v: "Exact locations", c: "nb"}]},
+  {g: "Social", t: "Hairdresser and outfits", d: "Hairdressers in larger cities; change the Greymanes outfit at the Greymanes administration office."}
 ];
 
 // Hinweise im Ausruestungsblock (keine Waffen-/Ruestungszeilen; die stehen datengetrieben aus WEAPONS/ARMOR).
 const DLC_GEAR_TOOLS = ["Frying Pan", "Ladle", "Frying Pan Lid", "Jar Lid", "Kitchen Knife"];
 const DLC_GEAR_TOOLS_DE = {"Frying Pan": "Bratpfanne", "Ladle": "Schöpfkelle", "Frying Pan Lid": "Pfannendeckel", "Jar Lid": "Krugdeckel", "Kitchen Knife": "Küchenmesser"};
 const DLC_GEAR_NOTES = [
-  "Offiziell neu: Rüstungen, Waffen, Ausrüstung für Transportmittel und Haustiere sowie Abyss-Ausrüstung, ohne Einzelnamen. Alle Guides sind zwei bis drei Tage nach Release ausdrücklich unvollständig.",
-  "Vorbesteller-Bonus: „Tauchanzug-Set des Entdeckers“ (Charter's Diving Set) für Kliff und Oongka, „Leichtes Tauchanzug-Set des Entdeckers“ (Charter's Light Diving Set) für Damiane; abholen über Pause, Others, Add-ons, Receive. Ohne Vorbestellung gibt es Tauchanzug-Teile bei Relic-Händlern.",
-  "Twitch-Drops Woche 1 (29.10. bis 04.11.2026, auch ohne DLC): Pirate's Sword und Pirate Eyepatch nach 120 Minuten Zuschauzeit."
+  "Officially new: armor, weapons, equipment for vehicles and pets, and Abyss Gear, without individual names. All guides are explicitly incomplete two to three days after release.",
+  "Pre-order bonus: \"Charter's Diving Set\" for Kliff and Oongka, \"Charter's Light Diving Set\" for Damiane; claim via Pause, Others, Add-ons, Receive. Without a pre-order, diving gear pieces are available from Relic vendors.",
+  "Twitch Drops week 1 (29.10. to 04.11.2026, also without DLC): Pirate's Sword and Pirate Eyepatch after 120 minutes of watch time."
 ];
 
 // Seehandel-Waren, Wohnsitze, Relic-Haendler (Nachtlauf 01.11.2026; Felder siehe Dateikopf, leer = ausgeblendet)
 const DLC_TRADE = [
-  {name: "Packaged Red Seaweed Bundle", c: "unb", q: "th.gl", buy: "Island Trading Post (Ludic), Xamaca Island: 1.289 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Kelp Bundle", c: "unb", q: "th.gl", buy: "Island Trading Post (Ludic), Xamaca Island: 1.521 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Special Abalone", c: "unb", q: "th.gl", buy: "Island Trading Post (Ludic), Xamaca Island: 3.161 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Premium Mussels", c: "unb", q: "th.gl", buy: "Island Trading Post (Killiian), Satyros Island: 1.321 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Premium Sea Pineapples", c: "unb", q: "th.gl", buy: "Island Trading Post (Killiian), Satyros Island: 1.594 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Premium Scallops", c: "unb", q: "th.gl", buy: "Island Trading Post (Killiian), Satyros Island: 1.622 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Pearl Remembrance Lamp", c: "unb", q: "th.gl", buy: "Island Trading Post (Harris), Samora Island: 31.992 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Octopus-legged Candlestick", c: "unb", q: "th.gl", buy: "Island Trading Post (Harris), Samora Island: 10.397 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
-  {name: "Packaged Blue Coral Lamp", c: "unb", q: "th.gl", buy: "Island Trading Post (Harris), Samora Island: 12.790 Camp Funds", sell: {v: "nicht belegt", c: "nb"}}
+  {name: "Packaged Red Seaweed Bundle", c: "unb", q: "th.gl", buy: "Island Trading Post (Ludic), Xamaca Island: 1,289 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Kelp Bundle", c: "unb", q: "th.gl", buy: "Island Trading Post (Ludic), Xamaca Island: 1,521 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Special Abalone", c: "unb", q: "th.gl", buy: "Island Trading Post (Ludic), Xamaca Island: 3,161 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Premium Mussels", c: "unb", q: "th.gl", buy: "Island Trading Post (Killiian), Satyros Island: 1,321 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Premium Sea Pineapples", c: "unb", q: "th.gl", buy: "Island Trading Post (Killiian), Satyros Island: 1,594 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Premium Scallops", c: "unb", q: "th.gl", buy: "Island Trading Post (Killiian), Satyros Island: 1,622 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Pearl Remembrance Lamp", c: "unb", q: "th.gl", buy: "Island Trading Post (Harris), Samora Island: 31,992 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Octopus-legged Candlestick", c: "unb", q: "th.gl", buy: "Island Trading Post (Harris), Samora Island: 10,397 Camp Funds", sell: {v: "nicht belegt", c: "nb"}},
+  {name: "Packaged Blue Coral Lamp", c: "unb", q: "th.gl", buy: "Island Trading Post (Harris), Samora Island: 12,790 Camp Funds", sell: {v: "nicht belegt", c: "nb"}}
 ];
 const DLC_HOMES = [
 ];
 const DLC_RELIC_SHOPS = [
-  {name: "Reyard", where: "Auronui Island (Archäologe)", sells: ["Blaupause für das Explorer's Breathing Device", {v: "Preise in Ancient Relics. Blaupausen Charter Assistant's Diving Helm und Suit (je 7), Recipe: Jellyfish Salad (4), Alchemy Formula: Luftis's Lesser Elixir (6) und Luftis's Elixir (12), Forgotten Treasure Maps #22, #34 und #27 (2 bis 50), Schriftstück Thoughts on the Shiny Ore", c: "unb", q: "th.gl"}], unlock: [{v: "Nach „A Wider World“ und der Befreiung von Auronui, am Ankerplatz.", c: "unb", q: "Game8"}, {v: "Zwei Schatzkarten erst ab Vertrauen 100.", c: "unb", q: "th.gl"}]},
-  {name: "Sulivan", where: "Demeniss Port (Archäologe)", sells: ["Marine Charter's Diving Set, Blaupause für das Propulsion Breathing Device", {v: "Preise in Ancient Relics. Helm, Anzug, Handschuhe und Stiefel je normal und Light (5 bzw. 7), Propulsion-Blaupause 30, Forgotten Treasure Maps #9 und #26, Schriftstücke wie „Sunfish Feed and Preferences“", c: "unb", q: "th.gl"}], unlock: {v: "Schatzkarten erst ab Vertrauen 100.", c: "unb", q: "th.gl"}},
-  {name: "Rafi", where: "Port Delesyia (Sammler)", sells: ["Möbel-Blaupausen", {v: "Preise in Ancient Relics. Captain's Carpet of Dignity, drei Ancient Runic Stone Sconces, Schiffsteil-Blaupausen (Long-Horned Fish Figurehead und Stern je 50, Large Tidewish Sail 12), Alchemy Formula: Lucaris's Lesser Elixir und Lucaris's Elixir, Forgotten Treasure Map #33, Schriftstücke", c: "unb", q: "th.gl"}], unlock: {v: "Schiffsteil-Blaupausen und Schatzkarte erst ab Vertrauen 100.", c: "unb", q: "th.gl"}},
-  {name: "Cartaine", where: "Samora Island (Archäologe der Samora-Ruinen)", sells: ["Beruf- und Haustier-Outfits", {v: "Preise in Ancient Relics. Cook's, Architect's und Fisherman's Outfits (9 bis 20), Katzen- und Hunde-Outfits (nur mit passendem Haustier), Recipe: Knife-Cut Clam Noodles und Grilled Cheese Clams, Alchemy Formula: Fluva's Lesser Elixir und Fluva's Elixir, Forgotten Treasure Maps #16 und #6", c: "unb", q: "th.gl"}], unlock: {v: "Schatzkarten erst ab Vertrauen 100.", c: "unb", q: "th.gl"}},
-  {name: "Evander", where: "Satyros Island (erforscht die Wandbilder der Satyrn)", sells: ["Abyss-Gear-Blaupausen und Haustierkleidung", {v: "Preise in Ancient Relics. Gear Blueprints Writhebolt, Radiant Flash, Power Overload, Venomous Fangs, Rushing Wind und Storm's Echo (22 bis 27), Scholastone- und Ludeon-Outfits für Katze und Hund, Forgotten Treasure Maps #37 und #38", c: "unb", q: "th.gl"}], unlock: {v: "Schatzkarten erst ab Vertrauen 100. Den Namen Evander nennt nur th.gl.", c: "unb", q: "th.gl"}}
+  {name: "Reyard", where: "Auronui Island (archaeologist)", sells: ["Blueprint for the Explorer's Breathing Device", {v: "Prices in Ancient Relics. Blueprints Charter Assistant's Diving Helm and Suit (7 each), Recipe: Jellyfish Salad (4), Alchemy Formula: Luftis's Lesser Elixir (6) and Luftis's Elixir (12), Forgotten Treasure Maps #22, #34 and #27 (2 to 50), document Thoughts on the Shiny Ore", c: "unb", q: "th.gl"}], unlock: [{v: "After \"A Wider World\" and the liberation of Auronui, at the anchorage.", c: "unb", q: "Game8"}, {v: "Two treasure maps only from trust 100.", c: "unb", q: "th.gl"}]},
+  {name: "Sulivan", where: "Demeniss Port (archaeologist)", sells: ["Marine Charter's Diving Set, blueprint for the Propulsion Breathing Device", {v: "Prices in Ancient Relics. Helm, suit, gloves and boots each in normal and Light (5 and 7 respectively), Propulsion blueprint 30, Forgotten Treasure Maps #9 and #26, documents such as \"Sunfish Feed and Preferences\"", c: "unb", q: "th.gl"}], unlock: {v: "Treasure maps only from trust 100.", c: "unb", q: "th.gl"}},
+  {name: "Rafi", where: "Port Delesyia (collector)", sells: ["Furniture blueprints", {v: "Prices in Ancient Relics. Captain's Carpet of Dignity, three Ancient Runic Stone Sconces, ship part blueprints (Long-Horned Fish Figurehead and Stern 50 each, Large Tidewish Sail 12), Alchemy Formula: Lucaris's Lesser Elixir and Lucaris's Elixir, Forgotten Treasure Map #33, documents", c: "unb", q: "th.gl"}], unlock: {v: "Ship part blueprints and treasure map only from trust 100.", c: "unb", q: "th.gl"}},
+  {name: "Cartaine", where: "Samora Island (archaeologist of the Samora ruins)", sells: ["Profession and pet outfits", {v: "Prices in Ancient Relics. Cook's, Architect's and Fisherman's Outfits (9 to 20), cat and dog outfits (only with a matching pet), Recipe: Knife-Cut Clam Noodles and Grilled Cheese Clams, Alchemy Formula: Fluva's Lesser Elixir and Fluva's Elixir, Forgotten Treasure Maps #16 and #6", c: "unb", q: "th.gl"}], unlock: {v: "Treasure maps only from trust 100.", c: "unb", q: "th.gl"}},
+  {name: "Evander", where: "Satyros Island (researches the satyrs' murals)", sells: ["Abyss Gear blueprints and pet clothing", {v: "Prices in Ancient Relics. Gear Blueprints Writhebolt, Radiant Flash, Power Overload, Venomous Fangs, Rushing Wind and Storm's Echo (22 to 27), Scholastone and Ludeon outfits for cat and dog, Forgotten Treasure Maps #37 and #38", c: "unb", q: "th.gl"}], unlock: {v: "Treasure maps only from trust 100. The name Evander is only given by th.gl.", c: "unb", q: "th.gl"}}
 ];
 
 // L Was noch offen ist
 const DLC_OPEN = [
-  "Vollständige Waffen- und Rüstungsliste: Rund 40 weitere Gegenstände stehen in den Spieldaten neben der DLC-Ausrüstung, ihr Fundort und damit die DLC-Zugehörigkeit sind nicht belegt. Eine zweite Quelle für die Werte der meisten DLC-Waffen (bisher nur th.gl), Sockel der DLC-Waffen.",
-  "Void-Set: Das Wiki folgt jetzt der Spieldaten-Datenbank th.gl und GameRant („of Void“, z. B. „Plate Helm of Void“); Mobalytics schreibt „of the Void“. Zahlenwerte der Void-Teile stehen bisher nur bei th.gl, einen Set-Bonus nennt keine Quelle.",
-  "Eine zweite Quelle für den Angriffswert des Lumen Longsword (th.gl: 64 bei +10).",
-  "Kosten und Dauer der Entsendung „Small Shipbuilding“; welches Schiff „Large Shipbuilding“ ergibt und wie man Medium und Large Greymane Ship, Phantom Ship und die Schiffe des Ostens bekommt.",
-  "Werte der Demenissian und Delesyian ships, Besatzungsplätze je Schiff, Kanonenwerte, Boni der Fair-Wind-Teile und der Blaupausen-Teile.",
-  "Lage und Inhalte der Inseln, die bisher nur als Kartenname bekannt sind (Drangar, Estra, Saeon, Spagnola); Lösungen der Schatzkarten.",
-  "Wo und zu welchem Preis man die neuen Handelswaren verkauft, Seerouten.",
-  "Verfeinerungsstufen und Materialien des Tauchanzugs, Namen der Atem-Gerichte, Erhalt der A.T.A.G.-Meereserkundungsausrüstung (Namen bisher nur laut th.gl).",
-  "Zähmmethode von Sea Turtle, Futter für den Sun Fish, Vertrauensschwellen außer beim Electric Ray, Werte der Unterwasser-Reittiere.",
-  "Schritte und Belohnungen von „A Beginning Beyond the Waves“, „Shield of Hernand“, „Renewed Vitality“ und „A Memory Beyond Ashes“; alle Schritte der neuen Inselquests.",
-  "Ort von The Dancing Catfish Crusher; zweite Quelle für die Bossnamen im Garten der Prüfungen.",
-  "Dritte Burg aus der Feature-Übersicht, Ort von Burg Drachensturz, Ort der Schneiderei, Miete und Ertrag der Einrichtungen, die 17 Wohnsitze.",
-  "Regeln und Orte des Würfelspiels, Fundorte der drei legendären Insekten, vollständige Liste der Romanze-Kandidaten.",
-  "Kampf-Alltagswerkzeuge (Bratpfanne und Co.): Fundort bzw. Erhalt, dazu eine zweite Quelle für Werte und Waffentyp (bisher nur th.gl).",
-  "Ob die Twitch-Drop-Gegenstände nach dem Ende des Events (11.11.2026) noch auf anderem Weg erhältlich sind."
+  "Complete weapon and armor list: Around 40 more items appear in the game data alongside the DLC gear, their location and thus their DLC affiliation are not confirmed. A second source for the stats of most DLC weapons (so far only th.gl), sockets of the DLC weapons.",
+  "Void set: The wiki now follows the game data database th.gl and GameRant (\"of Void\", e.g. \"Plate Helm of Void\"); Mobalytics writes \"of the Void\". Numeric values of the Void pieces so far appear only at th.gl, no source mentions a set bonus.",
+  "A second source for the attack value of the Lumen Longsword (th.gl: 64 at +10).",
+  "Cost and duration of the dispatch \"Small Shipbuilding\"; which ship \"Large Shipbuilding\" yields and how to get Medium and Large Greymane Ship, Phantom Ship and the ships of the East.",
+  "Stats of the Demenissian and Delesyian ships, crew slots per ship, cannon stats, bonuses of the Fair Wind parts and the blueprint parts.",
+  "Location and contents of the islands that are so far known only as a map name (Drangar, Estra, Saeon, Spagnola); solutions to the treasure maps.",
+  "Where and at what price the new trade goods are sold, sea routes.",
+  "Refinement levels and materials of the diving suit, names of the breathing dishes, how to obtain the A.T.A.G. marine exploration gear (names so far only per th.gl).",
+  "Taming method for Sea Turtle, food for the Sun Fish, trust thresholds except for the Electric Ray, stats of the underwater mounts.",
+  "Steps and rewards of \"A Beginning Beyond the Waves\", \"Shield of Hernand\", \"Renewed Vitality\" and \"A Memory Beyond Ashes\"; all steps of the new island quests.",
+  "Location of The Dancing Catfish Crusher; second source for the boss names in the Garden of Trials.",
+  "Third castle from the feature overview, location of Dragonfall Castle, location of the tailor shop, rent and yield of the facilities, the 17 residences.",
+  "Rules and locations of the dice game, locations of the three legendary insects, complete list of romance candidates.",
+  "Combat everyday tools (Frying Pan and co.): location or how to obtain, plus a second source for stats and weapon type (so far only th.gl).",
+  "Whether the Twitch Drop items are still obtainable another way after the event ends (11.11.2026)."
 ];
 
 // Quellen (t = Anzeige, url = Link)
 const DLC_SOURCES = [
-  {t: "Patch-Notes 2.04.00", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=140"},
-  {t: "Feature-Übersicht", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=137"},
-  {t: "Vorbesteller-Bonus", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=129"},
-  {t: "Hotfix zu 2.04.00", url: "https://crimsondesert.pearlabyss.com/en-US/News/Notice/Detail?_boardNo=145"},
+  {t: "Patch Notes 2.04.00", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=140"},
+  {t: "Feature overview", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=137"},
+  {t: "Pre-order bonus", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=129"},
+  {t: "Hotfix for 2.04.00", url: "https://crimsondesert.pearlabyss.com/en-US/News/Notice/Detail?_boardNo=145"},
   {t: "Hotfix 2.04.02", url: "https://crimsondesert.pearlabyss.com/en-US/News/Notice/Detail?_boardNo=146"},
   {t: "Hotfix 2.04.03", url: "https://crimsondesert.pearlabyss.com/en-US/News/Notice/Detail?_boardNo=147"},
   {t: "Hotfix 2.04.04", url: "https://crimsondesert.pearlabyss.com/en-US/News/Notice/Detail?_boardNo=148"},
   {t: "Hotfix 2.04.05", url: "https://crimsondesert.pearlabyss.com/en-US/News/Notice/Detail?_boardNo=149"},
-  {t: "Game8 Schiffe", url: "https://game8.co/games/Crimson-Desert/archives/635788"},
-  {t: "Game8 Schiffsteile", url: "https://game8.co/games/Crimson-Desert/archives/636449"},
+  {t: "Game8 Ships", url: "https://game8.co/games/Crimson-Desert/archives/635788"},
+  {t: "Game8 Ship Parts", url: "https://game8.co/games/Crimson-Desert/archives/636449"},
   {t: "Game8 Quests", url: "https://game8.co/games/Crimson-Desert/archives/635794"},
-  {t: "Game8 Burgen", url: "https://game8.co/games/Crimson-Desert/archives/635872"},
-  {t: "Game8 Reittiere", url: "https://game8.co/games/Crimson-Desert/archives/635858"},
-  {t: "Game8 DLC-Karte", url: "https://game8.co/games/Crimson-Desert/archives/636448"},
+  {t: "Game8 Castles", url: "https://game8.co/games/Crimson-Desert/archives/635872"},
+  {t: "Game8 Mounts", url: "https://game8.co/games/Crimson-Desert/archives/635858"},
+  {t: "Game8 DLC Map", url: "https://game8.co/games/Crimson-Desert/archives/636448"},
   {t: "th.gl Quests", url: "https://crimsondesert.th.gl/db/journal"},
-  {t: "th.gl Händler", url: "https://crimsondesert.th.gl/db/vendors"},
-  {t: "th.gl Bestiarium", url: "https://crimsondesert.th.gl/db/bestiary"},
-  {t: "MapGenie Karte", url: "https://mapgenie.io/crimson-desert/maps/pywel"},
-  {t: "GameRant Schiffe", url: "https://gamerant.com/crimson-desert-all-ships-guide-chartering-the-unknown/"},
-  {t: "GameRant Garten der Prüfungen", url: "https://gamerant.com/crimson-desert-all-garden-of-trials-bosses-rewards/"},
+  {t: "th.gl Vendors", url: "https://crimsondesert.th.gl/db/vendors"},
+  {t: "th.gl Bestiary", url: "https://crimsondesert.th.gl/db/bestiary"},
+  {t: "MapGenie Map", url: "https://mapgenie.io/crimson-desert/maps/pywel"},
+  {t: "GameRant Ships", url: "https://gamerant.com/crimson-desert-all-ships-guide-chartering-the-unknown/"},
+  {t: "GameRant Garden of Trials", url: "https://gamerant.com/crimson-desert-all-garden-of-trials-bosses-rewards/"},
   {t: "GameRant Ancient Relics", url: "https://gamerant.com/crimson-desert-ancient-relics-guide/"},
-  {t: "Power Up Gaming Schiffe", url: "https://powerupgaming.co.uk/2026/10/30/how-to-unlock-upgrade-ships-in-crimson-desert-charting-the-unknown/"},
-  {t: "Output Lag Tauchen und Inseln", url: "https://outputlag.com/guides/crimson-desert-diving-underwater-mounts-islands-treasure-charting-the-unknown/"},
-  {t: "Output Lag Einrichtungen", url: "https://outputlag.com/guides/crimson-desert-stronghold-facilities-housing-castles-charting-the-unknown/"},
-  {t: "Sportskeeda Hai", url: "https://www.sportskeeda.com/esports/how-get-new-shark-mount-crimson-desert-dlc"},
+  {t: "Power Up Gaming Ships", url: "https://powerupgaming.co.uk/2026/10/30/how-to-unlock-upgrade-ships-in-crimson-desert-charting-the-unknown/"},
+  {t: "Output Lag Diving and Islands", url: "https://outputlag.com/guides/crimson-desert-diving-underwater-mounts-islands-treasure-charting-the-unknown/"},
+  {t: "Output Lag Facilities", url: "https://outputlag.com/guides/crimson-desert-stronghold-facilities-housing-castles-charting-the-unknown/"},
+  {t: "Sportskeeda Shark", url: "https://www.sportskeeda.com/esports/how-get-new-shark-mount-crimson-desert-dlc"},
   {t: "TheGamer Kraken", url: "https://www.thegamer.com/crimson-desert-charting-the-unknown-dlc-kraken-secret-encounter-easter-egg/"},
-  {t: "Mobalytics Unterwasser", url: "https://mobalytics.gg/gamebase/guides/crimson-desert-underwater-exploration"},
-  {t: "Mobalytics versteckte Ausrüstung", url: "https://mobalytics.gg/gamebase/guides/crimson-desert-hidden-weapons-and-gear"},
-  {t: "IGN Fraktionsquests", url: "https://www.ign.com/wikis/crimson-desert/Charting_the_Unknown_Faction_Quests"}
+  {t: "Mobalytics Underwater", url: "https://mobalytics.gg/gamebase/guides/crimson-desert-underwater-exploration"},
+  {t: "Mobalytics hidden gear", url: "https://mobalytics.gg/gamebase/guides/crimson-desert-hidden-weapons-and-gear"},
+  {t: "IGN faction quests", url: "https://www.ign.com/wikis/crimson-desert/Charting_the_Unknown_Faction_Quests"}
 ];
 
 // ===== Bereich Orchestrator A (Nachtlauf 01.11.2026): weitere DLC-Ausrüstung =====
@@ -488,37 +488,37 @@ const DLC_SOURCES = [
 // Feldvertrag: {name, kind, slot, char, stats, source, req, c, q} (Werte wie oben: Text oder {v,c,q}; c ok|unb|nb).
 // Nur Orchestrator A schreibt zwischen diesen beiden Markern; Renderer (App + SEO) baut Orchestrator B.
 const DLC_GEAR_EXTRA = [
-  {name: "Bear Dverkhan Armor", kind: "Reittier-Ausrüstung", slot: "Rüstung für das Bärenreittier", char: "Bärenreittier", stats: [{v: "23 Angriff, 120 Verteidigung"}, {v: "600 Gesundheit", c: "unb", q: "nur Mobalytics"}], source: "Truhe in einer Höhle hinter einem Wasserfall auf Samora Island (Mobalytics, geprüft 01.11.2026); das Item steht in den Spieldaten als Special Mount Armor (th.gl)", req: "Mit einem Stoßangriff durch den Wasserfall; ein Bärenreittier", q: "Angriff und Verteidigung laut Mobalytics und th.gl"},
-  {name: "Explorer's Breathing Device", kind: "Taucher-Zubehör", slot: {v: "Rucksack", c: "unb", q: "Mobalytics"}, stats: {v: "Mehr maximales Atemvolumen und höheres Schwimmtempo, Zahlen nicht belegt", c: "unb", q: "Mobalytics"}, source: "Blaupause beim Relic-Exchange-Händler Reyard auf Auronui Island für 3 Ancient Relics, danach herstellen (th.gl, GameRant, Mobalytics, geprüft 01.11.2026; den Preis nennt nur th.gl)", req: "Ancient Relics; der Händler erscheint nach der Befreiung von Auronui Island in „Auf in eine größere Welt“"},
-  {name: "Propulsion Breathing Device", kind: "Taucher-Zubehör", stats: {v: "Verbesserung des Explorer's Breathing Device: +600 Sekunden Atemvolumen, mehr Schwimmtempo und ein Unterwasser-Antrieb, der bei gehaltener Sprinttaste Ausdauer verbraucht", c: "unb", q: "Mobalytics, einzige Quelle"}, source: "Blaupause beim Relic-Exchange-Händler Sulivan im Demeniss Port für 30 Ancient Relics; hergestellt wird es aus dem Explorer's Breathing Device (th.gl, GameRant, Mobalytics, geprüft 01.11.2026; den Preis nennt nur th.gl)", req: "Ancient Relics und ein Explorer's Breathing Device", q: "Name laut th.gl und GameRant; Mobalytics schreibt Propulsion-Type Breathing Device"},
-  {name: "Enhanced Propulsion Breathing Device", kind: "Taucher-Zubehör", stats: {v: "Werte nicht belegt", c: "nb"}, source: "Wird aus dem Propulsion Breathing Device hergestellt (th.gl, geprüft 01.11.2026); Rezept und Blaupause nicht belegt", c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Charter Assistant's Diving Helm und Diving Suit (Blaupausen)", kind: "Taucher-Zubehör", source: "Je eine Blaupause beim Relic-Exchange-Händler Reyard auf Auronui Island für 7 Ancient Relics (th.gl, geprüft 01.11.2026)", stats: {v: "Werte und Material nicht belegt", c: "nb"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "A.T.A.G. Marine Exploration Plating, Pack und Feet", kind: "Taucher-Zubehör (A.T.A.G.)", slot: "A.T.A.G.-Rüstung, -Rucksack und -Füße", stats: [{v: "Mit dieser Meereserkundungsausrüstung kann der A.T.A.G. unter Wasser eingesetzt werden und tauchen (Pearl Abyss, Patch-Notes 2.04.00)", c: "ok"}, {v: "je 80 Verteidigung", c: "unb", q: "th.gl Spieldaten"}], source: {v: "Erhalt und Rezept nicht belegt", c: "nb"}, c: "unb", q: "Namen laut th.gl (Spieldaten), Existenz offiziell"},
-  {name: "Wagen-Laderäume (Cargo Hold)", kind: "Wagenausrüstung", slot: "Laderaum", stats: "Wandering Merchant's, Meticulous Carpenter's, Seasoned Comrade's, Rugged Traveler's, The Laughing Marionette's, Renowned Magnate's, Elegant Noble's und Noble Delegation's Cargo Hold; alle auch herstellbar", source: "Wagon Workshop in Hernand (Wandering Merchant's, 800 Kupfer), Pailune (Meticulous Carpenter's, 2.500 Kupfer) und Demeniss (The Laughing Marionette's, 4.000 Kupfer); die übrigen nur per Herstellung (th.gl, geprüft 01.11.2026)", req: "Neue Wagenwerkstatt laut Patch-Notes 2.04.00", c: "unb", q: "Namen und Preise laut th.gl Spieldaten; die Wagenausrüstung selbst ist offiziell"},
-  {name: "Wagen-Kutschbock (Wagon Seat)", kind: "Wagenausrüstung", slot: "Kutschbock", stats: "Meticulous Carpenter's, The Laughing Marionette's, Seasoned Comrade's, Noble Delegation's, Wandering Merchant's, Renowned Magnate's, Eccentric Doctor's, Eccentric Lord's und Elegant Noble's Wagon Seat; alle auch herstellbar", source: "Wagon Workshop in Hernand (Seasoned Comrade's, 750 Kupfer), Pailune (Meticulous Carpenter's, 2.300 Kupfer) und Demeniss (The Laughing Marionette's, 4.000 Kupfer); die übrigen nur per Herstellung (th.gl, geprüft 01.11.2026)", c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Wagenräder (Wheel)", kind: "Wagenausrüstung", slot: "Räder", stats: "Seasoned Comrade's, Meticulous Carpenter's, The Laughing Marionette's, Renowned Magnate's, Wandering Merchant's, Elegant Noble's und Noble Delegation's Wheel; alle auch herstellbar", source: "Wagon Workshop in Hernand (Seasoned Comrade's, 600 Kupfer), Pailune (Meticulous Carpenter's, 2.000 Kupfer) und Demeniss (The Laughing Marionette's, 3.500 Kupfer); die übrigen nur per Herstellung (th.gl, geprüft 01.11.2026)", c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Wagon Lantern", kind: "Wagenausrüstung", slot: "Wagenlaterne", source: "Nur per Herstellung (th.gl, geprüft 01.11.2026)", stats: {v: "Werte nicht belegt", c: "nb"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Skyway Rocket Pack", kind: "Ausrüstung (Rucksack)", char: "Oongka (laut Itembeschreibung kann ihn kaum ein anderer Graumähne bändigen)", slot: "Rucksack", source: "Belohnung der Quest „Faltering Hands, Iron Will“ in Oongkas Reihe „Forged Resolve“ (th.gl, geprüft 01.11.2026); verbesserte Fassung des Kuku Rocket Pack", stats: {v: "Mehr Schub als der Kuku Rocket Pack, Zahlen nicht belegt", c: "unb", q: "Itembeschreibung laut th.gl"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Pirate Eyepatch", kind: "Ausrüstung (Twitch-Drop)", slot: {v: "Brille (Glasses)", c: "unb", q: "th.gl Spieldaten"}, source: "Twitch-Drop Woche 1 (29.10.2026 22:00 UTC bis 04.11.2026 23:59 UTC) nach 120 Minuten Zuschauzeit, zusammen mit dem Pirate's Sword (Pearl-Abyss-Drops-Seite und Notice 136, geprüft 01.11.2026)", req: "Eine Crimson Desert Edition genügt, der DLC ist nicht nötig; Steam direkt im Spiel, PlayStation, Xbox und Epic per Code", stats: {v: "Werte nicht belegt", c: "nb"}},
-  {name: "Pirate Lantern", kind: "Werkzeug (Laterne)", source: "Twitch-Drop Woche 1 nach 60 Minuten Zuschauzeit, zusammen mit Braised Meat x10 (Pearl-Abyss-Drops-Seite und Notice 136, geprüft 01.11.2026)", req: "Eine Crimson Desert Edition genügt, der DLC ist nicht nötig", stats: {v: "Wirkung und Werte nicht belegt", c: "nb"}},
-  {name: "Parrot Pirate Hat", kind: "Haustier-Ausrüstung", slot: {v: "Haustier-Kopfschmuck (Pet Helm) für den Pet Parrot", c: "unb", q: "th.gl Spieldaten"}, source: "Twitch-Drop Woche 1 nach 180 Minuten Zuschauzeit, zusammen mit dem Pet Parrot (Pearl-Abyss-Drops-Seite und Notice 136, geprüft 01.11.2026)", req: "Eine Crimson Desert Edition genügt, der DLC ist nicht nötig", stats: {v: "Werte nicht belegt", c: "nb"}},
-  {name: "Haustier-Outfits bei Cartaine (Cook's, Worker's, Fishing)", kind: "Haustier-Ausrüstung", char: "Katze (Feline) und Hund (Canine)", stats: "Feline/Canine Cook's Cloth Hat und Outfit, Feline/Canine Worker's Cloth Hat und Outfit, Feline/Canine Fishing Hat und Outfit", source: "Relic-Exchange-Händler Cartaine auf Samora Island: Hut 5, Outfit 9 Ancient Relics (th.gl, geprüft 01.11.2026; dass Cartaine Katzen- und Hunde-Outfits führt, sagen auch GameRant und Mobalytics)", req: "Wird erst angeboten, wenn man ein passendes Haustier hat", c: "unb", q: "Einzelnamen und Preise nur laut th.gl"},
-  {name: "Haustier-Outfits bei Evander (Scholastone, Ludeon)", kind: "Haustier-Ausrüstung", char: "Katze (Feline) und Hund (Canine)", stats: "Feline/Canine Scholastone Honorary Scholar Cap und Outfit, Feline/Canine Ludeon Plate Hat und Outfit", source: "Relic-Exchange-Händler Evander auf Satyros Island: Scholastone Cap 5 und Outfit 9, Ludeon Hat 7 und Outfit 12 Ancient Relics (th.gl, geprüft 01.11.2026; Haustierkleidung bei diesem Händler nennen auch GameRant und Mobalytics)", req: "Wird erst angeboten, wenn man ein passendes Haustier hat", c: "unb", q: "Einzelnamen und Preise nur laut th.gl"},
-  {name: "Feline und Canine Charter's Diving Helm und Suit", kind: "Haustier-Ausrüstung", char: "Katze (Feline) und Hund (Canine)", source: "Nur per Herstellung (th.gl, geprüft 01.11.2026); Blaupause nicht belegt", stats: {v: "Werte nicht belegt", c: "nb"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Solar Transference", kind: "Abyss-Ausrüstung (vorgesockelt)", slot: "Im Lumen Sword", source: "Im Lumen Sword vorgesockelt (Game8, geprüft 01.11.2026); als Abyss Gear auch in den Spieldaten (th.gl)", stats: {v: "Effekt nicht belegt", c: "nb"}},
-  {name: "Ascended Incarnate", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Eine Erscheinung von T'rukan führt einen verheerenden Schlag mit Bonusschaden aus", c: "unb", q: "th.gl Spieldaten"}, source: "Boss T'rukan in der Arena im Serpent Marsh, Quest „Teachings to Light the Way“ in Kliffs Reihe „Beyond the Margins“ (Game8, Sportskeeda, th.gl, geprüft 01.11.2026)", req: "Kliffs DLC-Reihe nach der Hauptquest „Ende der Reise“", slot: {v: "nicht belegt", c: "nb"}},
-  {name: "Revelation's End", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Beschwört einen riesigen, von böser Macht erfüllten Hammer und schmettert ihn auf den Gegner", c: "unb", q: "th.gl Spieldaten"}, source: "Boss Kharzek, Archon of Antumbra, im Silent Burial Ground, Quest „Veil of Darkness“ in Kliffs Reihe „Beyond the Margins“, dazu 1 Abyss Artifact (Game8, Sportskeeda, th.gl, geprüft 01.11.2026)", req: "Kliffs DLC-Reihe nach der Hauptquest „Ende der Reise“", slot: {v: "nicht belegt", c: "nb"}},
-  {name: "Ashen Blitz", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Entfesselt augenblicklich rohe Kraft und trifft Gegner mit einem verheerenden Schlag", c: "unb", q: "th.gl Spieldaten"}, source: "Quest „Chasing a Shadow“ in Damianes Reihe „From the Ashes“ (Boss Geago the Flamecrazed), dazu 1 Abyss Artifact (Game8, th.gl, geprüft 01.11.2026)", req: "Damianes DLC-Reihe nach der Hauptquest „Ende der Reise“", slot: {v: "nicht belegt", c: "nb"}},
-  {name: "Storm's Echo", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Beschwört einen durchdringenden Sturmwind, der Gegner wegbläst", c: "unb", q: "th.gl Spieldaten"}, source: "Quest „Twisted Fate“ in Oongkas Reihe „Forged Resolve“ (th.gl, geprüft 01.11.2026); Gear Blueprint auch bei Evander (Relic Exchange, Satyros Island) für 27 Ancient Relics (th.gl)", req: "Oongkas DLC-Reihe nach der Hauptquest „Ende der Reise“", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name strittig: th.gl Storm's Echo, Game8 Storm Echo"},
-  {name: "Radiant Flash", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Erzeugt einen grellen Lichtblitz, der Gegner verletzt", c: "unb", q: "th.gl Spieldaten"}, source: "Quest „Unidentified Attack“ in Oongkas Reihe „Forged Resolve“ (th.gl; Game8 nennt Radiant Flash in der Belohnungsliste der Reihe, geprüft 01.11.2026); Gear Blueprint auch bei Evander (Satyros Island) für 27 Ancient Relics (th.gl)", req: "Oongkas DLC-Reihe nach der Hauptquest „Ende der Reise“", slot: {v: "nicht belegt", c: "nb"}},
-  {name: "Mirage Cascade", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Eine Fata Morgana trifft Gegner auf einer sternförmigen Bahn mit einem unablässigen Hagel von Angriffen", c: "unb", q: "th.gl Spieldaten"}, source: "Quest „A Vengeful Spirit at Sea“ (Reihe Cave of Sorrow), zusammen mit der Naval Officer's Armor (th.gl, geprüft 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Unfurled Feathers", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Verschießt sich teilende Federn, deren Schaden auf nahe Gegner überspringt", c: "unb", q: "th.gl Spieldaten"}, source: "Quest „Unending Hunger“ (Reihe Predator of the Abandoned Island), dazu Abyss Artifact und 5 Ancient Relics (th.gl, geprüft 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Guardian's Gaze", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Feuert einen Wächterstrahl auf Gegner", c: "unb", q: "th.gl Spieldaten"}, source: "Quest „Catastrophe of Ancient Times“ (Reihe Mistbound Sea), dazu Abyss Artifact und 20 Ancient Relics (th.gl, geprüft 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Trial by Fire", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Verschießt zielsuchende Projektile, die jeden getroffenen Gegner verletzen", c: "unb", q: "th.gl Spieldaten"}, source: "Quest „The Seaborne Village“ (Reihe Remote Islands), dazu Abyss Artifact und 5 Ancient Relics (th.gl, geprüft 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl Spieldaten, einzige Quelle"},
-  {name: "Writhebolt", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "Ein Klingenschwung, der allen Gegnern im Umkreis Blitzschaden zufügt", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint beim Relic-Exchange-Händler Evander auf Satyros Island für 24 Ancient Relics, danach herstellen (th.gl, geprüft 01.11.2026; Abyss-Gear-Blaupausen bei diesem Händler nennen auch GameRant und Mobalytics)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, Effekt und Preis nur laut th.gl"},
-  {name: "Power Overload", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "Erzeugt ein sich ständig ausdehnendes elektrisches Feld, das Gegner darin verletzt", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint bei Evander (Relic Exchange, Satyros Island) für 22 Ancient Relics, danach herstellen (th.gl, geprüft 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, Effekt und Preis nur laut th.gl"},
-  {name: "Venomous Fangs", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "Setzt einen Giftnebel frei, der Gegner verfolgt und Giftschaden verursacht", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint bei Evander (Relic Exchange, Satyros Island) für 24 Ancient Relics, danach herstellen (th.gl, geprüft 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, Effekt und Preis nur laut th.gl"},
-  {name: "Rushing Wind", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "Feuert eine Windkugel, die Gegner verfolgt und Schaden verursacht", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint bei Evander (Relic Exchange, Satyros Island) für 22 Ancient Relics, danach herstellen (th.gl, geprüft 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, Effekt und Preis nur laut th.gl"}
+  {name: "Bear Dverkhan Armor", kind: "Reittier-Ausrüstung", slot: "Rüstung für das Bärenreittier", char: "Bärenreittier", stats: [{v: "23 ATK, 120 DEF"}, {v: "600 health", c: "unb", q: "Mobalytics only"}], source: "Chest in a cave behind a waterfall on Samora Island (Mobalytics, checked 01.11.2026); the item is listed in the game data as Special Mount Armor (th.gl)", req: "Through the waterfall with a thrust attack; a Bear mount", q: "ATK and DEF per Mobalytics and th.gl"},
+  {name: "Explorer's Breathing Device", kind: "Taucher-Zubehör", slot: {v: "Backpack", c: "unb", q: "Mobalytics"}, stats: {v: "More max breath capacity and higher swimming speed, figures not confirmed", c: "unb", q: "Mobalytics"}, source: "Blueprint from relic exchange Vendor Reyard on Auronui Island for 3 Ancient Relics, then craft it (th.gl, GameRant, Mobalytics, checked 01.11.2026; only th.gl gives the price)", req: "Ancient Relics; the Vendor appears after liberating Auronui Island in \"A Wider World\""},
+  {name: "Propulsion Breathing Device", kind: "Taucher-Zubehör", stats: {v: "Upgrade for the Explorer's Breathing Device: +600 seconds of breath capacity, higher swim speed and an underwater propulsion that consumes stamina while the sprint button is held", c: "unb", q: "Mobalytics, only source"}, source: "Blueprint from relic exchange Vendor Sulivan in Demeniss Port for 30 Ancient Relics; it is crafted from the Explorer's Breathing Device (th.gl, GameRant, Mobalytics, checked 01.11.2026; only th.gl gives the price)", req: "Ancient Relics and an Explorer's Breathing Device", q: "Name per th.gl and GameRant; Mobalytics writes Propulsion-Type Breathing Device"},
+  {name: "Enhanced Propulsion Breathing Device", kind: "Taucher-Zubehör", stats: {v: "Stats not confirmed", c: "nb"}, source: "Crafted from the Propulsion Breathing Device (th.gl, checked 01.11.2026); recipe and blueprint not confirmed", c: "unb", q: "th.gl game data, only source"},
+  {name: "Charter Assistant's Diving Helm und Diving Suit (Blaupausen)", kind: "Taucher-Zubehör", source: "One blueprint each from Relic Exchange Vendor Reyard on Auronui Island for 7 Ancient Relics (th.gl, checked 01.11.2026)", stats: {v: "Stats and material not confirmed", c: "nb"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "A.T.A.G. Marine Exploration Plating, Pack und Feet", kind: "Taucher-Zubehör (A.T.A.G.)", slot: "A.T.A.G.-Rüstung, -Rucksack und -Füße", stats: [{v: "With this marine exploration equipment, the A.T.A.G. can be used and dive underwater (Pearl Abyss, patch notes 2.04.00)", c: "ok"}, {v: "80 DEF each", c: "unb", q: "th.gl Spieldaten"}], source: {v: "Acquisition and recipe not confirmed", c: "nb"}, c: "unb", q: "Names per th.gl (game data), existence official"},
+  {name: "Wagen-Laderäume (Cargo Hold)", kind: "Wagenausrüstung", slot: "Laderaum", stats: "Wandering Merchant's, Meticulous Carpenter's, Seasoned Comrade's, Rugged Traveler's, The Laughing Marionette's, Renowned Magnate's, Elegant Noble's and Noble Delegation's Cargo Hold; all also craftable", source: "Wagon Workshop in Hernand (Wandering Merchant's, 800 Copper), Pailune (Meticulous Carpenter's, 2,500 Copper) and Demeniss (The Laughing Marionette's, 4,000 Copper); the rest only via crafting (th.gl, checked 01.11.2026)", req: "New wagon workshop per patch notes 2.04.00", c: "unb", q: "Names and prices per th.gl game data; the wagon gear itself is official"},
+  {name: "Wagen-Kutschbock (Wagon Seat)", kind: "Wagenausrüstung", slot: "Kutschbock", stats: "Meticulous Carpenter's, The Laughing Marionette's, Seasoned Comrade's, Noble Delegation's, Wandering Merchant's, Renowned Magnate's, Eccentric Doctor's, Eccentric Lord's and Elegant Noble's Wagon Seat; all also craftable", source: "Wagon Workshop in Hernand (Seasoned Comrade's, 750 Copper), Pailune (Meticulous Carpenter's, 2,300 Copper) and Demeniss (The Laughing Marionette's, 4,000 Copper); the rest only via crafting (th.gl, checked 01.11.2026)", c: "unb", q: "th.gl game data, only source"},
+  {name: "Wagenräder (Wheel)", kind: "Wagenausrüstung", slot: "Räder", stats: "Seasoned Comrade's, Meticulous Carpenter's, The Laughing Marionette's, Renowned Magnate's, Wandering Merchant's, Elegant Noble's and Noble Delegation's Wheel; all also craftable", source: "Wagon Workshop in Hernand (Seasoned Comrade's, 600 Copper), Pailune (Meticulous Carpenter's, 2,000 Copper) and Demeniss (The Laughing Marionette's, 3,500 Copper); the rest only via crafting (th.gl, checked 01.11.2026)", c: "unb", q: "th.gl game data, only source"},
+  {name: "Wagon Lantern", kind: "Wagenausrüstung", slot: "Wagenlaterne", source: "Crafting only (th.gl, checked 01.11.2026)", stats: {v: "Stats not confirmed", c: "nb"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "Skyway Rocket Pack", kind: "Ausrüstung (Rucksack)", char: "Oongka (laut Itembeschreibung kann ihn kaum ein anderer Graumähne bändigen)", slot: "Rucksack", source: "Reward of the quest \"Faltering Hands, Iron Will\" in Oongka's \"Forged Resolve\" questline (th.gl, checked 01.11.2026); improved version of the Kuku Rocket Pack", stats: {v: "More thrust than the Kuku Rocket Pack, figures not confirmed", c: "unb", q: "Item description per th.gl"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "Pirate Eyepatch", kind: "Ausrüstung (Twitch-Drop)", slot: {v: "Eyewear (Glasses)", c: "unb", q: "th.gl Spieldaten"}, source: "Twitch drop week 1 (29.10.2026 22:00 UTC to 04.11.2026 23:59 UTC) after 120 minutes of watch time, together with the Pirate's Sword (Pearl Abyss drops page and Notice 136, checked 01.11.2026)", req: "One Crimson Desert Edition is enough, the DLC is not required; Steam directly in game, PlayStation, Xbox and Epic via code", stats: {v: "Stats not confirmed", c: "nb"}},
+  {name: "Pirate Lantern", kind: "Werkzeug (Laterne)", source: "Twitch drop week 1 after 60 minutes of watch time, together with Braised Meat x10 (Pearl Abyss drops page and Notice 136, checked 01.11.2026)", req: "One Crimson Desert Edition is enough, the DLC is not required", stats: {v: "Effect and stats not confirmed", c: "nb"}},
+  {name: "Parrot Pirate Hat", kind: "Haustier-Ausrüstung", slot: {v: "Pet headgear (Pet Helm) for the Pet Parrot", c: "unb", q: "th.gl Spieldaten"}, source: "Twitch drop week 1 after 180 minutes of watch time, together with the Pet Parrot (Pearl Abyss drops page and Notice 136, checked 01.11.2026)", req: "One Crimson Desert Edition is enough, the DLC is not required", stats: {v: "Stats not confirmed", c: "nb"}},
+  {name: "Haustier-Outfits bei Cartaine (Cook's, Worker's, Fishing)", kind: "Haustier-Ausrüstung", char: "Katze (Feline) und Hund (Canine)", stats: "Feline/Canine Cook's Cloth Hat and Outfit, Feline/Canine Worker's Cloth Hat and Outfit, Feline/Canine Fishing Hat and Outfit", source: "Relic Exchange Vendor Cartaine on Samora Island: hat 5, outfit 9 Ancient Relics (th.gl, checked 01.11.2026; GameRant and Mobalytics also say that Cartaine carries cat and dog outfits)", req: "Only offered once you have a matching pet", c: "unb", q: "Individual names and prices per th.gl only"},
+  {name: "Haustier-Outfits bei Evander (Scholastone, Ludeon)", kind: "Haustier-Ausrüstung", char: "Katze (Feline) und Hund (Canine)", stats: "Feline/Canine Scholastone Honorary Scholar Cap and Outfit, Feline/Canine Ludeon Plate Hat and Outfit", source: "Relic Exchange Vendor Evander on Satyros Island: Scholastone Cap 5 and outfit 9, Ludeon Hat 7 and outfit 12 Ancient Relics (th.gl, checked 01.11.2026; GameRant and Mobalytics also mention pet clothing at this vendor)", req: "Only offered once you have a matching pet", c: "unb", q: "Individual names and prices per th.gl only"},
+  {name: "Feline und Canine Charter's Diving Helm und Suit", kind: "Haustier-Ausrüstung", char: "Katze (Feline) und Hund (Canine)", source: "Crafting only (th.gl, checked 01.11.2026); blueprint not confirmed", stats: {v: "Stats not confirmed", c: "nb"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "Solar Transference", kind: "Abyss-Ausrüstung (vorgesockelt)", slot: "Im Lumen Sword", source: "Pre-socketed in the Lumen Sword (Game8, checked 01.11.2026); also in the game data as Abyss Gear (th.gl)", stats: {v: "Effect not confirmed", c: "nb"}},
+  {name: "Ascended Incarnate", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "An apparition of T'rukan performs a devastating strike with bonus damage", c: "unb", q: "th.gl Spieldaten"}, source: "Boss T'rukan in the arena in Serpent Marsh, quest \"Teachings to Light the Way\" in Kliff's questline \"Beyond the Margins\" (Game8, Sportskeeda, th.gl, checked 01.11.2026)", req: "Kliff's DLC questline after the main quest \"End of the Journey\"", slot: {v: "nicht belegt", c: "nb"}},
+  {name: "Revelation's End", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Summons a giant hammer filled with evil power and smashes it down on the enemy", c: "unb", q: "th.gl Spieldaten"}, source: "Boss Kharzek, Archon of Antumbra, in Silent Burial Ground, quest \"Veil of Darkness\" in Kliff's questline \"Beyond the Margins\", plus 1 Abyss Artifact (Game8, Sportskeeda, th.gl, checked 01.11.2026)", req: "Kliff's DLC questline after the main quest \"End of the Journey\"", slot: {v: "nicht belegt", c: "nb"}},
+  {name: "Ashen Blitz", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Instantly unleashes raw power and hits enemies with a devastating blow", c: "unb", q: "th.gl Spieldaten"}, source: "Quest \"Chasing a Shadow\" in Damiane's questline \"From the Ashes\" (boss Geago the Flamecrazed), plus 1 Abyss Artifact (Game8, th.gl, checked 01.11.2026)", req: "Damiane's DLC questline after the main quest \"End of the Journey\"", slot: {v: "nicht belegt", c: "nb"}},
+  {name: "Storm's Echo", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Summons a piercing storm wind that blows enemies away", c: "unb", q: "th.gl Spieldaten"}, source: "Quest \"Twisted Fate\" in Oongka's questline \"Forged Resolve\" (th.gl, checked 01.11.2026); Gear Blueprint also from Evander (Relic Exchange, Satyros Island) for 27 Ancient Relics (th.gl)", req: "Oongka's DLC questline after the main quest \"End of the Journey\"", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name strittig: th.gl Storm's Echo, Game8 Storm Echo"},
+  {name: "Radiant Flash", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Creates a blinding flash of light that damages enemies", c: "unb", q: "th.gl Spieldaten"}, source: "Quest \"Unidentified Attack\" in Oongka's questline \"Forged Resolve\" (th.gl; Game8 lists Radiant Flash in the reward list of the questline, checked 01.11.2026); Gear Blueprint also from Evander (Satyros Island) for 27 Ancient Relics (th.gl)", req: "Oongka's DLC questline after the main quest \"End of the Journey\"", slot: {v: "nicht belegt", c: "nb"}},
+  {name: "Mirage Cascade", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "A mirage hits enemies on a star-shaped path with a relentless hail of attacks", c: "unb", q: "th.gl Spieldaten"}, source: "Quest \"A Vengeful Spirit at Sea\" (Cave of Sorrow questline), together with the Naval Officer's Armor (th.gl, checked 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "Unfurled Feathers", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Fires splitting feathers whose damage jumps to nearby enemies", c: "unb", q: "th.gl Spieldaten"}, source: "Quest \"Unending Hunger\" (Predator of the Abandoned Island questline), plus Abyss Artifact and 5 Ancient Relics (th.gl, checked 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "Guardian's Gaze", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Fires a guardian beam at enemies", c: "unb", q: "th.gl Spieldaten"}, source: "Quest \"Catastrophe of Ancient Times\" (Mistbound Sea questline), plus Abyss Artifact and 20 Ancient Relics (th.gl, checked 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "Trial by Fire", kind: "Abyss-Ausrüstung (Questbelohnung)", stats: {v: "Fires homing projectiles that damage every enemy they hit", c: "unb", q: "th.gl Spieldaten"}, source: "Quest \"The Seaborne Village\" (Remote Islands questline), plus Abyss Artifact and 5 Ancient Relics (th.gl, checked 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "th.gl game data, only source"},
+  {name: "Writhebolt", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "A blade swing that deals lightning damage to all enemies around", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint from Relic Exchange Vendor Evander on Satyros Island for 24 Ancient Relics, then craft it (th.gl, checked 01.11.2026; GameRant and Mobalytics also mention Abyss Gear blueprints at this vendor)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, effect and price per th.gl only"},
+  {name: "Power Overload", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "Creates a constantly expanding electric field that damages enemies inside it", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint from Evander (Relic Exchange, Satyros Island) for 22 Ancient Relics, then craft it (th.gl, checked 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, effect and price per th.gl only"},
+  {name: "Venomous Fangs", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "Releases a poison mist that pursues enemies and deals poison damage", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint from Evander (Relic Exchange, Satyros Island) for 24 Ancient Relics, then craft it (th.gl, checked 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, effect and price per th.gl only"},
+  {name: "Rushing Wind", kind: "Abyss-Ausrüstung (Blaupause)", stats: {v: "Fires a wind orb that pursues enemies and deals damage", c: "unb", q: "th.gl Spieldaten"}, source: "Gear Blueprint from Evander (Relic Exchange, Satyros Island) for 22 Ancient Relics, then craft it (th.gl, checked 01.11.2026)", slot: {v: "nicht belegt", c: "nb"}, c: "unb", q: "Name, effect and price per th.gl only"}
 ];
 // ===== Ende Bereich Orchestrator A =====
 
