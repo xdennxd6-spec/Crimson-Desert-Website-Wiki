@@ -1,0 +1,153 @@
+{
+ "_zweck": "Ausschlüsse für scripts/i18n-extract.mjs. Was hier steht, landet in keinem Paket und bleibt in data-en/ unverändert. Jede Regel mit Begründung. Wer eine Regel ändert, lässt danach i18n-extract laufen: Einträge, die dadurch herausfallen, wandern mit ihrer Übersetzung ins Archiv i18n/tm-archiv.json und kommen von dort zurück, wenn die Regel wieder fällt.",
+ "konstanten": {
+  "_grund": "Ganze Konstanten ohne sichtbaren Fließtext: Bildpfade, CDN-Präfixe, Farbpaletten, Reihenfolgen und Schlüssel-Listen, mit denen der Code rechnet.",
+  "liste": [
+   "FEX_IMG_PREFIX",
+   "FEX_FB",
+   "PET_CDN",
+   "REGION_ACCENT",
+   "REGION_COLORS",
+   "CH_REGION",
+   "REG_KEYS",
+   "SEC_RENDERERS",
+   "_AUTO_SEL",
+   "BOSS_PH_PALETTES",
+   "BEST_PH_PAL",
+   "NPC_PAL",
+   "CORE_TIERS",
+   "SYNTH_CDN",
+   "CRAFT_CDN",
+   "QLG",
+   "WITCH_ICON_SVG",
+   "RUINS_REGION_ORDER",
+   "_RUIN_B",
+   "FAC_QUEST_IMG_DIR",
+   "TROPHY_GRADES",
+   "ENEMY_DROPS",
+   "DLC_GEAR_TOOLS",
+   "DLC_GEAR_TOOLS_DE",
+   "TE_REQUIRED_IDS",
+   "SANCTUM_IDS",
+   "CRAFT_TIER_PREFIX",
+   "CRAFT_HP_RE",
+   "SIGIL_AMULETS"
+  ],
+  "_einzelgruende": {
+   "ENEMY_DROPS": "Itemnamen der Spieldaten (englisch) und NPC-Schlüssel, die Bestiarium-Einträge verknüpfen.",
+   "DLC_GEAR_TOOLS_DE": "Deutsche Zweitnamen der DLC-Alltagswerkzeuge (Bratpfanne ...), in der englischen Fassung nicht nötig; Anzeige ggf. per Code-Patch ausblenden.",
+   "SIGIL_AMULETS": "Namensliste, nach der der Code Sigil-Amulette erkennt.",
+   "TROPHY_GRADES": "Schlüssel und Farbwerte der Trophäenstufen."
+  }
+ },
+ "konstanten_muster": {
+  "_grund": "Bild- und Videozuordnungen (Name -> Pfad) und CDN-Präfixe.",
+  "liste": [
+   "_IMGS$",
+   "_IMGS_",
+   "_CDN$",
+   "_VIDS$",
+   "_PAL$",
+   "PALETTES$"
+  ]
+ },
+ "felder": {
+  "_grund": "Feldnamen, die in allen Konstanten nie übersetzt werden.",
+  "name": "Spielnamen stehen schon englisch (Spielschreibweise) und sind Schlüssel: Bild-Maps (WEAPON_IMGS[w.name]), Favoriten und Checklisten im localStorage, Vergleich x.name===name. Die wenigen deutschen Namen (z. B. Erfolge, Minispiele) brauchen in Phase 2 eine Anzeige-Übersetzung statt einer Datenänderung.",
+  "id": "Schlüssel (Checklisten-IDs, Sprungziele, localStorage).",
+  "key": "Schlüssel.",
+  "k": "Schlüssel (Filter- und Stilkennungen).",
+  "slug": "URL-Teil.",
+  "img": "Bildpfad.",
+  "icon": "Bildpfad oder Sprite-Name.",
+  "image": "Bildpfad.",
+  "url": "Adresse.",
+  "qUrl": "Adresse.",
+  "src": "Bildpfad.",
+  "href": "Adresse.",
+  "file": "Dateiname.",
+  "vid": "Videopfad.",
+  "f": "Dateiname (SCENES).",
+  "slot": "Slot-Typ (Weapon/Armor/Both), Filterwert; angezeigt wird SLOT_DE.",
+  "dlc": "DLC-Kennung, der Code prüft w.dlc und baut daraus die DLC-Seite.",
+  "type": "Typwerte sind Filterwerte (z. B. <option value=\"Sword (1H)\"> in index.html, w.type===f). Deutsche Typwerte (ARMOR, MOUNTS) brauchen eine Anzeige-Übersetzung, keine Datenänderung.",
+  "cat": "Kategorie, Filter- und Gruppenwert (craftCatIcon(cat), ITEM_BEREICHE.cats, Pillen).",
+  "kind": "Art, Filter- und Gruppenwert (DLC_GEAR_EXTRA.kind, FAV_KINDS).",
+  "de": "Ausdrücklich deutscher Zweitname (Ruinen, Gegner, DLC). Englischer Name steht in name; der Code zeigt de nur, wenn es von name abweicht.",
+  "char": "Figurenkennung (Kliff/Damiane/Oongka), Filterwert.",
+  "reg": "Regionswert, der Code vergleicht x.reg===r und x.reg==='Pailune'.",
+  "lbl": "Bezeichner, an dem der Code die Herkunft eines Rüstungswerts erkennt (ARMOR_PROV).",
+  "region": "Regionswert, Schlüssel für Farben und Gruppen (REGION_COLORS[normReg(o.region)], Nebenquest-Bahnen q.region===r). Vorsorglich ausgeschlossen (Gegenprüfung 03.11.2026); Phase 2 kann einzelne Konstanten nach Code-Prüfung über felder_erlaubt_je_konstante freigeben und die Anzeige per Code-Patch übersetzen."
+ },
+ "felder_je_konstante": {
+  "_grund": "Feldnamen, die nur in einzelnen Konstanten Schlüssel sind.",
+  "MAIN_QUESTS": {
+   "q": "Questname, Schlüssel für Sprünge, Bilder und Checklisten."
+  },
+  "SIDE_QUESTS": {
+   "q": "Questname, Schlüssel für Sprünge, Bilder und Checklisten.",
+   "mount": "Mount-Name, Verknüpfung zu MOUNTS."
+  },
+  "FAC_DATA": {
+   "q": "Questname, Schlüssel für FAC_QUEST_IMGS und Sprünge."
+  },
+  "WEAPONS": {
+   "type": "Filterwert (Typ-Pillen, <option value> in index.html)."
+  },
+  "FAV_KINDS": {
+   "pl": "Kurzform, die der Code an Zählungen hängt; Anzeige über ui-en."
+  },
+  "WEAPON_UPGRADES": {
+   "ort": "Schlüssel hexe/schmied (u.ort==='hexe').",
+   "ref": "Name eines GATHERABLES/ITEMS-Eintrags, Verknüpfung für das Icon (_upgIco).",
+   "system": "Schlüssel (u.system==='gear').",
+   "stufe": "Stufenbereich als Knotenbeschriftung (1-4, 5-9, 10)."
+  },
+  "SECTIONS": {
+   "res": "Kategorie-Kennung (s.res===resId).",
+   "tab": "Reiter-Kennung (data-tab, #sec=quests&tab=mq).",
+   "glyph": "Symbolzeichen.",
+   "plate": "Plattennummer.",
+   "coord": "Koordinate."
+  },
+  "RESSORTS": {
+   "glyph": "Symbolzeichen.",
+   "col": "Spaltenkennung."
+  }
+ },
+ "felder_erlaubt_je_konstante": {
+  "_grund": "Ausnahmen von 'felder': in diesen Konstanten ist das Feld reine Anzeige.",
+  "SECTIONS": {
+   "name": "Seitenname im Menü (renderConsole, Suche _navJumpHits). Der Code wählt Seiten nur über s.id; _navEn blendet den Zusatz en aus, sobald name und en gleich sind."
+  }
+ },
+ "muster": {
+  "_grund": "Werte, die nach ihrer Form nie übersetzt werden (unabhängig vom Feld).",
+  "url": "^https?://",
+  "pfad": "^(cd_assets/|data/|vendor/|/)",
+  "datei": "\\.(webp|png|jpe?g|svg|gif|mp4|webm|json|js|html)$",
+  "farbe": "^(#[0-9a-fA-F]{3,8}|rgba?\\(|var\\(--|linear-gradient)",
+  "kennung": "^[a-z0-9]+(?:[_-][a-z0-9]+)+$",
+  "ohne_buchstaben": "^[^A-Za-zÄÖÜäöüß]*$"
+ },
+ "sprachneutral": "Zeichenketten, deren Wörter alle schon englisch sind (Lexikon aus den Spielnamen der Daten plus englischer Grundwortschatz in i18n-extract.mjs), werden nicht übersetzt, z. B. eingebaute Cores 'Destruction I, Insight I'. Sie stehen zur Kontrolle in i18n/uebersprungen.json. Ein Wort, das nicht im Lexikon steht, macht die Zeichenkette übersetzungspflichtig.",
+ "kollision": "Datenwerte, die wortgleich als Zeichenketten-Literal oder value-/data-Attribut in index.html vorkommen, werden nicht übersetzt: der Code könnte damit vergleichen oder filtern. Sie stehen mit Grund 'kollision' in i18n/uebersprungen.json. Für ihre Anzeige braucht es eine Anzeige-Übersetzung (Code-Patch in gen-en oder ui-en), keine Datenänderung.",
+ "ausnahmen_kollision": {
+  "_grund": "Werte, die trotz wortgleichem Literal in index.html übersetzt werden, weil das Literal dort nur Anzeige ist (z. B. drHead-Titel 'Waffen'). Nur nach Prüfung des Codes eintragen.",
+  "konstanten": {
+   "SECTIONS": "Menütexte (name, desc, aka, count, sub). Code vergleicht nur id/res; geprüft 03.11.2026.",
+   "RESSORTS": "Kategorietexte (label, short, tag). Code vergleicht nur id; geprüft 03.11.2026."
+  },
+  "liste": []
+ },
+ "code_regex_stellen": {
+  "_grund": "Stellen in index.html, an denen Code deutsche Datentexte per Regex auswertet. Bevor das jeweilige Feld übersetzt wird, braucht gen-en einen Code-Patch (CODE_PATCHES), der auch die englische Form erkennt. Stand 03.11.2026, nicht vollständig: neue Stellen beim Übersetzen eines Bereichs ergänzen.",
+  "_itkRefWeapon": "Waffen-Notiz 'ATK/DEF nach Refinement: +0 = X, +10 = Y' -> Code-Patch vorhanden (after Refinement).",
+  "_itkRefArmor": "Rüstungs-Notiz 'Höchststufe (+10)' -> Code-Patch vorhanden (max level (+10)); Glossar erzwingt die Formel.",
+  "extractMapSearch": "Herkunft (source) wird an Wörtern wie Händler/Gebiet abgeschnitten -> Code-Patch ergänzt Vendor/Faction/Exclusive/Area.",
+  "_r2b1Kind und Rezept-Kurven": "/nicht erfasst/i auf Crafting-Effekttexten (index.html ca. Z. 15424, 15524) -> vor dem Übersetzen von CRAFTING.effect Code-Patch für 'not recorded'.",
+  "_locKap": "/Kap\\.\\s*(\\d+)/ auf LOCATIONS.desc (ca. Z. 16524) -> vor dem Übersetzen Code-Patch für 'Ch.'.",
+  "_locSplit": "teilt LOCATIONS-Texte an deutschen Abkürzungen (ca. Z. 16526) -> beim Übersetzen prüfen.",
+  "stationIcon, witchSvcIcon": "Symbolwahl per Regex auf deutsche Stations- und Dienstnamen (Kessel, Synthese ...) -> Werte sind derzeit per Kollision ausgeschlossen; bei Freigabe englische Alternativen ergänzen."
+ }
+}

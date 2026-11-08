@@ -1,0 +1,503 @@
+{
+ "paket": "054-crafting",
+ "bereich": "crafting",
+ "art": "kurz",
+ "eintraege": [
+  {
+   "id": "d02:CRAFTING[name=Refreshing Fine Meal].note",
+   "de": "Chaya-Zusatzeffekt nicht erfasst; Basiswerte der Fine-Meal-Familie.",
+   "hash": "3cb35a111dc1",
+   "art": "kurz",
+   "en": "Chaya bonus effect not recorded; base stats of the Fine Meal family."
+  },
+  {
+   "id": "d02:CRAFTING[name=Refreshing Grand Meal].effect",
+   "de": "Heilt über Max-HP hinaus, Feuer-Res Lv 8 (120s)",
+   "hash": "0c71e3072112",
+   "art": "kurz",
+   "en": "Heals beyond Max HP, Fire Res Lv 8 (120s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Salt-Roasted Bird Meat].effect",
+   "de": "+120 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "34ed9f689fa3",
+   "art": "kurz",
+   "en": "+120 HP, Fire Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Salt-Roasted Bird Meat].effect",
+   "de": "+220 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "f5dc8a4a7fbb",
+   "art": "kurz",
+   "en": "+220 HP, Fire Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Salt-Roasted Bird Meat].effect",
+   "de": "+360 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "b19ba6b882fe",
+   "art": "kurz",
+   "en": "+360 HP, Fire Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Salt-Roasted Bird Meat].effect",
+   "de": "+280 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "aee69b4bbf5f",
+   "art": "kurz",
+   "en": "+280 HP, Fire Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Seafood Stew (Seafood)].effect",
+   "de": "+320 HP, Eis-Res Lv 6 (90s)",
+   "hash": "32fce8ffadbd",
+   "art": "kurz",
+   "en": "+320 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Seafood Stew (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Seafood Stew (Seafood)].effect",
+   "de": "+400 HP, Eis-Res Lv 6 (90s)",
+   "hash": "c3f749e8e42a",
+   "art": "kurz",
+   "en": "+400 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Seafood Stew (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Smoked Egg].note",
+   "de": "Bei questlog heißt die Basisstufe Smoked Egg, die höheren Stufen Smoked Eggs.",
+   "hash": "10f0b6bc3f91",
+   "art": "kurz",
+   "en": "At questlog, the base tier is called Smoked Egg, the higher tiers Smoked Eggs."
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Smoked Eggs].conflict",
+   "de": "abw. game8: +100 HP (Bonfire-Grill)",
+   "hash": "5d71d01e9667",
+   "art": "kurz",
+   "en": "differs per game8: +100 HP (Bonfire Grill)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Smoked Eggs].conflict",
+   "de": "abw. game8: +200 HP (Bonfire-Grill, HP-only)",
+   "hash": "cc7cb2a820d9",
+   "art": "kurz",
+   "en": "differs per game8: +200 HP (Bonfire Grill, HP-only)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Smoked Eggs].conflict",
+   "de": "abw. game8: +140 HP (Bonfire-Grill)",
+   "hash": "01c5cb20237c",
+   "art": "kurz",
+   "en": "differs per game8: +140 HP (Bonfire Grill)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Herby Special Meal].ingr",
+   "de": "2 Raspberry + 3 Lentils + 3x Meat and Fish Skewers + 2x Boiled Meat + 2x Coffee Cherry",
+   "hash": "e4d7fc0e14df",
+   "art": "kurz",
+   "en": "2 Raspberry + 3 Lentils + 3x Meat and Fish Skewers + 2x Boiled Meat + 2x Coffee Cherry"
+  },
+  {
+   "id": "d02:CRAFTING[name=Herby Special Meal].effect",
+   "de": "Spirit +75%, kein Spirit-Verbrauch (6 s), Eis-Res Lv 6 (60s), Schlaf-Immunität (50s)",
+   "hash": "dceb11be9140",
+   "art": "kurz",
+   "en": "Spirit +75%, no Spirit consumption (6 s), Ice Res Lv 6 (60s), sleep immunity (50s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Herby Special Meal].conflict",
+   "de": "abw. dropreference: Schlaf-Immunität 1 Min",
+   "hash": "3d7961827188",
+   "art": "kurz",
+   "en": "differs per dropreference: sleep immunity 1 min"
+  },
+  {
+   "id": "d02:CRAFTING[name=Herby Special Meal].note",
+   "de": "Raspberry und Lentils laut VGC; questlog führt nur die konkreten Zwischengerichte.",
+   "hash": "a2bc5ab0d3ea",
+   "art": "kurz",
+   "en": "Raspberry and Lentils per VGC; questlog lists only the specific intermediate dishes.",
+   "dub": [
+    "d02:CRAFTING[name=Special Meal].note",
+    "d02:CRAFTING[name=Tart Special Meal].note"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Herby Special Meal].source",
+   "de": "Rezept: Recipe: Special Meal (Fundort bei questlog nicht erfasst) · questlog",
+   "hash": "f3f6ac9f8a04",
+   "art": "kurz",
+   "en": "Recipe: Recipe: Special Meal (location not recorded at questlog) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Special Meal].source",
+    "d02:CRAFTING[name=Tart Special Meal].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Special Meal].ingr",
+   "de": "2 Raspberry + 3 Lentils + 3x Meat and Fish Skewers + 2x Boiled Meat",
+   "hash": "f36949ae4819",
+   "art": "kurz",
+   "en": "2 Raspberry + 3 Lentils + 3x Meat and Fish Skewers + 2x Boiled Meat"
+  },
+  {
+   "id": "d02:CRAFTING[name=Special Meal].effect",
+   "de": "Spirit +75%, kein Spirit-Verbrauch (6 s), Eis-Res Lv 6 (60s)",
+   "hash": "04712ad273de",
+   "art": "kurz",
+   "en": "Spirit +75%, no Spirit consumption (6 s), Ice Res Lv 6 (60s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Tart Special Meal].ingr",
+   "de": "2 Raspberry + 3 Lentils + 3x Meat and Fish Skewers + 2x Boiled Meat + 2x Skyroot",
+   "hash": "90370b158fa6",
+   "art": "kurz",
+   "en": "2 Raspberry + 3 Lentils + 3x Meat and Fish Skewers + 2x Boiled Meat + 2x Skyroot"
+  },
+  {
+   "id": "d02:CRAFTING[name=Tart Special Meal].effect",
+   "de": "Spirit +75%, kein Spirit-Verbrauch (6 s), Eis-Res Lv 6 (60s), Stamina-Kosten -10% (180s)",
+   "hash": "bd52988a974e",
+   "art": "kurz",
+   "en": "Spirit +75%, no Spirit consumption (6 s), Ice Res Lv 6 (60s), Stamina cost -10% (180s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Steamed Eggs].source",
+   "de": "Rezept: Recipe: Steamed Eggs (Drop bei 188 NPC-Typen (z. B. Lauren), Chance bis ca. 5 %) · questlog",
+   "hash": "dfb00312e365",
+   "art": "kurz",
+   "en": "Recipe: Recipe: Steamed Eggs (drop from 188 NPC types (e.g. Lauren), chance up to approx. 5%) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Steamed Eggs].source",
+    "d02:CRAFTING[name=Hearty Steamed Eggs].source",
+    "d02:CRAFTING[name=Satisfying Steamed Eggs].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Steamed Fish].ingr",
+   "de": "2 Medium Fish (z.B. Northern Pike) + 1 Berry/Fruit + 2 Barley/Grain + 3 Water",
+   "hash": "e4b04131ba67",
+   "art": "kurz",
+   "en": "2 Medium Fish (e.g. Northern Pike) + 1 Berry/Fruit + 2 Barley/Grain + 3 Water",
+   "dub": [
+    "d02:CRAFTING[name=Filling Steamed Fish].ingr",
+    "d02:CRAFTING[name=Satisfying Steamed Fish].ingr"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Steamed Fish].effect",
+   "de": "+340 HP, Eis-Res Lv 6 (90s)",
+   "hash": "57e177a239a9",
+   "art": "kurz",
+   "en": "+340 HP, Ice Res Lv 6 (90s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Steamed Fish].conflict",
+   "de": "abw. The Game Haus / VGC: 280 HP",
+   "hash": "0b481a817220",
+   "art": "kurz",
+   "en": "differs per The Game Haus / VGC: 280 HP"
+  },
+  {
+   "id": "d02:CRAFTING[name=Steamed Fish].source",
+   "de": "Rezept: Recipe: Steamed Fish (Händler: Ronnie (590 Copper)) · questlog",
+   "hash": "b1add0a56297",
+   "art": "kurz",
+   "en": "Recipe: Recipe: Steamed Fish (Vendor: Ronnie (590 Copper)) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Steamed Fish].source",
+    "d02:CRAFTING[name=Hearty Steamed Fish].source",
+    "d02:CRAFTING[name=Satisfying Steamed Fish].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Steamed Fish].ingr",
+   "de": "Medium Fish (z.B. Northern Pike) + Berry/Fruit + Barley/Grain (Mengen nicht erfasst) + 3 Water",
+   "hash": "a8150c60dcb0",
+   "art": "kurz",
+   "en": "Medium Fish (e.g. Northern Pike) + Berry/Fruit + Barley/Grain (amounts not recorded) + 3 Water"
+  },
+  {
+   "id": "d02:CRAFTING[name=Steamed Seafood (Seafood)].effect",
+   "de": "+360 HP, Eis-Res Lv 6 (90s)",
+   "hash": "d5c21df93c29",
+   "art": "kurz",
+   "en": "+360 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Steamed Seafood (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Steamed Seafood (Seafood)].source",
+   "de": "Rezept: Recipe: Steamed Seafood (Händler: Fatima (655 Copper)) · questlog",
+   "hash": "0f8aa23abe4a",
+   "art": "kurz",
+   "en": "Recipe: Recipe: Steamed Seafood (Vendor: Fatima (655 Copper)) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Steamed Seafood (Fish Fillet)].source",
+    "d02:CRAFTING[name=Filling Steamed Seafood (Seafood)].source",
+    "d02:CRAFTING[name=Filling Steamed Seafood (Fish Fillet)].source",
+    "d02:CRAFTING[name=Hearty Steamed Seafood (Seafood)].source",
+    "d02:CRAFTING[name=Hearty Steamed Seafood (Fish Fillet)].source",
+    "d02:CRAFTING[name=Satisfying Steamed Seafood (Seafood)].source",
+    "d02:CRAFTING[name=Satisfying Steamed Seafood (Fish Fillet)].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Steamed Seafood (Seafood)].effect",
+   "de": "+440 HP, Eis-Res Lv 6 (90s)",
+   "hash": "77c8bc4a0e0b",
+   "art": "kurz",
+   "en": "+440 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Steamed Seafood (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Steamed Seafood (Seafood)].effect",
+   "de": "+540 HP, Eis-Res Lv 6 (90s)",
+   "hash": "f4c7d556b787",
+   "art": "kurz",
+   "en": "+540 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Steamed Seafood (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Vegetable and Seafood Porridge (Seafood)].ingr",
+   "de": "1 Fish (oder 2 Fish Fillet) + 2 Lentils (oder Beans/Barley/Wheat/Peas) + 3 Onion (oder Flax/Cucumber/Turnip/Beet) + 3 Water",
+   "hash": "018368b777d0",
+   "art": "kurz",
+   "en": "1 Fish (or 2 Fish Fillet) + 2 Lentils (or Beans/Barley/Wheat/Peas) + 3 Onion (or Flax/Cucumber/Turnip/Beet) + 3 Water",
+   "dub": [
+    "d02:CRAFTING[name=Filling Vegetable and Seafood Porridge (Seafood)].ingr",
+    "d02:CRAFTING[name=Hearty Vegetable and Seafood Porridge (Seafood)].ingr",
+    "d02:CRAFTING[name=Satisfying Vegetable and Seafood Porridge (Seafood)].ingr"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Vegetable and Seafood Porridge (Seafood)].effect",
+   "de": "+600 HP, Eis-Res Lv 4 (60s)",
+   "hash": "2f1ad18d36a8",
+   "art": "kurz",
+   "en": "+600 HP, Ice Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Hearty Vegetable and Seafood Porridge (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Vegetable and Seafood Porridge (Seafood)].spirit",
+   "de": "Spirit (Basis +22; höhere Stufe mehr, exakter Wert unbekannt)",
+   "hash": "028c503181b0",
+   "art": "kurz",
+   "en": "Spirit (base +22; higher tier more, exact value unknown)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Vegetable and Seafood Porridge (Seafood)].spirit"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Vegetable Porridge].ingr",
+   "de": "1 Lentils (oder Beans/Barley/Wheat/Peas) + 1 Onion (oder Flax/Cucumber/Turnip/Beet) + 1 Water",
+   "hash": "0ecf2518b46a",
+   "art": "kurz",
+   "en": "1 Lentils (or Beans/Barley/Wheat/Peas) + 1 Onion (or Flax/Cucumber/Turnip/Beet) + 1 Water",
+   "dub": [
+    "d02:CRAFTING[name=Filling Vegetable Porridge].ingr",
+    "d02:CRAFTING[name=Hearty Vegetable Porridge].ingr",
+    "d02:CRAFTING[name=Satisfying Vegetable Porridge].ingr"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Vegetable Porridge].effect",
+   "de": "+140 HP, Eis-Res Lv 2 (30s)",
+   "hash": "c666c8787821",
+   "art": "kurz",
+   "en": "+140 HP, Ice Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Vegetable Porridge].source",
+   "de": "Rezept: Recipe: Vegetable Porridge (Drop: Paulus, Lonely Jackals, Chance bis ca. 1 %) · questlog",
+   "hash": "50f50434508e",
+   "art": "kurz",
+   "en": "Recipe: Recipe: Vegetable Porridge (drop: Paulus, Lonely Jackals, chance up to approx. 1%) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Vegetable Porridge].source",
+    "d02:CRAFTING[name=Hearty Vegetable Porridge].source",
+    "d02:CRAFTING[name=Satisfying Vegetable Porridge].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Vegetable Porridge].effect",
+   "de": "+260 HP, Eis-Res Lv 2 (30s)",
+   "hash": "3c356919c76a",
+   "art": "kurz",
+   "en": "+260 HP, Ice Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Vegetable Porridge].effect",
+   "de": "+440 HP, Eis-Res Lv 2 (30s)",
+   "hash": "74b54d680121",
+   "art": "kurz",
+   "en": "+440 HP, Ice Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Vegetable Porridge].effect",
+   "de": "+340 HP, Eis-Res Lv 2 (30s)",
+   "hash": "60202cb964fd",
+   "art": "kurz",
+   "en": "+340 HP, Ice Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Vegetable Rice Cake].ingr",
+   "de": "4x Onion (oder Flax/Cucumber/Turnip/Beet) + 2x Berry + 1x Egg + 2x Salt",
+   "hash": "1626f9ff8556",
+   "art": "kurz",
+   "en": "4x Onion (or Flax/Cucumber/Turnip/Beet) + 2x Berry + 1x Egg + 2x Salt"
+  },
+  {
+   "id": "d02:CRAFTING[name=Vegetable Rice Cake].source",
+   "de": "Rezept: Recipe: Vegetable Rice Cake (Fundort bei questlog nicht erfasst) · questlog",
+   "hash": "a5533bc781eb",
+   "art": "kurz",
+   "en": "Recipe: Recipe: Vegetable Rice Cake (location not recorded at questlog) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Vegetable Rice Cake].source",
+    "d02:CRAFTING[name=Hearty Vegetable Rice Cake].source",
+    "d02:CRAFTING[name=Satisfying Vegetable Rice Cake].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Vegetable Rice Cake].ingr",
+   "de": "8x Onion (oder Flax/Cucumber/Turnip/Beet) + 4x Berry + 2x Egg + 2x Salt",
+   "hash": "02e536ef6b12",
+   "art": "kurz",
+   "en": "8x Onion (or Flax/Cucumber/Turnip/Beet) + 4x Berry + 2x Egg + 2x Salt"
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Vegetable Rice Cake].ingr",
+   "de": "16x Onion (oder Flax/Cucumber/Turnip/Beet) + 8x Berry + 4x Egg + 2x Salt",
+   "hash": "a899ad05ea4f",
+   "art": "kurz",
+   "en": "16x Onion (or Flax/Cucumber/Turnip/Beet) + 8x Berry + 4x Egg + 2x Salt"
+  },
+  {
+   "id": "d02:CRAFTING[name=Zesty Fine Meal].ingr",
+   "de": "2x Harvest Soup + 2x Chewy Rice Cakes + 2x Mixed Harvest Bowl + 2x Razor Clam",
+   "hash": "93005ed16bcb",
+   "art": "kurz",
+   "en": "2x Harvest Soup + 2x Chewy Rice Cakes + 2x Mixed Harvest Bowl + 2x Razor Clam"
+  },
+  {
+   "id": "d02:CRAFTING[name=Zesty Fine Meal].effect",
+   "de": "Heilt über Max-HP hinaus (+540), Blitz-Res Lv 5 (120s), Eis-Res Lv 6 (90s)",
+   "hash": "b14556361dbd",
+   "art": "kurz",
+   "en": "Heals beyond Max HP (+540), Lightning Res Lv 5 (120s), Ice Res Lv 6 (90s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Pot].source",
+   "de": "Kuku-Werkstatt (Kilnden, ab Kap. 4) · questlog-Datamine",
+   "hash": "a06e96ece3bf",
+   "art": "kurz",
+   "en": "Kuku Workshop (Kilnden, from Ch. 4) · questlog datamine",
+   "dub": [
+    "d02:CRAFTING[name=Kuku Insect Gatherer's Pack].source",
+    "d02:CRAFTING[name=Kuku Frostspitter].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Spear].ingr",
+   "de": "1x Kuku Pot + 10x Small Battery",
+   "hash": "6aa93b8e9298",
+   "art": "kurz",
+   "en": "1x Kuku Pot + 10x Small Battery"
+  },
+  {
+   "id": "d02:CRAFTING[name=Small Kuku A.T.A.G.].ingr",
+   "de": "1x Kuku Pot + 1x Abyss Cell + 5x Cogwheel + 5x Small Battery",
+   "hash": "9975d7b80ce9",
+   "art": "kurz",
+   "en": "1x Kuku Pot + 1x Abyss Cell + 5x Cogwheel + 5x Small Battery"
+  },
+  {
+   "id": "d02:CRAFTING[name=Small Kuku A.T.A.G.].effect",
+   "de": "All-Terrain Armored Gear (Mini-Mech). Autonom denkende Basis-Maschine; Crafting-Material/Vorstufe für größere A.T.A.G.-Mechs und Abyssal Fusion.",
+   "hash": "2938e75abc34",
+   "art": "kurz",
+   "en": "All-Terrain Armored Gear (mini mech). Autonomously thinking base machine; crafting material/precursor for larger A.T.A.G. mechs and Abyssal Fusion."
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Breeze-Step Boots].ingr",
+   "de": "1x Enhanced Kuku Pot + 3x Electrical Component + 1x Core of Faith",
+   "hash": "0f6337285173",
+   "art": "kurz",
+   "en": "1x Enhanced Kuku Pot + 3x Electrical Component + 1x Core of Faith"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Marni Laser Helm].ingr",
+   "de": "1x Enhanced Kuku Pot + 1x Marni Laser Helm + 1x Power Core - Gate of Collapse + 3x Electrical Component + 1x Core of Oblation",
+   "hash": "9a5a2204b0b4",
+   "art": "kurz",
+   "en": "1x Enhanced Kuku Pot + 1x Marni Laser Helm + 1x Power Core - Gate of Collapse + 3x Electrical Component + 1x Core of Oblation"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Marni Laser Helm].effect",
+   "de": "Feuert einen zerstörerischen Laserstrahl in Blickrichtung des Trägers. Ladungsbasiert (~3 Ladungen) mit Cooldown. [Aktiv-Fähigkeit / Skill]",
+   "hash": "a7dae935fae9",
+   "art": "kurz",
+   "en": "Fires a destructive laser beam in the wearer's line of sight. Charge-based (~3 charges) with cooldown. [Active ability / skill]"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Lightning-Resistant Armor].ingr",
+   "de": "1x Enhanced Kuku Pot + 1x Lightning Bolt Plate Armor + 1x Power Core - Ore of Resipiscence + 1x Core of Penitence",
+   "hash": "d8eda306ae10",
+   "art": "kurz",
+   "en": "1x Enhanced Kuku Pot + 1x Lightning Bolt Plate Armor + 1x Power Core - Ore of Resipiscence + 1x Core of Penitence"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Lightning-Resistant Armor].effect",
+   "de": "Absorbiert Blitz-/Elektroschaden gegnerischer Angriffe; voll aufgeladen entlädt sie den gespeicherten Strom als verheerenden Konter (Effigy of Penitence).",
+   "hash": "06de53c4302d",
+   "art": "kurz",
+   "en": "Absorbs lightning/electric damage from enemy attacks; when fully charged, it discharges the stored current as a devastating counter (Effigy of Penitence)."
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Flame-Resistant Armor].ingr",
+   "de": "1x Enhanced Kuku Pot + 1x Scorchflame Plate Armor + 1x Power Core - Casket of Illusions + 1x Core of Absolution",
+   "hash": "9d90e9ba68aa",
+   "art": "kurz",
+   "en": "1x Enhanced Kuku Pot + 1x Scorchflame Plate Armor + 1x Power Core - Casket of Illusions + 1x Core of Absolution"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Flame-Resistant Armor].effect",
+   "de": "Hohe Hitzeresistenz; absorbiert Feuerschaden zum Aufladen und gibt ihn als sengende Feuerexplosion zurück (Effigy of Absolution).",
+   "hash": "dde3b4c1ae2a",
+   "art": "kurz",
+   "en": "High heat resistance; absorbs fire damage to charge up and returns it as a scorching fire explosion (Effigy of Absolution)."
+  },
+  {
+   "id": "d02:CRAFTING[name=Enhanced Kuku Disruptor].ingr",
+   "de": "1x Kuku Pack + 1x Disruptor + 1x Electrical Component + 100x Small Battery",
+   "hash": "eab3154ac94f",
+   "art": "kurz",
+   "en": "1x Kuku Pack + 1x Disruptor + 1x Electrical Component + 100x Small Battery"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Watcher Pack].ingr",
+   "de": "1x Kuku Pack + 3x Electrical Component + 1x Abyss Cell: No. 0 + 300x Clockwork Insect + 200x Small Battery",
+   "hash": "8d381ce24640",
+   "art": "kurz",
+   "en": "1x Kuku Pack + 3x Electrical Component + 1x Abyss Cell: No. 0 + 300x Clockwork Insect + 200x Small Battery"
+  },
+  {
+   "id": "d02:CRAFTING[name=Kuku Rocket Pack].ingr",
+   "de": "1x Kuku Pack + 10x Iron Ore + 5x Copper Ore + 5x Cogwheel + 3x Small Battery",
+   "hash": "07047303f95a",
+   "art": "kurz",
+   "en": "1x Kuku Pack + 10x Iron Ore + 5x Copper Ore + 5x Cogwheel + 3x Small Battery"
+  }
+ ]
+}

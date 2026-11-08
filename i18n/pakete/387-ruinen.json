@@ -1,0 +1,112 @@
+{
+ "paket": "387-ruinen",
+ "bereich": "ruinen",
+ "art": "lang",
+ "eintraege": [
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Blue Thicket Ruins].warn[2]",
+   "de": "Du musst nichts manuell halten: Nachdem der herausgeschobene Steinblock die Platte abstützt, stellt sich die Lichtverbindung von selbst her.",
+   "hash": "0ebf7bba19f3",
+   "art": "lang",
+   "en": "You don't need to hold anything manually: once the pushed-out stone block supports the plate, the light connection establishes itself."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Blue Thicket Ruins].conflicts",
+   "de": "Keine Region-Konflikte: PowerPyx, VULKK und Game8 bestätigen alle Delesyia, nordöstlich des Schreins der Verehrung / des Berges Benus im Blauen Dickicht. Geringfügige Wortlaut-Unterschiede beim Mechanik-Detail: PowerPyx beschreibt nur kurz \"zwei Blöcke anheben\" und nennt die Tasteneingabe (△ + ○ / Y + B). VULKK beschreibt detailliert, dass herausschiebende Steinblöcke die vorderen Platten am Zurückgleiten hindern und Licht von den Seitenknoten zum Zentralknoten fließt. Game8 nennt eine \"rollende Plattform\" (wheeled platform) und schildert, dass man wartet, bis die Wände wieder herabsinken, woraufhin der Abyss-Cresset erscheint. Beim Reward nennt PowerPyx ihn nicht explizit; VULKK nennt nur das Abyss-Artefakt, Game8 nennt Abyss-Artefakt plus Schnellreisepunkt (mit dem allgemeinen Ancient-Ruins-Muster konsistent). Diese Beschreibungen widersprechen sich nicht, sondern ergänzen sich.",
+   "hash": "9ebbfe884837",
+   "art": "lang",
+   "en": "No region conflicts: PowerPyx, VULKK and Game8 all confirm Delesyia, northeast of the Shrine of Veneration / Mount Benus in the Blue Thicket. Minor wording differences in the mechanic details: PowerPyx only briefly describes \"lift two blocks\" and gives the button input (△ + ○ / Y + B). VULKK describes in detail that pushed-out stone blocks keep the front plates from sliding back and light flows from the side nodes to the central node. Game8 mentions a \"rolling platform\" (wheeled platform) and describes waiting until the walls sink back down, after which the Abyss Cresset appears. For the reward, PowerPyx does not name it explicitly; VULKK only names the Abyss Artifact, Game8 names the Abyss Artifact plus a fast travel point (consistent with the general Ancient Ruins pattern). These descriptions do not contradict each other, they complement each other."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].loc",
+   "de": "Delesyia, Beardtree Hills, westlich des Redfox-Handelspostens (Redfox Trading Post), mitten im Wald; In-Game-Missionsname laut questlog: „Beardtree Hills Ancient Stone Ruins“",
+   "hash": "fec981608683",
+   "art": "lang",
+   "en": "Delesyia, Beardtree Hills, west of Redfox Trading Post, in the middle of the forest; in-game mission name per questlog: \"Beardtree Hills Ancient Stone Ruins\""
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].reward",
+   "de": "1 Abyss-Artefakt + permanenter Schnellreisepunkt (durch Aktivierung des Abyss-Cresset / Abyss-Grenzsteins)",
+   "hash": "29f76ec3bdeb",
+   "art": "lang",
+   "en": "1 Abyss Artifact + permanent fast travel point (by activating the Abyss Cresset / Abyss boundary stone)"
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].steps[0]",
+   "de": "Reise nach Delesyia und gehe in den Beardtree Hills westlich des Redfox-Handelspostens mitten in den Wald. Suche die Stelle, die auf der Karte als 'Mysteriöse Energie' angezeigt wird (nahe der Beardtree-Schlucht). Betritt die Felsruine.",
+   "hash": "deaeba87242d",
+   "art": "lang",
+   "en": "Travel to Delesyia and go into the Beardtree Hills west of Redfox Trading Post, into the middle of the forest. Find the spot shown on the map as 'Mysterious Energy' (near Beardtree Gorge). Enter the rock ruin."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].steps[1]",
+   "de": "Mechanik: Auf dem Boden liegen Druckplatten/Kacheln mit Symbolen. Du musst jeweils gleiche Symbole miteinander verbinden, indem du einen durchgehenden Pfad von einem Symbol zu seinem Gegenstück läufst. WICHTIG: Eine bereits betretene Platte bleibt dauerhaft aktiviert, du darfst keine Platte zweimal betreten und sich kreuzende/überlappende Pfade sind nicht erlaubt. Es gibt drei aufeinanderfolgende Runden (Sätze), die immer schwerer werden.",
+   "hash": "39799b6d675d",
+   "art": "lang",
+   "en": "Mechanic: Pressure plates/tiles with symbols lie on the floor. Connect matching symbols by walking a continuous path from one symbol to its counterpart. IMPORTANT: A plate you have already stepped on stays permanently activated, you must not step on any plate twice, and crossing/overlapping paths are not allowed. There are three consecutive rounds (sets) that get harder each time."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].steps[2]",
+   "de": "Runde 1 (Tutorial): Die erste Runde zeigt dir nur das Prinzip. Gehe einfach 3 Felder geradeaus, um das erste Symbolpaar zu verbinden. Damit ist die Mechanik erklärt.",
+   "hash": "ae381d2dcc7d",
+   "art": "lang",
+   "en": "Round 1 (tutorial): The first round only shows you the principle. Just walk 3 tiles straight ahead to connect the first symbol pair. This explains the mechanic."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].steps[3]",
+   "de": "Runde 2: Jetzt erscheinen drei neue Symbole. Du startest dort, wo der vorherige Pfad endete. Verbinde die Symbole der Reihe nach so, dass jedes nächste Feld, das du betrittst, an das aktuell verbundene angrenzt (zusammenhängender Pfad). Achte darauf, dass sich keine Pfade überschneiden und du keine Platte doppelt betrittst.",
+   "hash": "14d29e60c222",
+   "art": "lang",
+   "en": "Round 2: Three new symbols appear now. You start where the previous path ended. Connect the symbols in order so that each next tile you step on is adjacent to the currently connected one (continuous path). Make sure no paths overlap and you don't step on any plate twice."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].steps[4]",
+   "de": "Runde 3 (Endsatz): Es erscheinen fünf Symbole. Diese Runde verlangt, dass du JEDES verfügbare Feld nutzt. Plane deinen kompletten Pfad, bevor du den ersten Schritt machst, damit am Ende alle gleichen Symbole verbunden sind, ohne dass sich Pfade kreuzen und ohne eine Platte doppelt zu betreten.",
+   "hash": "00e26fc6ae40",
+   "art": "lang",
+   "en": "Round 3 (final set): Five symbols appear. This round requires you to use EVERY available tile. Plan your complete path before taking the first step, so that all matching symbols are connected in the end, without paths crossing and without stepping on any plate twice."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].steps[5]",
+   "de": "Wenn du alle drei Sätze korrekt gelöst hast, öffnet sich die Tür am hinteren Ende des Raums. Dahinter steht der Abyss-Cresset (Abyss-Grenzstein) — interagiere damit, um das Rätsel abzuschließen.",
+   "hash": "9e6465280b14",
+   "art": "lang",
+   "en": "Once you have solved all three sets correctly, the door at the back end of the room opens. Behind it stands the Abyss Cresset (Abyss boundary stone) — interact with it to complete the puzzle."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].steps[6]",
+   "de": "Belohnung einsammeln: Aktiviere den Abyss-Cresset, um 1 Abyss-Artefakt zu erhalten und einen permanenten Schnellreisepunkt freizuschalten.",
+   "hash": "226898315ff5",
+   "art": "lang",
+   "en": "Collect reward: Activate the Abyss Cresset to receive 1 Abyss Artifact and unlock a permanent fast travel point."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].warn[0]",
+   "de": "Ein einziger Fehltritt setzt das gesamte Rätsel komplett zurück — du musst dann von vorne beginnen. Besonders in der dritten Runde vorsichtig laufen.",
+   "hash": "6a51c52c6bb9",
+   "art": "lang",
+   "en": "A single misstep resets the entire puzzle completely — you then have to start over. Walk carefully, especially in the third round."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].warn[1]",
+   "de": "Keine Platte darf zweimal betreten werden, und Pfade dürfen sich nicht kreuzen oder überlappen. Plane den Weg vor dem ersten Schritt, vor allem im Endsatz.",
+   "hash": "be021de5f620",
+   "art": "lang",
+   "en": "No plate may be stepped on twice, and paths must not cross or overlap. Plan the route before the first step, especially in the final set."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].warn[2]",
+   "de": "Keine Spezialfähigkeit erforderlich — das Rätsel wird rein durch korrektes Laufen über die Druckplatten gelöst (keine Schwert-/Licht-/Kraftfähigkeiten nötig).",
+   "hash": "e9eb76a316fc",
+   "art": "lang",
+   "en": "No special ability required — the puzzle is solved purely by walking correctly over the pressure plates (no sword/light/power abilities needed)."
+  },
+  {
+   "id": "d08:RUINS_DATA.Delesyia[name=Beardtree Hills Rock Ruins].conflicts",
+   "de": "Keine Region-Konflikte: PowerPyx (Einzelseite + Übersicht) und Game8 nennen übereinstimmend Delesyia / Beardtree Hills, westlich des Redfox-Handelspostens. Kleinere Detailabweichung bei der Mechanik-Beschreibung: PowerPyx beschreibt die Mechanik vager als 'Symbole in Reihenfolge verbinden, jedes nächste Feld muss angrenzen' und 'im Endsatz jedes Feld nutzen'; Game8 präzisiert sie klarer als 'gleiche Symbolpaare verbinden, keine Platte doppelt betreten, keine sich überschneidenden Pfade' und nennt konkret 3 Symbole in Runde 2 und 5 Symbole in Runde 3. Beide widersprechen sich nicht, Game8 ist nur detaillierter. Exakte Pfad-Koordinaten/Richtungen werden in keiner Textquelle angegeben — beide verweisen auf die Screenshot-/Diagrammbilder, die den genauen Pfad zeigen. GameSpot war als zusätzliche Quelle vorgesehen, lieferte aber HTTP 403 und konnte nicht ausgewertet werden.\"",
+   "hash": "418e5d2c1461",
+   "art": "lang",
+   "en": "No region conflicts: PowerPyx (single page + overview) and Game8 consistently name Delesyia / Beardtree Hills, west of Redfox Trading Post. Minor difference in detail in the mechanic description: PowerPyx describes the mechanic more vaguely as 'connect symbols in order, each next tile must be adjacent' and 'use every tile in the final set'; Game8 states it more clearly as 'connect matching symbol pairs, do not step on any plate twice, no overlapping paths' and specifically names 3 symbols in round 2 and 5 symbols in round 3. The two do not contradict each other, Game8 is just more detailed. Exact path coordinates/directions are not given in any text source — both refer to the screenshot/diagram images that show the exact path. GameSpot was planned as an additional source, but returned HTTP 403 and could not be evaluated.\""
+  }
+ ]
+}
