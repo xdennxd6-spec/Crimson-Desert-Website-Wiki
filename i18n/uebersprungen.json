@@ -1,12 +1,12 @@
 {
  "_hinweis": "Kontrollliste von i18n-extract: nicht übersetzte Zeichenketten. sprachneutral = alle Wörter schon englisch; kollision = wortgleich als Literal in index.html (Code könnte vergleichen). Zahlen für konstante/feld/muster/leer nur als Summe.",
  "summen": {
-  "konstante": 9748,
-  "feld": 26381,
-  "muster": 3023,
+  "konstante": 9892,
+  "feld": 26823,
+  "muster": 3173,
   "leer": 186,
-  "sprachneutral": 5382,
-  "kollision": 1141
+  "sprachneutral": 5418,
+  "kollision": 1142
  },
  "kollision": [
   {
@@ -4572,6 +4572,10 @@
   {
    "id": "d14:REIT_AUSRUESTUNG[id=1002269].quests[0].t",
    "de": "Flug"
+  },
+  {
+   "id": "d14:_REIT_GRP.Haustier",
+   "de": "Haustier-Ausrüstung"
   }
  ],
  "sprachneutral": [
@@ -22824,7 +22828,7 @@
    "de": "high"
   },
   {
-   "id": "d07:PATCHES[6].ver",
+   "id": "d07:PATCHES[7].ver",
    "de": "2.04.00 Hotfix"
   },
   {
@@ -23498,6 +23502,122 @@
   {
    "id": "d08:RUINS_DATA.Crimson Desert[name=Smoking Lands Ruins].conf",
    "de": "high"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.House Roberts",
+   "de": "f037"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.House Serkis",
+   "de": "f035"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.House Alfonso",
+   "de": "f036"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.House Felix",
+   "de": "f034"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.House Grace",
+   "de": "f081"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Vellua Fishermen's Guild",
+   "de": "f030"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Beggars' Alliance",
+   "de": "f102"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.St. Halssius's House of Healing",
+   "de": "f022"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Pororin Forest Guardians",
+   "de": "f012"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Longleaf Tribe",
+   "de": "f008"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Beighen Tribe",
+   "de": "f032"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Skoghorn Tribe",
+   "de": "f021"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.House Azerian",
+   "de": "f041"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.House Elemore",
+   "de": "f052"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Tariv Sorcerers",
+   "de": "f023"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Silvermoon Trade Collective",
+   "de": "f027"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Ironflame Orcs",
+   "de": "f013"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Ironwheel of Dewhaven",
+   "de": "f017"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Redfox Trading Company",
+   "de": "f094"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Aeserion, the Great Serpent",
+   "de": "f080"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Marni",
+   "de": "f009"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Tashkalp (Tommaso / Varnia)",
+   "de": "f026"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Muiquun Outlaws",
+   "de": "f010"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Redwind Merchant Guild / Calphadean Merchants (Saltroad)",
+   "de": "f127"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Urdavah Research Institute",
+   "de": "f028"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Hexen / Witches",
+   "de": "f117"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Flame Knights",
+   "de": "f054"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.fac.Lonely Jackals",
+   "de": "f116"
+  },
+  {
+   "id": "d11:FAC_WAPPEN.reg.Crimson Desert (Tashkalp)",
+   "de": "f029"
   },
   {
    "id": "d12:DLC_META.full",
@@ -24180,6 +24300,22 @@
    "de": "Game8"
   },
   {
+   "id": "d12:DLC_MOUNTS[name=Pink Dolphin].q",
+   "de": "GameRant, Xbox Play, GamerHour"
+  },
+  {
+   "id": "d12:DLC_MOUNTS[name=Pink Dolphin].where[q=GameRant, Xbox Play].q",
+   "de": "GameRant, Xbox Play"
+  },
+  {
+   "id": "d12:DLC_MOUNTS[name=Pink Dolphin].where[q=GamerHour].q",
+   "de": "GamerHour"
+  },
+  {
+   "id": "d12:DLC_MOUNTS[name=Pink Dolphin].how[1].q",
+   "de": "Xbox Play"
+  },
+  {
    "id": "d12:DLC_MOUNTS[name=Ocean Drifter].q",
    "de": "Spieldaten, Game8"
   },
@@ -24424,7 +24560,7 @@
    "de": "th.gl"
   },
   {
-   "id": "d12:DLC_BOSSES[name=Leviakan].drop.q",
+   "id": "d12:DLC_BOSSES[name=Leviakan].drop[0].q",
    "de": "th.gl"
   },
   {
@@ -24756,6 +24892,10 @@
    "de": "Hotfix 2.04.07"
   },
   {
+   "id": "d12:DLC_SOURCES[t=Patch 2.04.08].t",
+   "de": "Patch 2.04.08"
+  },
+  {
    "id": "d12:DLC_SOURCES[t=KeenGamer Phantom Ship].t",
    "de": "KeenGamer Phantom Ship"
   },
@@ -24774,6 +24914,10 @@
   {
    "id": "d12:DLC_SOURCES[t=GameRant Ancient Relics].t",
    "de": "GameRant Ancient Relics"
+  },
+  {
+   "id": "d12:DLC_SOURCES[t=TheGamer Kraken].t",
+   "de": "TheGamer Kraken"
   },
   {
    "id": "d12:DLC_GEAR_EXTRA[name=Explorer's Breathing Device].slot.q",
@@ -25438,6 +25582,10 @@
   {
    "id": "d13:ROM_SOURCES[t=Hotfix 2.04.07].t",
    "de": "Hotfix 2.04.07"
+  },
+  {
+   "id": "d13:ROM_SOURCES[t=Patch 2.04.08].t",
+   "de": "Patch 2.04.08"
   },
   {
    "id": "d13:ROM_SOURCES[t=Game8 Romanze (04.11.2026)].t",
