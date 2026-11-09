@@ -382,7 +382,7 @@
   "nach": "</option>"
  },
  "waffen.filter.keule": {
-  "de": "Mace / Axt / Hammer",
+  "de": "Keule / Axt / Hammer",
   "en": "Mace / Axe / Hammer",
   "ctx": "Typ-Auswahl, Anzeige für den Filterwert Blunt/Axe",
   "vor": "<option value=\"Blunt/Axe\">",
@@ -549,7 +549,7 @@
   "de": "⌖ Fundort ansehen",
   "en": "⌖ View location",
   "ctx": "Fundort-Knopf mit Kartenausschnitt",
-  "vor": "FUNDORTE[name]?'",
+  "vor": "_beIstTeil(name))?'",
   "nach": "':'",
   "js": "'"
  },
@@ -565,8 +565,8 @@
   "de": "Neu mit dem DLC „",
   "en": "New with the DLC “",
   "ctx": "DLC-Kennzeichen (title, danach der DLC-Name)",
-  "vor": "cdEsc('",
-  "nach": "'+e.dlc+'“')",
+  "vor": "cdEsc(deT('",
+  "nach": "'+e.dlc+'“'))",
   "js": "'"
  },
  "waffen.pager.zurueck": {
@@ -711,11 +711,19 @@
   "js": "`"
  },
  "itk.ref.aria": {
-  "de": "Verfeinerung",
-  "en": "Refinement",
+  "de": "Verfeinerungsstufe",
+  "en": "Refinement level",
   "ctx": "Itemkarte: Gruppe +0/+10 (aria-label)",
   "vor": "<div class=\"itk-ref\" role=\"group\" aria-label=\"",
   "nach": "\">",
+  "js": "'"
+ },
+ "itk.ref.label": {
+  "de": "Verfeinerungsstufe",
+  "en": "Refinement level",
+  "ctx": "Itemkarte: sichtbare Beschriftung über der Gruppe +0/+10",
+  "vor": "<span class=\"itk-fl\" aria-hidden=\"true\">",
+  "nach": "</span><div class=\"itk-ref\"",
   "js": "'"
  },
  "itk.sockel.aria": {
@@ -777,28 +785,29 @@
  "itk.waffe.nicht-erfasst": {
   "de": "nicht erfasst",
   "en": "not recorded",
-  "ctx": "Itemkarte Waffe: Wert fehlt (drei Stellen)",
+  "ctx": "Itemkarte Waffe: Wert fehlt (ITK-Block _wepItk: Hauptwert, Krit., Sockel; Kartenvorderseite _wepCardHtml: Crit, Slots)",
   "vor": "\">",
   "nach": "</span>",
-  "n": 3,
+  "n": 5,
   "js": "'"
  },
  "itk.waffe.nicht-recherchiert": {
   "de": "Wert noch nicht recherchiert",
   "en": "Value not researched yet",
-  "ctx": "Itemkarte Waffe: Hinweis (title)",
+  "ctx": "Itemkarte Waffe: Hinweis (title) bei Krit. und Sockel, in _wepItk und auf der Kartenvorderseite",
   "vor": "title=\"",
   "nach": "\"",
-  "n": 2,
+  "n": 4,
   "js": "'"
  },
  "itk.waffe.kein-crit.title": {
   "de": "Diese Waffe führt laut questlog.gg und gaming.tools kein Critical-Rate-Feld (Stand 07.09.2026)",
   "en": "Per questlog.gg and gaming.tools this weapon has no Critical Rate field (as of 07.09.2026)",
-  "ctx": "Itemkarte Waffe: Hinweis (title)",
+  "ctx": "Itemkarte Waffe: Hinweis (title), in _wepItk und auf der Kartenvorderseite",
   "vor": "title=\"",
   "nach": "\"",
-  "js": "'"
+  "js": "'",
+  "n": 2
  },
  "itk.waffe.kein-crit": {
   "de": "kein Crit-Stat",
@@ -811,18 +820,19 @@
  "itk.waffe.wert-nur": {
   "de": "Wert nur laut ",
   "en": "Value only per ",
-  "ctx": "Itemkarte: Hinweis bei unbestätigtem Wert (danach die Quelle)",
+  "ctx": "Itemkarte Waffe: Hinweis bei unbestätigtem Wert (danach die Quelle), in _wepItk und auf der Kartenvorderseite",
   "vor": "cdEsc('",
   "nach": "'+w.val_q)",
-  "js": "'"
+  "js": "'",
+  "n": 2
  },
  "itk.unbestaetigt": {
   "de": "unbestätigt",
   "en": "unconfirmed",
-  "ctx": "Kennzeichen unbestätigter Werte (Waffen, Rüstungen)",
+  "ctx": "Kennzeichen unbestätigter Werte (Waffen: _wepItk und Kartenvorderseite; Rüstungen: Effektzeile und ITK)",
   "vor": "\">",
   "nach": "</i>",
-  "n": 2,
+  "n": 4,
   "js": "'"
  },
  "vergleich.titel": {
@@ -942,7 +952,7 @@
   "de": "Fundort",
   "en": "Location",
   "ctx": "Fundort-Fenster: Kopfzeile ohne Typ",
-  "vor": "textContent=type||'",
+  "vor": "textContent=deT(type)||'",
   "nach": "';",
   "js": "'"
  },
@@ -966,7 +976,7 @@
   "de": " · Spielgrafik © Pearl Abyss",
   "en": " · Game graphic © Pearl Abyss",
   "ctx": "Fundort-Fenster: Bildnachweis",
-  "vor": ":escHtml(d.q)}",
+  "vor": ":escHtml(deN(d.q))}",
   "nach": "</figcaption>",
   "js": "`"
  },
@@ -975,7 +985,7 @@
   "en": "Map with the marked location of ",
   "ctx": "Fundort-Fenster: Alt-Text (danach der Name)",
   "vor": "alt=\"",
-  "nach": "${escHtml(name)}",
+  "nach": "${escHtml(deT(name))}",
   "js": "`"
  },
  "start.h2": {
@@ -1513,5 +1523,173 @@
   "ctx": "Kopfzeile: Platzhalter Seite (wird beim Start ersetzt)",
   "vor": "<span class=\"cur-leaf\" id=\"bbLeaf\" aria-current=\"page\">",
   "nach": "</span>"
+ },
+ "besch.art.welt": {
+  "de": "Fund in der Welt",
+  "en": "Found in the world",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "{welt:'",
+  "nach": "',",
+  "js": "'"
+ },
+ "besch.art.haendler": {
+  "de": "Händler",
+  "en": "Vendor",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "haendler:'",
+  "nach": "',",
+  "js": "'"
+ },
+ "besch.art.boss": {
+  "de": "Bossbeute",
+  "en": "Boss loot",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "boss:'",
+  "nach": "',quest:",
+  "js": "'"
+ },
+ "besch.art.quest": {
+  "de": "Questbelohnung",
+  "en": "Quest reward",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "quest:'",
+  "nach": "',rezept:",
+  "js": "'"
+ },
+ "besch.art.rezept": {
+  "de": "Herstellung",
+  "en": "Crafting",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "rezept:'",
+  "nach": "',dlc:",
+  "js": "'"
+ },
+ "besch.art.dlc": {
+  "de": "DLC-Inhalt",
+  "en": "DLC content",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "dlc:'",
+  "nach": "',sonst:",
+  "js": "'"
+ },
+ "besch.art.sonst": {
+  "de": "Weiterer Weg",
+  "en": "Other way",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "sonst:'",
+  "nach": "'};",
+  "js": "'"
+ },
+ "besch.hin.region": {
+  "de": "ungefähre Region, kein genauer Punkt",
+  "en": "approximate region, no exact point",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "o.marker==='region'?'",
+  "nach": "':",
+  "js": "'"
+ },
+ "besch.hin.ort": {
+  "de": "Marker am benannten Ort, die genaue Stelle ist nicht erfasst",
+  "en": "marker at the named place, the exact spot is not recorded",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "o.marker==='ort'?'",
+  "nach": "':''",
+  "js": "'"
+ },
+ "besch.bild.alt": {
+  "de": "Karte: ",
+  "en": "Map: ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "decoding=\"async\" alt=\"",
+  "nach": "${escHtml(deT(o.name))}",
+  "js": "`"
+ },
+ "besch.bild.ausschnitt": {
+  "de": "Kartenausschnitt: ",
+  "en": "Map excerpt: ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "${q?'",
+  "nach": "'+q+' · ':''}",
+  "js": "'"
+ },
+ "besch.bild.spielgrafik": {
+  "de": "Spielgrafik © Pearl Abyss",
+  "en": "Game graphic © Pearl Abyss",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "'+q+' · ':''}",
+  "nach": "${hin?",
+  "js": "`"
+ },
+ "besch.kosten": {
+  "de": "Kosten: ",
+  "en": "Cost: ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<div class=\"lm-be-kosten\">",
+  "nach": "${escHtml(",
+  "js": "`"
+ },
+ "besch.kurz.leer": {
+  "de": "Nicht erfasst: Für dieses Teil ist noch kein Beschaffungsweg belegt.",
+  "en": "Not recorded: no way to obtain this item is confirmed yet.",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "return '",
+  "nach": "';",
+  "js": "'"
+ },
+ "besch.kurz.wege": {
+  "de": " Wege. ",
+  "en": " ways. ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "d.wege.length+'",
+  "nach": "':''",
+  "js": "'"
+ },
+ "besch.ab": {
+  "de": "Ab wann",
+  "en": "Available from",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "lm-be-ab\"><b>",
+  "nach": "</b>",
+  "js": "`"
+ },
+ "besch.ab.kapitel": {
+  "de": "Kapitel ",
+  "en": "Chapter ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<span class=\"lm-be-kap\">",
+  "nach": "${escHtml(String(d.ab.kapitel))}",
+  "js": "`"
+ },
+ "besch.vor": {
+  "de": "Voraussetzungen",
+  "en": "Requirements",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "lm-be-vor\"><b>",
+  "nach": "</b>",
+  "js": "`"
+ },
+ "besch.warn": {
+  "de": "Achtung",
+  "en": "Caution",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "lm-be-warn\"><b>",
+  "nach": "</b>",
+  "js": "`"
+ },
+ "besch.belege": {
+  "de": "Belege (",
+  "en": "Sources (",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<summary>",
+  "nach": "${d.quellen.length})</summary>",
+  "js": "`"
+ },
+ "besch.kopf": {
+  "de": "⌖ So bekommst du es",
+  "en": "⌖ How to get it",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<div class=\"lm-fo-hd\">",
+  "nach": "</div>${d.wege.map(",
+  "js": "`"
  }
 }

@@ -37,6 +37,11 @@ wie sie im englischen Spiel heißen.
     „Fundort des Bauplans nicht erfasst“ → „blueprint location not recorded“.
 11. **Quellen- und Pflegevermerke** (z. B. „Am 07.10.2026 von … umbenannt“) werden mitübersetzt, nicht gestrichen.
 12. **Keine Gedankenstriche erfinden.** Steht im Deutschen ` — `, darf er bleiben; neue Sätze ohne Gedankenstrich.
+13. **Deutsche Zitate** (seit 08.11.2026): Nennt der Text einen deutschen Spielnamen ausdrücklich als deutsch
+    (Deutsch „der Wilde Reißer Ravok“, DE 'Morgen in der neuen Heimstatt'), bleibt das Zitat deutsch, und direkt
+    davor steht `German` bzw. `DE`: `German "der Wilde Reißer Ravok"`. Nur in dieser Form zählt `i18n-check` die
+    deutschen Wörter darin nicht als Restwörter. Ein deutscher Questname ohne solchen Hinweis wird zum englischen
+    Spielnamen (Glossar), der deutsche darf in Klammern mit `German` folgen.
 
 ## Beispielpaare
 

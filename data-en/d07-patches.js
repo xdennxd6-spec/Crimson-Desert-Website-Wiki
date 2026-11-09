@@ -3,9 +3,52 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.04.07",date:"05.11.2026",size:"Siebter Hotfix nach dem DLC-Start, veröffentlicht am 05.11.2026 spätestens um 03:20 UTC, also 04:20 MEZ (boardNo 151; Steam-Zweitveröffentlichung 03:20 UTC; die Detailseite nennt in beiden Sprachfassungen 00:00 UTC, also 01:00 MEZ, die Abweichung ist ungeklärt). Ein einziger Punkt unter der Überschrift Patch-Details, kein neuer Inhalt. Keine Downloadgröße, keine Build-Nummer.",features:[
+    {cat:"Patch-Details",items:[
+      "Behoben: Der Gegenstand <b>„Niburak-Stoffrüstung“</b> (<em>Nibrak Cloth Armor</em>) verschwand. <span style='color:var(--gdim)'>Einordnung: Die Notice nennt weder Auslöser noch Umstände und sagt nicht, ob verschwundene Rüstungen zurückkommen.</span>"
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX und Epic Games Store: <em>Patch jetzt verfügbar</em>. Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 05.11.2026). Keine Downloadgröße, keine Build-Nummer. <span style='color:var(--gdim)'>Einordnung: Der Mac App Store hängt seit dem DLC-Start über alle sieben Hotfixes hinweg zurück.</span>",
+      "Bekannte Probleme: Die offizielle Liste (boardNo 68) wurde am 05.11.2026 um 03:00 UTC aktualisiert und zählt jetzt 15 Punkte. Entfernt ist die Rückkehr zum Titelbildschirm beim Mehrfach-Schenken, die 2.04.06 als behoben gemeldet hatte. Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
+      "Quelle: offizielle Patch-Notizen Version 2.04.07, Pearl Abyss, 05.11.2026 00:00 UTC laut Detailseite (boardNo 151), deutsche und englische Fassung gegengeprüft; Steam-News 05.11.2026 03:20 UTC."
+    ]}
+  ]},
+  {ver:"2.04.06",date:"04.11.2026",size:"Sechster Hotfix nach dem DLC-Start, veröffentlicht am 04.11.2026 um 05:10 UTC, also 06:10 MEZ (boardNo 150; Steam-Zweitveröffentlichung ebenfalls 05:10 UTC). 24 Punkte unter der einzigen Überschrift Patch-Details, kein neuer Inhalt: Abstürze, Erschließungsmissionen, Handelswaren, das Lumen-Einhandschwert, Freies Bauen und mehrere Punkte aus der Liste bekannter Probleme. Keine Downloadgröße, keine Build-Nummer.",features:[
+    {cat:"Patch-Details",items:[
+      "[AMD] Behoben: Mit Treiberversion 26.10.1 stürzte das Spiel in der Region <b>Pailune</b> ab, wenn die Option <b>„Filmisch“</b> (<em>Cinematic</em>) aktiviert war. <span style='color:var(--gdim)'>Einordnung: Der Punkt ist damit von der Liste bekannter Probleme entfernt. Ein früherer AMD-Punkt zu 26.10.1 galt schon mit 2.04.02 als behoben und kam am 01.11.2026 in geänderter Form zurück.</span>",
+      "<b>Framerate-Einbrüche</b> in bestimmten Gebieten wurden reduziert. Pearl Abyss arbeitet weiter an den Einbrüchen, die in bestimmten Situationen oder bei einigen Inhalten auftreten. <span style='color:var(--gdim)'>Einordnung: Die englische Fassung schrieb zunächst <em>Fixed</em> und wurde am 04.11.2026 auf <em>Improved</em> korrigiert.</span>",
+      "Behoben: Die <b>Besatzungsmitglieder</b> an Bord sprachen unnatürlich viele Dialoge.",
+      "Behoben: Beim Entsenden von zwei oder mehr <b>Erschließungsmissionen</b> (<em>pioneering missions</em>) ließ sich die vorherige Mission nicht abschließen.",
+      "Behoben: Eine <b>Erschließungsmission</b> ließ sich nicht abschließen, wenn sich ein Schiff in der Nähe des Ankerplatzes befand.",
+      "Behoben: Die <b>Abyss-Grenzsteine</b> (<em>Abyss Cressets</em>) an den geheimen Orten und in Ruinen im Ozean funktionierten nicht ordnungsgemäß.",
+      "Behoben: Der Effekt des Belohnungsgegenstands für <b>Bekanntheit Lv. 5</b> in der Verwaltung wurde nicht für alle Charaktere gemeinsam angewandt.",
+      "Behoben: <b>Drachenpiraten</b> (<em>Kite Pirates</em>) konnten in das Innere des <b>Sturmschiffs des Ostens</b> (<em>Assault Ship of the East</em>) gelangen.",
+      "Behoben: Beim <b>Tauchen</b> wurden in bestimmten Situationen einige Soundeffekte nicht wiedergegeben. <span style='color:var(--gdim)'>Einordnung: Die Liste bekannter Probleme führt fehlende Soundeffekte unter Wasser am 04.11.2026 weiterhin.</span>",
+      "Behoben: Beim Tauchen mit <b>Damiane</b> stürzte das Spiel gelegentlich ab, wenn lateinamerikanisches Spanisch als Spielsprache eingestellt war.",
+      "Behoben: Das Gelände am Eingang der Region des <b>Ritters der Leere</b> (<em>Knight of Void</em>) wurde unnatürlich dargestellt.",
+      "Behoben: Beim Umladen von <b>Handelswaren</b> vom Schiff auf den Wagen verschwanden einige davon. <span style='color:var(--gdim)'>Einordnung: Die Liste bekannter Probleme führt am 04.11.2026 weiterhin eine falsche Menge beim Verladen von Waren der Insel Samora.</span>",
+      "Behoben: Das Sternbild <b>„Kamel“</b> befand sich in einer unzugänglichen Region. <span style='color:var(--gdim)'>Einordnung: Die Liste bekannter Probleme führt das Sternbild am 04.11.2026 weiterhin, zusammen mit dort genannten besetzten Stützpunkten, die dieser Patch nicht erwähnt.</span>",
+      "Behoben: Die Symbole <b>gesuchter Verbrecher</b> (<em>outlaws</em>) wurden auf der Karte und der Minikarte nicht angezeigt.",
+      "Behoben: Nach dem Erlernen einer <b>Fähigkeit</b> wurden beim Aufrufen über die Direktverknüpfung weder Beschreibung noch Video angezeigt.",
+      "Behoben: Beim Verschenken mehrerer Gegenstände über <b>„Schenken“</b> wurde man gelegentlich zum Titelbildschirm zurückgeworfen. <span style='color:var(--gdim)'>Einordnung: Ein Folgefehler der mit 2.04.03 eingeführten Mehrfachauswahl. Die Liste bekannter Probleme führte ihn am 04.11.2026 noch; am 05.11.2026 (03:00 UTC) ist der Punkt entfernt.</span>",
+      "Behoben: Das <b>Lumen-Einhandschwert</b> (<em>Lumen Sword</em>) konnte unter bestimmten Umständen zerstört werden. Ein bereits zerstörtes Lumen-Schwert kann nun wiederhergestellt werden.",
+      "Behoben: Der Charakter bewegte sich beim Verlassen eines <b>Segelschiffs oder einer Fähre</b> an eine fehlerhafte Position. <span style='color:var(--gdim)'>Einordnung: Die englische Fassung schreibt <em>ship or a rowboat</em>.</span>",
+      "Behoben: Der <b>Sternbildhelm</b> (<em>Constellation Helm</em>) ließ sich beim Schwimmen nicht verwenden.",
+      "[Oongka] Behoben: Die Fähigkeit <b>„Verwüstung: Perfektion“</b> (<em>Ascended Devastation</em>) wurde bei einigen Waffen nicht korrekt angewandt.",
+      "Behoben: In Seeschlachten wurde nach dem vollständigen Aufladen aller Schiffskanonen der Sound für das abgeschlossene Nachladen mehrfach abgespielt.",
+      "Beim Besiegen des <b>Geisterschiffs</b> und des <b>trunkenen Welses</b> werden die Belohnungsgüter nun garantiert vergeben. <span style='color:var(--gdim)'>Einordnung: Die englische Fassung schreibt wörtlich das Gegenteil (<em>Rewards are not granted</em>), steht aber ebenfalls unter den Behebungen. Maßgeblich ist hier die deutsche Fassung.</span>",
+      "Behoben: Der Bildschirm blieb unter bestimmten Umständen nach dem Eintreten in den Modus <b>„Freies Bauen“</b> schwarz.",
+      "Behoben: Das Spiel stürzte gelegentlich ab, wenn man sich einem im Modus <b>„Freies Bauen“</b> errichteten Haus näherte."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX und Epic Games Store: <em>Patch jetzt verfügbar</em>. Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 05.11.2026). Keine Downloadgröße, keine Build-Nummer. <span style='color:var(--gdim)'>Einordnung: Epic stand beim ersten Abruf am 04.11.2026 noch auf „wird vorbereitet“.</span>",
+      "Bekannte Probleme: Die offizielle Liste (boardNo 68) wurde am 04.11.2026 um 06:00 UTC aktualisiert und zählt jetzt 16 Punkte. Entfernt ist nur der AMD-Punkt. Vier in diesem Hotfix als behoben gemeldete Themen standen dort am 04.11.2026 weiterhin: Mehrfach-Schenken, Handelswaren beim Verladen, Soundeffekte unter Wasser und das Sternbild Kamel. Das Mehrfach-Schenken ist seit dem 05.11.2026 (03:00 UTC) entfernt, die anderen drei führt die Liste auch dort weiter. Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
+      "Quelle: offizielle Patch-Notizen Version 2.04.06, Pearl Abyss, 04.11.2026 05:10 UTC (boardNo 150), deutsche und englische Fassung gegengeprüft; Zeitpunkt per Steam-News bestätigt (04.11.2026 05:10 UTC)."
+    ]}
+  ]},
   {ver:"2.04.05",date:"01.11.2026",size:"Fifth hotfix after the DLC launch, released on 01.11.2026 shortly before 14:21 UTC, i.e. shortly before 15:21 CET (boardNo 149; Steam second release 14:21 UTC; the detail page incorrectly states 04:28 UTC in both language versions, the time of the previous hotfix). Four items under the single heading Patch Details, bug fixes only, no new content: one crash and three blocked quests. With this hotfix XBOX is up to date again, only the Mac App Store is still pending. No download size, no build number.",features:[
     {cat:"Patch-Details",items:[
-      "Behoben: Im Kampf gegen <b>Ravok</b> stürzte das Spiel ab. <span style='color:var(--gdim)'>Einordnung: Deutsch „der Wilde Reißer Ravok“, englisch <em>Ravok of the Savage Fangs</em>. Gemeint ist der seit dem Grundspiel dokumentierte Anführer der Fraktion Savage Fangs, kein neuer DLC-Boss. Der Absturz stand seit dem 01.11.2026, 03:00 UTC auf der Liste bekannter Probleme und ist mit dieser Behebung wieder daraus entfernt.</span>",
+      "Behoben: Im Kampf gegen <b>Ravok</b> stürzte das Spiel ab. <span style='color:var(--gdim)'>Einordnung: Deutsch „der Wilde Reißer Ravok“, englisch <em>Ravok of the Savage Fangs</em>. Gemeint ist der seit dem Grundspiel dokumentierte Anführer der Fraktion Wilder Reißer, kein neuer DLC-Boss. Der Absturz stand seit dem 01.11.2026, 03:00 UTC auf der Liste bekannter Probleme und ist mit dieser Behebung wieder daraus entfernt.</span>",
       "Behoben: Damianes eigene Quest <b>„Aus der Asche“</b> (<em>End and Beginning</em>) ließ sich nicht fortsetzen, wenn die Hauptquest „Ende der Reise“ in einem bestimmten Zeitraum abgeschlossen wurde. <span style='color:var(--gdim)'>Einordnung: Welcher Zeitraum, sagt Pearl Abyss nicht. Der Punkt stand seit dem 01.11.2026, 03:00 UTC auf der Liste bekannter Probleme. Der offizielle deutsche Questname ist „Aus der Asche“, belegt durch die deutsche Fassung dieser Patch-Notizen.</span>",
       "Fixed: <b>Quests in which you can propose to some witches</b> could not be continued.",
       "Behoben: Kliffs Quest <b>„Jenseits der Ränder“</b> (<em>Beyond the Margins</em>) ließ sich nicht fortsetzen, solange sich keine <b>Angelrute</b> im Besitz des Spielers befand."
@@ -181,9 +224,9 @@ const PATCHES=[
   ]},
   {ver:"2.03.02",date:"23.09.2026",size:"Third patch within a week and second hotfix for 2.03.00, three bug fixes under the single heading Patch Details. Released on 23.09.2026 at 04:45 UTC (boardNo 133). One of the three items, the missing map icons, had only been added to the official known issues list two days earlier.",features:[
     {cat:"Patch-Details",items:[
-      "<b>Grimnir</b> did not appear under certain circumstances during the quest <b>\"The Mysterious Pot\"</b> (German localized title not reproduced) — fixed. <span style='color:var(--gdim)'>Note: The same quest from the Kilnden workshop was already listed several times in the bug lists of earlier patches, see below.</span>",
+      "<b>Grimnir</b> erschien unter bestimmten Umständen während der Quest <b>„Der geheimnisvolle Topf“</b> nicht — behoben. <span style='color:var(--gdim)'>Einordnung: Dieselbe Quest aus der Kilnden-Werkstatt stand schon in früheren Patches mehrfach auf der Fehlerliste, siehe unten.</span>",
       "The <b>icons of newly discovered objects</b> were not displayed on the map in some regions — fixed. <span style='color:var(--gdim)'>Note: Pearl Abyss had re-added exactly this bug to the known issues list as of 21.09.2026 and kept it listed there despite the fix. Only with the update of 30.10.2026 (03:00 UTC) did the item disappear from the list.</span>",
-      "In the Abyss <b>\"Ether Rest\"</b> (German localized name not reproduced), the <b>Energy Core</b> was not recognized and progress was blocked — fixed. <span style='color:var(--gdim)'>Note: The English version mentions one core, the German version several.</span>"
+      "Im Abyss <b>„Äthersruh“</b> wurde der <b>Energiekern</b> nicht erkannt, der Fortschritt war blockiert — behoben. <span style='color:var(--gdim)'>Einordnung: Die englische Fassung spricht von einem Kern, die deutsche von mehreren.</span>"
     ]},
     {cat:"Plattformen und Quelle",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>in preparation</em>. No download size, no build number.",
@@ -201,25 +244,25 @@ const PATCHES=[
       "Source: official patch notes version 2.03.01, Pearl Abyss, 21.09.2026 14:00 UTC (boardNo 132), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.03.00",date:"18.09.2026",size:"Patch 2.03.00 brings 21 items in seven areas: two additions for Water Stride (jumping, and sliding with Vaporwalker), the camera function \"Precise Movement\" in Photo Mode, Silver bundles when restarting with carried-over save data, DLSS Ray Reconstruction with the latest Transformer model, and a series of bug fixes, including enemy horses that were too fast in horse racing and skipped wait times in missions. Released on 18.09.2026 at 01:00 UTC (boardNo 131); in US Pacific time (18:00) it was still 17.09., which MP1st also states (\"Brings Bug Fixes on September 17\"); the official overview shows no date. The notes themselves summarize it as \"various bugs fixed and stabilization work\".",features:[
+  {ver:"2.03.00",date:"18.09.2026",size:"Patch 2.03.00 bringt 21 Punkte in sieben Bereichen: zwei Neuerungen für Wasserlauf (Springen, mit Dunstläufer auch Rutschen), die Kamerafunktion „Präzise Bewegung“ im Foto-Modus, Silberbündel beim Neustart mit übernommenem Spielstand, DLSS Ray Reconstruction mit dem neuesten Transformer-Modell und eine Reihe von Fehlerbehebungen, darunter zu schnelle Gegnerpferde im Pferderennen und übersprungene Wartezeiten bei Missionen. Veröffentlicht am 18.09.2026 um 01:00 UTC (boardNo 131); in US-Pazifikzeit (18:00 Uhr) war es noch der 17.09., den auch MP1st nennt („Brings Bug Fixes on September 17“); die offizielle Übersicht zeigt kein Datum. Die Notes selbst fassen ihn als „verschiedene Bugs behoben und Stabilisierungsarbeiten“ zusammen.",features:[
     {cat:"Inhalt",items:[
       "When <b>starting a new game with existing save data carried over</b>, Silver from 1,000 units upward is now credited as a stackable <b>Silver bundle</b>. <span style='color:var(--gdim)'>Note: The notes state neither the denomination of the bundles nor what happens to amounts below 1,000.</span>",
       "<b>Photo Mode</b> has a new function, <b>\"Precise Movement\"</b> (German <em>Precise Movement</em>), for finer camera control. <span style='color:var(--gdim)'>Note: after the camera tilt from 2.01.00, the second Photo Mode addition in two weeks.</span>",
       "Enemy horses moved too fast in <b>horse racing</b> — fixed.",
       "Certain <b>missions with a wait time</b> could be continued immediately — fixed. <span style='color:var(--gdim)'>Note: Anyone who could previously skip the wait time now has to wait normally. The notes do not state which missions were affected.</span>",
       "<b>Combat dispatches</b> were canceled if the game was saved and reloaded after dispatching — fixed.",
-      "Der Aushang <b>„Lumberjacks' Witness Report“</b> (deutsch „Sichtung eines Holzfällers“) erscheint nun weiterhin, solange er nicht gelesen wurde.",
-      "Beim erneuten Versuch der Quest <b>„Shadowed Secrets“</b> (deutsch „Geheimnisse in der Dunkelheit“) erschien der Guide-NPC an der falschen Stelle — behoben."
+      "Der Aushang <b>„Sichtung eines Holzfällers“</b> erscheint nun weiterhin, solange er nicht gelesen wurde.",
+      "Beim erneuten Versuch der Quest <b>„Geheimnisse in der Dunkelheit“</b> erschien der Guide-NPC an der falschen Stelle — behoben."
     ]},
     {cat:"Steuerung",items:[
       "The <b>QTE after being grabbed by a Bear</b> behaved differently depending on the button pressed — fixed.",
       "The button for <b>ability details</b> in the stable and pet management was changed. <span style='color:var(--gdim)'>The notes do not state the new binding.</span>",
-      "Während der Quest <b>„Investigate the mysterious voice“</b> (deutsch „Gehe der geheimnisvollen Stimme nach“) ließ sich der Charakter nicht mehr steuern — behoben.",
+      "Während der Quest <b>„Gehe der geheimnisvollen Stimme nach“</b> ließ sich der Charakter nicht mehr steuern — behoben.",
       "The character froze when using certain items <b>in the saddle</b> — fixed."
     ]},
     {cat:"Kampf / Aktion",items:[
-      "Jumping is now possible during <b>Water Stride</b> (\"Wasserlauf\"). <span style='color:var(--gdim)'>Note: The name is officially confirmed here for the first time (German \"Wasserlauf\"). It does not appear in the 2.00.00 notes; community sources list the ability as one of the eight new Kliff abilities from 2.00.00 (there partly as Water Slide).</span>",
-      "With <b>Vaporwalker</b> shoes (German \"Dunstläufer\") equipped, sliding is now possible during Water Stride. <span style='color:var(--gdim)'>Note: The notes state only this condition. Whether the shoes previously had other effects beyond their stats cannot be determined from them.</span>",
+      "Während <b>Wasserlauf</b> kann nun gesprungen werden. <span style='color:var(--gdim)'>Einordnung: Der Name ist hier erstmals offiziell belegt (deutsch „Wasserlauf“). In den Notes zu 2.00.00 steht er nicht; Community-Quellen führen die Fähigkeit als eine der acht neuen Kliff-Fähigkeiten aus 2.00.00 (dort teils als Water Slide).</span>",
+      "Mit ausgerüsteten <b>Dunstläufer</b>-Schuhen (deutsch „Dunstläufer“) ist während Wasserlauf nun Rutschen möglich. <span style='color:var(--gdim)'>Einordnung: Die Notes nennen nur diese Bedingung. Ob die Schuhe zuvor schon andere Effekte außerhalb ihrer Werte hatten, geht daraus nicht hervor.</span>",
       "Enemies knocked back in combat did not fall off cliffs in certain situations — fixed.",
       "Excessive fall damage occurred when dismounting the <b>A.T.A.G.</b> in midair — fixed."
     ]},
@@ -248,13 +291,13 @@ const PATCHES=[
     ]},
     {cat:"Inhalt",items:[
       "When shining the lantern on an <b>NPC</b>, their owned items were not visible — fixed.",
-      "The <b>housing feature</b> was not unlocked when the banner was placed in the <b>Howling Hill Camp</b> with a full inventory — fixed.",
-      "<b>Thornbriar Fortress</b> (German \"Dornwallfestung\") could not be liberated — fixed.",
+      "Die <b>Wohnfunktion</b> wurde nicht freigeschaltet, wenn das Banner im <b>Camp am Heulenden Hügel</b> bei vollem Inventar aufgestellt wurde — behoben.",
+      "<b>Dornwallfestung</b> (deutsch „Dornwallfestung“) ließ sich nicht befreien — behoben.",
       "After loading certain saves, items occasionally disappeared from the <b>trade goods storage</b> — fixed.",
-      "During <b>\"The Words of Alustin\"</b> (German \"Alustins Worte\"), the letter could disappear under certain circumstances and block quest progress — fixed."
+      "Während <b>„Alustins Worte“</b> verschwand unter bestimmten Umständen der Brief und blockierte den Questfortschritt — behoben."
     ]},
     {cat:"Steuerung",items:[
-      "Chaining <b>\"Descending Force Palm\"</b> after <b>\"Aerial Force Palm\"</b> did not work correctly in certain situations — fixed. <span style='color:var(--gdim)'>Note: The German version writes \"Force Palm: Jump\" for \"Force Palm: Dive\"; the mapping to the English names follows only the order in the sentence; the questlog game data (skill 10373) have since confirmed it. Community sources list Descending Force Palm as one of the eight new Kliff abilities from 2.00.00; the notes for 2.00.00 name none.</span>"
+      "Das Verketten von <b>„Kraftfaust: Abtauchen“</b> nach <b>„Kraftfaust: Sprung“</b> funktionierte in bestimmten Situationen nicht korrekt — behoben. <span style='color:var(--gdim)'>Einordnung: Die deutsche Fassung schreibt „Kraftfaust: Springen“ zu „Kraftfaust: Abtauchen“; die Zuordnung zu den englischen Namen folgt nur der Reihenfolge im Satz; die questlog-Spieldaten (Fähigkeit 10373) bestätigen sie inzwischen. Community-Quellen führen Kraftfaust: Abtauchen als eine der acht neuen Kliff-Fähigkeiten aus 2.00.00, die Notes zu 2.00.00 nennen keine Namen.</span>"
     ]},
     {cat:"UI",items:[
       "UI texts <b>trembled</b> in certain situations — fixed."
@@ -268,7 +311,7 @@ const PATCHES=[
     ]},
     {cat:"Sonstiges",items:[
       "On armor, <b>image noise</b> was especially noticeable indoors — fixed. <span style='color:var(--gdim)'>Note: The German version says here that the grain was \"reduced\"; the English version reports the item as fixed. It appears again in 2.03.00.</span>",
-      "Kliff's appearance looked unnatural with the <b>Crow Cloth Blindfold</b> (German \"Krähen-Stoffaugenbinde\") at certain settings — fixed."
+      "Kliffs Erscheinung wirkte mit der <b>Krähen-Stoffaugenbinde</b> (deutsch „Krähen-Stoffaugenbinde“) bei bestimmten Einstellungen unnatürlich — behoben."
     ]},
     {cat:"Plattformen und Quelle",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>Patch now available</em> (as of 01.10.2026). At release the Mac App Store was still <em>in preparation</em>, see above. No download size, no build number.",
@@ -291,7 +334,7 @@ const PATCHES=[
       "Flight was canceled when <b>\"Force Transfer\"</b> was used during flight — fixed.",
       "The attack after using <b>\"Ambush\"</b> was executed in a direction other than toward the target in some situations — fixed.",
       "Characters froze <b>below the water surface</b> when <b>\"Body Slam\"</b> was used in shallow water — fixed.",
-      "<b>Spirit</b> was not restored when <b>\"Focus\"</b> was used while hanging — fixed. <span style='color:var(--gdim)'>Context: touches the same mechanic as one of the eight new Kliff skills from 2.00.00, which according to community research is called Serenity and increases Spirit regeneration during Focus. The official notes give no name for this skill.</span>",
+      "<b>Geist</b> wurde nicht wiederhergestellt, wenn <b>„Fokus“</b> im hängenden Zustand verwendet wurde — behoben. <span style='color:var(--gdim)'>Einordnung: berührt dieselbe Mechanik wie eine der acht neuen Kliff-Fähigkeiten aus 2.00.00, die laut Community-Recherche Gelassenheit heißt und die Geist-Regeneration während Fokus erhöht. Die offiziellen Notes nennen für diese Fähigkeit keinen Namen.</span>",
       "The <b>Precision Shot</b> was not performed with the <b>musket</b> — fixed.",
       "Your own <b>Greymanes and mounts</b> did not fight enemies in certain situations — fixed."
     ]},
@@ -361,8 +404,8 @@ const PATCHES=[
       "<b>Resetting</b> learned skills is now possible <b>for each character individually</b> instead of only together. Each character spends its own Abyss Link; on reset it is refunded.",
       "<b>Caution on first launch after the update:</b> With the introduction of Abyss Link, <b>previously learned skills are reset</b> and the Abyss Artifacts used as well as other currencies are refunded. <span style='color:var(--gdim)'>Context: This is a one-time mandatory reset, not a bug. Per the notes, the Abyss Artifacts used and other currencies are refunded.</span>",
       "When <b>starting a new game</b>, the <b>currencies and Abyss Link earned in existing save files can be carried over</b>. This feature is available <b>once all main quests are completed</b>. <span style='color:var(--gdim)'>Context: The notes do not mention New Game Plus. Per the wording, currencies and Abyss Link are carried over; skills, gear or quest progress are not mentioned (cross-check 06.10.2026: the accompanying announcement \"Crimson Desert Enhanced Update Now Available\", boardNo 125, does not mention a carry-over either). With 2.03.00, Silver amounts from 1,000 are credited as Silver bundles.</span>",
-      "<b>Eight new Kliff skills</b> were added. They can be learned from a certain point in the main story. <span style='color:var(--gdim)'>The notes name neither the skills nor the point in time. Community research lists these eight: <em>Flowing Force Palm</em> (more damage on the first two Force Palm hits, plus an extra hit), <em>Ascending Force Palm</em> (higher jump, improved Aerial Force Palm), <em>Descending Force Palm</em> (plunging attack following the Aerial Force Palm), <em>Enraged Parry</em> (parry in the middle of an ongoing action), <em>Serenity</em> (more Spirit regeneration during Focus), <em>Water Stride</em> (walk across water surfaces instead of swimming; the official notes for 2.03.00 name a skill <em>Water Stride</em>, one source writes <em>Water Slide</em>), <em>Enhanced Flight</em> (dive without fall damage) and <em>Finishing Rush</em> (after a hit, switch to the next enemy with a light attack).</span>",
-      "<b>On the confirmation status of these eight names:</b> They do not appear in the notes for 2.00.00. A single Western guide site is the original source; several other sites visibly copy from it, partly with their own typos. Independently, a Korean specialist article from 03.09.2026 confirms the number and effects. <span style='color:var(--gdim)'>Deliberately NOT adopted are the circulating figures on Abyss Artifact costs, level requirements and the assignment to the skill trees: the original source contradicts itself on the tree assignment within the same article, and for the costs there is only this one line of data. German names only appear in later official notes: \"Wasserlauf\" for Water Stride (2.03.00) and, assigned by sentence order, \"Kraftfaust: Abtauchen\" for Descending Force Palm (2.02.00). For the other six, no German names are documented in the notes. Addendum 04.10.2026: The questlog game data now lists all eight skills including German names (among others \"Kraftfaust: Abtauchen\" for Descending Force Palm, \"Flug verbessern\" for the official name Enhance Flight); level requirements and tree assignment per Fextralife are now in the skill section, and discrepancies between the guides are noted there.</span>",
+      "<b>Acht neue Kliff-Fähigkeiten</b> wurden hinzugefügt. Sie können ab einem bestimmten Zeitpunkt der Hauptgeschichte erlernt werden. <span style='color:var(--gdim)'>Die Notes nennen weder Namen noch Zeitpunkt. Community-Recherche führt diese acht: <em>Flowing Force Palm</em> (mehr Schaden auf den ersten beiden Force-Palm-Treffern, dazu ein Zusatztreffer), <em>Ascending Force Palm</em> (höherer Sprung, verbesserter Kraftfaust: Sprung), <em>Descending Force Palm</em> (Sturzangriff im Anschluss an den Kraftfaust: Sprung), <em>Enraged Parry</em> (parieren mitten in einer laufenden Aktion), <em>Serenity</em> (mehr Geist-Regeneration während Fokus), <em>Water Stride</em> (über Wasserflächen laufen statt schwimmen; die offiziellen Notes zu 2.03.00 nennen eine Fähigkeit <em>Water Stride</em>, eine Quelle schreibt <em>Water Slide</em>), <em>Enhanced Flight</em> (Sturzflug ohne Fallschaden) und <em>Finishing Rush</em> (nach einem Treffer per Leichtangriff zum nächsten Gegner wechseln).</span>",
+      "<b>Zum Belegstatus dieser acht Namen:</b> In den Notes zu 2.00.00 stehen sie nicht. Eine einzelne westliche Guide-Seite ist die Erstquelle, mehrere weitere Seiten schreiben sie erkennbar ab, teils mit eigenen Tippfehlern. Unabhängig davon bestätigt ein koreanischer Fachartikel vom 03.09.2026 Anzahl und Wirkungen. <span style='color:var(--gdim)'>Bewusst NICHT übernommen sind die kursierenden Angaben zu Abyss-Artefakt-Kosten, Level-Voraussetzungen und der Zuordnung zu den Fähigkeitsbäumen: Die Erstquelle widerspricht sich bei der Baumzuordnung innerhalb desselben Artikels selbst, und für die Kosten gibt es nur diese eine Datenlinie. Deutsche Bezeichnungen tauchen erst in späteren offiziellen Notes auf: „Wasserlauf“ für Wasserlauf (2.03.00) und, nach Satzreihenfolge zugeordnet, „Kraftfaust: Abtauchen“ für Kraftfaust: Abtauchen (2.02.00). Für die übrigen sechs sind in den Notes keine deutschen Namen dokumentiert. Nachtrag 04.10.2026: Inzwischen führen die questlog-Spieldaten alle acht Fähigkeiten samt deutschen Namen (u. a. „Kraftfaust: Abtauchen“ für Kraftfaust: Abtauchen, „Flug verbessern“ für den offiziellen Namen Flug verbessern); Level-Voraussetzungen und Baumzuordnung nach Fextralife stehen jetzt im Fähigkeitenbereich, Abweichungen zwischen den Guides sind dort benannt.</span>",
       "The <b>main quest UI</b> has been improved."
     ]},
     {cat:"Inhalt",items:[
@@ -371,7 +414,7 @@ const PATCHES=[
       "When captured as a wanted outlaw in the <b>war-torn Calphade region</b>, you were locked in the <b>Calphade Castle prison</b> — fixed."
     ]},
     {cat:"Steuerung",items:[
-      "The option <b>\"Flying Mount Controls\"</b> was added, found in the menu \"Misc – Input\". <span style='color:var(--gdim)'>Context: The notes give no examples. The wiki lists the dragons Blackstar, Wyvern and Wild Wyvern (temporary) as flying mounts; the hot air balloons (Cloudcruiser, Skystreaker) are listed there as vehicles — whether the option also affects them is not confirmed.</span>",
+      "Die Option <b>„Steuerung von Flug-Reittieren“</b> wurde hinzugefügt, zu finden im Menü „Sonstiges – Eingabe“. <span style='color:var(--gdim)'>Einordnung: Die Notes nennen keine Beispiele. Als fliegende Reittiere führt das Wiki die Drachen Schwarzstern, Wyvern und Wild Wyvern (temporär); die Heißluftballons (Wolkenpfad-Wolkenwagen, Himmelsweg-Wolkenwagen) sind dort als Fahrzeuge geführt — ob die Option auch sie betrifft, ist nicht belegt.</span>",
       "With <b>\"Camera\"</b>, the flying mount moves in the direction the camera is facing.",
       "With <b>\"Manual\"</b>, the flying mount's movement does not follow the camera direction; ascending and descending is done via a separate input. <span style='color:var(--gdim)'>Context: In the English version, the verb is missing at exactly this point and the sentence breaks off mid-statement. The German version is complete here and therefore the more reliable source.</span>"
     ]},
@@ -423,7 +466,7 @@ const PATCHES=[
     {cat:"Known Issues (Stand 17.08.2026)",items:[
       "The official Known Issues page (boardNo 68) was revised on <b>17.08.2026 at 09:00 UTC</b> and now lists <b>10 items</b> instead of the 13 as of 15.08.2026. <span style='color:var(--gdim)'>Context: This is not an update but a rewrite of the list. The page has no change history, so it cannot be traced which items were removed and which were merged. The patch notes for 1.18.01 and 1.18.02 do not mention the revision at all.</span>",
       "<b>The previously unexplained count discrepancy has resolved itself</b>: On 15.08.2026 the page stated a total of 14 with only 13 items listed. The version from 17.08.2026 has no total at all. <span style='color:var(--gdim)'>Context: So the discrepancy was not corrected; the number was simply removed. Which count was right remains open.</span>",
-      "<span style='color:var(--gdim)'>The ten listed items: missing interaction with NPCs, mounts, and objects (with the official workaround of restarting the game), immobile fish while fishing, blocked Greymane faction quests as Damiane or Oongka, the Dodge key with the <em>Hold</em> setting, NPCs that do not ride along on legendary mounts for quest progress, two Mac items (mouse cursor position in Housing mode, colorblind filter not applied to the UI), the PlayStation freeze when entering names quickly via the virtual keyboard (with the request to type slowly), the white screen on the GTX 1060 with FSR Upscaling combined with Frame Generation, and the FSR4 rain bug.</span>",
+      "<span style='color:var(--gdim)'>Die zehn geführten Punkte: fehlende Interaktion mit NPCs, Reittieren und Objekten (mit dem offiziellen Behelf, das Spiel neu zu starten), unbewegliche Fische beim Angeln, blockierte Graumähnen-Fraktionsquests als Damiane oder Oongka, die Ausweichen-Taste bei Einstellung <em>Gedrückt halten</em>, NPCs die für den Questfortschritt nicht auf legendären Reittieren mitreiten, zwei Mac-Punkte (Mauszeigerposition im Wohnen-Modus, Farbenblind-Filter nicht auf der UI), der PlayStation-Freeze bei schneller Namenseingabe über die virtuelle Tastatur (mit der Bitte, langsam zu tippen), der weiße Bildschirm auf der GTX 1060 bei FSR Upscaling zusammen mit Frame-Generierung und der FSR4-Regenfehler.</span>",
       "<span style='color:var(--gdim)'>Oddity on the official page, deliberately not smoothed over here: The Mac item on the colorblind filter is the only one phrased in the perfect tense (\"a problem was fixed\"), even though it is listed under <em>Known Issues</em>. Either the fix was left in the list by mistake or the wording is an editorial error. This wiki reproduces the wording without interpreting it.</span>"
     ]},
     {cat:"Quelle",items:[
@@ -456,14 +499,14 @@ const PATCHES=[
       "The resource required for <b>Research</b> was changed from <b>Silver</b> to <b>camp funds</b>. <span style='color:var(--gdim)'>Context: The notes give no numerical values — no costs, no conversion rate and no statement on whether Research becomes more or less expensive as a result. Whether Silver already spent is refunded and whether ongoing Research is affected is not stated.</span>",
       "<b>High-quality trade goods</b> could be stacked and loaded in quantities of up to <b>100</b> — fixed. <span style='color:var(--gdim)'>Context: The notes do not say which goods are meant or which limit applies now instead. The word exploit is not used, and whether already loaded stocks are corrected remains open.</span>",
       "In certain situations, no <b>Vendors at trading stalls</b> appeared — fixed. <span style='color:var(--gdim)'>Context: Location, time of day and cause are not stated. The German version specifies <em>road trading posts</em> instead, while the English original says only <em>trading stalls</em>.</span>",
-      "The location of the item <b>Baker's Note</b> from the quest <b>Haverson's Request</b> was changed. <span style='color:var(--gdim)'>Context: Neither the old nor the new location is stated. Whether players with the quest in progress can still find the item at the old spot is not stated. The official German names translate literally as: quest <em>Request from Haverson</em>, item <em>Baker's Note</em>.</span>",
+      "Der Fundort des Gegenstands <b>Notiz des Bäckers</b> aus der Quest <b>Anfrage von Haverson</b> wurde geändert. <span style='color:var(--gdim)'>Einordnung: Weder der alte noch der neue Fundort wird genannt. Ob Spieler mit laufender Quest den Gegenstand am alten Ort noch finden, steht nicht da. Offizielle deutsche Namen: Quest <em>Anfrage von Haverson</em>, Gegenstand <em>Notiz des Bäckers</em>.</span>",
       "<b>Animal lore by picking up</b>: Lore about certain animals can now be obtained by picking them up instead of killing them. <span style='color:var(--gdim)'>Note: The notes do not say which animals are affected. They also do not say whether killing still works or was replaced, or whether animals already killed count retroactively.</span>",
       "The wording of certain <b>boss lore entries</b> was improved. <span style='color:var(--gdim)'>Note: Text only. No boss is named, and neither the old nor the new text is shown. The German version adds the assessment that the entries felt <em>inappropriate</em> — this assessment is missing in the English original.</span>",
       "<b>Horse equipment</b> can now be equipped at the <b>stable</b>. <span style='color:var(--gdim)'>Note: The notes do not say which equipment pieces are meant (saddle, bridle, horseshoes, armor), whether this applies to all stables, or how it worked before. Official German term: <em>Pferdegeschirr</em>.</span>",
       "The <b>contemplating statue</b> reverted to its unrepaired state in certain situations during the repair quest in <b>Jijeong Temple</b> — fixed. <span style='color:var(--gdim)'>Note: The German version assigns this to <b>Chapter 9</b>, while the English one names no chapter, so the chapter is only attested on the translation side. The notes do not say whether affected saves repair themselves.</span>",
-      "<b>Kilnden Workshop</b>: In the Chapter 4 quest <em>The Price of Knowledge > Mysterious Pot > Kiln Repair</em>, the broken pieces of the kiln can now be reattached with <b>Force Current</b>. <span style='color:var(--gdim)'>Note: The notes say <em>Improved</em>, not <em>Fixed</em> — it remains open whether the repair worked at all before and whether the old method still works. Official German names: <em>Preis des Wissens > Geheimnisvoller Eisentopf > Brennofen-Reparatur</em>, skill <em>Kraftübertragung</em>. The German version speaks of the detached part in the singular, the English one of <em>the broken pieces</em> in the plural.</span>",
-      "The sub-objective <b>Defeat the enemies around the cabin</b> did not appear near <b>Cairn House</b> — fixed. <span style='color:var(--gdim)'>Note: The notes do not say which main quest the sub-objective belongs to or whether it was a progression blocker. Official German names: <em>Besiege die Feinde rund um die Hütte</em> at <em>Haus Steinhügel</em>.</span>",
-      "The lore <b>Mysterious Invitation</b> can now be obtained after completing <b>Read the memory beneath Delesyia Castle</b>. <span style='color:var(--gdim)'>Note: The notes say <em>Improved</em>, which leaves open whether the lore was previously unobtainable (bug) or just obtained differently (design change). They do not say whether it is granted retroactively. Official German names: lore <em>Geheimnisvolle Einladung</em>, prerequisite <em>Sieh dir die Erinnerung in Delesyia an</em> (German wording shortened).</span>"
+      "<b>Kilnden-Werkstatt</b>: In der Quest aus Kapitel 4 <em>The Price of Knowledge > Mysterious Pot > Kiln Repair</em> lassen sich die zerbrochenen Teile des Brennofens jetzt mit <b>Kraftübertragung</b> wieder ansetzen. <span style='color:var(--gdim)'>Einordnung: Die Notes schreiben <em>Improved</em>, nicht <em>Fixed</em> — ob die Reparatur vorher überhaupt funktionierte und ob die alte Methode weiterhin geht, bleibt offen. Offizielle deutsche Namen: <em>Der Preis des Wissens > Geheimnisvoller Eisentopf > Brennofen-Reparatur</em>, Fähigkeit <em>Kraftübertragung</em>. Die deutsche Fassung spricht vom abgetrennten Teil im Singular, die englische von <em>the broken pieces</em> im Plural.</span>",
+      "Die Teilaufgabe <b>Besiege die Feinde rund um die Hütte</b> erschien nicht in der Nähe von <b>Haus Steinhügel</b> — behoben. <span style='color:var(--gdim)'>Einordnung: Zu welcher Hauptquest die Teilaufgabe gehört und ob sie ein Progressionsblocker war, sagen die Notes nicht. Offizielle deutsche Namen: <em>Besiege die Feinde rund um die Hütte</em> beim <em>Haus Steinhügel</em>.</span>",
+      "Das Wissen <b>Geheimnisvolle Einladung</b> lässt sich jetzt nach Abschluss von <b>Read the memory beneath Burg Delesyia</b> erlangen. <span style='color:var(--gdim)'>Einordnung: Die Notes schreiben <em>Improved</em> und lassen damit offen, ob das Wissen vorher gar nicht erreichbar war (Bug) oder nur anders (Design-Änderung). Ob rückwirkend vergeben wird, steht nicht da. Offizielle deutsche Namen: Wissen <em>Geheimnisvolle Einladung</em>, Vorbedingung <em>Sieh dir die Erinnerung in der Burg Delesyia an</em>.</span>"
     ]},
     {cat:"Controls",items:[
       "New options for <b>Lock-on Camera Rotation</b> (rotation of the locked-on camera) were added. <span style='color:var(--gdim)'>Note: Heading line of the official notes only; the details are in the following items. The notes do NOT say which option is the default after the patch — this is the most important open question in practice, because it is unclear what the previous on/off setting is mapped to.</span>",
@@ -477,7 +520,7 @@ const PATCHES=[
     {cat:"Combat/Action",items:[
       "Certain <b>special mounts</b> got stuck when crossing low ledges — improved. <span style='color:var(--gdim)'>Note: The notes deliberately say <em>Improved</em> instead of <em>Fixed</em>, so they explicitly do not claim a complete fix. It is not stated which mounts are meant or what <em>low ledges</em> means in numbers.</span>",
       "The player was <b>unable to climb through windows</b> even though there was no obstacle — fixed. <span style='color:var(--gdim)'>Assessment: No location, no affected window types or buildings, no cause.</span>",
-      "<b>Sir Catfish</b> repeatedly performed the same action at the same spot under certain circumstances — fixed. <span style='color:var(--gdim)'>Assessment: The notes do not say which action or which spot. That Sir Catfish is a boss is stated only in the German version (<em>the boss Welsmensch</em>), not in the English original. Whether this made the fight impossible remains open. This wiki lists him as an optional faction boss at the pond on the south coast of Hernand (Vellua/Vallua) from the quest <em>Beyond the Silent Waves</em> of the Vellua Fishermen's Guild — this placement comes from the wiki's existing data, not from the patch notes.</span>"
+      "<b>Welsmensch</b> führte unter bestimmten Umständen wiederholt dieselbe Aktion an derselben Stelle aus — behoben. <span style='color:var(--gdim)'>Einordnung: Welche Aktion und welche Stelle, sagen die Notes nicht. Dass Welsmensch ein Boss ist, steht nur in der deutschen Fassung (<em>der Boss Welsmensch</em>), nicht im englischen Original. Ob der Kampf dadurch unschaffbar war, bleibt offen. Dieses Wiki führt ihn als optionalen Faction-Boss am Teich der Süd-Küste von Hernand (Vellua/Vallua) aus der Quest <em>Beyond the Silent Waves</em> der Vellua-Fischergilde — diese Verortung stammt aus dem Wiki-Bestand, nicht aus den Patchnotes.</span>"
     ]},
     {cat:"UI",items:[
       "On the <b>map</b>, areas revealed by <b>ringing the bell</b> can now be visually distinguished from areas explored on your own. <span style='color:var(--gdim)'>Assessment: The notes do not describe HOW the distinction looks — no color, no fog effect, no brightness level. A description with darker and lighter fog circulating in trade press reports appears in neither language version and is therefore not confirmed. The German version specifies the world map.</span>"
@@ -496,11 +539,11 @@ const PATCHES=[
       "<b>Workers</b> did not function properly after loading a save — fixed. <span style='color:var(--gdim)'>Assessment: The notes do not say what <em>workers</em> exactly means (camp workers) or what the malfunction consisted of. The German version narrows it to movement (<em>did not move properly</em>). Whether production failed or losses are compensated remains open.</span>",
       "Ordinary <b>NPCs</b> were placed in <b>blockaded areas</b> — fixed. <span style='color:var(--gdim)'>Assessment: No location. The German version translates <em>blockaded</em> as <em>besetzte Regionen</em> (occupied regions), which suggests something different (militarily occupied instead of sealed off) — which reading is correct cannot be decided from the notes.</span>",
       "The <b>animation of a mounted character</b> looked broken — fixed. <span style='color:var(--gdim)'>Assessment: Neither mount nor character nor the type of display error is named.</span>",
-      "The character occasionally ended up in the <b>broken Abyss loop</b> on the <b>Abyss Skyloop Bridge</b> — fixed. <span style='color:var(--gdim)'>Assessment: Whether the character got stuck there, died, or was merely mispositioned is not stated. Official German names: <em>Himmelsschleifenbrücke</em> and <em>Zerbrochener Abyss-Ring</em> — ring and loop do not match cleanly.</span>",
+      "Der Charakter geriet auf der <b>Abyss Himmelsschleifenbrücke</b> gelegentlich in die <b>zerbrochene Abyss-Schleife</b> — behoben. <span style='color:var(--gdim)'>Einordnung: Ob der Charakter dort feststeckte, starb oder nur falsch positioniert wurde, steht nicht da. Offizielle deutsche Namen: <em>Himmelsschleifenbrücke</em> und <em>Zerbrochener Abyss-Ring</em> — Ring und loop decken sich nicht sauber.</span>",
       "The <b>time-lapse effect</b> was not applied after using <b>Focus Mode</b> — fixed. <span style='color:var(--gdim)'>Assessment: The notes do not explain what the effect does in the game; the German version describes it as an effect for accelerated passage of time. Whether it is a visual effect or a game mechanic remains open.</span>",
       "Certain <b>equipment</b> appeared to <b>clip</b> through the character — fixed. <span style='color:var(--gdim)'>Assessment: No armor piece, no character and no model are named.</span>",
-      "<b>Aeserion's</b> movements looked glitchy, fixed. <span style='color:var(--gdim)'>Context: The notes do not say who or what Aeserion is or what the faulty movement was. This wiki lists <b>Aeserion, the Great Serpent</b> as a boss at the Serpent Shrine in Delesyia (south of Dewhaven) from the faction <em>Shackled God</em>. This assignment comes from the wiki's own data, not from the patch notes, and the notes do not explicitly confirm that the same Aeserion is meant.</span>",
-      "<b>Progression blocker fixed</b>: Progress was blocked if the player switched to <b>Oongka</b> during <b>Time to Face Justice</b> before meeting <b>Torstein</b>. <span style='color:var(--gdim)'>Context: The only bug in this patch explicitly named as a progression blocker. The notes do not say whether already blocked saves are resolved by the patch or whether an older save must be loaded. German quest name, translated: <em>Time to Face Justice</em>.</span>",
+      "<b>Aeserions</b> Bewegungen wirkten fehlerhaft — behoben. <span style='color:var(--gdim)'>Einordnung: Die Notes sagen nicht, wer oder was Aeserion ist und worin die Fehlbewegung bestand. Dieses Wiki führt <b>Aeserion, die Große Schlange</b> als Boss am Schlangenschrein in Delesyia (südlich Tauhafen) aus der Faction <em>Shackled God</em> — diese Zuordnung stammt aus dem Wiki-Bestand, nicht aus den Patchnotes, und die Notes bestätigen nicht ausdrücklich, dass derselbe Aeserion gemeint ist.</span>",
+      "<b>Progressionsblocker behoben</b>: Der Fortschritt war blockiert, wenn der Spieler während <b>Zeit, der Gerechtigkeit ins Auge zu blicken</b> vor dem Treffen mit <b>Torstein</b> zu <b>Oongka</b> wechselte. <span style='color:var(--gdim)'>Einordnung: Der einzige ausdrücklich als Fortschrittsblockade benannte Fehler dieses Patches. Ob bereits blockierte Spielstände durch den Patch gelöst werden oder ein älterer Spielstand geladen werden muss, sagen die Notes nicht. Offizieller deutscher Questname: <em>Zeit, der Gerechtigkeit ins Auge zu blicken</em>.</span>",
       "When operating the <b>heater</b>, several <b>oil canisters</b> could be inserted into the same slot, fixed. <span style='color:var(--gdim)'>Context: It does not say whether canisters were lost or whether this was a duplication exploit. The language versions differ: the German one mentions oil barrels, an oil barrel holder, and that they could be attached on top of each other.</span>",
       "In <b>shops</b> and <b>dye houses</b>, with <b>Preview Only Selected</b> active, a shield was displayed after equipping <b>dual weapons</b>, fixed. <span style='color:var(--gdim)'>Context: Purely a preview display bug; the notes do not say that the actual equipment was affected. German option name, translated: <em>Show Selected Items Only</em>. Related in topic, but a different bug than the shield bug from 1.16.03.</span>",
       "Sound effects of <b>Abyss Gear abilities</b> were played even when their volume was set to <b>0</b>, fixed. <span style='color:var(--gdim)'>Context: So too loud, not too quiet. Trade press reports that describe this item as volume being too low reverse the official wording and are wrong. The German version specifies sound effect volume, while the English one only says <em>their volume</em>.</span>"
@@ -511,7 +554,7 @@ const PATCHES=[
       "Interactions with <b>NPCs, mounts, and certain objects</b> are unavailable in certain situations. <span style='color:var(--gdim)'>The only one of the four new items still open. It is listed first in the revised list of 17.08.2026, now supplemented by the official workaround of restarting the game.</span>",
       "<b>Housing items</b> placed in version 1.12.00 or earlier are not displayed. <span style='color:var(--gold);font-weight:600'>Fixed in Hotfix 1.18.01 on 16.08.2026.</span>",
       "The game may <b>close unexpectedly</b> after launch in certain situations. <span style='color:var(--gold);font-weight:600'>Fixed in Hotfix 1.18.01 on 16.08.2026.</span> <span style='color:var(--gdim)'>Context: the most severe of the four new items. The list does not state platform, cause, or frequency. It was officially open for just under one day.</span>",
-      "<span style='color:var(--gdim)'>The nine known items continue unchanged: immobile fish while fishing, blocked Greymane faction quests as Damiane or Oongka, the Evasion Control key with the Hold setting, NPCs not riding along on Legendary Animal mounts, two Mac items (cursor position during furniture placement, colorblind filter not applied to the UI), the PlayStation freeze on fast input via the virtual keyboard, the white screen on the GTX 1060 with FSR Upscaling together with Frame Generation, and the FSR4 rain bug. Noteworthy: The GTX 1060 item remains in the list, although 1.18.00 explicitly fixes a rendering bug with FSR and XeSS Frame Generation for this card. So either these are two different bugs or the list has not yet been updated at this point.</span>"
+      "<span style='color:var(--gdim)'>Unverändert weiter geführt werden die bekannten neun Punkte: unbewegliche Fische beim Angeln, blockierte Graumähnen-Fraktionsquests als Damiane oder Oongka, die Evasion-Control-Taste bei Einstellung Hold, NPCs die nicht auf Legendary-Animal-Reittieren mitreiten, zwei Mac-Punkte (Cursorposition bei Möbelplatzierung, Farbenblindheitsfilter nicht auf der UI), der PlayStation-Freeze bei schneller Eingabe über die virtuelle Tastatur, der weiße Bildschirm auf der GTX 1060 bei FSR Upscaling zusammen mit Frame Generation und der FSR4-Regenfehler. Bemerkenswert: Der GTX-1060-Punkt bleibt in der Liste, obwohl 1.18.00 einen Renderfehler mit FSR und XeSS Frame Generation ausdrücklich für diese Karte behebt — es handelt sich also entweder um zwei verschiedene Fehler oder die Liste ist an dieser Stelle noch nicht nachgezogen.</span>"
     ]},
     {cat:"Quelle",items:[
       "Official Pearl Abyss patch notes 1.18.00 (notice board boardNo 117, release 15.08.2026 03:43 UTC), English title <b>[Updates] Patch Notes Version 1.18.00</b>. Primary source retrieved directly in both language versions and extracted from the page source, not from search snippets. The official structure is Major Updates / Update Schedule / Update / Patch Details > Main Improvements (Content, Controls, Combat / Action, UI, Graphics / Settings, Localization, Others) / Known Issues. All 42 items under Main Improvements are recorded above; three independent captures of the primary source match item by item.",
@@ -519,13 +562,13 @@ const PATCHES=[
       "Console build <b>1.000.457</b>: <b>not officially documented</b>. A regex search for the pattern 1.000.xxx across the complete HTML of both language versions returns zero hits; Pearl Abyss states no build number at all in this notice. The number comes solely from MP1st (\"Crimson Desert Update 1.000.457 Applies Version 1.18.0 on August 15\"); the article text is now accessible (read on 06.10.2026) and says 'Console gamers will see this download as Crimson Desert update 1.000.457' without distinguishing PS5 and Xbox and without a patch size. Which console(s) the number refers to remains unconfirmed.",
       "At the end, the notes refer to the separate notice <b>Crimson Desert Known Issues</b> (boardNo 68), but themselves list no known issue at all and do not say whether the list was updated for this patch.",
       "<span style='color:var(--gdim)'>Typos in the English original, deliberately not silently corrected here: <em>consits</em> instead of consists, <em>obatined</em> instead of obtained, <em>revivival point</em> instead of revival point, <em>volumne</em> instead of volume, and <em>auto., where as</em> instead of auto, whereas.</span>",
-      "<span style='color:var(--gdim)'>Differences between the English and German versions that affect the meaning: Only the German version mentions <em>Chapter 9</em> for the Jijeong Temple statue and calls Sir Catfish a boss. Further: trading stalls vs. street trading posts, blockaded areas vs. occupied regions, revival point vs. checkpoint, quick slot arrow vs. pointer in the quick access, broken abyss loop vs. Broken Abyss Ring, oil canisters in one slot vs. oil barrels stacked in a holder, plural broken pieces vs. singular severed part. The German page title is delivered without a space as <em>Patch-Notizen: Version1.18.00</em>.</span>",
+      "<span style='color:var(--gdim)'>Abweichungen zwischen englischer und deutscher Fassung, die den Sinn berühren: Nur die deutsche Fassung nennt bei der Jijeong-Tempel-Statue <em>Kapitel 9</em> und bezeichnet Welsmensch als Boss. Weiter: trading stalls gegen Straßen-Handelsposten, blockaded areas gegen besetzte Regionen, revival point gegen Kontrollpunkt, quick slot arrow gegen Zeiger im Schnellzugriff, broken abyss loop gegen Zerbrochener Abyss-Ring, oil canisters in einem Slot gegen Ölfässer übereinander in einer Halterung, Plural broken pieces gegen Singular abgetrennter Teil. Der deutsche Seitentitel wird ohne Leerzeichen als <em>Patch-Notizen: Version1.18.00</em> ausgeliefert.</span>",
       "<span style='color:var(--gdim)'>Distinction: boardNo 118 is titled [Notices] Update Highlights and is NOT a patch note, even though its number is higher than the patch's. The boardNo order does not reflect release order: 118 dates to 12.08.2026 13:00 UTC, the newer patch 1.18.00 to 15.08.2026 03:43 UTC.</span>"
     ]}
   ]},
   {ver:"1.17.00",date:"07.08.2026",size:"Bugfix patch, rolled out on all platforms per the notes. Steam (PC), Steam (Mac), PlayStation, Xbox & Epic Games Store immediately; Mac App Store at a later time per the notes (in-progress). Release 12:30 UTC. Seven fixes under the official collective heading Main Improvements — no new content, no balance changes",features:[
     {cat:"Content",items:[
-      "Progress for the <b>Desperate Rescue</b> challenge was not counted correctly — fixed. <span style='color:var(--gdim)'>Note: pure counting fix. The notes mention no change to the challenge's flow, requirements, or reward.</span>",
+      "Der Fortschritt für die Challenge <b>Verzweifelte Rettung</b> wurde nicht korrekt gezählt — behoben. <span style='color:var(--gdim)'>Einordnung: reiner Zählungs-Fix. Die Notes nennen keine Änderung an Ablauf, Voraussetzungen oder Belohnung der Challenge.</span>",
       "When all food assigned to the <b>Quick Slot</b> was used up, an unintended item was assigned to the slot — fixed. <span style='color:var(--gdim)'>Note: The notes do not say which item that was.</span>",
       "The unique effects of <b>special headgear</b> did not activate correctly in certain situations — fixed. <span style='color:var(--gdim)'>Note: The notes name neither specific headgear nor the affected situations. Assigning this to individual helmets on this wiki's Armor page would be unconfirmed.</span>"
     ]},
@@ -553,19 +596,19 @@ const PATCHES=[
     {cat:"Quelle",items:[
       "Official Pearl Abyss patch notes 1.16.04 (Notice Board boardNo 115, release 05.08.2026 09:00 UTC), titled <b>Patch Notes Version 1.16.04 (All Platforms Hotfix)</b>. Primary source retrieved directly: the fix above is the only content item. Despite the title <em>All Platforms</em>, the <b>Mac App Store</b> was explicitly not yet supplied at release (Patch available at a later time, in-progress). At the end, the notes refer to the separate notice <b>Crimson Desert Known Issues</b>.",
       "Console build <b>1.000.428</b> — <b>not officially documented</b>; the number appears in the title of the MP1st article (\"Crimson Desert Update 1.000.428 for August 5 Delivers Equipment Fix via Version 1.16.04\", 05.08.2026), whose text is now accessible (read on 06.10.2026) and confirms the console assignment ('Console gamers will see this as Crimson Desert update 1.000.428'). The article does not state a patch size. The aggregator updatecrazy.com was not checked again.",
-      "<span style='color:var(--gdim)'>Distinction: Trade press summaries of build 1.000.428 additionally list the Shield fix and the loading screen fix. Neither belongs to 1.16.04 — the Shield fix comes from 1.16.03 (boardNo 114), the loading screen fix from 1.16.02 (boardNo 112). The MP1st article itself lists them under \"Previous hotfixes\" as a recap next to the single item of the current hotfix; this suggests a cumulative summary (inference from the article structure). The article does not confirm that the console build technically bundles several hotfixes.</span>"
+      "<span style='color:var(--gdim)'>Abgrenzung: Fachpresse-Zusammenfassungen zum Build 1.000.428 nennen zusätzlich den Schild-Fix und den Ladebildschirm-Fix. Beide gehören nicht zu 1.16.04 — der Schild-Fix stammt aus 1.16.03 (boardNo 114), der Ladebildschirm-Fix aus 1.16.02 (boardNo 112). Der MP1st-Artikel selbst führt sie unter „Previous hotfixes“ als Rückblick neben dem einen Punkt des aktuellen Hotfixes; das spricht für eine kumulative Zusammenfassung (Rückschluss aus der Artikelstruktur). Dass der Konsolen-Build technisch mehrere Hotfixes bündelt, belegt der Artikel nicht.</span>"
     ]}
   ]},
   {ver:"1.16.03",date:"04.08.2026",size:"Hotfix (All Platforms). Steam (PC), Steam (Mac), PlayStation, Xbox & Epic Games Store immediately; Mac App Store at a later time per the notes (in-progress). Release 04:50 UTC. A single fix for disappearing shields — third patch within three days, no new content, no balance changes",features:[
     {cat:"Fixes",items:[
-      "<b>Shields</b> when <b>dual-wielding</b>: Certain shields disappeared after switching to <b>Dual-Wielded Weapons</b> (wielding two weapons at once), saving and then reloading the save — fixed. <span style='color:var(--gdim)'>Note: This is the only content item in the official notes; they list it without a category heading of its own, so the classification under Fixes is approximate. The cause, the affected shields and possible side effects are not named officially.</span>"
+      "<b>Schilde</b> beim <b>Dual-Wielding</b>: Bestimmte Schilde verschwanden, nachdem auf <b>Dual-Wielded Weapons</b> (das beidhändige Führen zweier Waffen) gewechselt, gespeichert und der Spielstand anschließend neu geladen wurde — behoben. <span style='color:var(--gdim)'>Einordnung: Dies ist der einzige inhaltliche Punkt der offiziellen Notes; sie führen ihn ohne eigene Kategorie-Überschrift, die Einordnung unter Fixes ist sinngemäß. Ursache, betroffene Schilde und mögliche Nebenwirkungen werden offiziell nicht benannt.</span>"
     ]},
     {cat:"Known Issues (Stand 04.08.2026)",items:[
       "The official Known Issues page (boardNo 68, Last updated 04.08.2026 05:20 UTC) now lists <b>9 items</b>; as of 02.08.2026, as documented in this wiki, there were 12. Among the removed items is the standalone <b>Ray Regeneration</b> item — fittingly, hotfix 1.16.02 fixes the graphics bug on Radeon RX 9070 XT and higher. <span style='color:var(--gdim)'>Note: The page keeps no change history and gives no reason for removals; the connection is plausible but not officially confirmed. Which two other items were removed cannot be confirmed. The 9 items verbatim:</span>",
       "Fish caught while fishing in certain areas cannot move",
-      "<b>Greymane</b> faction quests cannot be continued when playing as <b>Damiane</b> or <b>Oongka</b>",
+      "Fraktionsquests von <b>Graumähne</b> lassen sich nicht fortsetzen, wenn man als <b>Damiane</b> oder <b>Oongka</b> spielt",
       "If the <b>Evasion Control</b> option is set to 'Hold', the default dodge key still works even after the key has been changed",
-      "NPCs required for quest progress cannot ride along together on <b>Legendary Animal</b> mounts",
+      "Für den Questfortschritt benötigte NPCs können nicht gemeinsam auf <b>Legendäre Tiere</b>-Reittieren mitreiten",
       "[Mac] With keyboard and mouse, at certain resolutions the cursor position differs from the actual placement point for furnishings",
       "[Mac] The colorblind filter is not applied to the UI when <b>Colorblind Mode</b> is enabled",
       "[PlayStation] The screen may freeze when typing too fast on the virtual keyboard while naming a pet or horse",
@@ -575,7 +618,7 @@ const PATCHES=[
     {cat:"Quelle",items:[
       "Official Pearl Abyss patch notes 1.16.03 (Notice Board boardNo 114, release 04.08.2026 04:50 UTC), title <b>Patch Notes Version 1.16.03 (All Platforms Hotfix)</b>. Primary source retrieved directly and checked verbatim; at the end the notes refer to the separate notice <b>Crimson Desert Known Issues</b> (boardNo 68), whose 9 items are listed above.",
       "Console build <b>1.000.426</b> — <b>not officially documented</b>; the assignment comes from the MP1st article title (\"Crimson Desert Update 1.000.426 for Ver. 1.16.03 Released as Third Patch in Three Days\", 04.08.2026), whose text is now accessible (read on 06.10.2026): It names as the latest fix the disappearance of certain shields after switching to dual-wielding, lists the fixes of the earlier hotfix from the same day and carries the Known Issues as of 04.08.2026. No patch size is given there either; DSOGaming, TwistedVoxel and GameRant have no article of their own on 1.16.03.",
-      "<span style='color:var(--gdim)'>Search engine warning: AI summaries repeatedly mix the fixes from 1.16.02 (loading screen/black screen, Ray Regeneration, Mac MetalFX) into 1.16.03. The direct retrieval of boardNo 114 clearly shows only the one Shield fix.</span>"
+      "<span style='color:var(--gdim)'>Warnung zu Suchmaschinen: KI-Zusammenfassungen mischen wiederholt die Fixes aus 1.16.02 (Ladebildschirm/Schwarzbild, Ray Regeneration, Mac MetalFX) in 1.16.03 hinein. Der direkte Abruf von boardNo 114 zeigt eindeutig nur den einen Schild-Fix.</span>"
     ]}
   ]},
   {ver:"1.16.02",date:"03.08.2026",size:"Hotfix (All Platforms). Steam (PC), PlayStation, Xbox & Epic Games Store immediately; Steam (Mac) and Mac App Store in progress. Release 14:40 UTC. Four pure bug fixes — no new content, no balance changes",features:[
@@ -617,7 +660,7 @@ const PATCHES=[
     ]},
     {cat:"Neu · Wagenwerkstätten",items:[
       "<b>7 Wagon Workshops</b> across Pywel as waypoints: <b>Hernand, Demeniss, Delesyia, Pailune, Tommaso, Urd'avah, Varnia</b>",
-      "At the Wagon Workshop, trade goods can be <b>packaged and loaded</b> — packaging is no longer tied solely to Carl in Greymane Camp"
+      "In der Wagenwerkstatt lassen sich Handelswaren <b>verpacken und beladen</b> — Verpacken ist damit nicht mehr allein an Carl im Graumähnen-Camp gebunden"
     ]},
     {cat:"Neu · Karte & Komfort",items:[
       "When riding a wagon, the minimap shows the <b>drivable roads</b>",
@@ -682,21 +725,21 @@ const PATCHES=[
       "Official Pearl Abyss patch notes 1.16.00 (Notice Board boardNo 110, release 01.08.2026 03:30 UTC), evaluated here from the <b>German version</b> because the English one cuts off mid-sentence at the trading posts; disputed passages additionally checked against the Korean version. Size and number of changes from DSOGaming. Console build 1.000.423 is <b>not officially documented</b> and comes from the trade press (MP1st); the dating to 31.07. given there is a time zone artifact of the US editorial team. Secondary sources: PC Gamer, GamesRadar, allthings.how, gamegpu, Steam guides. 298 individual facts collected, 82 of them cross-checked; unconfirmed community figures (Bond Shop prices, wagon stat values, new chest locations) were deliberately not included."
     ]}
   ]},
-  {ver:"1.15.00",date:"24.07.2026",size:"Bugfix patch (All Platforms). Steam (PC/Mac), PlayStation, Xbox Series X|S & Epic Games Store immediately; Mac App Store in progress. Release 02:40 UTC (trade/guide press dates it to 23.07.2026 by local time). Console build 1.000.407 (per MP1st, not officially documented). No new content except the relocation of the 'Mace of Ambition', otherwise pure bug fixes",features:[
+  {ver:"1.15.00",date:"24.07.2026",size:"Bugfix-Patch (All Platforms). Steam (PC/Mac), PlayStation, Xbox Series X|S & Epic Games Store sofort; Mac App Store in Arbeit. Release 02:40 UTC (Fach-/Guide-Presse datiert ihn nach lokaler Zeit auf den 23.07.2026). Konsolen-Build 1.000.407 (laut MP1st, nicht offiziell dokumentiert). Kein neuer Content außer der Verlegung des 'Streitkolben des Ehrgeizes' — sonst reine Fehlerbehebungen",features:[
     {cat:"Content",items:[
-      "'Mace of Ambition' relocated and now regularly reachable: The one-handed weapon (built-in fire attack, comparable to Electro-Mecha Spear/Longsword, but without Abyss Gear slot costs; originally wielded by Inquisitor Bastier) was previously in an inaccessible room near the top of the Spire of Clockwork in Demeniss and could only be reached by clipping into the geometry. It is now located a few floors lower in the room with the spinning door",
+      "'Streitkolben des Ehrgeizes' verlegt und dadurch regulär erreichbar: Die Einhandwaffe (eingebauter Feuerangriff, vergleichbar Elektro-Mecha-Speer/Langschwert, aber ohne Abyss-Gear-Slot-Kosten; ursprünglich von Inquisitor Bastier geführt) lag bisher in einem unzugänglichen Raum nahe der Spitze der Uhrwerkspitze in Demeniss und war nur durch Clipping in die Geometrie erreichbar. Sie befindet sich jetzt einige Stockwerke tiefer im Raum mit der Drehtür (spinning door)",
       "Bosses sometimes appeared transparent in combat — fixed",
       "Crops did not grow or could not be harvested in certain situations — fixed",
       "Fixed the lock status of equipped gear not being saved for Oongka/Damiane",
-      "In the quest 'Scattered Honey Jars', the Bear ridden as a quest objective could not be attacked; attacking while riding is now possible",
+      "In der Quest 'Verteilte Honiggläser' ließ sich der als Questziel gerittene Bär nicht angreifen — Angriff während des Reitens jetzt möglich",
       "A large fish disappeared when collected from fish traps — fixed"
     ]},
     {cat:"Combat/Action",items:[
       "Fixed Wyvern summon not being triggerable from the air (summoning in flight/jump now possible)",
-      "Normalized the distance of 'Aerial Roll' after using 'Aerial Maneuver'"
+      "Distanz des 'Krähenansturm' nach Einsatz von 'Luftmanöver' normalisiert"
     ]},
     {cat:"Controls",items:[
-      "Fixed the crosshair for 'Axiom Force' being displayed even when the target was outside activation range",
+      "Das Fadenkreuz für 'Macht des Axioms' wurde auch dann angezeigt, wenn das Ziel außerhalb der Aktivierungsreichweite lag — behoben",
       "Fixed incorrect camera zoom behavior when swimming in certain locations"
     ]},
     {cat:"Graphics",items:[
@@ -709,13 +752,13 @@ const PATCHES=[
       "Prevented a crash when loading Cross-Save data (follow-up fix to the 1.14.00 Cross-Save)",
       "Fixed unnatural-looking riding posture of the character on a mount",
       "Improved stability of the escape function with a stolen wagon (wagon disappeared)",
-      "Kliff sank into the ground on slopes during 'Blinding Flash Finisher' — fixed"
+      "Kliff versank bei 'Sturmhieb' an Hängen im Boden — behoben"
     ]},
     {cat:"Known Issues (Stand 24.07.2026)",items:[
       "Various issues from earlier versions remain open (among others platform-specific cross-save errors on PlayStation, movement restrictions while fishing, and individual UI glitches); the official Known Issues page is maintained separately"
     ]},
     {cat:"Quelle",items:[
-      "Official Pearl Abyss patch notes 1.15.00 (Notice Board boardNo 109, release 24.07.2026 02:40 UTC), console build 1.000.407 (not officially documented, per MP1st article title). Verified against VULKK, TwistedVoxel, GameRant and MP1st. Pure bugfix patch without new quests, areas or balance changes; the only content-relevant item is the relocation of the 'Mace of Ambition'."
+      "Offizielle Pearl-Abyss-Patchnotes 1.15.00 (Notice-Board boardNo 109, Release 24.07.2026 02:40 UTC), Konsolen-Build 1.000.407 (nicht offiziell dokumentiert, laut MP1st-Artikeltitel). Verifiziert gegen VULKK, TwistedVoxel, GameRant und MP1st. Reiner Bugfix-Patch ohne neue Quests, Gebiete oder Balance-Änderungen; einziger content-relevanter Punkt ist die Verlegung des 'Streitkolben des Ehrgeizes'."
     ]}
   ]},
   {ver:"1.14.00",date:"16.07.2026",size:"Cross-Save update (All Platforms). Steam (PC/Mac), PlayStation, Xbox Series X|S & Epic Games Store immediately; Mac App Store follows later (in progress). Release 09:00 UTC. Addendum 01.10.2026: The page now lists the Mac App Store as <em>Patch available now</em>; captures show <em>in progress</em> as late as 16.07.2026 at 16:14 UTC and <em>available</em> on 29.07.2026 at 21:19 UTC. In the Mac App Store, version 1.0.30 (\"Added a cross-save feature\") is listed in the version history on 20.07.2026.",features:[
@@ -726,24 +769,24 @@ const PATCHES=[
       "Activation: Save Game menu → 'Cross-Save Settings' → via link or QR code to the Cross-Save page → link accounts to the Pearl Abyss ID → select 'Refresh' in game → the Cross-Save slot then appears at the bottom right of the Save Game menu",
       "No Cross-Buy: the game must be purchased separately on each desired platform",
       "Paid Deluxe and pre-order cosmetics remain platform-bound. On platforms without your own purchase they appear disabled and may have to be purchased separately there",
-      "Platforms: The notes list Cross-Save for PlayStation, XBOX, Steam and Epic Games Store (Steam without distinguishing PC and Mac; Steam (Mac) was also listed as 'Patch available now') and the later date for the Mac App Store. The official Cross-Save FAQ lists 'PlayStation, XBOX, Steam, Epic Games, and Mac' and, as linking accounts, PlayStation Network, XBOX, Steam, Epic Games and Apple. For Mac, the notes for 2.02.00 (11.09.2026) state '[Mac] Cross-Save was added', and the Apple description for version 2.0.8 (16.09.2026) says 'adds the cross-save feature for Mac'; which Mac route (Steam or Mac App Store) is meant there remains open",
-      "Per the official Cross-Save FAQ (as of 06.10.2026): maximum one account per platform (PlayStation Network, XBOX, Steam, Epic Games, Apple, so at most 5 accounts); if the last linked account is unlinked, all Cross-Save data in the cloud is permanently deleted; if creating a Pearl Abyss ID is not possible in a region, Cross-Save is not usable there"
+      "Plattformen: Die Notes nennen Cross-Save für PlayStation, XBOX, Steam und Epic Games Store (Steam ohne Unterscheidung von PC und Mac; Steam (Mac) stand zugleich auf 'Patch available now') und für den Mac App Store den späteren Zeitpunkt. Die offizielle Cross-Save-FAQ führt 'PlayStation, XBOX, Steam, Epic Games, and Mac' und als Verknüpfungskonten PlayStation Network, XBOX, Steam, Epic Games und Apfel. Für den Mac nennen die Notes zu 2.02.00 (11.09.2026) '[Mac] Cross-Save wurde hinzugefügt', und die Apple-Beschreibung zu Version 2.0.8 (16.09.2026) sagt 'adds the cross-save feature for Mac'; welcher Mac-Weg (Steam oder Mac App Store) dort gemeint ist, bleibt offen",
+      "Laut offizieller Cross-Save-FAQ (Stand 06.10.2026): maximal ein Konto je Plattform (PlayStation Network, XBOX, Steam, Epic Games, Apfel, also höchstens 5 Konten); wird das letzte verknüpfte Konto entkoppelt, werden alle Cross-Save-Daten in der Cloud dauerhaft gelöscht; ist die Erstellung einer Pearl-Abyss-ID in einer Region nicht möglich, ist Cross-Save dort nicht nutzbar"
     ]},
     {cat:"Content",items:[
-      "Quest 'A Dwarf's Concern' could not be completed — fixed",
+      "Quest 'Das Anliegen eines Zwergs' ließ sich nicht abschließen — behoben",
       "Character controls blocked when a pet jumped onto the bed during an interaction. Reported as fixed; however, the separately maintained official Known Issues page still lists the bug as an open issue on the same day, including a workaround (unsummon pet), unclear whether only a partial case was fixed"
     ]},
     {cat:"Combat/Action",items:[
-      "Damiane's 'Skystep' now uses the same control input as Oongka's 'Vertical Flight' (input unification only, not a balance change)",
-      "'Aerial Force Palm' was incorrectly interrupted during free fall — fixed"
+      "Damianes 'Himmelsschritt' nutzt jetzt denselben Steuerungs-Input wie Oongkas 'Vertikaler Flug' (reine Eingabe-Vereinheitlichung, kein Balance-Change)",
+      "'Kraftfaust: Sprung' wurde fälschlicherweise im freien Fall unterbrochen — behoben"
     ]},
     {cat:"Localization",items:[
       "Fixed various localization errors in all languages and improved localization quality"
     ]},
     {cat:"Others",items:[
       "Fixed unnatural-looking movement animation of a character on a fast-riding mount",
-      "Fixed missing sound effects after the fight against Praevus the Ancient",
-      "Sound effects of 'Ator's Orb' kept playing even though the orb had already disappeared — fixed",
+      "Fehlende Soundeffekte nach dem Kampf gegen Praevus, den Älteste behoben",
+      "Soundeffekte von 'Ators Kugel' liefen weiter, obwohl der Orb bereits verschwunden war — behoben",
       "NPCs could not pass through open wooden gates — fixed"
     ]},
     {cat:"Known Issues (Stand 16.07.2026)",items:[
@@ -751,8 +794,8 @@ const PATCHES=[
       "[NVIDIA GTX 1060] 'FSR Upscaling' combined with 'Frame Generation' causes a white screen",
       "[FSR4] In rainy environments, the rain disappears or the image becomes blurry or distorted",
       "[PlayStation] Screen freezes when typing too fast on the virtual keyboard. Workaround: type slowly with pauses",
-      "Greymane faction quests cannot be continued when playing as Damiane or Oongka",
-      "If Damiane dies immediately after 'Shield Toss', she can no longer use the shield and related skills. Workaround: reload the save file"
+      "Graumähnen-Fraktionsquests lassen sich nicht fortsetzen, wenn man als Damiane oder Oongka spielt",
+      "Stirbt Damiane unmittelbar nach 'Schildwurf', kann sie Schild und zugehörige Fähigkeiten nicht mehr nutzen — Workaround: Speicherstand neu laden"
     ]},
     {cat:"Quelle",items:[
       "Official Pearl Abyss patch notes 1.14.00 (Notice Board boardNo 108, release 16.07.2026 09:00 UTC) as well as the separate Cross-Save guide (boardNo 107, 16.07.2026 10:10 UTC) and the updated Known Issues page (boardNo 68, 16.07.2026 10:30 UTC). Verified against VULKK, GamesRadar+, RPG Site, Noisy Pixel and DSOGaming. The patch notes comprise 10 documented items: 1 new feature (Cross-Save) plus 9 fixes (Content 2, Combat/Action 2, Localization 1, Others 4). No balance changes, no new items, quests or areas."
@@ -763,55 +806,55 @@ const PATCHES=[
       "Fixed: occasional crash when riding a Bear",
       "Fixed: characters were sometimes rendered incorrectly on consoles and AMD-based systems (rendering)",
       "Fixed: Oongka did not follow Kliff in certain main quest cutscenes",
-      "Fixed: rewards for completing certain Challenges were not granted",
-      "Fixed: the Hoenmark Ruins could not be liberated",
+      "Behoben: Belohnungen für den Abschluss bestimmter Herausforderungen wurden nicht vergeben",
+      "Behoben: die Hohenmark-Ruinen konnten nicht befreit werden",
       "Fixed: the fodder level supply did not decrease even though ranch livestock were eating nearby"
     ]},
     {cat:"Grafik & Performance",items:[
       "Improved: framerate drops in certain environments"
     ]},
     {cat:"Quelle",items:[
-      "Official Pearl Abyss patch notes 1.13.01 'Version 1.13.01 (All Platforms Hotfix)' (Notice Board boardNo 106, release 08.07.2026 05:51 UTC). The notes cover only Bear riding, rendering, NPC/quest bugs (Oongka follow, Hoenmark Ruins, challenge rewards, ranch fodder level) and performance. NO boss fight fix (a circulating X rumor about this is not backed by the official notes)."
+      "Offizielle Pearl-Abyss-Patchnotes 1.13.01 'Version 1.13.01 (All Platforms Hotfix)' (Notice-Board boardNo 106, Release 08.07.2026 05:51 UTC). Die Notes betreffen ausschließlich Bären-Reiten, Rendering, NPC-/Quest-Bugs (Oongka-Follow, Hoenmark-Ruinen, Challenge-Belohnungen, Ranch-Futterstand) und Performance — KEIN Bosskampf-Fix (ein kursierendes X-Gerücht dazu ist von den offiziellen Notes nicht gedeckt)."
     ]}
   ]},
   {ver:"1.13.00",date:"03.07.2026",size:"Major Update. Steam (PC/Mac), PlayStation, Xbox & Epic Games Store immediately (per the notes, Epic users may need to log in again); per captures of the page, the Mac App Store still showed \"in progress\" from 04 to 06.07.2026, and the page now lists it as \"available\". In the Mac App Store, version 1.0.28 (Abyss access for Oongka and Damiane) is recorded on 07.07.2026 per the version history. Console build 1,000,379 (per mp1st)",features:[
     {cat:"Neuer Content",items:[
       "Abyss endgame now also open to Oongka and Damiane",
-      "Memory Fragment locations of four rematch bosses were moved as part of the Abyss opening: Corrupted Caliburn, Goyen, Draven the Crowcaller and Clockwork White Horn",
-      "39 new equipment pieces for Kliff/Oongka: 20 boss equipment pieces from 5 sets (Tarandus the Ashen 5, Unyielding Hero 5, Knight of Carnage 5, Martial Monk 3, Grand General of Demeniss 2), plus 16 other armor pieces and 3 headgear pieces",
+      "Erinnerungsfragment-Fundorte von vier Rematch-Bossen wurden im Zuge der Abyss-Öffnung verlegt: Verdorbener Caliburn, Goyen, Draven, der Krähenbeschwörer und Uhrwerk-Weißhorn",
+      "39 neue Ausrüstungsteile für Kliff/Oongka: 20 Boss-Ausrüstungsteile aus 5 Sets (Tarandus, der Aschene 5, Unyielding Hero 5, Knight of Carnage 5, Martial Monk 3, Grand General of Demeniss 2), dazu 16 weitere Rüstungsteile und 3 Kopfbedeckungen",
       "Oongka can now wear most Kliff outfits",
-      "6 additional Kuku equipment pieces (separate from the 39): Kuku Lightning-Resistant Armor, Kuku Flame-Resistant Armor, Kuku Ice-Resistant Armor, Kuku Breeze-Step Boots, Kuku Rishi's Boots, Kuku Marni Laser Helm. Which characters can now wear them is reported inconsistently: the English notes say '[Kliff/Oongka] They can now equip Kuku equipment', the German ones '[Damiane/Oongka] Kuku equipment can now be worn' (both versions read on 06.10.2026, same piece list). No source resolves the contradiction; the armor page therefore lists both versions",
+      "6 zusätzliche Kuku-Ausrüstungsteile (separat von den 39): Blitzresistente Kuku-Rüstung, Hitzeresistente Kuku-Rüstung, Kälteresistente Kuku-Rüstung, Kuku-Windtrittstiefel, Rishis Kuku-Stiefel, Marnis Kuku-Laserhelm. Welche Figuren sie jetzt tragen können, ist uneinheitlich überliefert: Die englischen Notes schreiben '[Kliff/Oongka] They can now equip Kuku equipment', die deutschen '[Damiane/Oongka] Kuku-Ausrüstungen können nun getragen werden' (beide Fassungen am 06.10.2026 gelesen, dieselbe Teileliste). Keine Quelle löst den Widerspruch auf; die Rüstungsseite nennt deshalb beide Fassungen",
       "8 new equipment pieces for Damiane per the notes' count; separately, the notes also state that Damiane can now wear boss equipment: 5 pieces Odeck's Protector/Guardian of Odeck, 3 pieces Dark Marksman, 1 piece Masked Liberator (total 9, a different count than the 8 pieces mentioned)",
-      "New item 'Hunter's Sigil': lets a bird pet fetch loot and collectibles matching its specialization",
-      "New crafting recipes: 4 carpet types as well as the plate armors Lightning Bolt, Scorchflame and Frostcursed",
-      "Added new special attacks for enemies: Flame Knight, Wyvernflames, Savage Fang, Goldenscale Bandits",
-      "Bleed Bandits' Alchemy Explosive Pack now loses durability with every bomb summon"
+      "Neues Item 'Amulett des Jägers': lässt ein Vogel-Pet Beute und Sammelobjekte passend zu seiner Spezialisierung apportieren",
+      "Neue Herstellungsrezepte: 4 Teppich-Typen sowie die Plattenpanzer Lightning Bolt, Scorchflame und Frostcursed",
+      "Neue Spezialangriffe für Gegner hinzugefügt: Flammenritter, Wyvernflammen, Wilder Reißer, Goldschuppenbanditen",
+      "Alchemy Explosive Pack der Blut-Banditen verliert jetzt bei jeder Bombenbeschwörung Haltbarkeit"
     ]},
     {cat:"Charaktere & Skills",items:[
-      "Iron Eagle and Phoenix can now equip the 'Sigil of Valor' (for history see older entries: the unlock had been removed in the revised 1.11.00 notice of 12.06., 1.10.01 had only corrected the item description)",
-      "Damiane 'Smiting Strike': spear proficiency (weapon mastery) unlocked",
-      "Damiane 'Lightning Strike': improved movement sequence",
-      "Damiane: corrected timing of the element-imbued 'Smiting Strike' with 'Groundsurge Abyss Gear'",
-      "Damiane 'Flame Rush': broom swap speed normalized (bug fixed)",
-      "Oongka: Aerial Grapple usable with the Kuku Rocket Pack, target lock-on in flight fixed, Greathammer finisher hit accuracy improved, charging blocked by enemies fixed, puzzles can now be solved with 'Scatter Shot'",
-      "Oongka: descriptions of certain Greathammer skills corrected to match their actual behavior (official notes do not name the affected skills)",
-      "Oongka: description of the skill 'Restrain' adjusted to the equipped weapon",
+      "Uhrwerk-Adler und Phönix können jetzt das 'Amulett der Tapferkeit' ausrüsten (Historie siehe ältere Einträge: Freischaltung war in der revidierten 1.11.00-Notice vom 12.06. gestrichen worden, 1.10.01 hatte nur die Item-Beschreibung korrigiert)",
+      "Damiane 'Schwert des Urteils': Speer-Können (Waffenmeisterschaft) freigeschaltet",
+      "Damiane 'Himmlischer Ruf': Bewegungsablauf verbessert",
+      "Damiane: Timing des element-imbued 'Schwert des Urteils' mit 'Erdhieb Abyss Gear' korrigiert",
+      "Damiane 'Flammenfaust': Besen-Wechsel-Geschwindigkeit normalisiert (Fehler behoben)",
+      "Oongka: Luftgriff mit dem Kuku-Raketenrucksack nutzbar, Zielerfassung im Flug korrigiert, Großhammer-Finisher-Treffgenauigkeit verbessert, durch Gegner blockiertes Charging behoben, Rätsel jetzt mit 'Streuschuss' lösbar",
+      "Oongka: Beschreibungen bestimmter Großhammer-Fähigkeiten korrigiert, sodass sie dem tatsächlichen Verhalten entsprechen (offizielle Notes nennen die betroffenen Fähigkeiten nicht)",
+      "Oongka: Beschreibung der Fähigkeit 'Ergreifen' an die ausgerüstete Waffe angepasst",
       "Muskets and pistols can now be used while sliding",
-      "Counter Stance: could wrongly be used with a flag equipped, fixed (no longer usable with a flag)",
-      "Axiom Force: improved Soft Lock-On usage; fixed an input lock when summoning Blackstar during Axiom Force (no input was possible except movement/jumping)"
+      "Konter-Haltung: konnte fälschlich mit ausgerüsteter Flagge genutzt werden — behoben (mit Flagge jetzt nicht mehr nutzbar)",
+      "Macht des Axioms: Soft-Lock-On-Nutzung verbessert; Steuerungs-Blockade beim Beschwören von Schwarzstern während Macht des Axioms behoben (außer Bewegung/Sprung war keine Eingabe möglich)"
     ]},
     {cat:"Quality of Life",items:[
-      "Summoned pets now rest together with the character when the character lies down in a bed",
+      "Beschworene Haustiere ruhen jetzt gemeinsam mit dem Charakter, wenn dieser sich in ein Bett legt",
       "Disguise outfits can now be dyed",
       "Most weapons and secondary weapons can now be dyed",
       "Collecting fireflies now yields up to 3 fireflies per node",
-      "'Gate to Advancement' can now be used without an equipped Visione"
+      "'Tor der Technologie' ist jetzt auch ohne ausgerüstetes Visione nutzbar"
     ]},
     {cat:"Steuerung & UI",items:[
       "New option 'Hide Minimap and Status' (Settings > Others > Gameplay): hides the minimap and status HUD",
       "Inventory now closes automatically after using an elixir",
       "Character switch UI for Oongka/Damiane improved",
-      "Dye UI now filters out non-dyeable items",
+      "Färbe-UI (Färbemittel) filtert nicht-färbbare Items aus",
       "Minimap now shows only the currently tracked quest",
       "Wyvern egg recovery hints restored; Trust notifications are displayed correctly",
       "Fixed the display of Liberation Gauge percentages; character controls are now disabled during loading screens"
@@ -826,22 +869,22 @@ const PATCHES=[
     {cat:"Bugfixes",items:[
       "The official bugfix list includes over 60 individual fixes; here is a selection of the most important ones",
       "Rowboat sank in certain situations — fixed",
-      "Cart disappeared in the quest 'A Sack of Pepper' — fixed",
+      "Wagen verschwand in der Quest 'Ein Sack Pfeffer' — behoben",
       "Moren disappeared during combat tracking — fixed",
-      "Crime fines are now also enforced during Memory Fragment playback",
+      "Kriminalitäts-Bußgelder werden jetzt auch während der Wiedergabe von Erinnerungsfragment durchgesetzt",
       "Furniture buyback menu fixed",
-      "Duane mount travel in the quest 'Skilled in Archery' restored",
-      "Anomaly in Contribution gain fixed",
+      "Duane-Reittier-Reise in der Quest 'Geschick im Bogenschießen' wiederhergestellt",
+      "Anomalie beim Anstieg des Beitrags behoben",
       "Jump Attack freeze fixed; slide attacks with certain equipment restored",
       "Wyvern flight animations improved; wyvern no longer gets stuck when it dies",
-      "Monster spawns in the Sovereign Wastes restored",
-      "Knowledge entry 'Injured Ludvig' renamed to 'One-Armed Ludvig'",
-      "Meadow Bunting: in-game description text updated (wording not specified in the notes)",
-      "Knowledge descriptions for Salmon and Burbot revised",
+      "Monster-Spawns in der Herrscher-Einöde wiederhergestellt",
+      "Knowledge-Eintrag 'Injured Ludvig' in 'Einarmiger Ludvig' umbenannt",
+      "Wiesenammer: In-Game-Beschreibungstext aktualisiert (Wortlaut in den Notes nicht spezifiziert)",
+      "Knowledge-Beschreibungen für Lachs und Quappe überarbeitet",
       "Fixed numerous clipping, silhouette, description and localization errors in all languages"
     ]},
     {cat:"Quelle",items:[
-      "Official Pearl Abyss patch notes 1.13.00 (Notice Board boardNo 105, release 03.07.2026 03:00 UTC). Verified against VULKK, GamesRadar, GameWatcher and MP1st. Console build 1.000.379 per mp1st (third-party source, not in the official notes). Parts count: 39 (Kliff/Oongka) + 8 (Damiane), the 6 Kuku parts separate; the '47' given by some sources is simply 39+8. The official notes do not state the exact new Memory Fragment locations of the four rematch bosses."
+      "Offizielle Pearl-Abyss-Patchnotes 1.13.00 (Notice-Board boardNo 105, Release 03.07.2026 03:00 UTC). Verifiziert gegen VULKK, GamesRadar, GameWatcher und MP1st. Konsolen-Build 1.000.379 laut mp1st (Drittquelle, nicht in den offiziellen Notes). Teile-Zählung: 39 (Kliff/Oongka) + 8 (Damiane), die 6 Kuku-Teile separat; die von manchen Quellen genannte '47' ist schlicht 39+8. Die genauen neuen Erinnerungsfragment-Fundorte der vier Rematch-Bosse nennen die offiziellen Notes nicht."
     ]}
   ]},
   {ver:"1.12.02",date:"24.06.2026",size:"Hotfix (All Platforms); Steam (PC/Mac), PlayStation & Xbox immediately, Epic Games Store & Mac App Store to follow later. Page status as of 01.10.2026: Mac App Store <em>Patch now available</em>, Epic Games Store still <em>in preparation</em>.",features:[
@@ -859,7 +902,7 @@ const PATCHES=[
       "Fixed: house items placed outdoors disappeared in certain situations",
       "Fixed: climbing onto moving objects was not possible in certain situations",
       "Fixed: unnatural lighting on glass materials",
-      "Fixed: floating terrain on the way to the Sanctum of Faith repositioned",
+      "Behoben: schwebendes Terrain auf dem Weg zum Sanktum des Glaubens neu positioniert",
       "Fixed: pet 'Skunky' disappeared after being put down in camp"
     ]},
     {cat:"Quelle",items:[
@@ -869,41 +912,41 @@ const PATCHES=[
   {ver:"1.12.00",date:"19.06.2026",size:"Steam (PC/Mac), PlayStation & Xbox; Epic Games Store & Mac App Store to follow later. Released on 19.06.2026 at 06:00 UTC (boardNo 100). The page still lists Epic Games Store and Mac App Store as <em>in preparation</em> (five captures from 19.06. to 26.07.2026 and status as of 01.10.2026).",features:[
     {cat:"Neuer Content",items:[
       "New feature: The outdoor area around your own house can now be decorated ('Decorate the area outside your house')",
-      "Added two new crafting workbenches: Workstation (Greymane Camp, Timberham Sawmill) and Loom (Hernand Tailor's Shop); the new house items are crafted at them",
-      "Workbench function per community guides (NOT in the official notes): Workstation for wooden furniture, Loom for fabric goods such as banners and carpets",
-      "Added 58 new house items. Breakdown: Facilities (4 Tools, 10 Sotdaes, 7 Fountains, 6 Wells), Lights (8 Braziers, 6 Streetlights), Decorations/Pet Furniture (4 Carpets, 6 Hanging Planters, 4 Automata Toys, 1 Music Box, 2 Pet Furniture)",
-      "Items and their crafting instructions available via shops, Claw Machines, the Flower Basket crafting mission, the Box of Fortune and the Orb Roll Challenge",
-      "'Box of Fortune' added to the Mysterious Shop: 100 Silver, max. 3 per restock",
-      "Added 51 new Knowledge entries in the category 'Collectibles - Contract'",
-      "Previously unavailable Knowledge entries available again: Exploding Bismuth Spider, Jarback Crab, Skull Knight Followers, Jared, Darksworn Armor Spectral Soldier, Giant Rock Tusk Warthog"
+      "Zwei neue Herstellungswerkbänke hinzugefügt: Werkbank (Graumähnen-Camp, Scheitheim-Sägewerk) und Webstuhl (Hernand Schneiderei); an ihnen werden die neuen Hausgegenstände gefertigt",
+      "Werkbank-Funktion laut Community-Guides (steht NICHT in den offiziellen Notes): Werkbank für Holzmöbel, Webstuhl für Stoffwaren wie Banner und Teppiche",
+      "58 neue Hausgegenstände hinzugefügt. Aufschlüsselung: Facilities (4 Tools, 10 Sotdaes, 7 Fountains, 6 Wells), Lights (8 Kohlebecken, 6 Streetlights), Decorations/Haustiermöbel (4 Carpets, 6 Hanging Planters, 4 Automata Spielzeug, 1 Musikbox, 2 Haustiermöbel)",
+      "Gegenstände und ihre Herstellungsanleitungen erhältlich über Shops, Claw Machines (Greifautomaten), die Flower-Basket-Herstellungsmission, die Glückskiste und die Orb-Roll-Challenge",
+      "'Glückskiste' zum Mysterious Shop hinzugefügt: 100 Silber, maximal 3 Stück pro Restock",
+      "51 neue Wissens-Einträge (Knowledge) der Kategorie 'Sammelgegenstände - Contract' hinzugefügt",
+      "Zuvor nicht erhältliche Knowledge-Einträge wieder verfügbar: Explodierende Bismutspinne, Krug-Steinrückenkrebs, Skull Knight Followers, Jarad, Dunkelverschworener Gespenstersoldat, Riesiges Steinhauer-Warzenschwein"
     ]},
     {cat:"Charaktere & Skills",items:[
       "Damiane and Oongka can now equip Visiones and read memories",
-      "Damiane and Oongka can now use Blackstar as a mount",
+      "Damiane und Oongka können jetzt Schwarzstern als Reittier nutzen",
       "All characters: chain attacks added during sliding for every weapon type",
-      "New Kliff headgear: Silent Conqueror Plate Helm, Sentinel of Tenacity Helm, Feral Sentinel Helm, Sentinel of Trust Helm, Steelmaw Plate Helm",
-      "New Kliff armor set: Greymane Light Armor",
-      "New Damiane gloves: Honorary Greymane Cloth Gloves",
-      "New accessory for all characters: Greymane Signet",
-      "'Aerial Force Palm' can now be used in Safe Zones",
-      "'Nature's Snare' can now be placed in flight and is also learned by Oongka/Damiane",
-      "Spear 'Quick Swap' skill improved",
+      "Neue Kliff-Kopfausrüstung: Plattenhelm des schweigenden Eroberers, Helm des beharrlichen Wächters, Helm des Wächters der Wildnis, Helm des Wächters des Vertrauens, Stahlschlund-Plattenhelm",
+      "Neues Kliff-Rüstungsset: Leichte Rüstung der Graumähnen",
+      "Neue Damiane-Handschuhe: Stoffhandschuhe der Ehrengraumähnen",
+      "Neues Accessoire für alle Charaktere: Graumähnen-Siegel",
+      "'Kraftfaust: Sprung' kann jetzt in Safe Zones genutzt werden",
+      "'Schleier des Windes' kann jetzt im Flug platziert werden und wird auch von Oongka/Damiane erlernt",
+      "Spear-'Schneller Tausch'-Fähigkeit verbessert",
       "Damiane: own sitting animation added; range of the unarmed 'Whirl Kick' adjusted",
-      "Queen Bismuth Oreback Crab: new attack pattern added"
+      "Königin der Bismut-Erzrückenkrebse: neues Angriffsmuster hinzugefügt"
     ]},
     {cat:"Quality of Life",items:[
       "When retrying a boss fight, the settings from the previous attempt are kept (Knowledge, weapons, element, Quick Slot/Instant items)",
       "Rematches are now also available at Strongholds under reconstruction",
-      "Logging improved: Fine Timber now drops with 'Logging Quality Up Lv 2' active",
-      "Kuku Cooler and Enhanced Kuku Cooler can now be sold",
-      "Foul conditions of certain skills in All-Out Duels adjusted",
-      "'Pets - Tailor's Shop' renamed to 'Pet Shop'"
+      "Logging verbessert: Hochwertiges Holz droppt jetzt bei aktivem 'Logging Quality Up Lv 2'",
+      "Kuku-Lebensmittellager und Verbessertes Kuku-Lebensmittellager können jetzt verkauft werden",
+      "Foul-Bedingungen bestimmter Fähigkeiten in All-Out Duels angepasst",
+      "'Haustiere - Schneiderei' in 'Pet Shop' umbenannt"
     ]},
     {cat:"Steuerung & UI",items:[
       "While an interaction prompt is displayed during aiming, other inputs are now blocked",
       "Control customizing: fixed a bug where the interaction function was triggered incorrectly when a disabled button and the interaction button were mapped to the same input",
-      "Key Guide added for 'Explosive Evasive Shot'",
-      "Collectibles Chest: owned and unowned items are now distinguished by slot shading",
+      "Tastenhinweis (Key Guide) für 'Explosiver Ausweichschuss' hinzugefügt",
+      "Sammelgegenstände-Lager: besessene und nicht besessene Items werden jetzt per Slot-Schattierung unterschieden",
       "Settings menu: jumping directly to the top/bottom of the menu is possible",
       "On first launch, a prompt for setting the minimum font size is now displayed"
     ]},
@@ -916,50 +959,50 @@ const PATCHES=[
     ]},
     {cat:"Bugfixes",items:[
       "Eggs no longer disappear when hatching if the maximum pet capacity is reached",
-      "Fixed duplication of Kuku Bird's Egg / Wyvern Egg in Recoverable Items when hatching",
+      "Duplikation von Kukuvogelei / Wyvernei in den Recoverable Items beim Ausbrüten behoben",
       "Investment strategy no longer changes after saving/loading",
       "Mounts can no longer attack allies while the player is wearing a mask",
-      "Fixed crash when switching weapons immediately after 'Nature's Echo'",
+      "Absturz beim Waffenwechsel unmittelbar nach 'Phantomschlag' behoben",
       "Fixed socket creation for certain equipment",
       "Memories can no longer be read on moving objects; Memory reading locations placed more naturally",
-      "Weapons are no longer sheathed automatically near the Smithy, or can be drawn again",
+      "Waffen werden in der Nähe der Schmiede nicht mehr automatisch weggesteckt bzw. lassen sich wieder ziehen",
       "Camera angle no longer shifts when entering Housing mode",
       "Items can no longer be placed outside the Housing area",
       "Mac: fixed placing house items with keyboard/mouse; furniture is no longer picked up in a non-placeable state",
-      "Fusion Reactor Core of the Sanctum of Penitence no longer respawns after completion",
-      "Fixed Knowledge acquisition after defeating the witch Earthen Exploding Spider",
-      "Pets are no longer unsummoned during certain quests/minigames",
-      "Blackstar and Wyverns now land on the ground again",
-      "Fixed automatic acquisition of Timber",
-      "Fixed crash when opening the Dye menu with certain equipment; fixed preview item size in the Dyehouse",
+      "Fusion Reactor Core des Sanktums der Reue respawnt nach Abschluss nicht mehr",
+      "Wissens-Erwerb nach Besiegen der Hexen-Erd Explosive Spinne korrigiert",
+      "Haustiere werden während bestimmter Quests/Minispiele nicht mehr entbeschworen",
+      "Schwarzstern und Wyverns landen jetzt wieder am Boden",
+      "Automatischer Erwerb von Bauholz korrigiert",
+      "Absturz beim Öffnen des Färbe-/Färbemittel-Menüs mit bestimmter Ausrüstung behoben; Vorschau-Item-Größe im Dyehouse korrigiert",
       "Quest 'Repair the water tower': water tower repair is now kept after saving/loading",
-      "Transit Station no longer disappears when the Ironcrawler drives through it",
+      "Transit Station verschwindet nicht mehr, wenn der Eisenkrabbler hindurchfährt",
       "'The Singing Catfish' no longer occasionally sinks underwater when attacked",
       "Crime sound effects now also play correctly without witnesses present",
       "NPC follow behavior restored during required quests; tool removal disabled during NPC conversations",
-      "Wagon crafting mission can no longer be run multiple times",
-      "Very large fish (among others Striped Marlin) are no longer caught in Fish Traps",
+      "Wagon-Herstellungsmission kann nicht mehr mehrfach ausgeführt werden",
+      "Sehr große Fische (u.a. Gestreifter Marlin) werden nicht mehr in Fischreusen (Fish Traps) gefangen",
       "'Lightning Kick' can no longer be used in Safe Zones",
       "Equipped tool no longer switches to another weapon when used",
       "Restored Shotgun fire control while driving a Wagon",
-      "Shield Toss: shield now returns correctly again when using 'Smiting Bolt'",
+      "Schildwurf: Schild kehrt bei Nutzung von 'Himmels-Speer' wieder korrekt zurück",
       "Wagons can free themselves from terrain/objects they are stuck in without being destroyed",
       "Fixed resource amount discrepancy in Camp Funds donations",
       "Fixed outfit display in certain situations (e.g. when riding a Bear)",
       "Enemy icons are displayed correctly on the minimap again",
-      "Upgrading the one-handed sword no longer incorrectly completes the crafting challenge ('Artisan's Touch')",
+      "Verbesserung des Einhandschwerts schließt die Herstellungs-Challenge ('Artisan's Touch') nicht mehr fälschlich ab",
       "Fixed reward payout of the quest 'Followers from Frost'",
       "Fixed progression blocker in St. Halssius's House of Healing",
       "Quest guide text is displayed correctly again in certain situations",
       "Tracking markers on the world map/minimap no longer incorrectly switch to the Bounty Hunt icon; inaccessible shop icon removed from the world map",
       "Fixed update of the Stronghold rebuild timer in the detail view",
-      "'Wild Honey' is now shown in the cooking methods of honey-based recipes",
+      "'Baumhonig' wird jetzt in den Kochmethoden honigbasierter Rezepte angezeigt",
       "Autosave notice no longer appears in inaccessible areas",
       "Damiane/Oongka: Fixed crash after Camp expansion",
       "Damiane/Oongka: incorrect leaf effects are no longer displayed",
-      "Damiane/Oongka: Fixed multi-fire of 'Focused Charged Shot' in the air",
-      "Oongka: 'Scatter Shot' fires in the aimed direction outside of combat",
-      "Oongka: Grabbing while jumping with the Kuku Rocket Pack works again",
+      "Damiane/Oongka: Mehrfachfeuer von 'Fokus: Präzisionsschuss' in der Luft korrigiert",
+      "Oongka: 'Streuschuss' feuert außerhalb des Kampfes in die anvisierte Richtung",
+      "Oongka: Greifen während des Springens mit dem Kuku-Raketenrucksack funktioniert wieder",
       "Oongka: 'Charge' deals consecutive damage with all weapons",
       "Oongka: Fixed fall damage timing of 'Spinning Strike' from a height"
     ]},
@@ -970,103 +1013,103 @@ const PATCHES=[
   ]},
   {ver:"1.11.00",date:"12.06.2026",size:"Konsolen-Build 1.000.341 (laut MP1st, nicht offiziell dokumentiert). Veröffentlicht am 12.06.2026 um 03:00 UTC (boardNo 99); der Titel trägt den Zusatz „Revised: 2026/06/12“ (Uhrzeit nicht genannt). Die englische Seite führt alle sechs Plattformen mit <em>Patch available now</em>, die deutsche nennt Xbox weiter <em>Patch wird derzeit vorbereitet</em> (Stand 01.10.2026).",features:[
     {cat:"Neuer Content",items:[
-      "4 new Pet Challenges unlock additional pet slots: max 100 registrable pets (summon limit in camp stays at 50)",
-      "Existing Pet Challenges now have reward items added; anyone who has already completed them receives the rewards retroactively",
+      "4 neue Pet-Herausforderungen schalten zusätzliche Pet-Slots frei: maximal 100 registrierbare Haustiere (Summon-Limit im Camp bleibt bei 50)",
+      "Bestehende Pet-Herausforderungen um Belohnungs-Items ergänzt — wer sie bereits abgeschlossen hat, erhält die Belohnungen rückwirkend",
       "Baby Wyverns now have their own map icon",
       "Lost rare equipment can be recovered: Shopkeepers collect lost Rare Equipment (from chests, quests, etc.) and offer it for buyback for 7 days, at a higher price than the original value",
-      "'Flower Basket' newly added to the stock of the Hernand Provisioner's Shop",
-      "New book 'Ranged Weapons of the World - Bows, Vol. I' at the Hernand Equipment Shop",
+      "'Blumenkorb' neu im Sortiment des Hernand Gemischtwarenladens",
+      "Neues Buch 'Ranged Weapons of the World - Bows, Vol. I' im Hernand Ausrüstungsladen",
       "Knowledge entry 'Irkyn' obtainable after completing the Kiln Repair quest"
     ]},
     {cat:"Charaktere & Skills",items:[
-      "Damiane and Oongka can now equip 'Mining Drill' and 'Chainsaw'",
-      "Damiane/Oongka: Spirit Recovery increase when leveling 'Focus' did not apply correctly — fixed",
-      "Improved 'Explosive Evasive Shot' and 'Multishot' — Special Arrows trigger more reliably",
-      "Wyvern can now be mounted directly via 'Axiom Force' (without 'Back Hang')",
+      "Damiane und Oongka können jetzt 'Mining Drill' und 'Kettensäge' ausrüsten",
+      "Damiane/Oongka: Geist-Recovery-Steigerung beim Leveln von 'Fokus' griff nicht korrekt — behoben",
+      "'Explosiver Ausweichschuss' und 'Wille des Windes' verbessert — Special Arrows lösen zuverlässiger aus",
+      "Wyvern lässt sich per 'Macht des Axioms' jetzt direkt besteigen (ohne 'Klammern')",
       "Adjusted attack patterns of Golem monsters",
-      "Oongka: cannonball consumption of 'Scatter Shot' during Wall Cling fixed; Drill bonus yield during Wall Cling fixed",
-      "Reduced Stamina consumption of the Wyvern ground attack"
+      "Oongka: Kanonenkugel-Verbrauch von 'Streuschuss' beim Wall-Cling korrigiert; Drill-Bonus-Yield beim Wall-Cling gefixt",
+      "Ausdauer-Verbrauch des Wyvern-Bodenangriffs reduziert"
     ]},
     {cat:"Quality of Life",items:[
-      "Controller: buttons for Inventory, Map, Skills, Journal and Photo Mode can be freely assigned",
-      "Pinball minigame toned down: slower ball, fewer through-wall glitches, adjusted pin positions and portal shots, no more getting stuck in the upper left area",
+      "Controller: Buttons für Inventory, Map, Fähigkeiten, Tagebuch und Photo Mode frei belegbar",
+      "Flipper-Minispiel entschärft: trägerer Ball, weniger Durch-Wand-Glitches, angepasste Pin-Positionen und Portal-Abschüsse, kein Festhängen mehr im oberen linken Bereich",
       "Pet names are now kept on growth",
       "Hard Difficulty: removed double food consumption",
       "Photo Mode: restored option to disable 'Depth of Field'",
       "Mounts are no longer summoned in danger zones",
-      "Foul detection in the 'Duel' minigame improved (German notes: improved \"partially\" in the duel minigame). Refers to the duel minigames (boxing, weapon duel, All-Out Duel), not the card game Duo; the notes for 1.12.00 mention fouls in All-Out Duels",
+      "Foul-Erkennung im 'Duel'-Minispiel verbessert (deutsche Notes: im Duell-Minispiel „teilweise“ verbessert). Gemeint sind die Duell-Minispiele (Boxen, Waffenduell, Freikampf), nicht das Kartenspiel Duo — die Notes zu 1.12.00 sprechen von Fouls in All-Out Duels",
       "Animal images, Knowledge entries and guides revised"
     ]},
     {cat:"Bugfixes",items:[
-      "'Sigil of Solidarity' could not be used in certain situations — fixed",
-      "Announced, but removed again in the official notes on the revision day (12.06.): 'Iron Eagle and Phoenix can equip the Sigil of Valor'; marked as '(Removed: 2026/06/12)' in the revised notice (Pearl Abyss boardNo 99, 'Revised: 2026/06/12'); per VULKK (community source, not official), a bug prevented equipping it. The item noted in 1.10.00 as 'release date open' therefore remains open",
+      "'Amulett der Begleitung' war in bestimmten Situationen nicht nutzbar — behoben",
+      "Angekündigt, aber in den offiziellen Notes am Revisionstag (12.06.) wieder gestrichen: 'Uhrwerk-Adler und Phönix können das Amulett der Tapferkeit ausrüsten' — in der revidierten Notice (Pearl Abyss boardNo 99, 'Revised: 2026/06/12') als '(Removed: 2026/06/12)' markiert; laut VULKK (Community-Beleg, nicht offiziell) verhinderte ein Bug das Anlegen. Der in 1.10.00 als 'Termin für eine Freischaltung offen' notierte Punkt bleibt damit weiterhin offen",
       "Wyvern summoning in the non-rideable state corrected",
       "Auto-remount after dismounting a Wyvern in mid-air fixed",
-      "'Kuku Bird' eggs and Wyvern eggs are no longer stackable",
+      "'Kukuvogel'-Eier und Wyvern-Eier sind nicht mehr stapelbar",
       "Housing Mode: items stayed movement-locked after being removed — fixed",
-      "Rancher's Shop: animal names showed '???' — fixed",
+      "Viehhändler: Tiernamen zeigten '???' — behoben",
       "Experience UI did not appear after feeding a pet — fixed",
-      "Water immersion issues with Blackstar and Wyvern fixed",
+      "Wasser-Eintauch-Probleme bei Schwarzstern und Wyvern behoben",
       "Various localization errors in all languages corrected"
     ]}
   ]},
   {ver:"1.10.01",date:"06.06.2026",size:"Hotfix, all platforms. Released on 06.06.2026 at 00:05 UTC (boardNo 97). The page lists seven platforms (including Xbox on PC): Mac App Store <em>in preparation</em>, all others <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Bugfixes",items:[
-      "Crash when teleporting to the Abyss Nexus fixed",
-      "Crash when hatching an egg at Wyvern's Cradle fixed",
+      "Crash beim Teleport zum Abyss-Nexus behoben",
+      "Crash beim Schlüpfen eines Eis an Wyverns Wiege behoben",
       "Player movement was blocked by small animals — fixed",
       "Certain animals no longer spawned — fixed",
       "Mission Dispatch: filter reset when opening — fixed",
       "Korean system message during Wyvern flight in non-Korean language versions corrected",
-      "Sigil of Valor: item description corrected; it falsely claimed the Sigil could also be worn by Iron Eagle and Phoenix (equipping remains limited to dogs and baby wyverns)"
+      "Amulett der Tapferkeit: Item-Beschreibung korrigiert — sie behauptete fälschlich, das Sigil sei auch von Uhrwerk-Adler und Phönix tragbar (Anlegen bleibt auf Hunde und Baby-Wyverns beschränkt)"
     ]}
   ]},
   {ver:"1.10.00",date:"05.06.2026",size:"Console build 1.000.327 (per MP1st, not officially documented). Released on 05.06.2026 at 03:30 UTC (boardNo 96). The page lists Steam (PC), Steam (Mac), PlayStation, Xbox and Epic Games Store as <em>Patch now available</em>, and the Mac App Store as <em>in preparation</em> (as of 01.10.2026).",features:[
     {cat:"Neuer Content",items:[
       "Re-Blockade revised: new phases 'Battle' and 'Reconstruct' added before and after blockades",
       "Large fortresses: players can request 'Protection' via the Contribution Assessor",
-      "Fortress liberation now rewards Contribution, provisions, trade goods and other items",
-      "New minigame 'Pinball' at the Inn near the Delesyian Institute",
-      "New 'Marni Token Exchange': tokens obtained at the pinball machine can be exchanged for items (among others Material Box of Fortune, Abyss Artifact, 2 types of Artifact Chests, a helmet, 13 types of furniture, 3 gear crafting recipes)",
-      "New minigame 'Orb Roll' at the Great Gate of Urdavah (items among others Material Box of Fortune, Abyss Artifact, 2 types of Artifact Chests, golden apple, 3 rugs, 3 lights)",
+      "Festungs-Befreiung belohnt jetzt mit Beitrag, Proviant, Handelsgütern und weiteren Items",
+      "Neues Minispiel 'Flipper' am Inn nahe dem Delesyian Institute",
+      "Neuer 'Tauschbüro für Marni-Münzen': am Flipper-Automaten erhaltene Token gegen Items tauschbar (u.a. Material Glückskiste, Abyss-Artefakt, 2 Arten Artefakt-Chests, ein Helm, 13 Arten Möbel, 3 Gear-Herstellungsrezepte)",
+      "Neues Minispiel 'Kugelband' am Großen Tor von Urd'avah (Items u.a. Material Glückskiste, Abyss-Artefakt, 2 Arten Artefakt-Chests, goldener Apfel, 3 Teppiche, 3 Lichter)",
       "New mount 'Wyvern'",
-      "New pet 'Kuku Bird Chick'",
-      "Kuku Bird Chicks and baby wyverns grow through feeding and can be registered as special mounts once they reach a certain growth stage",
-      "New mount equipment 'Wyvern Saddle'",
+      "Neues Pet 'Kuku-Küken'",
+      "Kukuvogel Küken und Baby-Wyverns wachsen durchs Füttern und sind ab einem bestimmten Wachstumsgrad als Spezial-Mounts registrierbar",
+      "Neue Mount-Ausrüstung 'Wyvern Sattel'",
       "New pet equipment 'Small Kuku Bird Eggshell' and 'Small Wyvern Aviator Hat'",
       "New decoration category 'Carpet' for house decoration",
       "Carpets added to the stock of some Dyehouses",
-      "Cat tower added to Furlington Farm in the Azerian Estate"
+      "Katzenturm zum Fellrich-Bauernhof in den Azerian-Ländereien hinzugefügt"
     ]},
     {cat:"Quality of Life",items:[
       "Locked items: Abyss Gear can now be removed from them",
-      "Large Farming Scythe now also yields gatherable items",
+      "Große Erntesense (Landwirtschaftliche Sense) liefert jetzt auch sammelbare Items",
       "Element slot or arrow/bullet/cannonball slot switch in boss fights is now kept after death and retry",
       "Arrows: when the refill is used up, normal arrows are used first",
-      "Sigil of Valor can now be equipped on dogs and baby wyverns (Iron Eagle and Phoenix still cannot equip it — 1.10.01 only corrected the misleading item description)",
+      "Amulett der Tapferkeit jetzt auf Hunde und Baby-Wyverns anlegbar (Uhrwerk-Adler und Phönix können es weiterhin nicht tragen — 1.10.01 hat lediglich die irreführende Item-Beschreibung korrigiert)",
       "Map added to the Constellation research journal — constellation locations can be found through it",
       "Feeding animation improved when holding certain wild animals",
-      "Carrying poses of some pets changed",
+      "Trageposen einiger Haustiere geändert",
       "Animations for putting live fish into and taking them out of the inventory",
-      "Release function: summoned pets can now be released too",
+      "Freilass-Funktion: auch beschworene Haustiere können freigelassen werden",
       "Movement/posture animations improved (more natural look of outfits and characters)"
     ]},
     {cat:"Charaktere & Skills",items:[
-      "New ground attack skill for Blackstar",
-      "[Damiane] Damage of unarmed skills adjusted (balance — patch notes give no numerical values)",
+      "Neuer Bodenangriff-Fähigkeit für Schwarzstern",
+      "[Damiane] Schaden der unbewaffneten Fähigkeiten angepasst (Balance — Patch-Notes nennen keine Zahlenwerte)",
       "[Damiane] Turn/roll animation added while carrying a musket",
-      "[Oongka] Effect of the 'Devastation' ability improved"
+      "[Oongka] Effekt der Fähigkeit 'Verwüstung' verbessert"
     ]},
     {cat:"Steuerung & UI",items:[
       "[Controller] Basic interaction (Y/Triangle) is no longer a long press in the 'Default' preset",
-      "[Controller] Axiom Force: buttons are now freely customizable",
+      "[Controller] Macht des Axioms: Buttons jetzt frei anpassbar",
       "[Keyboard/Mouse] Save error with secondary key bindings fixed",
       "[Keyboard/Mouse] Archery/shooting competitions: character goes into aiming mode immediately",
       "Mission Dispatch menu: category tabs changed from region-based to mission-based",
-      "Journal > Knowledge > Gatherables: knowledge on 'Dye Colors' and 'Small Tools' added",
-      "New growth UI in the inventory — growth stages of pets and horses can be checked",
+      "Tagebuch > Knowledge > Sammelobjekte: Wissen zu 'Dye Colors' und 'Small Tools' ergänzt",
+      "Neue Wachstums-UI im Inventar — Wachstumsstufen von Haustieren und Pferden prüfbar",
       "Photo Mode UI improved",
-      "Name of the Contribution Shop and its manager changed",
+      "Name des Beitrags-Shops und seines Managers geändert",
       "Fix: missing key guide info at the bottom right in certain situations",
       "Fix: overlapping text UI when buying the Writ of Absolution on 5K monitors"
     ]},
@@ -1086,72 +1129,72 @@ const PATCHES=[
     {cat:"Fixes",items:[
       "Rematch: progress no longer reverted to an earlier state after a victory",
       "Some bosses damaged themselves when attacking — fixed",
-      "Attack animations canceling with Axiom Force / Force Palm while mounted — fixed",
+      "Abbrechende Angriffs-Animationen bei Macht des Axioms / Kraftfaust auf einem Mount — behoben",
       "Double jump triggered despite a single Vault input — fixed",
       "Vault could not be used as a counter — fixed",
-      "Incorrect Attack Power calculation for Kliff's 'Nature's Echo' and Damiane's 'Reckoning' — fixed",
-      "Force Current did not work correctly in the quest 'Jijeong Temple in Chaos' (mission 'Repair the second pensive statue') — fixed",
-      "Homing skills/items no longer target unintended objects",
+      "Falsche Angriffskraft-Berechnung bei Kliffs 'Phantomschlag' und Damianes 'Vergeltung' — behoben",
+      "Kraftübertragung funktionierte in der Quest 'Jijeong-Tempel im Chaos' (Mission 'Repair the second pensive statue') nicht korrekt — behoben",
+      "Homing-Fähigkeiten/-Items visieren keine unbeabsichtigten Objekte mehr an",
       "Pet made picked-up items disappear when the inventory was full — fixed",
-      "Duplicate Legendary Fish in the pond after reloading — fixed",
-      "Legendary Fish can no longer be used from Quick Slots",
+      "Doppelte Legendäre Fische im Teich nach erneutem Laden — behoben",
+      "Legendäre Fische können nicht mehr aus Quick-Slots genutzt werden",
       "Knowledge could not be obtained in certain situations — fixed",
       "Map could not be closed in certain situations — fixed",
       "Crashes in the dye menu in certain situations — fixed",
       "Wagons drive more smoothly in some regions (terrain/object placement in passages improved)",
       "Mounted characters were not controllable in certain situations — fixed",
       "Horses in the stable could not be switched in some save files — fixed",
-      "Contribution UI appeared when re-entering the game — fixed",
-      "Permanently lingering effect of Focused Force Palm — fixed",
+      "Beitrags-UI erschien beim erneuten Betreten des Spiels — behoben",
+      "Dauerhaft bestehender Effekt von Kraftfaust: Fokus — behoben",
       "Dismissing Comrades while mounted also dismissed the horse — fixed",
       "Bounty quests did not progress correctly in certain situations — fixed",
-      "Overlapping dialogue in the fight against Sir Catfish — fixed",
-      "Bird pets sometimes lifted gimmick elements — fixed",
-      "Dodging not possible during 'Examine' in the faction quest 'Bandits Riding Wolves' — fixed",
+      "Überlappende Dialoge im Kampf gegen Welsmensch — behoben",
+      "Vogel-Haustiere hoben manchmal Gimmick-Elemente an — behoben",
+      "Ausweichen während 'Examine' in der Fraktions-Quest 'Banditen, die auf Wölfen reiten' nicht möglich — behoben",
       "Missing NPCs in the quest 'Swift Delivery, Safe Borders' — fixed",
-      "Quest 'Harvest of Greed': wagon disappearing when repeating — fixed",
+      "Quest 'Ernte der Gier': verschwindender Wagen beim Wiederholen — behoben",
       "Kliff could not be summoned again as a companion after dying — fixed",
-      "Camera did not follow the focused target in Focus mode — fixed",
+      "Kamera folgte dem fokussierten Ziel im Fokus-Modus nicht — behoben",
       "Abnormal display of Knowledge notifications — fixed",
       "Two alchemy materials were consumed simultaneously on Hard difficulty — fixed",
       "[Damiane] Abnormal Greatsword appearance after giving up during a Rematch — fixed",
-      "[Damiane] Shield appearance persisting abnormally after Shield Toss — fixed",
+      "[Damiane] Abnormal bestehende Schild-Optik nach Schildwurf — behoben",
       "Various localization errors fixed, localization quality improved in all languages"
     ]},
     {cat:"Sonstiges",items:[
-      "Known issue: Phoenix and Iron Eagle cannot equip the 'Sigil of Valor' — no date for unlocking it yet (1.10.01 only corrected the item description)"
+      "Bekanntes Problem: Phönix und Uhrwerk-Adler können das 'Amulett der Tapferkeit' nicht anlegen — Termin für eine Freischaltung offen (1.10.01 hat nur die Item-Beschreibung korrigiert)"
     ]}
   ]},
   {ver:"1.09.00",date:"29.05.2026",size:"Published on 29.05.2026 at 06:20 UTC (boardNo 94). The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Neuer Content",items:[
       "Controller remapping: freely assignable button mapping for controllers",
-      "~30 more small animal species can be registered as pets (in addition to Patch 1.08)",
-      "New skills for Oongka and Damiane — input identical to Kliff's 'Blinding Flash Finisher' (heavy attack from Blinding Flash)",
-      "New animations for picking up and putting down certain pets"
+      "~30 weitere Kleintier-Arten als Haustiere registrierbar (zusätzlich zu Patch 1.08)",
+      "Neue Fähigkeiten für Oongka und Damiane — Eingabe identisch zu Kliffs 'Sturmhieb' (schwerer Angriff aus Licht reflektieren)",
+      "Neue Animationen für das Aufheben und Absetzen bestimmter Haustiere"
     ]},
     {cat:"Quality of Life",items:[
       "Farming: seeds can now be placed on quick slots and used from there",
-      "Dispatch UI: Comrades with the skills required for the mission are shown at the top",
+      "Dispatch-UI: Kameraden mit den für die Mission benötigten Fähigkeiten werden zuoberst angezeigt",
       "'Repeating Mission' appears in the UI when a mission is run repeatedly",
       "Keyboard/mouse: cursor now disappears when viewing documents",
       "Certain 2D assets replaced (better alignment with the art direction)"
     ]},
     {cat:"Charaktere & Skills",items:[
-      "Oongka: Stagger buildup of 'Quaking Fury' adjusted (balance — patch notes give no damage values)",
-      "Kliff fix: 'Evasive Kick' did not consume Spirit when unarmed",
-      "Kliff fix: 'Blinding Flash Finisher' was usable even with insufficient Spirit"
+      "Oongka: Stagger-Aufbau von 'Zorn der Bestie' angepasst (Balance — Patch-Notes nennen keine Schadenswerte)",
+      "Kliff-Fix: 'Evasive Kick' verbrauchte unbewaffnet keinen Geist",
+      "Kliff-Fix: 'Sturmhieb' war auch bei unzureichendem Geist nutzbar"
     ]},
     {cat:"Fixes — Content",items:[
       "Checking colors when dyeing/customizing was harder depending on the light source",
       "Legendary fish could be donated",
-      "Some challenges were not completed despite Knowledge having been obtained",
+      "Manche Herausforderungen wurden trotz erhaltenem Wissen nicht abgeschlossen",
       "'Pond Management' could not be entered in certain situations",
-      "Controls locked up when dying under damage in the Pond Management menu",
+      "Steuerung blockierte beim Tod im Teich-Management-Menü unter Schaden",
       "Bears tried to eat fish lying on the ground but failed"
     ]},
     {cat:"Fixes — Steuerung & UI",items:[
       "Photo Mode was triggered while viewing items",
-      "Tool use: 'Magic Scythe' with full inventory, 'Scythe' in safe zones, 'Mining Knuckledrill' at the wall were each blocked — fixed",
+      "Werkzeug-Nutzung: 'Magische Sense' bei vollem Inventar, 'Scythe' in sicheren Zonen, 'Bergbau-Knöchelbohrer' an der Wand jeweils blockiert — behoben",
       "Comrade count was displayed as 0 in the camp resources UI",
       "QTE input icon was missing with customized input options",
       "UI freeze when re-entering after an error-caused return to the title screen",
@@ -1162,8 +1205,8 @@ const PATCHES=[
       "PC: shadows of distant objects rendered incorrectly with 'Raytraced Sun/Moon Light Shadows'",
       "Mac: 'Raytraced Sun/Moon Light Shadows' was not applied",
       "Equipment appeared transparent when switching the drawn tool",
-      "Damiane: effect stacking on Sanctum Cores (elemental attacks) → performance drop fixed",
-      "Crash when switching to the 'Tree Branch' crafting tab fixed",
+      "Damiane: Effekt-Stacking an Sanktum-Cores (Elementangriffe) → Performance-Einbruch behoben",
+      "Crash beim Wechsel zum 'Ast' Herstellungsreiter behoben",
       "Various animation fixes (landing, dodging while falling, putting down a corpse while swimming)"
     ]},
     {cat:"Sonstiges",items:[
@@ -1176,29 +1219,29 @@ const PATCHES=[
   {ver:"1.08.00",date:"22.05.2026",size:"Published on 22.05.2026 at 08:05 UTC (boardNo 93); one item about the raytraced shadows of sun and moon carries the note \"Edited: 2026/05/22\". The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Neuer Content",items:[
       "Tools slot: dedicated equipment slot for tools (wood axe, hammer, shovel, broom, scythe, pickaxe, drill/chainsaw, fan), separate from secondary weapons. Masks & Circlets moved to the Armor tab",
-      "Fish Pond: pond can be built at Howling Hill + Pailune Camp (completion mission, ~2 in-game days). Fish of the same species breed; Legendary fish stay permanently, cannot be sold or discarded",
-      "20 new small animal species as pets + Baby Wyvern (egg in southwest Delesyia, hatches at the nearby nest)"
+      "Fish Pond: Teich beim Heulenden Hügel + Pailune-Camp anlegbar (Completion-Mission, ~2 Ingame-Tage). Fische vermehren sich bei gleicher Art; Legendary-Fische bleiben permanent, nicht verkauf-/wegwerfbar",
+      "20 neue Kleintier-Arten als Haustiere + Wyvernjunges (Ei in Südwest-Delesyia, schlüpft am nahen Nest)"
     ]},
     {cat:"Mounts",items:[
       "Wild Wyverns can be ridden temporarily as a mount after Subduing",
-      "Baby Wyvern: mount function planned for later"
+      "Wyvernjunges: Mount-Funktion später geplant"
     ]},
     {cat:"Charaktere & Skills",items:[
       "Kliff can now use muskets and shotguns",
-      "Damiane & Oongka: new skill equivalent to the Focused Aerial Roll",
-      "Infinite Arrows Abyss Gear now also works with bullets and cannonballs",
-      "Silence bound outlaws during transport"
+      "Damiane & Oongka: neue Fähigkeit äquivalent zum Himmelstritt der Krähe",
+      "Endlose Pfeile Abyss Gear wirkt jetzt auch mit Kugeln und Kanonenkugeln",
+      "Gefesselte Gesetzlose beim Transport zum Schweigen bringen"
     ]},
     {cat:"Crafting",items:[
       "Instant Refinement without material selection",
-      "Superior Branches via special Tree Branch blueprint; Tree Branches → Rough Tree Branches (stackable)",
-      "New missions: Mass Craft Paintings / Craft Fine Paintings",
-      "Logging/Quarry missions now reward Timber & Stones; fish traps functional"
+      "Superior Branches via Spezial-Tree-Branch-Blaupause; Tree Branches → Rough Tree Branches (stackbar)",
+      "Neue Missionen: Massenherstellung von Gemälden / Herstellung von hochwertigen Gemälden",
+      "Logging-/Quarry-Missionen belohnen jetzt Bauholz & Stones; Fischfallen funktional"
     ]},
     {cat:"Steuerung",items:[
       "Secondary keybinds for all inputs (mouse & keyboard)",
       "Photo Mode shortcut (default P)",
-      "Blackstar: camera improvements + Blinding Flash now usable while riding",
+      "Schwarzstern: Kamera-Verbesserungen + Licht reflektieren jetzt beim Reiten nutzbar",
       "Pet interaction requires aiming at the pet first"
     ]},
     {cat:"UI",items:[
@@ -1220,18 +1263,18 @@ const PATCHES=[
   ]},
   {ver:"1.07.00",date:"15.05.2026",size:"381 MB (Steam/PC, per VULKK; 3DNews states 380 MB; not official) · Console build 1.000.283 (per MP1st, not officially documented). Published on 15.05.2026 at 04:11 UTC (boardNo 92). The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Bosse",items:[
-      "5 more rematch bosses via lantern: Muskan (Bonepit), Corrupted Caliburn (Fort Musket), Goyen (Spire of the Sun), Draven the Crowcaller (Church of West Demeniss), Clockwork White Horn (Gate to Advancement)",
+      "5 weitere Rematch-Bosse via Laterne: Muskan (Bonepit), Verdorbener Caliburn (Festung Muskete), Goyen (Spitze der Sonne), Draven, der Krähenbeschwörer (Kirche von West-Demeniss), Uhrwerk-Weißhorn (Tor der Technologie)",
       "Abyss bosses are now rematched at land locations"
     ]},
     {cat:"Damiane",items:[
-      "Complete Fists skill set (own combat mode in the skill menu)",
+      "Komplettes Fäuste-Skill-Set (eigener Combat-Mode im Skill-Menü)",
       "Movement animations improved"
     ]},
     {cat:"Skills",items:[
-      "Aerial Stab for Damiane + Oongka (aerial mobility like Kliff)",
-      "Oongka Explosive Strike now has a charge phase",
+      "Sprungstoß für Damiane + Oongka (Luft-Mobility wie Kliff)",
+      "Oongka Explosionsschlag hat jetzt Charge-Phase",
       "Oongka Dual-Wield → Stab chain smoother",
-      "Kliff Blinding Flash Finisher also while unarmed"
+      "Kliff Sturmhieb auch unbewaffnet"
     ]},
     {cat:"Mounts",items:[
       "More Wolf and Bear types can be registered as mounts",
@@ -1243,45 +1286,45 @@ const PATCHES=[
   ]},
   {ver:"1.06.01",date:"12.05.2026",size:"Hotfix. Released on 12.05.2026 at 08:04 UTC (boardNo 91). The page lists Steam (PC), Steam (Mac), PlayStation, Xbox, and Epic Games Store as <em>Patch now available</em>, and the Mac App Store as <em>in preparation</em> (as of 01.10.2026).",features:[
     {cat:"Bugfixes",items:[
-      "Fixed progression blocker in Vault of Vengeance Abyss (continuing to play was not possible there)",
-      "Known issue documented: Elegant Carmine Leather Armor faulty (official note in the patch notes)"
+      "Progression-Blocker im Tür der Rache Abyss behoben (Weiterspielen war dort nicht möglich)",
+      "Bekanntes Problem dokumentiert: Elegante karmesinrote Lederrüstung fehlerhaft (offizieller Hinweis in den Notes)"
     ]}
   ]},
   {ver:"1.06.00",date:"11.05.2026",size:"Released on 11.05.2026 at 04:48 UTC (boardNo 90); the title carries the suffix \"Revised: 2026/05/11\", and three items (two on outfits and cloak, one on repeatable missions) are marked \"Added: 2026/05/11\". The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) as <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Mounts",items:[
-      "Tiger Mount — Peninsula South Crimson Desert, Unnamed Lake near Giant's Yard Watchtower",
+      "Tiger Mount — Peninsula South Crimson Desert, Unnamed Lake bei Wachturm der Forschungsgruppe am Hof des Riesen",
       "Wild taming: feed meat → 100% Trust → Take In",
-      "Warning: Legendary White Tiger leads the group — if it dies, there may be no respawn"
+      "Achtung: Legendary Weißer Tiger führt Gruppe — bei dessen Tod ggf. kein Respawn"
     ]},
     {cat:"Skills",items:[
-      "Kliff Blinding Flash can also be performed without a weapon",
-      "Oongka complete Unarmed/Fists skill set"
+      "Kliff Licht reflektieren auch ohne Waffe ausführbar",
+      "Oongka komplettes Bloße Hände/Fäuste-Skillset"
     ]},
     {cat:"Crafting",items:[
-      "Smithy Extraction: 100% Artifacts/Aeserion's Scale returned, ~70% ore/Bloodstones",
+      "Smithy Extraction: 100% Artefakte/Aeserions Schuppe zurück, ~70% Erz/Blutgestein",
       "Refinement level is reset to base, item is kept"
     ]},
     {cat:"Minigames",items:[
-      "The Laughing Marionette (Claw Machine, paid with Silver) — 12 lighting items, 1 chair, special headgear, Abyss Artifacts, Abyss Gears (the notes give no price per attempt)"
+      "Die Lachende Marionette (Greifautomat, Bezahlung mit Silber) — 12 Beleuchtungsitems, 1 Stuhl, Spezial-Kopfbedeckung, Abyss-Artefakte, Blaupausen für Abyss-Teile (einen Preis pro Versuch nennen die Notes nicht)"
     ]},
     {cat:"UI",items:[
       "Display Sheath toggle (sword sheath on/off)",
       "Night Tone Mode (graphics option, mutes colors + brightens shadows)"
     ]},
     {cat:"Nachträge der Revision (11.05.2026)",items:[
-      "Kliff can wear some of Oongka's outfits; the 'Greymane Cloth Cloak' is now also available for Oongka",
+      "Kliff kann einige Outfits von Oongka tragen; der 'Graumähnen-Stoffumhang' ist jetzt auch für Oongka verfügbar",
       "Dispatch, exploration, and excavation missions at Strongholds as well as support missions of the dye works can be run repeatedly"
     ]}
   ]},
   {ver:"1.05.01",date:"03.05.2026",size:"Hotfix, all platforms. Released on 03.05.2026 at 04:40 UTC (boardNo 89). The page lists seven platforms (Steam PC, Steam Mac, PlayStation, Xbox, Xbox on PC, Epic Games Store, Mac App Store) as <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Bugfixes",items:[
-      "Ongoing Dispatch missions were canceled under certain circumstances — fixed (consumed resources/Contribution were to be refunded with the follow-up patch)",
-      "Pets could not be summoned under certain conditions — fixed"
+      "Laufende Dispatch-Missionen wurden unter bestimmten Umständen abgebrochen — behoben (verbrauchte Ressourcen/Beitrag sollten mit dem Folgepatch erstattet werden)",
+      "Haustiere konnten unter bestimmten Bedingungen nicht beschworen werden — behoben"
     ]}
   ]},
   {ver:"1.05.00",date:"02.05.2026",size:"Released on 02.05.2026 at 01:30 UTC (boardNo 88); the title carries the suffix \"Revised: 2026/05/02\", and the Re-Block preset is marked \"Edited: 2026/05/02\". The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) as <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Bosse",items:[
-      "Boss rematch via lantern + Memory Fragment at the battle location",
+      "Boss-Rematch via Laterne + Erinnerungsfragment am Kampfort",
       "Reminisce and Resonate modes",
       "69 bosses starting roster for rematch"
     ]},
@@ -1337,21 +1380,21 @@ const PATCHES=[
   ]},
   {ver:"1.04.00",date:"23.04.2026",size:"Published on 23.04.2026 at 01:48 UTC (boardNo 84); revised on 27.04.2026 (title suffix \"Revised: 2026/04/27\"), individual items carry the addendum notes \"Added: 2026/04/23\" and \"Added: 2026/04/27\". The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Neuer Content",items:[
-      "Difficulty levels Easy / Normal / Hard (Easy: longer Parry/Dodge windows; Hard: stronger enemies, less roll invulnerability, more boss counters)",
-      "Massive storage expansion: Sturdy Gatherables Chest (1,000 slots), Kuku Cooler, Collectibles Chest (1,000), Wardrobe up to 1,000 outfit slots + 'Select House' layouts",
-      "Bird pets across all of Pywel, 5 new cat types, Abyss Heuklang as a pet, pet renaming, secret pet shop in Pororin",
-      "New equipment: Damiane's 'Sword of Starlight' (quest), Tree Branch / Sturdy Tree Branch, Kliff's 'Baltheon' armor",
-      "World: constabularies in Hernand/Demeniss, livestock Vendor, Cloudcart as permanent mount, item lock function, 13 new tattoos",
-      "Revision addenda: Mission Dispatch menu with separate 'Dispatch' and 'Repeat Mission' buttons (dispatch once or repeatedly; addendum 23.04.); Damiane can also acquire Quick Reload with Abyss Artifacts (addendum 23.04.); a Sotdae of Bond that disappeared after being placed can be recovered via Item Recovery from Carl in Greymane Camp (addendum 27.04.)"
+      "Schwierigkeitsgrade Easy / Normal / Hard (Easy: längere Blitz-Konter-/Schnelles Ausweichen-Fenster; Hard: stärkere Gegner, weniger Roll-Unverwundbarkeit, mehr Boss-Konter)",
+      "Massive Lager-Erweiterung: Standhaftes Lager für Sammelobjekte (1.000 Slots), Kuku-Lebensmittellager, Sammelgegenstände-Lager (1.000), Garderobe bis 1.000 Outfit-Slots + 'Select House'-Layouts",
+      "Vogel-Haustiere in ganz Pywel, 5 neue Katzen-Typen, Abyss-Heuk-Lang als Pet, Pet-Umbenennung, Pet-Geheimshop in Pororin",
+      "Neue Ausrüstung: Damianes 'Sternenschwert' (Quest), Ast / Harter Ast, Kliffs 'Baltheon'-Rüstung",
+      "Welt: Konstabuleien in Hernand/Demeniss, Vieh-Händler, Wolkenwagen als permanentes Mount, Item-Lock-Funktion, 13 neue Tattoos",
+      "Nachträge der Revision: Mission-Dispatch-Menü mit getrennten Schaltflächen 'Dispatch' und 'Repeat Mission' (einmal oder wiederholt entsenden; Nachtrag 23.04.); Damiane kann Schnelles Nachladen auch mit Abyss-Artefakten erwerben (Nachtrag 23.04.); ein nach dem Aufstellen verschwundener Totempfahl der Bindung lässt sich über die Item-Recovery von Carl im Graumähnen-Camp zurückholen (Nachtrag 27.04.)"
     ]},
     {cat:"Kampf & Skills",items:[
       "Bosses no longer immune during strong attacks; counter/escape frequency adjusted; elemental damage increased",
-      "Force Palm Pulse with three charge levels; Kliff: Weapon Throw skill; Damiane/Oongka: Ambush skill; Oongka: Blaster in flight",
-      "Marni's Mechahorse can sprint and swim"
+      "Pulsfaust mit drei Ladestufen; Kliff: Weapon-Wurf-Fähigkeit; Damiane/Oongka: Überfall-Fähigkeit; Oongka: Blaster im Flug",
+      "Marnis Mechapferd kann sprinten und schwimmen"
     ]},
     {cat:"Steuerung & UI",items:[
       "Preset feature for keyboard/mouse + controller (incl. Classic Preset), expanded keybinding options",
-      "Inventory category tabs (All/Documents/Equipment/Food/Materials/Others) with saved sort settings",
+      "Inventar-Kategorie-Tabs (All/Dokumente/Equipment/Food/Materialien/Others) mit gespeicherten Sortierungen",
       "Map: filter/search, customizable markers, Memory Fragment and well icons; shops show owned count + purchase requirements"
     ]},
     {cat:"Grafik & Accessibility",items:[
@@ -1360,7 +1403,7 @@ const PATCHES=[
       "Bounty system: high bounties lead to arrest instead of handover cutscene"
     ]},
     {cat:"Hotfixes 1.04.01 / 1.04.02 (23.–24.04.)",items:[
-      "1.04.01: Pet/horse renaming moved to L3/LS, mount quick slot fix, stamina exploit fixed, crash fixes (dyeing, Umbra boss fight)",
+      "1.04.01: Pet-/Pferde-Umbenennung auf L3/LS verlegt, Mount-Quick-Slot-Fix, Ausdauer-Exploit behoben, Crash-Fixes (Färben, Umbra-Bosskampf)",
       "1.04.02: Movement speed slightly increased, horse equipment can be dyed, Greymane Contribution Shop at Carl, furniture moves along when relocating the camp"
     ]}
   ]},
@@ -1377,12 +1420,12 @@ const PATCHES=[
   ]},
   {ver:"1.03.00",date:"11.04.2026",size:"Published on 11.04.2026 at 02:50 UTC (boardNo 81); the title carries the suffix \"Revised: 2026/04/11\" (revised on 11.04.2026, time not stated). The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Content",items:[
-      "Greymane Camp accessibility and NPC placement improved; farm/ranch areas expanded",
+      "Graumähnen-Camp-Zugänglichkeit und NPC-Platzierung verbessert; Farm-/Ranch-Flächen erweitert",
       "Fast-forward in normal dialogue scenes; banking services restricted while 'Wanted' status is active; 3 new combat music tracks"
     ]},
     {cat:"Kampf & Steuerung",items:[
       "Teleportation now also possible while mounted, falling, swimming, or climbing",
-      "New ability 'Focused Aerial Roll' (Kliff); Damiane/Oongka receive 'Axiom Force' and 'Nature's Snare'",
+      "Neue Fähigkeit 'Himmelstritt der Krähe' (Kliff); Damiane/Oongka erhalten 'Macht des Axioms' und 'Schleier des Windes'",
       "Boss lock-on distance and mechanics improved"
     ]},
     {cat:"UI & Grafik",items:[
@@ -1391,19 +1434,19 @@ const PATCHES=[
       "New accessibility options: Minimum Font Size, fast forward up to 4x, expanded camera options, 'Weapon Display'"
     ]},
     {cat:"Hotfix 1.03.01 (12.04.)",items:[
-      "Nature's Snare: projectiles bounced off/disappeared (among others Xbox Wireless Controller) — fixed",
-      "Loot was not stored in Private Storage after rescue under certain conditions — fixed"
+      "Schleier des Windes: Projektile prallten ab/verschwanden (u.a. Xbox-Wireless-Controller) — behoben",
+      "Loot wurde nach Befreiung unter bestimmten Bedingungen nicht im Privaten Lager abgelegt — behoben"
     ]}
   ]},
   {ver:"1.02.00",date:"04.04.2026",size:"Published on 04.04.2026 at 01:14 UTC (boardNo 80); revised on 04.04.2026 at 05:00 UTC (title suffix \"Revised\"; the entry on the stuck bank investment display carries the note \"Added: 2026/04/04 05:00 UTC\"). The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Content",items:[
-      "Private Storage expandable from 240 to max. 1,000 slots via five-tier camp upgrade",
-      "New Abyss Nexus in Pailune; new cat armor set + helmet; explosive barrels more visible"
+      "Privates Lager über fünfstufigen Camp-Ausbau von 240 auf max. 1.000 Slots erweiterbar",
+      "Neuer Abyss-Nexus in Pailune; neues Katzen-Rüstungsset + Helm; explosive Fässer besser sichtbar"
     ]},
     {cat:"Steuerung & Kampf",items:[
-      "New option 'Movement Controls': 'Basic' (hold Sprint) vs. 'Classic' (press repeatedly)",
-      "Flight can be activated by holding jump in the air; jump reaction after attacks improved",
-      "Fixes: Parry in focus with Greatsword, boss teleport distance, Double Boost, horse speed exploit"
+      "Neue Option 'Movement Controls': 'Basic' (Sprinten halten) vs. 'Classic' (wiederholt drücken)",
+      "Flug per gehaltenem Sprung in der Luft aktivierbar; Sprungreaktion nach Angriffen verbessert",
+      "Fixes: Blitz-Konter im Fokus mit Zweihänder, Boss-Teleport-Distanz, Double Boost, Pferde-Speed-Exploit"
     ]},
     {cat:"Quests & UI",items:[
       "Chapter 6 boss blocker after Save/Load fixed; Chapter 11 key disappearing fixed",
@@ -1411,7 +1454,7 @@ const PATCHES=[
       "Bank: The investment update display got stuck on 'Refreshing' — fixed (addendum to the revision of 04.04.2026, 05:00 UTC)"
     ]},
     {cat:"Grafik",items:[
-      "New option 'Headgear Visibility' (Always Show / Show in Combat / Hide in Cutscenes / Always Hide)",
+      "Neue Option 'Headgear Visibility' (Always Show in Combat / Hide in Cutscenes / Always Hide)",
       "FSR quality improved (FSR SDK 2.2 on PC); PS5 Pro: PSSR Sharpen + Native AA; Xbox Series X: 4K upscaling in Performance Mode"
     ]}
   ]},
@@ -1441,7 +1484,7 @@ const PATCHES=[
       "The <b>A.T.A.G.</b> was not destroyed even when its health dropped to 0 — fixed.",
       "The UI for selecting a <b>Refinement target</b> became unavailable under certain conditions — fixed.",
       "Holding the button to <b>follow NPCs</b> caused unusual horse movement during some quests — fixed.",
-      "<b>Sprinting on the White Bear</b> could not be used — fixed.",
+      "Der <b>Sprinten auf dem Weißbär</b> ließ sich nicht verwenden — behoben.",
       "Controls stopped responding during the <b>\"Examine\" interaction with the Constellation Helm</b> — fixed.",
       "<b>Refinement of equipment</b> was not possible with <b>Damiane and Oongka</b> — fixed."
     ]},
@@ -1452,22 +1495,22 @@ const PATCHES=[
   ]},
   {ver:"1.01.00",date:"28.03.2026",size:"Published on 28.03.2026 at 18:00 UTC (boardNo 76). The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
     {cat:"Content",items:[
-      "5 new summonable mounts: White Bear, Silver Fang, Snowwhite Deer, Rock Tusk Warthog, Icicle Edge Alpine Ibex",
+      "5 neue beschwörbare Mounts: Weißbär, Silberzahn, Weißer Hirsch, Steinhauer-Warzenschwein, Eisstoß-Gebirgssteinbock",
       "New item 'Refinement Token' (Tempering up to tier 4); material chests throughout Pywel",
       "'Make Now' (instant cooking/crafting) and 'Store all selected items' (bulk transfer)",
       "Photo Mode: greater camera distance + FOV slider; bank money loss on interest refresh fixed"
     ]},
     {cat:"Steuerung & Kampf",items:[
-      "Sprint selectable via hold/tap; flight: less Stamina consumption, equipment usable in flight",
+      "Sprinten per Halten/Tippen wählbar; Flug: weniger Ausdauer-Verbrauch, Equipment im Flug nutzbar",
       "Inventory interaction reworked (click = select, right-click/double-click = use)",
       "Weak point indicators by element; weapon can be drawn at any time in combat"
     ]},
     {cat:"Quests & UI",items:[
-      "Progression blockers fixed: 'New Journey' (Prologue), 'Missing Companion' (Ch. 2), 'Dance with the Devil' (Ch. 3)",
+      "Progressionsblocker gefixt: 'Neue Reise' (Prolog), 'Vermisster Begleiter' (Kap. 2), 'Dance with the Devil' (Kap. 3)",
       "Minimap can be locked to north; Notifications menu with quest/challenge history (2,000 entries); recipes grouped by type"
     ]},
     {cat:"Hotfixes 1.01.01–1.01.03 (30.–31.03.)",items:[
-      "1.01.01: Mount Talisman, Blackstar, A.T.A.G. and Tempering UI fixes; sprinting on White Bear enabled",
+      "1.01.01: Mount-Amulett-, Schwarzstern-, A.T.A.G.- und Tempering-UI-Fixes; Sprinten auf Weißbär ermöglicht",
       "1.01.02 (Steam): DLSS/Ray Reconstruction improvements, flicker fixes at sky/cloud borders",
       "1.01.03: Bosses occasionally stopped in combat — fixed"
     ]}
@@ -1485,20 +1528,20 @@ const PATCHES=[
   ]},
   {ver:"1.00.03",date:"23.03.2026",size:"Published on 23.03.2026 at 01:10 UTC (boardNo 73). The title carries the suffix \"2026/03/25 (Revised: 13:30 UTC)\": per the title, the notes were revised on 25.03.2026 at 13:30 UTC, and individual items carry the markers \"Edited\" and \"Added\" dated 24.03.2026 (03:00 and 11:30 UTC). Per the update schedule, PlayStation followed on 23.03.2026 at 02:15 UTC, Xbox at 08:15 UTC and the Epic Games Store on 25.03.2026 at 13:15 UTC (English version; the German one gives each an hour later, also as \"UTC\").",features:[
     {cat:"Quality of Life",items:[
-      "More Abyss Nexus throughout Pywel (faster fast travel); Private Storage in Hernand lodgings + Howling Hill Camp",
-      "Knowledge can be learned faster (skill observation only needed once); ores/collectibles are discovered automatically nearby; Visione is automatically equipped after reading Memory Fragments (German: Erinnerungsspuren) with the lantern and the memory is played",
-      "Tree felling made easier; healing effect of ingredients/food increased; Witches shop with daily reset",
-      "Food is automatically registered in Quick Slots on pickup; Knowledge/Notifications moved to the Journal"
+      "Mehr Abyss-Nexus in ganz Pywel (schnelleres Fast Travel); Privates Lager in Hernand-Unterkünften + Camp am Heulenden Hügel",
+      "Knowledge schneller erlernbar (Fähigkeitsbeobachtung nur noch einmal nötig); Erze/Sammelobjekte werden in der Nähe automatisch entdeckt; Visione wird nach dem Lesen von Erinnerungsfragment (deutsch Erinnerungsspuren) mit der Laterne automatisch ausgerüstet und die Erinnerung abgespielt",
+      "Baumfällen erleichtert; Heilwirkung von Zutaten/Essen erhöht; Hexen-Shop mit täglichem Reset",
+      "Essen wird bei Erhalt automatisch in Quick Slots registriert; Knowledge/Notifications ins Tagebuch verschoben"
     ]},
     {cat:"Kampf & Balance",items:[
-      "Health of some early enemies and individual main quest bosses reduced (clarification from the revised notes: health only); T'rukan the Ascended: attack and health adjusted (addendum 24.03.); Kearush the Slayer: some attack patterns adjusted (no stat reduction mentioned); Reed Devil ambush made easier",
+      "Gesundheit mancher früher Gegner und einzelner Hauptquest-Bosse reduziert (Klarstellung der überarbeiteten Notes: nur Gesundheit); T'rukan, der Aufgestiegene: Angriff und Gesundheit angepasst (Nachtrag 24.03.); Kearush, der Schlächter: einzelne Angriffsmuster angepasst (keine Werte-Senkung genannt); Reed-Devil-Hinterhalt leichter",
       "Minigames: QTE difficulty lowered for arm wrestling and for holding on to the ground; firearm and bow competitions made easier; Duo: NPCs no longer caught each other cheating (fixed)",
-      "Block stamina cost reduced; more stun buildup on successful parries; boss weak points visible without prior knowledge"
+      "Block-Ausdauer-Verbrauch gesenkt; mehr Stun-Aufbau bei erfolgreichen Parrys; Boss-Schwachstellen ohne Vorwissen sichtbar"
     ]},
     {cat:"Steuerung & Technik",items:[
-      "Menu shortcuts I/K/J/M; better default mouse bindings (Guard/Aim/Evade); more responsive interaction UI",
+      "Menü-Shortcuts I/K/J/M; bessere Standard-Mausbelegung (Guard/Aim/Ausweichen); reaktionsschnellere Interaktions-UI",
       "PS5/Xbox: optional 120 Hz output (HDMI 2.1); Mac crash fixes; PS5 map crash fixed; Xbox offline playability fixed",
-      "Carl's healing item prices reduced from 10 to 1 Silver; quest fixes (among others 'Reunion', 'Mysterious Pot', 'Turnali's Request')"
+      "Carls Heilitem-Preise von 10 auf 1 Silber gesenkt; Quest-Fixes (u.a. 'Reunion', 'Geheimnisvoller Topf', 'Anfrage von Turnali's Request')"
     ]},
     {cat:"Hotfix 1.00.04 (23.–24.03.)",items:[
       "PlayStation: interactions partly not executable after character switch to Kliff — fixed",
@@ -1509,8 +1552,8 @@ const PATCHES=[
     {cat:"Stabilisierung & Balance",items:[
       "Tutorial quest for the Abyss Gear mechanic added in Chapter 3; various quest progression bugs fixed",
       "QTE difficulty on capture now scales gradually; Bear's instant-kill damage removed",
-      "Boss balance adjusted (among others Reed Devil); bosses no longer attack during the revive animation",
-      "New follow-up attacks: Kliff's Flurry of Blows (finisher), Damiane's greatsword thrust/uppercut, Oongka's dual-wield thrust",
+      "Boss-Balance angepasst (u.a. Riedteufel); Bosse greifen nicht mehr während der Wiederbelebungsanimation an",
+      "Neue Folgeangriffe: Kliffs Flurry of Blows (Finisher), Damianes Großschwert-Stich/Aufwärtsschlag, Oongkas Dual-Wield-Stich",
       "Tenebrum fight (Ch. 4): puzzle section no longer has to be repeated after death",
       "'Watch and Learn' improved; skill names/descriptions separated by weapon type",
       "UI, localization, and crash fixes on all platforms"
@@ -1518,24 +1561,25 @@ const PATCHES=[
   ]}
 ];
 const MINIGAMES=[
- {icon:"🪩",name:"Pinball",patch:"1.10.00",conf:"high",ort:"Inn at the harbor of Delesyia, right next to the Delesyian Institute",start:"Interact with the pinball machine, 1 Silver per round (repeatable as often as desired)",ablauf:"Classic pinball: L2/LT for the left flipper, R2/RT for the right flipper, L3/W shakes the machine. The higher the score, the more Marni Tokens you get for the Token Exchange next door.",belohnung:"Marni Token → Material Box of Fortune, Abyss Artifact, 2 artifact chests, helmet, 13 furniture pieces, 3 gear crafting recipes"},
- {icon:"🎰",name:"Marni Token Exchange",patch:"1.10.00",conf:"high",ort:"Vendor next to the pinball machine (inn near the Delesyian Institute)",start:"Talk to the vendor once you have Marni Tokens",ablauf:"Not a game of its own, but the exchange shop for Pinball: earned Marni Tokens are redeemed here for items.",belohnung:"Material Box of Fortune, Abyss Artifact, artifact chests, helmet, furniture, crafting recipes (for tokens)"},
- {icon:"🎯",name:"Orb Roll",patch:"1.10.00",conf:"high",ort:"Great Gate of Urdavah (east tower), Crimson Desert — 4 machines",start:"Free; start with 10 attempts, more through 5 collected dice or perfect levels",ablauf:"50 increasingly difficult levels: charge shot power with Square/X, aim the cannon with L1/R1 and roll the ball past obstacles into the red target zone. Every 10 levels there are rewards via the challenge 'Toys' (subtitle 'A Fragment of Forgotten Childhood'; missions The Beauty of Angles, Lively Bounce, Perfect Design, Ethereal Orbit, The World in an Orb).",belohnung:"Level 10: Twilight Lampshade, Abyss Artifact · Level 20: Large Twilight Floral Carpet · Level 30: Twilight Drop Light, Small Artifact Chest, Box of Fortune · Level 40: Large Moonlit Garden Carpet, Box of Fortune, Golden Apple · Level 50: Large Stone Knotted Carpet, Twilight Starcluster Light, Blueprint: Clanging King, Medium Artifact Chest, Box of Fortune, Golden Apple (per questlog no Abyss Gear)"},
- {icon:"🦾",name:"Claw Machine (Greifautomat)",patch:"1.06.00",conf:"high",ort:"'Laughing Marionette', fairground northwest of the City of Demeniss (tent with 3 machines at the Ferris wheel)",start:"Interact with the machine and pay with Silver",ablauf:"Each prize sits in a cage with one open pentagonal side — the grabber must be lowered exactly through this opening to hook the cage from inside. Prizes rotate daily.",belohnung:"Decorative lamps, chair, special headwear, Abyss Artifacts, Abyss Gear"},
- {icon:"✂️",name:"Schere, Stein, Papier",patch:"Release",conf:"high",ort:"Children in all larger cities (Hernand, Demeniss, Delesyia, Tashkalp, Varnia, Pailune)",start:"Talk to a child and challenge them; then ~23 in-game hours cooldown",ablauf:"Best-of-3 Rock-Paper-Scissors. Wins count toward the Mind Games challenge 'A Silent War' (3 wins on different days/locations).",belohnung:"Random insect per win + relationship points with the faction"},
- {icon:"💪",name:"Armdrücken",patch:"Release",conf:"high",ort:"Hernand Inn (City of Hernand), tavern in Calphade (from Chapter 7), Inn in Pailune (from Chapter 8); without challenge also at the Finhold Netmakers (Delesyia)",start:"Challenge a seated resident at the table",ablauf:"Button mashing plus circle QTE: pressing quickly fills the red bar; during the QTE, wait until the pointer lands on the white segment on the left. Guide tip: graphics preset 'Performance' slows down the QTE pointer. Test of Strength challenges 'Hero's Handshake I–III': 3 wins in a row each, then the champion.",belohnung:"Money; per guide, additionally 1 Abyss Artifact for 'Hero's Handshake III'"},
- {icon:"🃏",name:"Duo (Kartenspiel)",patch:"Release",conf:"high",ort:"Upper floor of Hernand Inn (City of Hernand); larger table in Tommaso (Tashkalp, Crimson Desert; per PowerPyx for 3 players, where catching a cheating opponent throws him off the table) — the Duo NPCs did not appear there until patch 2.03.01. Fextralife additionally lists Beighen, other guides place only Five-Card there",start:"Take a seat at the gambling table; stake 15 Silver (Hernand), in Tommaso 300 Silver per guide",ablauf:"Gambling game in the style of Korean Seotda: 2 cards, the highest combination wins the pot (Check, All-in, Half-/Double-Raise, Call, Fold). Watching the opponent's shuffle motion three times (blue outline) unlocks a cheating ability. Mind Games challenge: 'A Bloom of High Stakes' (per PowerPyx already unlocked by taking part in Duo at any location; the earlier statement 'after Hero's Handshake I' is not confirmed, because in questlog 'Hero's Handshake' belongs to the challenge 'Test of Strength'. Task: win streak ×3 and win once each against 1, 2 and 3 opponents; in questlog the mission follows 'A Silent War'). With the Deceiver's Fedora you can see all opponent hands in Duo and Five-Card (PowerPyx). Source per PowerPyx: mineral vendor on the upper floor of the Tommaso arena (appears after the arena quests, trust 100, 97 Silver); the wiki's armor data, however, lists drop from Noble Punter and Vendor Seratien — contradiction unresolved. No checked source names the Duo NPCs in Tommaso.",belohnung:"Money winnings (pot)"},
- {icon:"🂠",name:"Five-Card (Kartenspiel)",patch:"Release",conf:"high",ort:"Gambling den in Beighen (building with orc doorman), Pailune",start:"Per PowerPyx also playable before completing the Odeck questline 'Executioner of Justice'; only afterwards does the challenge 'Key of Destiny' become available (the questline appears after most other Pailune faction quests, at the same time as the Stjar Clan quests). No checked source names the stake or table size",ablauf:"Duo variant with 5 cards per round and the same betting/cheating mechanics; per the questlog description, three cards form the score and the remaining two decide the winner. PowerPyx assigns the game to the Odeck tribe. Best hand: 'Prime Pair' (red 3 + red 8). Mind Games challenge: 'Key of Destiny' (win streak ×3 and win once each against 1, 2 and 3 opponents).",belohnung:"Money winnings"},
- {icon:"🏹",name:"Shot Contest: Bogen",patch:"Release",conf:"high",ort:"Lioncrest Manor, Hernand",start:"Sign up with the organizer, 80 Copper entry fee; playable only as Kliff (PowerPyx)",ablauf:"Shooting contest: the first to hit 10 randomly appearing targets wins. L2 draws and aims, releasing fires.",belohnung:"Prize money (increases with the win streak); Shooting challenge 'Hawkeye' (three wins in a row in one session, then the champion 'Bullseye Robin'; reward money and 1x Destruction I)"},
- {icon:"🔫",name:"Shot Contest: Gewehr",patch:"Release",conf:"high",ort:"City of Hernand, north of Lioncrest Manor (PowerPyx); Fextralife: near Lioncrest Manor",start:"Sign up with the organizer, 1 Silver entry fee; only playable as Damiane (PowerPyx: 'can only be participated in while playing as Damiane'; Fextralife: 'exclusive to the Damiane') — whether Kliff may also take part since patch 1.08.00 (Kliff can use muskets) is not confirmed",ablauf:"Like the bow competition, but with a rifle: hit 10 random targets first.",belohnung:"Prize money; Shooting challenge 'Silver Trigger' (three wins in a row in one session, then the champion 'Wick of the High Noon'; reward money and 1x Insight I)"},
- {icon:"🥊",name:"Unarmed Duel: Boxen",patch:"Release",conf:"high",ort:"Goldenfist Arena, Hernand",start:"Compete in the arena, 30 Copper entry fee",ablauf:"Duel with bare fists only — weapons or illegal attacks result in immediate disqualification. Part of the Duel Challenges.",belohnung:"Arena prize money; Duel Challenge 'Steel Fist' (from Chapter 4; 3 wins in a row, then the champion): money and trophy 'Trophy - Unarmed Duel' (furniture)"},
- {icon:"🔱",name:"Weapon Duel: Speer",patch:"Release",conf:"high",ort:"City of Hernand (per PowerPyx northeast of Lioncrest Manor)",start:"Challenge to a spear duel, 45 Copper entry fee",ablauf:"Duel in which only the spear is allowed; rule violations lead to disqualification.",belohnung:"Duel prize money; Duel Challenge 'Dragon's Fang' (3 wins in a row, then the champion): money and trophy 'Trophy - Spear Duel' (furniture)"},
- {icon:"🤼",name:"Ringkampf",patch:"Release",conf:"high",ort:"Kharonso, Hernand (PowerPyx places the competition at the Scholastone Institute in Hernand)",start:"Compete in the arena, 1 Silver; put away all weapons",ablauf:"Pure grappling competition without strikes — victory is decided solely by holds and throws.",belohnung:"Prize money; Duel Challenge 'Indomitable Will' (3 wins in a row, then the champion): money and trophy 'Trophy - Wrestling Match' (furniture)"},
- {icon:"✋",name:"Handdrücken (Hand Wrestling)",patch:"Release",conf:"medium",ort:"South of the city of Delesyia",start:"Talk to the challenger; entry fee not recorded",ablauf:"Standing test of strength: both players grip hands; the winner is whoever breaks the opponent's balance and brings them to the ground (similar to arm wrestling). Test of Strength challenge: 'Freesword's Grasp' (3 wins in a row, then the champion).",belohnung:"Money; per guide, additionally 1 Abyss Artifact for 'Freesword's Grasp'"},
- {icon:"⚔️",name:"Weapon Duel: Schwert",patch:"Release",conf:"medium",ort:"Arena (Bonepit) in Tommaso, Crimson Desert",start:"Only after the missions 'The Bonepit' and 'Duel with the Emperor' (Quest 'Emperor of the Bonepit'); entry fee not recorded",ablauf:"Swordsmanship Contest with sword and shield, similar to the spear duel. Duel challenge: 'Undying Knight' (3 wins in a row, then the champion).",belohnung:"Money and trophy 'Trophy - Sword Duel' (furniture)"},
- {icon:"🥋",name:"All-Out Duel (Mixed Martial Arts)",patch:"Release",conf:"medium",ort:"Tashkalp (Crimson Desert); mapmaster.io names Tommaso",start:"Compete in the arena, bare fists only; entry fee not recorded",ablauf:"Unarmed duel combining boxing and wrestling (questlog: 'Unarmed Duel - Mixed Martial Arts'). Duel challenge: 'Throne of the War God' (3 wins in a row, then the champion).",belohnung:"Money and trophy 'Trophy - All-Out Duel' (furniture)"},
- {icon:"🏇",name:"Pferderennen",patch:"Release",conf:"medium",ort:"Race track next to Breesman Pasture near Demeniss",start:"After liberating Demeniss (from Chapter 10), at the organizer by the grandstand",ablauf:"3 rounds against an NPC opponent. Managing the horse's stamina is decisive: alternate sprint phases with short recoveries, hold the inside lane. Linked to Racing challenges such as the 'Darkhooves Grand Prix'.",belohnung:"Racing challenge 'Darkhooves Grand Prix' (win against the champion); per mapmaster.io it grants the 'Riding Attire' (armor that makes taming horses easier) — questlog lists it only as Vendor merchandise at Sumore"},
- {icon:"🎣",name:"Angeln",patch:"Release",conf:"medium",ort:"Almost all bodies of water in Pywel (fishing icon: blue crosshair = possible)",start:"With a fishing rod at the shore, hold L2 and aim",ablauf:"Four phases — Cast, Hook, Fight, Reel: cast and move the lure, set the hook with R2 when a fish bites, hold the rod against the fish's swimming direction until it tires, then reel it in.",belohnung:"Fish for quests, cooking, and rare/legendary catches"}
+ {icon:"🪩",name:"Pinball",patch:"1.10.00",conf:"high",ort:"Inn at the harbor of Delesyia, right next to the Delesyian Institute",start:"Interact with the pinball machine, 1 Silver per round (repeatable as often as desired)",ablauf:"Klassischer Flipper: L2/LT linker, R2/RT rechter Flipper, mit L3/W lässt sich der Automat rütteln. Je höher der Score, desto mehr Marni-Münze gibt es für die Token Exchange nebenan.",belohnung:"Marni-Münze → Material Glückskiste, Abyss-Artefakt, 2 Artefakt-Truhen, Helm, 13 Möbelstücke, 3 Gear-Craftingrezepte"},
+ {icon:"🎰",name:"Marni Token Exchange",patch:"1.10.00",conf:"high",ort:"Händlerin neben dem Flipper-Automaten (Gasthaus beim Delesyian Institute)",start:"Mit der Händlerin sprechen, sobald Marni-Münze vorhanden sind",ablauf:"Kein eigenes Spiel, sondern der Tausch-Shop zum Flipper: erspielte Marni-Münze werden hier gegen Items eingelöst.",belohnung:"Material Glückskiste, Abyss-Artefakt, Artefakt-Truhen, Helm, Möbel, Craftingrezepte (gegen Token)"},
+ {icon:"🎯",name:"Orb Roll",patch:"1.10.00",conf:"high",ort:"Großes Tor von Urd'avah (Ostturm), Crimson Desert — 4 Automaten",start:"Free; start with 10 attempts, more through 5 collected dice or perfect levels",ablauf:"50 immer schwerere Level: Mit Viereck/X Schusskraft aufladen, mit L1/R1 die Kanone ausrichten und die Kugel an Hindernissen vorbei ins rote Zielfeld rollen. Alle 10 Level gibt es Belohnungen über die Challenge 'Spielzeug' (Untertitel 'A Fragment of Forgotten Childhood'; Missionen Kunst des Winkels, Schwungvoller Rückstoß, Makelloser Entwurf, Ätherische Bahn, Das Weltall in einer Murmel).",belohnung:"Level 10: Schirmlampe im Dämmerlicht, Abyss-Artefakt · Level 20: Großer Abendblumen-Teppich · Level 30: Tulpenlampe im Dämmerlicht, Kleine Artefaktkiste, Glückskiste · Level 40: Großer Teppich des Mondlicht-Gartens, Glückskiste, Goldener Apfel · Level 50: Großer Knüpfteppich mit Steinmuster, Sternhaufen-Lampe im Dämmerlicht, Blaupause: Beckenkönig, Mittlere Artefaktkiste, Glückskiste, Goldener Apfel (laut questlog keine Abyss-Ausrüstung)"},
+ {icon:"🦾",name:"Claw Machine (Greifautomat)",patch:"1.06.00",conf:"high",ort:"'Laughing Marionette', Jahrmarkt nordwestlich der Demeniss-Stadt (Zelt mit 3 Automaten am Riesenrad)",start:"Interact with the machine and pay with Silver",ablauf:"Each prize sits in a cage with one open pentagonal side — the grabber must be lowered exactly through this opening to hook the cage from inside. Prizes rotate daily.",belohnung:"Deko-Lampen, Stuhl, spezielle Kopfbedeckungen, Abyss-Artefakte, Abyss-Ausrüstung"},
+ {icon:"✂️",name:"Schere, Stein, Papier",patch:"Release",conf:"high",ort:"Children in all larger cities (Hernand, Demeniss, Delesyia, Tashkalp, Varnia, Pailune)",start:"Talk to a child and challenge them; then ~23 in-game hours cooldown",ablauf:"Best-of-3 Schere-Stein-Papier. Siege zählen für die Mind-Games-Challenge 'Ein stiller Krieg' (3 Siege an verschiedenen Tagen/Orten).",belohnung:"Random insect per win + relationship points with the faction"},
+ {icon:"💪",name:"Armdrücken",patch:"Release",conf:"high",ort:"Hernand Inn (Stadt Hernand), Taverne in Calphade (ab Kapitel 7), Inn in Pailune (ab Kapitel 8); ohne Challenge auch bei den Finhold-Netzknüpfer (Delesyia)",start:"Challenge a seated resident at the table",ablauf:"Button-Mashing plus Kreis-QTE: Schnelles Drücken füllt die rote Leiste; beim QTE warten, bis der Zeiger auf dem weißen Segment links landet. Guide-Tipp: Grafik-Preset 'Performance' verlangsamt den QTE-Zeiger. Test-of-Strength-Herausforderungen 'Hero's Handshake I–III': je 3 Siege in Folge, dann der Champion.",belohnung:"Geld; laut Guide für 'Hero's Handshake III' zusätzlich 1 Abyss-Artefakt"},
+ {icon:"🃏",name:"Duo (Kartenspiel)",patch:"Release",conf:"high",ort:"Obergeschoss des Hernand Inn (Stadt Hernand); größerer Tisch in Tommaso (Tashkalp, Crimson Desert; laut PowerPyx für 3 Spieler, dort wirft das Erwischen eines schummelnden Gegners ihn vom Tisch) — dort erschienen die Duo-NPCs bis Patch 2.03.01 nicht. Fextralife nennt zusätzlich Beighen, andere Guides verorten dort nur Five-Card",start:"Take a seat at the gambling table; stake 15 Silver (Hernand), in Tommaso 300 Silver per guide",ablauf:"Glücksspiel nach Art des koreanischen Seotda: 2 Karten, höchste Kombination gewinnt den Pot (Check, All-in, Half-/Double-Raise, Call, Fold). Wer die Mischbewegung des Gegners dreimal beobachtet (blaue Umrandung), schaltet eine Schummel-Fähigkeit frei. Mind-Games-Challenge: 'A Bloom of High Stakes' (laut PowerPyx schon durch die Teilnahme an Duo an einem beliebigen Ort freigeschaltet; die frühere Angabe 'nach Hero's Handshake I' ist nicht belegt, denn 'Hero's Handshake' gehört in questlog zur Challenge 'Test of Strength'. Aufgabe: Siegesserie ×3 und je einmal gegen 1, 2 und 3 Gegner gewinnen; in questlog folgt die Mission auf 'Ein stiller Krieg'). Mit dem Fedora des Täuschers sieht man in Duo und Five-Card alle gegnerischen Hände (PowerPyx). Bezug laut PowerPyx: Mineralhändler im Obergeschoss der Arena von Tommaso (erscheint nach den Arena-Quests, Vertrauen 100, 97 Silber); die Rüstungsdaten des Wikis nennen dagegen Drop von Adliger Glückspieler und Händler Seratien — Widerspruch ungeklärt. Namen der Duo-NPCs in Tommaso nennt keine geprüfte Quelle.",belohnung:"Money winnings (pot)"},
+ {icon:"🂠",name:"Five-Card (Kartenspiel)",patch:"Release",conf:"high",ort:"Gambling den in Beighen (building with orc doorman), Pailune",start:"Laut PowerPyx auch vor dem Abschluss der Odeck-Questreihe 'Vollstrecker der Gerechtigkeit' spielbar; erst danach wird die Challenge 'Key of Destiny' verfügbar (die Reihe erscheint nach den meisten anderen Pailune-Fraktionsquests, zeitgleich mit den Stjar-Clan-Quests). Einsatz und Tischgröße nennt keine geprüfte Quelle",ablauf:"Duo variant with 5 cards per round and the same betting/cheating mechanics; per the questlog description, three cards form the score and the remaining two decide the winner. PowerPyx assigns the game to the Odeck tribe. Best hand: 'Prime Pair' (red 3 + red 8). Mind Games challenge: 'Key of Destiny' (win streak ×3 and win once each against 1, 2 and 3 opponents).",belohnung:"Money winnings"},
+ {icon:"🏹",name:"Shot Contest: Bogen",patch:"Release",conf:"high",ort:"Löwenmähne-Anwesen, Hernand",start:"Sign up with the organizer, 80 Copper entry fee; playable only as Kliff (PowerPyx)",ablauf:"Shooting contest: the first to hit 10 randomly appearing targets wins. L2 draws and aims, releasing fires.",belohnung:"Preisgeld (steigt mit der Siegesserie); Shooting-Challenge 'Hawkeye' (drei Siege in Folge in einer Sitzung, dann der Champion 'Bullseye Robin'; Belohnung Geld und 1x Zerstörung I)"},
+ {icon:"🔫",name:"Shot Contest: Gewehr",patch:"Release",conf:"high",ort:"Stadt Hernand, nördlich vom Löwenmähne-Anwesen (PowerPyx); Fextralife: nahe dem Löwenmähne-Anwesen",start:"Sign up with the organizer, 1 Silver entry fee; only playable as Damiane (PowerPyx: 'can only be participated in while playing as Damiane'; Fextralife: 'exclusive to the Damiane') — whether Kliff may also take part since patch 1.08.00 (Kliff can use muskets) is not confirmed",ablauf:"Like the bow competition, but with a rifle: hit 10 random targets first.",belohnung:"Preisgeld; Shooting-Challenge 'Silberner Abzug' (drei Siege in Folge in einer Sitzung, dann der Champion 'Wick von der Stunde der Wahrheit'; Belohnung Geld und 1x Einsicht I)"},
+ {icon:"🥊",name:"Unarmed Duel: Boxen",patch:"Release",conf:"high",ort:"Goldfaust-Arena, Hernand",start:"Compete in the arena, 30 Copper entry fee",ablauf:"Duell nur mit bloßen Fäusten — Waffen oder regelwidrige Angriffe führen zur sofortigen Disqualifikation. Teil der Duel-Herausforderungen.",belohnung:"Arena-Preisgeld; Duel-Challenge 'Stahlfaust' (ab Kapitel 4; 3 Siege in Folge, dann der Champion): Geld und Trophäe 'Trophy - Faustkampf-Duell' (Möbel)"},
+ {icon:"🔱",name:"Weapon Duel: Speer",patch:"Release",conf:"high",ort:"Stadt Hernand (laut PowerPyx nordöstlich vom Löwenmähne-Anwesen)",start:"Challenge to a spear duel, 45 Copper entry fee",ablauf:"Duel in which only the spear is allowed; rule violations lead to disqualification.",belohnung:"Duel prize money; Duel Challenge 'Dragon's Fang' (3 wins in a row, then the champion): money and trophy 'Trophy - Spear Duel' (furniture)"},
+ {icon:"🤼",name:"Ringkampf",patch:"Release",conf:"high",ort:"Kharonso, Hernand (PowerPyx verortet den Wettkampf beim Scholastein-Institut in Hernand)",start:"Compete in the arena, 1 Silver; put away all weapons",ablauf:"Pure grappling competition without strikes — victory is decided solely by holds and throws.",belohnung:"Preisgeld; Duel-Challenge 'Unbeugsamer Wille' (3 Siege in Folge, dann der Champion): Geld und Trophäe 'Trophy - Wrestling Match' (Möbel)"},
+ {icon:"✋",name:"Handdrücken (Hand Wrestling)",patch:"Release",conf:"medium",ort:"South of the city of Delesyia",start:"Talk to the challenger; entry fee not recorded",ablauf:"Standing test of strength: both players grip hands; the winner is whoever breaks the opponent's balance and brings them to the ground (similar to arm wrestling). Test of Strength challenge: 'Freesword's Grasp' (3 wins in a row, then the champion).",belohnung:"Geld; laut Guide für 'Freesword's Grasp' zusätzlich 1 Abyss-Artefakt"},
+ {icon:"⚔️",name:"Weapon Duel: Schwert",patch:"Release",conf:"medium",ort:"Arena (Bonepit) in Tommaso, Crimson Desert",start:"Erst nach den Missionen 'Die Knochengrube' und 'Duel with the Emperor' (Quest 'Kaiser der Knochengrube'); Startgebühr nicht erfasst",ablauf:"Schwertkampf-Wettbewerb mit Schwert und Schild, ähnlich dem Speerduell. Duel-Challenge: 'Unsterblicher Ritter' (3 Siege in Folge, dann der Champion).",belohnung:"Money and trophy 'Trophy - Sword Duel' (furniture)"},
+ {icon:"🥋",name:"All-Out Duel (Mixed Martial Arts)",patch:"Release",conf:"medium",ort:"Tashkalp (Crimson Desert); mapmaster.io names Tommaso",start:"Compete in the arena, bare fists only; entry fee not recorded",ablauf:"Waffenloses Duell, das Faustkampf und Ringen kombiniert (questlog: 'Faustkampf-Duell - Mixed Martial Arts'). Duel-Challenge: 'Thron des Kriegsgottes' (3 Siege in Folge, dann der Champion).",belohnung:"Geld und Trophäe 'Trophy - Freikampf' (Möbel)"},
+ {icon:"🏇",name:"Pferderennen",patch:"Release",conf:"medium",ort:"Rennstrecke neben der Breesmans Weide bei Demeniss",start:"After liberating Demeniss (from Chapter 10), at the organizer by the grandstand",ablauf:"3 Runden gegen einen NPC-Gegner. Entscheidend ist das Ausdauer-Management des Pferdes: Sprintphasen mit kurzen Erholungen abwechseln, Innenbahn halten. Verknüpft mit Racing-Herausforderungen wie dem 'Großer Dunkelhuf-Preis'.",belohnung:"Racing-Challenge 'Großer Dunkelhuf-Preis' (Sieg gegen den Champion); laut mapmaster.io gibt es dafür die 'Reitkleidung' (Rüstung, die das Zähmen von Pferden erleichtert) — questlog führt sie nur als Händlerware bei Smaya"},
+ {icon:"🎣",name:"Angeln",patch:"Release",conf:"medium",ort:"Almost all bodies of water in Pywel (fishing icon: blue crosshair = possible)",start:"With a fishing rod at the shore, hold L2 and aim",ablauf:"Four phases — Cast, Hook, Fight, Reel: cast and move the lure, set the hook with R2 when a fish bites, hold the rod against the fish's swimming direction until it tires, then reel it in.",belohnung:"Fish for quests, cooking, and rare/legendary catches"},
+ {icon:"🎲",name:"Banker's Dice (Würfelspiel)",patch:"2.04.00",conf:"medium",ort:"Demeniss und Delesyia (genaue Orte nicht erfasst)",start:"Am Würfeltisch mitspielen; Einsatz und Startgebühr nicht erfasst",ablauf:"In einer schummrigen Ecke rollen drei Würfel: Verglichen wird die Summe der drei Würfe, und wer die höchste Augenzahl erzielt, gewinnt den gesamten Einsatz. Die Spieldateien kennen Aufgabenschritte wie „eine Runde gewinnen“ und „mehrere Runden in Folge gewinnen“; zu welcher Challenge sie gehören, ist nicht belegt.",belohnung:"Nicht erfasst"}
 ];
 const ENEMY_IMGS={
  "Wolf":"cd_assets/ql/assets/_sprites/cd_mercenary_portrait_domestic_animal_riding_wolf_1.webp",
@@ -1562,107 +1606,107 @@ const ENEMY_IMGS={
  // Krokodil: HTTP-200-verifiziert, Bild-QA 2026-07-06 (In-Game-Screenshot eines Krokodils).
  "Crocodile":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_crocodile.webp",
  "Ogre":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_ogre.webp",
- "Bleed Bandits":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_bleed_ruffians.webp",
- "Fundamentalist Goblins":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_faction_reglegoblin.webp",
+ // Fraktionen (08.11.2026): Das Spiel selbst zeigt fuer Fraktionen nur ihre Festung/ihr Lager. Statt dieser Ortsbilder
+ // stehen hier die Wissensbilder der Anfuehrer bzw. Mitglieder aus den Spieldateien (Zuordnung ueber knowledgeinfo +
+ // Spieltexte, z. B. Gazrak = "The leader of the Helms"; Eulen = Mitglieder-Szene aus der Muiquun-Mission, H.A.L.L. = Knowledge_AIMarni).
+ "Bleed Bandits":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_walter_bliss.webp",
+ "Fundamentalist Goblins":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_sizlektheinsatiable.webp",
  "Wolf Trackers":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_wolfpursuer.webp",
  "Southern Bandits":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_bandit1.webp",
  "Hornsplitter's Guards":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_splithornguard.webp",
- "St. Halssius's House of Healing":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_faction_halsius.webp",
+ "St. Halssius's House of Healing":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_halsius.webp",
  "Reed Devil Minions":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_reeddevil.webp",
- "The Dancing Catfish Pirates":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_piratei.webp",
- "Antumbra Order":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_antumbra.webp",
- "Bastier's Inquisitors":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_caliburnclan_ii.webp",
+ "The Dancing Catfish Pirates":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_croggthecatfishman.webp",
+ "Antumbra Order":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_antumbra_missionary.webp",
+ "Bastier's Inquisitors":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_basteer.webp",
  "Crow Brothers":"cd_assets/ql/assets/_sprites/cd_questimage_quest_crowman_boss.webp",
- // Flame Knights: offizielles questlog-Fraktions-Sprite (zeigt die Flame Knights Castle in West-Demeniss,
- // gleiche Konvention wie Dusksong/The Faceless, deren Fraktions-Icons ebenfalls ihre Festung zeigen).
- // HTTP-200-verifiziert und visuell geprueft 2026-07-27.
- "Flame Knights":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_faction_flame_knights.webp",
+ "Flame Knights":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_tristan.webp",
  "Mistwood Hunters":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_enthunter.webp",
  "Black Bears":"cd_assets/ql/assets/_sprites/cd_questimage_quest_mjordin_boss.webp",
  "Lonely Jackals":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_faction_lonelyjackal.webp",
- "The Wyvernflames":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_wyvern_tamers.webp",
- "The Helms":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_faction_desert_harrier.webp",
- "The Faceless":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_sacked_fortress.webp",
- "Muiquun Outlaws":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_crimson_riverruins.webp",
- "Sandfang Marauders":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_faction_goblin_riders.webp",
- "The Goldenscale Bandits":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_iguana_riders.webp",
- "The Dusksongs":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_isvatufortress.webp",
- "Savage Fangs":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_crim_stompsandfortruins.webp",
+ "The Wyvernflames":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_balthazarwyrmspeaker.webp",
+ "The Helms":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_gazrak.webp",
+ "The Faceless":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_mask_liberator_leader.webp",
+ "Muiquun Outlaws":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_jarad.webp",
+ "Sandfang Marauders":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_gobline_rider_boss.webp",
+ "The Goldenscale Bandits":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_durnan.webp",
+ "The Dusksongs":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_samuel.webp",
+ "Savage Fangs":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_unique_troll_rider.webp",
  // Hostile Machines: questlog hat keinen eigenen Sammel-Sprite; Mechanicus Mk.XII (eine von Marnis Kampfmaschinen) als repraesentatives Konstrukt-Bild (HTTP-200-verifiziert, visuell geprueft 2026-06-18).
  "Hostile Machines":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_mechanicusmk12.webp",
  "Hyena":"cd_assets/ql/assets/_sprites/cd_portraitimage_animal_hyena_wild_30043.webp",
  "Lightningwalker":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_lightning_golem.webp",
  "Rustwalker":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_scrap_golem.webp",
  "Hexe Earthen Soldier":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_hexe_potsoldier.webp",
- "The Blinding Arrows":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_righteousarrows.webp",
- "The Twilight Messengers":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_crimson_mountains_fortress.webp",
- "The Mistcloaked Owls":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_faction_muiquun.webp",
+ "The Blinding Arrows":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_bridie_gu.webp",
+ "The Twilight Messengers":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_qayar.webp",
+ "The Mistcloaked Owls":"cd_assets/ql/assets/_sprites/cd_questimage_mission_muiquunvillage_block_owlsofthemist_subnode.webp",
  "Skull Knight Follower":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_skullkinight_follower.webp",
  "Titan's Minion":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_titan_follower.webp",
- "H.A.L.L.":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_node_marni.webp"
+ "H.A.L.L.":"cd_assets/ql/assets/_sprites/cd_knowledgeimage_knowledge_marni.webp"
 };
 const ENEMIES={
  wild:[
-  {name:"Wolf",de:"Wolf",region:"Westliches Pywel",drops:"Small Bone, Long Hair Hide, Fine Meat, Fang",note:"Pack hunter with high stamina and intelligence — tests prey for weaknesses first, then attacks in coordination. Used as a mount by the Sandfang Marauders."},
-  {name:"Bear",de:"Bär",region:"Ganz Pywel außer Crimson Desert",drops:"Large Bone, Thick Hide, Tough Meat, Fang; rare: Honey, Bear's Gallbladder, Boss Bear Hat, Bear Hide Cloak",tipp:"Fights back hard when farmed — bring provisions. Can be ridden, but not permanently tamed.",note:"Apex predator at the top of Pywel's food chain — despite its cute looks, it dominates the ecosystem."},
-  {name:"Boar",de:"Wildschwein",region:"Ganz Pywel außer Crimson Desert",drops:"Small Bone, Long Hair Hide, Fine Meat, Fang",note:"Boar with long, curved tusks for contests of strength against rivals. The Savage Fangs ride boars as mounts."},
-  {name:"Deer",de:"Hirsch",region:"Ganz Pywel außer Crimson Desert",drops:"Small Bone, Short Hair Hide, Fine Meat, Long Horn",note:"Non-aggressive herd animal and popular hunting target — males carry multi-pointed antlers."},
-  {name:"Fox",de:"Fuchs",region:"Südliches Pywel",drops:"Small Bone, Thin Hide, Lean Meat",note:"Adaptable predator near settlements (steals livestock); rarely falls into traps thanks to its cunning. Variants: Snowfield Fox, Desert Fox."},
-  {name:"Goat",de:"Ziegenbock",region:"Ganz Pywel",drops:"Small Bone, Short Hair Hide, Fine Meat, Short Horn",note:"Survivor in harsh environments — provides milk, meat, wool and leather."},
-  {name:"Sheep",de:"Schaf",region:"Ganz Pywel",drops:"Small Bone, Short Hair Hide, Fine Meat, Short Horn, Fleece",note:"Main livestock of Pywel's inhabitants — only wild animal source of Fleece (Skinning)."},
-  {name:"Cow",de:"Kuh",region:"Ganz Pywel",drops:"Large Bone, Short Hair Hide, Tender Meat, Short Horn",note:"Most common livestock — muscular draft and work animal with distinctive horns."},
-  {name:"Highland Cow",de:"Hochland-Bulle",region:"Pailune, Hernand",drops:"Large Bone, Short Hair Hide, Tender Meat, Short Horn",note:"Cattle breed with long forelocks; the dense, wavy coat protects against cold. Gentle despite its long horns and therefore a popular farm animal. Has its own Knowledge entry; not a registrable mount."},
-  {name:"White-Striped Longhorn",de:"Weißstreifen-Langhorn",region:"Pailune",drops:"Large Bone, Short Hair Hide, Tender Meat, Short Horn",note:"Bovine with conspicuously curved horns and bright white stripes in its coat; fends off predators with horn thrusts. Has its own Knowledge entry; not a registrable mount."},
-  {name:"Rhinoceros",de:"Nashorn",region:"Crimson Desert",drops:"Large Bone, Thick Hide, Tough Meat, Ivory",note:"Loner with armor-like skin but a sensitive temperament — protects itself from the sun with mud. Ivory source."},
-  {name:"Elephant",de:"Elefant",region:"Demeniss (Wildlife Park)",drops:"Large Bone, Thick Hide, Tough Meat, Ivory",note:"Gentle, highly intelligent large animal from a distant land — remembers places and recognizes people."},
-  {name:"Hedgehog",de:"Igel",region:"Hernand",drops:"Small Bone, Thin Hide, Lean Meat",tipp:"Per the item description, only the Hedgehog can see Golden Apples: look at the ground instead of the trees — if a light shimmers on a Hedgehog's back, follow it. Per guides, such Hedgehogs visibly carry the Golden Apple on their back (per one guide among others at Grey Rock Dock on the road and river banks, mostly 16–19 in-game time; Fextralife names only Hernand for all variants, without fixed locations): shoot the Hedgehog with an arrow, then steal the fallen apple while wearing the mask. Golden Apple is an ingredient of the Gold Bar recipe in the Witch's Workshop (1 Golden Apple + 3 Gold Ore).",note:"Small, but well protected by dense spines; when it feeds constantly, fruit sticks to its spines — hence six appearances: normal as well as Apple, Mushroom, Grape, Orange and Golden Apple (Fextralife; questlog lists six Hedgehog records, but without variant names)."},
-  {name:"Hyena",de:"Hyäne",region:"Crimson Desert (u.a. Hyena Den)",drops:"Small Bone, Long Hair Hide, Fine Meat, Fang",note:"Cruel predator that rules the desert — often mistaken for a pure scavenger, but hunts for itself far more often; the female is larger and more aggressive and leads the pack. The pack around Skevald the Carrion King (boss) terrorizes the residents of Tommaso; the Helms use Hyenas as battle animals (Helms Hyena)."}
+  {name:"Wolf",de:"Wolf",region:"Westliches Pywel",drops:"Kleiner Knochen, Langes Fell, Deftiges Fleisch, Fang",note:"Rudeljäger mit hoher Ausdauer und Intelligenz — testet Beute erst auf Schwächen und greift dann koordiniert an. Wird von den Sandzahn-Marodeuren als Reittier genutzt."},
+  {name:"Bear",de:"Bär",region:"Ganz Pywel außer Crimson Desert",drops:"Großer Knochen, Dicke Tierhaut, Zähes Fleisch, Fang; seltener: Honig, Bärengallenblase, Alphabären-Mütze, Bärenfellumhang",tipp:"Fights back hard when farmed — bring provisions. Can be ridden, but not permanently tamed.",note:"Apex predator at the top of Pywel's food chain — despite its cute looks, it dominates the ecosystem."},
+  {name:"Boar",de:"Wildschwein",region:"Ganz Pywel außer Crimson Desert",drops:"Kleiner Knochen, Langes Fell, Deftiges Fleisch, Fang",note:"Wildschwein mit langen, gebogenen Hauern für Kraftproben gegen Rivalen. Die Wilder Reißer reiten Eber als Reittiere."},
+  {name:"Deer",de:"Hirsch",region:"Ganz Pywel außer Crimson Desert",drops:"Kleiner Knochen, Kurzes Fell, Deftiges Fleisch, Langhorn",note:"Non-aggressive herd animal and popular hunting target — males carry multi-pointed antlers."},
+  {name:"Fox",de:"Fuchs",region:"Südliches Pywel",drops:"Kleiner Knochen, Dünnes Fell, Mageres Fleisch",note:"Anpassungsfähiger Beutegreifer nahe Siedlungen (stiehlt Vieh); tappt dank seiner Schläue selten in Fallen. Varianten: Schneefuchs, Wüstenfuchs."},
+  {name:"Goat",de:"Ziegenbock",region:"Ganz Pywel",drops:"Kleiner Knochen, Kurzes Fell, Deftiges Fleisch, Kurzes Horn",note:"Survivor in harsh environments — provides milk, meat, wool and leather."},
+  {name:"Sheep",de:"Schaf",region:"Ganz Pywel",drops:"Kleiner Knochen, Kurzes Fell, Deftiges Fleisch, Kurzes Horn, Wolle",note:"Wichtigstes Nutztier der Bewohner Pywels — einzige Wildtier-Quelle für Wolle (Skinning)."},
+  {name:"Cow",de:"Kuh",region:"Ganz Pywel",drops:"Großer Knochen, Kurzes Fell, Zartes Fleisch, Kurzes Horn",note:"Most common livestock — muscular draft and work animal with distinctive horns."},
+  {name:"Highland Cow",de:"Hochland-Bulle",region:"Pailune, Hernand",drops:"Großer Knochen, Kurzes Fell, Zartes Fleisch, Kurzes Horn",note:"Cattle breed with long forelocks; the dense, wavy coat protects against cold. Gentle despite its long horns and therefore a popular farm animal. Has its own Knowledge entry; not a registrable mount."},
+  {name:"White-Striped Longhorn",de:"Weißstreifen-Langhorn",region:"Pailune",drops:"Großer Knochen, Kurzes Fell, Zartes Fleisch, Kurzes Horn",note:"Bovine with conspicuously curved horns and bright white stripes in its coat; fends off predators with horn thrusts. Has its own Knowledge entry; not a registrable mount."},
+  {name:"Rhinoceros",de:"Nashorn",region:"Crimson Desert",drops:"Großer Knochen, Dicke Tierhaut, Zähes Fleisch, Elfenbein",note:"Einzelgänger mit panzerartiger Haut, aber empfindlichem Gemüt — schützt sich mit Schlamm vor der Sonne. Elfenbein-Quelle."},
+  {name:"Elephant",de:"Elefant",region:"Demeniss (Wildlife Park)",drops:"Großer Knochen, Dicke Tierhaut, Zähes Fleisch, Elfenbein",note:"Gentle, highly intelligent large animal from a distant land — remembers places and recognizes people."},
+  {name:"Hedgehog",de:"Igel",region:"Hernand",drops:"Kleiner Knochen, Dünnes Fell, Mageres Fleisch",tipp:"Golden Apples sieht laut Item-Beschreibung nur der Igel: auf den Boden statt in die Bäume achten — schimmert ein Licht auf dem Rücken eines Igels, ihm folgen. Laut Guides tragen solche Igel den Goldenen Apfel sichtbar auf dem Rücken (laut einem Guide u.a. beim Graufels-Steg an Straße und Flussufern, meist 16–19 Uhr Spielzeit; Fextralife nennt für alle Varianten nur Hernand ohne feste Orte): Igel mit einem Pfeil beschießen, dann den heruntergefallenen Apfel mit aufgesetzter Maske stehlen. Goldener Apfel ist Zutat des Gold-Bar-Rezepts im Hexen-Workshop (1 Goldener Apfel + 3 Golderz).",note:"Klein, aber durch dichte Stacheln gut geschützt; beim Dauerfressen bleiben Früchte auf den Stacheln hängen — daher sechs Erscheinungsbilder: normal sowie Apfel, Pilz, Traube, Orange und Goldener Apfel (Fextralife; questlog führt sechs Igel-Datensätze, aber ohne Variantennamen)."},
+  {name:"Hyena",de:"Hyäne",region:"Crimson Desert (u.a. Hyena Den)",drops:"Kleiner Knochen, Langes Fell, Deftiges Fleisch, Fang",note:"Grausames Raubtier, das die Wüste beherrscht — oft als reiner Aasfresser verkannt, jagt aber weit häufiger selbst; das Weibchen ist größer und aggressiver und führt das Rudel. Das Rudel um Skevald the Carrion King (Boss) terrorisiert die Bewohner von Tommaso; die Helms setzen Hyänen als Kampftiere ein (Helms-Hyäne)."}
  ],
  kreaturen:[
-  {name:"Wandershrub",de:"Grasklumpen",region:"Pywel (u.a. Haunted Hill)",drops:"Core drops: Swift I, Haste I, Ascent I (5% each)",tipp:"Perfectly camouflaged as brush — lies in wait motionless and charges at the last moment. The large lightning variant attacks with electricity; on Haunted Hill they guard the Abyss Nexus.",note:"Plant creature in small/large as well as Dry and Lightning variants."},
-  {name:"Bismuth Oreback Crab",de:"Bismut-Erzrückenkrebs",region:"Crimson Desert; Farm-Spot: Drakesfall Castle (N von Hernand)",drops:"Bismuth Ore (100%), Abyss Cell (30%), Destruction I/Insight I (5% each), Destruction II (0.3%)",tipp:"Disguises itself as an inconspicuous lump of metal/ore on the ground — expose it first with Force Palm (R3), then it turns hostile and can be attacked. Contact damage is not to be underestimated, bring healing food. Best early Abyss Cell farming source: Drakesfall Castle (N of Hernand, at Drakesfall Gorge, near an Abyss fast travel point). Only kill the small crabs — killing large ones makes Hernand's soldiers occupy the area and stops respawning. To respawn, travel away and fast travel back, or rest at a campfire.",note:"Grows bismuth crystals on its shell — armor and weapon at once, coveted by collectors."},
-  {name:"Stoneback Crab",de:"Steinrückenkrebs",region:"Pywel-weit (auch Wüsten-Varianten)",drops:"Iron Ore (100%), Abyss Cell (30%), Destruction I/Insight I (5% each), Destruction II (0.3%)",note:"Carries stones of various sizes on its shell and swaps them with others of its kind for better-fitting ones; variants Small/Medium/Large up to the Queen Stoneback Crab."},
-  {name:"Harpy",de:"Harpyie",region:"Pailune (Karanda-Gebiet)",drops:"Harpy Feather (50%); rare: Dandelion Longsword (1%)",note:"Flying creature with a woman's head and bird wings — relentlessly pursues intruders into the nest, very fast, piercing scream. Also known as Shadow Harpy."},
-  {name:"Webbed Spider",de:"Webespinne",region:"Hernand (Queen-Spider-Nester)",drops:"Spider Web (100%), Acid Spider Venom (20%)",note:"Completely wrapped in sticky webs — slows prey and traps attackers; variants: Acid Spider, Golden Silk Spider, Queen Spider (boss)."},
-  {name:"Heloderma Lizard",de:"Gila-Krustenechse",region:"Crimson Desert, Hernand",drops:"Small Bone, Lean Meat",note:"Lizard of dry regions with a striking black-orange pattern; spends the hot hours in its burrow. Related: Monitor Lizard, Frilled-Neck Lizard."},
-  {name:"Monitor Lizard",de:"Komodowaran",region:"Crimson Desert (questlog), u.a. Forebearer's Barrens; Guides nennen zusätzlich Nord-Demeniss",drops:"Large Bone, Sturdy Hide, Tough Meat, Poison",conf:"medium",note:"Large monitor lizard, separate from the Heloderma Lizard. Most popular Poison farming source (multiple Poison per animal, fast respawn outside render range) and also a supplier of Sturdy Hide."},
-  {name:"Crocodile",de:"Krokodil",region:"Crimson Desert, Demeniss (laut questlog); Guides nennen Flüsse östlich/nördlich von Delesyia und östlich von Demeniss",drops:"Sturdy Hide, Large Bone, Tough Meat",conf:"medium",note:"Aquatic reptile and canonical Sturdy Hide source (one of the five required hide types of the Hunting Challenges). The legendary White-Scaled Crocodile (north of Delesyia) is the hunting target of the challenge 'The End of Myth' (Challenge 10)."},
-  {name:"Ogre",de:"Oger",region:"Crimson Desert (versiegelt)",drops:"—",note:"Colossal, mysterious monster of the desert — makes clothing from animal hides, so it has a certain intelligence. Origin and purpose unknown; Ogre's items (Necklace/Ring) come from other sources."},
-  {name:"Hostile Machines",de:"Feindliche Maschinen",region:"Delesyia (um Marnis Labor, SO der Stadt)",drops:"Cogwheel, Small Battery (50% each), Lubricant, Gunpowder (30% each), Mercury (5%)",conf:"medium",note:"Machine constructs that fight at melee and ranged distance. Cogwheels are needed among others for Kuku items from Grimnir's workshop in Hernand. questlog lists machines of this kind under the faction H.A.L.L. (see separate entry under the hostile factions)."},
-  {name:"Lightningwalker",de:"Blitzläufer",region:"Fundort nicht erfasst",drops:"Abyss Cell (30%); Core drops tier I (12% each): Destruction, Insight, Vigor, Vitality, Composure, Fortification, Aegis, Fortitude, Swift, Haste, Ascent; rare: Destruction II, Fortification II (1.5% each)",conf:"medium",note:"An Ancient that lost its body and whose soul is bound in lightning — currents constantly surge through it, flashing blue with every movement; its blows shock and paralyze and can fell opponents in one hit. Same attack value (700) and same drop table as the Walker bosses Icewalker, Grave Walker and Crookrock Walker, but without its own boss entry in the wiki."},
-  {name:"Rustwalker",de:"Rostläufer",region:"Crimson Desert (Fraktion The Helms)",drops:"Abyss Cell (30%); Core drops tier I (12% each): Destruction, Insight, Vigor, Vitality, Composure, Fortification, Aegis, Fortitude, Swift, Haste, Ascent; rare: Destruction II, Fortification II (1.5% each)",conf:"medium",note:"An Ancient that lost its body and whose soul is bound in scrap — its body consists of bent metal parts, every movement screeches metallically; with its heavy mass it relentlessly rolls forward against enemies. questlog assigns it to the faction The Helms. Attack value (700) and drop table as with the Walker bosses."},
-  {name:"Hexe Earthen Soldier",de:"Irdenkrieger der Hexe",region:"Demeniss (Hexe Wasteland)",drops:"Ceramic collectibles (1% each, e.g. Freshly Fired Celadon Vase, Medicine Jar, Water Jug); Archer: Bundle of Arrows (10%); Warrior: Garnet, Epidote, Azurite (10% each), Diamond (2%), Abyss Artifact (1%)",note:"Unholy constructs of rough stone and metal shards that guard the Hexe Wasteland — variants Soldier, Archer, Spearman, Swordsman and Warrior (with round shield and heavy weapon), plus ambush variants that emerge from the ground or the water. The faction of Hexe Marie also includes the Exploding Hexe Jar (a jar with a small tree that charges at enemies and blows itself up), Hexe Earthen Worm, Jarback Crab and Hexe Brimstoneback Crab (drop: Brimstone)."},
-  {name:"Titan's Minion",de:"Diener des Titans",region:"Pailune (Windsong Peaks, Fraktion Titan)",drops:"Light Copper Pouch, Small Grilled Fish, Meat Skewers, Engraved Copper Earring, Recipe: Fruit Punch, Fruit Punch",conf:"medium",note:"A monster formed from huge rocks and earth, which looks as if the land itself had come alive; its cracked body constantly sheds dust and stones and moves as one with the terrain. It looks heavy and slow, but crushes its target with overwhelming mass once it has locked on. Belongs to the questlog faction Titan, whose namesake (the lightning god of the villages around the Windsong Peaks) is listed as a boss in the wiki; the drop table is that of a general enemy. Details of locations and combat are not recorded."}
+  {name:"Wandershrub",de:"Grasklumpen",region:"Pywel (u.a. Haunted Hill)",drops:"Core-Drops: Sturmwind I, Eile I, Prüfungen I (je 5%)",tipp:"Perfekt getarnt als Gestrüpp — lauert reglos und stürmt im letzten Moment los. Die große Blitz-Variante greift mit Elektrizität an; auf dem Geisterhügel bewachen sie den Abyss-Nexus.",note:"Plant creature in small/large as well as Dry and Lightning variants."},
+  {name:"Bismuth Oreback Crab",de:"Bismut-Erzrückenkrebs",region:"Crimson Desert; Farm-Spot: Drakesfall Castle (N von Hernand)",drops:"Bismuterz (100%), Abyss-Sphäre (30%), Zerstörung I/Einsicht I (je 5%), Zerstörung II (0,3%)",tipp:"Tarnt sich als unscheinbarer Metall-/Erzklumpen am Boden — zuerst mit Kraftfaust (R3) enttarnen, dann wird sie feindlich und angreifbar. Kontaktschaden ist nicht zu unterschätzen, Heil-Food mitnehmen. Beste frühe Abyss-Cell-Farmquelle: Burg Drachensturz (N von Hernand, an der Drachensturz-Schlucht, nahe Abyss-Schnellreisepunkt). Nur die kleinen Krabben killen — große töten lässt Hernands Soldaten das Gebiet besetzen und stoppt das Respawnen. Zum Respawnen wegreisen und zurück-schnellreisen oder am Lagerfeuer rasten.",note:"Grows bismuth crystals on its shell — armor and weapon at once, coveted by collectors."},
+  {name:"Stoneback Crab",de:"Steinrückenkrebs",region:"Pywel-weit (auch Wüsten-Varianten)",drops:"Eisenerz (100%), Abyss-Sphäre (30%), Zerstörung I/Einsicht I (je 5%), Zerstörung II (0,3%)",note:"Trägt Steine verschiedener Größen auf dem Panzer und tauscht sie mit Artgenossen gegen besser passende; Varianten Klein/Mittel/Groß bis zur Königin der Steinrückenkrebse."},
+  {name:"Harpy",de:"Harpyie",region:"Pailune (Karanda-Gebiet)",drops:"Harpyienfeder (50%); selten: Dandelion-Langschwert (1%)",note:"Fliegende Kreatur mit Frauenkopf und Vogelschwingen — verfolgt Eindringlinge ins Nest unerbittlich, sehr schnell, durchdringender Schrei. Auch als Schattenharpyie."},
+  {name:"Webbed Spider",de:"Webespinne",region:"Hernand (Queen-Spider-Nester)",drops:"Spinnennetz (100%), Säurehaltiges Spinnengift (20%)",note:"Komplett in klebrige Netze gehüllt — verlangsamt Beute und fängt Angreifer; Varianten: Säurespinne, Goldene Seidenspinne, Spinnenkönigin (Boss)."},
+  {name:"Heloderma Lizard",de:"Gila-Krustenechse",region:"Crimson Desert, Hernand",drops:"Kleiner Knochen, Mageres Fleisch",note:"Auffällig schwarz-orange gemusterte Echse trockener Regionen; verbringt die heißen Stunden im Bau. Verwandte: Komodowaran, Kragenechse."},
+  {name:"Monitor Lizard",de:"Komodowaran",region:"Crimson Desert (questlog), u.a. Forebearer's Barrens; Guides nennen zusätzlich Nord-Demeniss",drops:"Großer Knochen, Stabile Tierhaut, Zähes Fleisch, Gift",conf:"medium",note:"Großer Waran, eigenständig von der Gila-Krustenechse. Beliebteste Gift-Farmquelle (mehrere Gift je Tier, schneller Respawn außerhalb der Render-Reichweite) und zugleich Lieferant für Stabile Tierhaut."},
+  {name:"Crocodile",de:"Krokodil",region:"Crimson Desert, Demeniss (laut questlog); Guides nennen Flüsse östlich/nördlich von Delesyia und östlich von Demeniss",drops:"Stabile Tierhaut, Großer Knochen, Zähes Fleisch",conf:"medium",note:"Wasser-Reptil und kanonische Sturdy-Hide-Quelle (eine der fünf Pflicht-Hautarten der Hunting Challenges). Das legendäre Weißschuppiges Krokodil (nördlich Delesyia) ist Jagdziel der Challenge 'The End of Myth' (Challenge 10)."},
+  {name:"Ogre",de:"Oger",region:"Crimson Desert (versiegelt)",drops:"—",note:"Kolossales, rätselhaftes Monster der Wüste — fertigt sich Kleidung aus Tierhäuten, besitzt also eine gewisse Intelligenz. Herkunft und Zweck unbekannt; Ogre's-Items (Halskette/Ring) stammen aus anderen Quellen."},
+  {name:"Hostile Machines",de:"Feindliche Maschinen",region:"Delesyia (um Marnis Labor, SO der Stadt)",drops:"Zahnrad, Kleiner Akku (je 50%), Schmiermittel, Schießpulver (je 30%), Quecksilber (5%)",conf:"medium",note:"Maschinen-Konstrukte, die auf Nah- und Ferndistanz kämpfen. Zahnräder braucht man u.a. für Kuku-Items aus Grimnirs Werkstatt in Hernand. questlog führt Maschinen dieser Art unter der Fraktion H.A.L.L. (siehe eigener Eintrag bei den feindlichen Fraktionen)."},
+  {name:"Lightningwalker",de:"Blitzläufer",region:"Fundort nicht erfasst",drops:"Abyss-Sphäre (30%); Core-Drops Stufe I (je 12%): Zerstörung, Einsicht, Ausdauerregeneration, Lebensodem, Gemütsruhe, Verstärkung, Stahlwand, Festigkeit, Sturmwind, Eile, Ascent; selten: Zerstörung II, Verstärkung II (je 1,5%)",conf:"medium",note:"Ein Ancient, der seinen Körper verlor und dessen Seele in Blitzen gebunden ist — ständig durchzucken ihn Ströme, die bei jeder Bewegung blau aufblitzen; seine Schläge schocken und lähmen und können Gegner mit einem Treffer fällen. Gleicher Angriffswert (700) und gleiche Drop-Tabelle wie die Walker-Bosse Eis-Läufer, Grabläufer und Krummfelsenläufer, im Wiki aber ohne eigenen Bosseintrag."},
+  {name:"Rustwalker",de:"Rostläufer",region:"Crimson Desert (Fraktion The Helms)",drops:"Abyss-Sphäre (30%); Core-Drops Stufe I (je 12%): Zerstörung, Einsicht, Ausdauerregeneration, Lebensodem, Gemütsruhe, Verstärkung, Stahlwand, Festigkeit, Sturmwind, Eile, Ascent; selten: Zerstörung II, Verstärkung II (je 1,5%)",conf:"medium",note:"Ein Ancient, der seinen Körper verlor und dessen Seele in Schrott gebunden ist — der Körper besteht aus verbogenen Metallteilen, jede Bewegung kreischt metallisch; mit seiner schweren Masse walzt er unaufhaltsam gegen Feinde vor. questlog ordnet ihn der Fraktion Die Helms zu. Angriffswert (700) und Drop-Tabelle wie bei den Walker-Bossen."},
+  {name:"Hexe Earthen Soldier",de:"Irdenkrieger der Hexe",region:"Demeniss (Hexe Wasteland)",drops:"Keramik-Sammelstücke (je 1%, z.B. Frisch gebrannte schmale Flasche, Krug für medizinische Zwecke, Kleiner Wasserkrug); Archer: Pfeilbündel (10%); Warrior: Granat, Epidot, Azurit (je 10%), Diamant (2%), Abyss-Artefakt (1%)",note:"Unheilige Konstrukte aus grobem Stein und Metallsplittern, die das Witch Wasteland bewachen — Varianten Soldat, Archer, Spearman, Swordsman und Warrior (mit Rundschild und schwerer Waffe), dazu Hinterhalt-Varianten, die aus dem Boden oder dem Wasser auftauchen. Zur Fraktion von Hexe Marie zählen außerdem der Explosive Hexen-Krug (ein Krug mit Bäumchen, der auf Feinde zustürmt und sich selbst sprengt), Irdenwurm der Hexe, Krug-Steinrückenkrebs und Schwefelsteinrückenkrebs der Hexe (Drop: Schwefel)."},
+  {name:"Titan's Minion",de:"Titan-Lakai",region:"Pailune (Windsong Peaks, Fraktion Titan)",drops:"Leichter Kupferbeutel, Kleiner gegrillter Fisch, Gegrillte Fleischspieße, Gravierter Kupferohrring, Rezept: Fruchtpunsch, Fruchtpunsch",conf:"medium",note:"Ein aus riesigen Felsen und Erde geformtes Ungeheuer, das wirkt, als sei das Land selbst lebendig geworden; sein rissiger Körper verliert ständig Staub und Steine und bewegt sich eins mit dem Gelände. Es wirkt schwer und langsam, zermalmt aber sein Ziel mit überwältigender Masse, sobald es es erfasst hat. Gehört zur questlog-Fraktion Titan, deren Namensgeber (der Blitzgott der Dörfer um die Windsinger-Gipfel) als Boss im Wiki steht; die Drop-Tabelle ist die eines allgemeinen Gegners. Die Einzelheiten von Fundorten und Kampf sind nicht erfasst."}
  ],
  fraktionen:[
-  {name:"Bleed Bandits",region:"Hernand (u.a. Außenposten Fort Anvil)",drops:"Cloth Piece, Pelt, Fleece (Chance)",note:"Armed bandits who terrorize Hernand: They get victims addicted to the nightmare drug Dreamer's Bliss and enslave them — backed by a powerful mastermind in the shadows. [1.13.00: Alchemy Explosive Pack now loses durability with every bomb summon.]"},
-  {name:"Fundamentalist Goblins",region:"Hernand",drops:"Iron Ore, Copper Ore, Fleece, Small Bone; rare: Regglin Plate Helm, Silver Bullet",note:"Goblin scholars, hardly better than common thieves — research without scruples and shrink from no inhuman deed; established institutes do not recognize them."},
-  {name:"Wolf Trackers",region:"Hernand",drops:"Iron Ore, Copper Ore, Fleece, Small Bone",note:"Battle-obsessed band of hunters, not hunters who give thanks to nature but butchers in search of ever more thrilling prey, currently the legendary wolf. Blocking several posts and mines in Hernand, per Fextralife Arroweye Posthouse, Bellanor Hunting Grounds, Spearhead Posthouse, Stormtalon Ridge Mine and Watchtower, and Vilkom Outpost. Per questlog, the leader is Giath (boss; mask and High Priest jewelry, previously hunted the legendary Black Fang), his deputy is Gwen Kraber. A newer story ('Tale of the Witch's Runt', questlog 1005715) instead names a huntress cast out by the Black Witch as leader of the Wolf Trackers. Contradiction, unresolved."},
-  {name:"Southern Bandits",region:"Südliches Pywel, v.a. Hernand",drops:"Light Copper Pouch, Poison Arrow, Mask, Liquor Bottle, Cloth Piece, Thin Hide; rare: Tarnished Necklace, Tarnished Ring",note:"Ordinary highwaymen who ambush Vendors and travelers in southern Pywel. Less notorious than Bleed Bandits or Fundamentalist Goblins, but they further shake Hernand's fragile peace. In-game the enemies are simply called 'Bandit' (lore entry 'Southern Bandits'); Bandit Ringleader and Slaughterer share the same lore entry."},
-  {name:"Hornsplitter's Guards",region:"Hernand",drops:"Bounty Hunter's Cloth Armor, Varnian Equipment Blueprint, Gunpowder (Chance)",note:"The personal elite guard of Kailok the Hornsplitter (Goldleaf Trade Guild). Only his most trusted people, ready to pay any price for his interests."},
-  {name:"St. Halssius's House of Healing",region:"Hernand",drops:"Light Copper Pouch (chance), Cloth Piece, Thin Hide; Chance (10% each): St. Halssius Priest Attire, St. Halssius Priest's Cloak, St. Halssius Priest's Hat, St. Halssius Priest's Leather Boots; Augustine: Light Copper Pouch, Bread",note:"Once an asylum for the mentally ill, now effectively a prison: instead of patients, mainly 'ideologically impure' people from Demeniss are locked away; visits are forbidden."},
-  {name:"Reed Devil Minions",region:"Hernand (Schilffelder, Sunset Valley)",drops:"Hay, Battered Grains, Cloth Piece, Thin Hide",tipp:"Keep getting back up no matter how often they are struck down. They are evil spirits in scarecrow bodies.",note:"Servant of the Reed Devil (boss). Paradoxically a symbol of hope for the sick of Sunset Valley."},
-  {name:"The Dancing Catfish Pirates",region:"Hernand/Delesyia (Küsten)",drops:"Iron Ore, Fleece, Copper Ore, Cogwheel, Small Battery; rare: A.T.A.G. Plating Mk III",note:"Ruthless pirate crew that fanatically worships its leader Sir Catfish, who emerged from human experiments. Wrecks and victims on almost every coast of Pywel."},
-  {name:"Antumbra Order",region:"Ganz Pywel",drops:"Cloth Piece, Thin Hide; rare: Sword of Greed, Greymanes' Leather Helm",note:"Dark cult that blasphemes light and life and worships darkness with human sacrifices. Shrines throughout Pywel; promises 'equality and freedom through darkness'."},
-  {name:"Bastier's Inquisitors",region:"Demeniss",drops:"Iron Ore, Copper Ore, Fleece, Captive's Cloth Armor; war dogs: Small Bone, Long Hair Hide, Fang",note:"Also known as Righteous Inquisitors (the individual enemies are called \"Righteous Inquisitor\" in questlog). The Righteous Tribunal, once founded to fight corruption, degenerated into Bastier's instrument of power. Today it persecutes the people instead of protecting them."},
-  {name:"Crow Brothers",region:"Demeniss",drops:"Cloth Piece, Thin Hide; rare: Greymanes' Leather Armor",note:"Followers of Draven, the Crowcaller. They learn his killing techniques, receive a share of his power and cast dark magic; they constantly crave their master's recognition."},
-  {name:"Flame Knights",region:"Demeniss (Flame Knights Castle, West)",drops:"Cloth Piece, Thin Hide, Light Copper Pouch (chance); per questlog drop table additionally: Iron Ore, Fleece, Copper Ore, Small Bone",note:"Fire-obsessed knights under the patronage of Lucian Bastier who occupy Flame Knights Castle in western Demeniss. They fight with fire-infused weapons and gunpowder; commanded by the optional boss Tristan the Flame Knight. [1.13.00: new special attacks received, details not yet documented.]"},
-  {name:"Mistwood Hunters",region:"Pailune (Wayward Woods)",drops:"Sleep Arrow, Bundle of Arrows, Packaged Salt, Cloth Piece",note:"Poachers who turn the forest spirits of the Wayward Woods into money. They hunt everything that moves and plunge the order of the forest into chaos."},
-  {name:"Black Bears",region:"Pailune (Ashclaw Keep, Steinnfell Fortress u.a.; laut Boss-Einträgen auch im Raum Calphade)",drops:"Cloth Piece, Thin Hide; Chance: Elegant Carmine Helm Blueprint, Elegant Carmine Armor Blueprint, Small Staglord Banner Pike; Black Bear Siege Engine: Cogwheel, Lubricant",note:"Myurdin's faction. Once, alongside the Greymanes, one of Pailune's strongest fighting forces, it cowardly murdered Jian and crushed the Greymanes; siege engines and Lava Bears in its arsenal. Officers are called 'Black Bear Vice Captain' in-game (questlog npc 1000303 and 1003110; listed in the wiki as miniboss 'Black Bear Captain', assignment to a specific fight is not confirmed)."},
-  {name:"Lonely Jackals",region:"Pailune (Hauptstadt)",drops:"Cloth Piece, Thin Hide, Light Copper Pouch (chance); Paulus additionally: Beer, Jerky, Arrow",note:"Ludvig's faction. Once lived alongside the Greymanes, swore allegiance to the Black Bears after the Greymanes were driven out, and has since ruthlessly oppressed the population of the capital."},
-  {name:"The Wyvernflames",region:"Delesyia (Fort Windridge)",drops:"Gunpowder, Bundle of Bullets, Cloth Piece; rare: Sonic Resonator, Gear Blueprint: Spirit's Judgment",note:"Unidentified faction that has occupied Fort Windridge — outlaws united by their admiration for the wyvern tamer Balthazar; they plunder the locals to build a home alongside the beasts and command several wyverns, enough to tear down a fortress. [1.13.00: new special attacks added — details not yet documented.]"},
-  {name:"The Helms",region:"Crimson Desert (Raids bis Demeniss/Delesyia)",drops:"Bundle of Bullets, Cogwheel, Lubricant, Gunpowder, Full Copper Pouch (chance), Sealed Abyss Artifact; Helms Hyena: Small Bone, Long Hair Hide, Fine Meat, Fang; Siege Engines: Cogwheel; Rustwalker: Abyss Cell (30%), tier I Core drops like Destruction I (12% each)",note:"The most vicious tribe of the desert — the entire tribe operates as a single bandit gang and builds massive war machines from stolen technology."},
-  {name:"The Faceless",region:"Crimson Desert",drops:"Cloth Piece, Thin Hide, Modest Copper Pouch (chance); chance: Abyss Artifact Fabricator; Marzu: Full Copper Pouch, Wine, Cheese",note:"Anti-noble bandits in flashy uniforms and masks — they follow their leader's call to overthrow the Demenissian nobility and promise to free the common people, but in truth live off raids on the very villages where those people live."},
-  {name:"Muiquun Outlaws",region:"Crimson Desert (Muiquun)",drops:"Full Copper Pouch, Wine, Cheese, Cloth Piece (per questlog from Jakril)",conf:"medium",note:"Exiles, notorious criminals and outcasts who have banded together in the desert — in Muiquun neither name nor past counts, only the strength to survive. The only member in questlog is Jakril (npc 1000544): at first glance an elegant noble whose position in Muiquun nobody dares to challenge; even the desert bandits are wary of him, and nobody knows his true intentions. Enemy NPCs of the faction are not recorded in questlog. The icon 'faction_muiquun', on the other hand, belongs to The Mistcloaked Owls (questlog 1000057), not to this faction."},
-  {name:"Sandfang Marauders",region:"Crimson Desert (größtes Territorium)",drops:"Bundle of Arrows, Modest Copper Pouch (chance); rare: Explosive Arrow; Swift Wolf: Small Bone, Long Hair Hide, Fine Meat, Fang",note:"The most notorious bandit group of the desert, organized around goblins who tame and ride wild wolves — their goal: to unite the Crimson Desert and establish a kingdom of their own."},
-  {name:"The Goldenscale Bandits",region:"Crimson Desert",drops:"Iron Ore, Copper Ore, Bundle of Bullets; rare: Gear Blueprint: Frostward, Kite Shield, Diver's Machine Knuckledrill",note:"Dwarves in full-body armor on giant iguanas — fast-moving, living off raids on trade goods; other gangs sneer at them as petty thieves. [1.13.00: new special attacks added — details not yet documented.]"},
-  {name:"The Dusksongs",region:"Crimson Desert (Izvatu Fortress)",drops:"Cloth Piece; rare: Groundsurge, Counterweight Leather Gloves, Autumn Banquet Leather Armor",note:"Bandits made up of musket deserters — trained as professional soldiers, few in number but devastatingly effective with stolen army weapons; presumably deserted after committing crimes."},
-  {name:"Savage Fangs",region:"Crimson Desert (Feuchtgebiete)",drops:"Honey Tea, Thin Hide, Full Copper Pouch; rare: Ancient Shell Ring",note:"Nomadic boar riders, many from the peaceful troll village Kharonso — they must water their riding boars and therefore claim a huge territory including wetlands; growing rapidly. [1.13.00: new special attacks added — details not yet documented.]"},
-  {name:"The Blinding Arrows",region:"Demeniss (Ländereien von Duke Wells)",drops:"Cloth Piece, Thin Hide, Bundle of Arrows, Light Copper Pouch (chance); rare: Explosive Arrow; chance: Propeller Spear Blueprint",note:"Bandits loyal to Bradie Gu — once active in Duke Wells' territory, they were crushed by Bradie Gu and then made him their leader. They ruthlessly plunder the surrounding land to take everything from Wells; war dogs (Blinding Arrows Warhound) accompany them."},
-  {name:"The Twilight Messengers",region:"Crimson Desert (Crimson Mountains Fortress)",drops:"Cloth Piece, Thin Hide, Bundle of Arrows, Modest Copper Pouch (chance); some: White Bear Helm, A.T.A.G. Laser",conf:"medium",note:"Freesword band that obeys the highest bidder and commits any deed for money — mainly demands tolls from trade guilds crossing the desert. Led by the bandit general Merrick, the Knight of Fortune (Boss)."},
-  {name:"The Mistcloaked Owls",region:"Crimson Desert",drops:"Cloth Piece, Thin Hide, Gunpowder, Modest Copper Pouch (Chance)",note:"Bandits with a shiny facade: in finely decorated armor they look like freeswords or knights, but rank among the worst gangs of the desert — they seemingly offer help to poor villages and then rob them of their belongings and their lives."},
-  {name:"Skull Knight Follower",region:"Demeniss (u.a. Icewatch Altar)",drops:"Cloth Piece, Thin Hide, Full Copper Pouch (chance); Ritualists: Captive's Cloth Armor, Captive's Cloth Cap, Bringer of Balance",note:"Fallen sorcerers who succumbed to Hexe Marie's temptation and betrayed Tariv — they wander the battlefield in tattered cloaks, and the hollow sound of their armor makes one doubt whether anyone is still inside. With Hexe Marie's dark magic they awakened the Skull Knight (Boss); he despises them but seems unable to refuse their orders. Variants: Ritualist, Skull Knight Armor Spectral Soldier; the Skull Knight Specter belongs to the same faction."},
-  {name:"H.A.L.L.",region:"Delesyia (Marnis Maschinen; u.a. Marnis Laboratorium und Aeronautical Research Base)",drops:"depends on unit: Lubricant, Cogwheel, Gunpowder, Mercury, Small Battery; H.A.L.L. itself: Light Copper Pouch, Cloth Piece, Thin Hide, Key",conf:"medium",note:"Delesyia's machine army, a separate faction in questlog with Small and Medium Mechas (Mk. series), Marni's Clockwork Ant and Dragonfly, Machina Knights and several bosses (Dreadnought, Thunder Crusher, Storm Crusher, Flying Fortress Orbian). Per the lore entry, H.A.L.L. is a constructed intelligence created by Marni: it was meant to replicate the dark power of the Abyss, but was devoured by it instead, developed its own ego with its own goals and betrayed its creator; when it began to imitate Marni and rule Delesyia is unclear (story spoiler Chapter 11, see NPC Marni). The questlog faction description itself praises Marni as the perfect leader of a perfect city."}
+  {name:"Bleed Bandits",region:"Hernand (u.a. Außenposten Fort Anvil)",drops:"Stoff-Fetzen, Pelz, Wolle (Chance)",note:"Armed bandits who terrorize Hernand: They get victims addicted to the nightmare drug Dreamer's Bliss and enslave them — backed by a powerful mastermind in the shadows. [1.13.00: Alchemy Explosive Pack now loses durability with every bomb summon.]"},
+  {name:"Fundamentalist Goblins",region:"Hernand",drops:"Eisenerz, Kupfererz, Wolle, Kleiner Knochen; selten: Regle Plattenhelm, Silberkugel",note:"Goblin scholars, hardly better than common thieves — research without scruples and shrink from no inhuman deed; established institutes do not recognize them."},
+  {name:"Wolf Trackers",region:"Hernand",drops:"Eisenerz, Kupfererz, Wolle, Kleiner Knochen",note:"Schlacht-besessene Jägerbande — keine Jäger, die der Natur danken, sondern Schlächter auf der Suche nach immer aufregenderer Beute, aktuell dem legendären Wolf. Blockieren mehrere Posten und Minen in Hernand — laut Fextralife Pfeilblick-Posthaus, Bellanor-Jagdgründe, Speerspitzen-Posthaus, Bergwerk am Sturmklauenkamm und Wachturm sowie Außenposten Vilkom. Anführer ist laut questlog Giath (Boss; Maske und Hohepriester-Schmuck, jagte zuvor den legendären Schwarzzahn), seine Stellvertreterin Gwen Kraber. Eine neuere Erzählung ('Tale of the Witch's Runt', questlog 1005715) nennt dagegen eine von der Schwarzen Hexe verstoßene Jägerin als Anführerin der Wolfspirscher — Widerspruch, ungeklärt."},
+  {name:"Southern Bandits",region:"Südliches Pywel, v.a. Hernand",drops:"Leichter Kupferbeutel, Giftpfeil, Mask, Schnapsflasche, Stoff-Fetzen, Dünnes Fell; selten: Angelaufene Halskette, Angelaufener Ring",note:"Gewöhnliche Wegelagerer, die im Süden Pywels Händler und Reisende aus dem Hinterhalt überfallen — weniger berüchtigt als Blut-Banditen oder Goblin-Fundamentalisten, erschüttern aber Hernands brüchigen Frieden zusätzlich. Im Spiel heißen die Gegner schlicht 'Bandit' (Wissenseintrag 'Südliche Räuber'); denselben Wissenseintrag geben Banditenanführer und Schlachter."},
+  {name:"Hornsplitter's Guards",region:"Hernand",drops:"Kopfgeldjägers Stoffrüstung, Blaupause für varnianische Ausrüstung, Schießpulver (Chance)",note:"Die persönliche Elitegarde von Kailok, dem Hornspalter (Goldleaf-Handelsgilde) — nur seine vertrautesten Leute, bereit, jeden Preis für seine Interessen zu zahlen."},
+  {name:"St. Halssius's House of Healing",region:"Hernand",drops:"Leichter Kupferbeutel (Chance), Stoff-Fetzen, Dünnes Fell; Chance (je 10%): Gewand des Halssius-Priesters, Umhang des Halssius-Priesters, Hut des Halssius-Priesters, Leder-Schuhwerk des Halssius-Priesters; Augustine: Leichter Kupferbeutel, Brot",note:"Once an asylum for the mentally ill, now effectively a prison: instead of patients, mainly 'ideologically impure' people from Demeniss are locked away; visits are forbidden."},
+  {name:"Reed Devil Minions",region:"Hernand (Schilffelder, Sunset Valley)",drops:"Heu, Gegrilltes Getreide mit Ei, Stoff-Fetzen, Dünnes Fell",tipp:"Keep getting back up no matter how often they are struck down. They are evil spirits in scarecrow bodies.",note:"Diener des Riedteufels (Boss). Für die Kranken vom Sonnenuntergangstal paradoxerweise ein Hoffnungssymbol."},
+  {name:"The Dancing Catfish Pirates",region:"Hernand/Delesyia (Küsten)",drops:"Eisenerz, Wolle, Kupfererz, Zahnrad, Kleiner Akku; selten: A.T.A.G. Plating Mk III",note:"Skrupellose Piratencrew, die ihren aus Menschenexperimenten hervorgegangenen Anführer Welsmensch fanatisch verehrt — Wracks und Opfer an fast jeder Küste Pywels."},
+  {name:"Antumbra Order",region:"Ganz Pywel",drops:"Stoff-Fetzen, Dünnes Fell; selten: Schwert der Gier, Lederhelm der Graumähnen",note:"Dark cult that blasphemes light and life and worships darkness with human sacrifices. Shrines throughout Pywel; promises 'equality and freedom through darkness'."},
+  {name:"Bastier's Inquisitors",region:"Demeniss",drops:"Eisenerz, Kupfererz, Wolle, Stoffrüstung eines Gefangenen; Kampfhunde: Kleiner Knochen, Langes Fell, Fang",note:"Auch als Righteous Inquisitors bekannt (die einzelnen Gegner heißen in questlog „Gerechter Inquisitor“). Das einst gegen Korruption gegründete Righteous Tribunal, degeneriert zu Bastiers Machtinstrument — verfolgt heute das Volk, statt es zu schützen."},
+  {name:"Crow Brothers",region:"Demeniss",drops:"Stoff-Fetzen, Dünnes Fell; selten: Lederrüstung der Graumähnen",note:"Followers of Draven, the Crowcaller. They learn his killing techniques, receive a share of his power and cast dark magic; they constantly crave their master's recognition."},
+  {name:"Flame Knights",region:"Demeniss (Flame Knights Castle, West)",drops:"Stoff-Fetzen, Dünnes Fell, Leichter Kupferbeutel (Chance); laut questlog-Droptabelle zusätzlich: Eisenerz, Wolle, Kupfererz, Kleiner Knochen",note:"Feuerbesessene Ritter unter der Schirmherrschaft von Lucian Bastier, die die Burg der Flammenritter im Westen von Demeniss besetzen — kämpfen mit feuergetränkten Waffen und Schießpulver; kommandiert vom optionalen Boss Tristan the Flame Knight. [1.13.00: neue Spezialangriffe erhalten — Details noch nicht dokumentiert.]"},
+  {name:"Mistwood Hunters",region:"Pailune (Wayward Woods)",drops:"Schlafpfeil, Pfeilbündel, Verpacktes Salz, Stoff-Fetzen",note:"Wilderer, die die Waldgeister des Irrwalds zu Geld machen — jagen alles, was sich bewegt, und stürzen die Ordnung des Waldes ins Chaos."},
+  {name:"Black Bears",region:"Pailune (Ashclaw Keep, Steinnfell Fortress u.a.; laut Boss-Einträgen auch im Raum Calphade)",drops:"Stoff-Fetzen, Dünnes Fell; Chance: Blaupause: Eleganter kamersinroter Helm, Blaupause: Elegante karmesinrote Rüstung, Bannerlanze des Hirschkönigs (S); Belagerungsmaschine der Schwarzbären: Zahnrad, Schmiermittel",note:"Myurdins Fraktion — einst neben den Graumähnen eine der stärksten Kampftruppen Pailunes, ermordete feige Jian und zerschlug die Graumähnen; Belagerungsmaschinen und Lava Bears im Arsenal. Offiziere heißen im Spiel 'Vizehauptmann der Schwarzbären' (questlog npc 1000303 und 1003110; im Wiki als Miniboss 'Schwarzbär-Kapitän' geführt, die Zuordnung zu einem bestimmten Kampf ist nicht belegt)."},
+  {name:"Lonely Jackals",region:"Pailune (Hauptstadt)",drops:"Stoff-Fetzen, Dünnes Fell, Leichter Kupferbeutel (Chance); Paulus zusätzlich: Bier, Trockenfleisch, Pfeil",note:"Ludvigs Fraktion — lebte einst neben den Graumähnen, schwor nach deren Vertreibung den Schwarzbären die Treue und unterdrückt seither rücksichtslos die Bevölkerung der Hauptstadt."},
+  {name:"The Wyvernflames",region:"Delesyia (Fort Windridge)",drops:"Schießpulver, Kugelpaket, Stoff-Fetzen; selten: Schallresonator, Ausrüstungs-Blaupause: Urteil des Geists",note:"Nicht identifizierte Fraktion, die Festung Windgrat besetzt hat — Gesetzlose, vereint durch ihre Bewunderung für den Wyvern-Bändiger Balthazar; sie plündern die Einheimischen, um sich eine Heimstatt an der Seite der Bestien zu schaffen, und befehligen mehrere Wyvern, zahlreich genug, um eine Festung niederzureißen. [1.13.00: neue Spezialangriffe erhalten — Details noch nicht dokumentiert.]"},
+  {name:"The Helms",region:"Crimson Desert (Raids bis Demeniss/Delesyia)",drops:"Kugelpaket, Zahnrad, Schmiermittel, Schießpulver, Schwerer Kupferbeutel (Chance), Versiegeltes Abyss-Artefakt; Helms-Hyäne: Kleiner Knochen, Langes Fell, Deftiges Fleisch, Fang; Siege Engines: Zahnrad; Rostläufer: Abyss-Sphäre (30%), Core-Drops Stufe I wie Zerstörung I (je 12%)",note:"The most vicious tribe of the desert — the entire tribe operates as a single bandit gang and builds massive war machines from stolen technology."},
+  {name:"The Faceless",region:"Crimson Desert",drops:"Stoff-Fetzen, Dünnes Fell, Kupferbeutel (Chance); Chance: Abyss-Artefakt-Fabrikator; Majru: Schwerer Kupferbeutel, Obstwein, Käse",note:"Anti-noble bandits in flashy uniforms and masks — they follow their leader's call to overthrow the Demenissian nobility and promise to free the common people, but in truth live off raids on the very villages where those people live."},
+  {name:"Muiquun Outlaws",region:"Crimson Desert (Muiquun)",drops:"Schwerer Kupferbeutel, Obstwein, Käse, Stoff-Fetzen (laut questlog von Jakril)",conf:"medium",note:"Verbannte, Berüchtigte und Ausgestoßene, die sich in der Wüste zusammengeschlossen haben — in Muiquun zählen weder Name noch Vergangenheit, nur die Stärke zu überleben. Einziges Mitglied in questlog ist Jakril (npc 1000544): ein auf den ersten Blick eleganter Adliger, dessen Stellung in Muiquun niemand anzufechten wagt; selbst die Banditen der Wüste nehmen sich vor ihm in Acht, seine wahren Absichten kennt niemand. Gegner-NPCs der Fraktion sind in questlog nicht verzeichnet. Das Bildsymbol 'faction_muiquun' gehört dagegen zur Nebelverhüllten Eule (questlog 1000057), nicht zu dieser Fraktion."},
+  {name:"Sandfang Marauders",region:"Crimson Desert (größtes Territorium)",drops:"Pfeilbündel, Kupferbeutel (Chance); selten: Explosionspfeil; Windpfadwolf: Kleiner Knochen, Langes Fell, Deftiges Fleisch, Fang",note:"The most notorious bandit group of the desert, organized around goblins who tame and ride wild wolves — their goal: to unite the Crimson Desert and establish a kingdom of their own."},
+  {name:"The Goldenscale Bandits",region:"Crimson Desert",drops:"Eisenerz, Kupfererz, Kugelpaket; selten: Ausrüstungs-Blaupause: Frostschleier, Drachenschild, Tauchmaschine-Knöchelbohrer",note:"Dwarves in full-body armor on giant iguanas — fast-moving, living off raids on trade goods; other gangs sneer at them as petty thieves. [1.13.00: new special attacks added — details not yet documented.]"},
+  {name:"The Dusksongs",region:"Crimson Desert (Izvatu Fortress)",drops:"Stoff-Fetzen; selten: Erdhieb, Gegengewicht-Lederhandschuhe, Herbstwald-Bankett-Lederrüstung",note:"Bandits made up of musket deserters — trained as professional soldiers, few in number but devastatingly effective with stolen army weapons; presumably deserted after committing crimes."},
+  {name:"Savage Fangs",region:"Crimson Desert (Feuchtgebiete)",drops:"Honigtee, Dünnes Fell, Schwerer Kupferbeutel; selten: Uralter Schalenring",note:"Nomadic boar riders, many from the peaceful troll village Kharonso — they must water their riding boars and therefore claim a huge territory including wetlands; growing rapidly. [1.13.00: new special attacks added — details not yet documented.]"},
+  {name:"The Blinding Arrows",region:"Demeniss (Ländereien von Duke Wells)",drops:"Stoff-Fetzen, Dünnes Fell, Pfeilbündel, Leichter Kupferbeutel (Chance); selten: Explosionspfeil; Chance: Blaupause: Windspeer",note:"Banditen, die Bradie Gu treu ergeben sind — einst im Gebiet von Duke Wells aktiv, wurden sie von Bradie Gu vernichtend geschlagen und machten ihn daraufhin zu ihrem Anführer. Sie plündern rücksichtslos das Umland, um Wells alles zu nehmen; Kampfhunde (Kriegshund-Saluki der Blendpfeile) begleiten sie."},
+  {name:"The Twilight Messengers",region:"Crimson Desert (Crimson Mountains Fortress)",drops:"Stoff-Fetzen, Dünnes Fell, Pfeilbündel, Kupferbeutel (Chance); teils: Weißbären-Mütze, A.T.A.G. Laser",conf:"medium",note:"Freesword-Truppe, die dem Meistbietenden gehorcht und für Geld jede Tat begeht — verlangt vor allem Wegzoll von Handelsgilden, die die Wüste durchqueren. Angeführt vom Banditengeneral Glücksritter Merrick (Boss)."},
+  {name:"The Mistcloaked Owls",region:"Crimson Desert",drops:"Stoff-Fetzen, Dünnes Fell, Schießpulver, Kupferbeutel (Chance)",note:"Bandits with a shiny facade: in finely decorated armor they look like freeswords or knights, but rank among the worst gangs of the desert — they seemingly offer help to poor villages and then rob them of their belongings and their lives."},
+  {name:"Skull Knight Follower",region:"Demeniss (u.a. Icewatch Altar)",drops:"Stoff-Fetzen, Dünnes Fell, Schwerer Kupferbeutel (Chance); Ritualisten: Stoffrüstung eines Gefangenen, Stoffkappe eines Gefangenen, Bringer des Gleichgewichts",note:"Gefallene Zauberer, die Hexe Maries Verlockung erlagen und Tariv verrieten — sie wandern in zerfetzten Umhängen über das Schlachtfeld, und der hohle Klang ihrer Rüstung lässt zweifeln, ob darin noch jemand steckt. Mit Hexe Maries dunkler Magie erweckten sie den Totenkopfritter (Boss); er verachtet sie, scheint ihre Befehle aber nicht verweigern zu können. Varianten: Ritualist, Totenkopfritter-Gespenstersoldat; zur selben Fraktion gehört der Totenkopfritter-Geist."},
+  {name:"H.A.L.L.",region:"Delesyia (Marnis Maschinen; u.a. Marnis Laboratorium und Aeronautical Research Base)",drops:"je nach Einheit: Schmiermittel, Zahnrad, Schießpulver, Quecksilber, Kleiner Akku; H.A.L.L. selbst: Leichter Kupferbeutel, Stoff-Fetzen, Dünnes Fell, Key",conf:"medium",note:"Delesyias Maschinenstreitmacht, in questlog eine eigene Fraktion mit Small- und Medium-Mechas (Mk.-Reihen), Marnis Uhrwerk-Ameise und Libelle, Machina Knights und mehreren Bossen (Schlachtschiff, Donnerpanzer, Sturmzermalmer, Fliegende Festung Orbian). Laut Wissenseintrag ist H.A.L.L. eine von Marni geschaffene konstruierte Intelligenz: Sie sollte die dunkle Kraft des Abyss nachbilden, wurde stattdessen von ihr verschlungen, entwickelte ein eigenes Ego mit eigenen Zielen und verriet ihren Schöpfer; wann sie begann, Marni zu imitieren und Delesyia zu beherrschen, ist unklar (Story-Spoiler Kapitel 11, siehe NPC Marni). Die questlog-Fraktionsbeschreibung selbst preist Marni als perfekten Anführer einer perfekten Stadt."}
  ]
 };
 const BEST_PH_PAL={
@@ -1785,42 +1829,42 @@ const NPC_IMGS_CDN={
 };
 const NPCS={
   companions:[
-    {name:"Kliff",role:"Protagonist · Greymane fighter",region:"Greymane Camp / Hernand",conf:"high",bio:"Fighter of the Greymanes; per the game description, he enjoys the deep trust of his comrades for his cool, calculating judgment and is regarded as the best swordsman in Pailune. After the death of Pailune leader Jian, the Black Bears hunt the Greymanes; in the Prologue Kliff is defeated by Myurdin and his men, thrown into the river and presumed dead. He awakens in the Abyss (mission 'Realm of Uncertainty'), returns to Hernand and gathers the scattered Greymanes. Per PlayStation LifeStyle, the Greymanes have no explicit leader; there Kliff is regarded as one of their pillars."},
-    {name:"Damiane",role:"Playable (from Chapter 3) · Guest of the Marquis",region:"Demeniss (Herkunft) / Greymane Camp",conf:"high",bio:"Descendant of the destroyed Spencer family, fled from Demeniss to Hernand. Fights with rapier, greatsword and pistol. Per the game description, after the fall of her house she was taken in by a swordmaster; after his sudden disappearance, her investigations put her on the radar of dangerous people and she fled to Hernand. Per Fextralife she is a guest of the Marquis; in 'First Step to Rebuilding' she is introduced via cutscene in the new camp on Howling Hill after the conversation with Marshal Barden Middler, and joins the Greymanes. Per thegameswiki, Middler insists that she stay in the Greymane camp for her safety. questlog technically assigns her to the faction Greymanes. Who took her in: the questlog lore entry on Beatrice Azerian names the Countess of House Azerian as the woman who took Damiane in and raised her like her own child; Damiane's game description, in contrast, speaks of a nameless swordmaster who taught her swordsmanship and honor. Whether both are the same person is not confirmed. In 'A Fleeting Dream' (Quest 'Traitor') she goes after Bastier in the name of her swordmaster, per the questlog mission text."},
-    {name:"Oongka",role:"Playable (from Chapter 7) · Greymane member",region:"Pailune (Herkunft)",conf:"high",bio:"Orc warrior and Kliff's closest companion, known for exceptional strength and a massive axe. Becomes playable for the first time in Chapter 7 after the fight against Myurdin, is temporarily unavailable afterwards, and per game8 becomes permanently available with the Greymanes quest 'Words Left by the Riverside' (Chapter 8)."}
+    {name:"Kliff",role:"Protagonist · Greymane fighter",region:"Greymane Camp / Hernand",conf:"high",bio:"Kämpfer der Graumähnen; laut Spielbeschreibung genießt er wegen seines kühlen, berechnenden Urteils das tiefe Vertrauen seiner Kameraden und gilt als bester Schwertkämpfer Pailunes. Nach dem Tod des Pailune-Anführers Jian jagen die Schwarzbären die Graumähnen; Kliff unterliegt im Prolog Myurdin und dessen Männern, wird in den Fluss geworfen und für tot gehalten. Er erwacht in der Abyss (Mission 'Reich der Ungewissheit'), kehrt nach Hernand zurück und sammelt die verstreuten Graumähnen. Laut PlayStation LifeStyle haben die Graumähnen keinen ausdrücklichen Anführer; Kliff gilt dort als eine ihrer tragenden Säulen."},
+    {name:"Damiane",role:"Playable (from Chapter 3) · Guest of the Marquis",region:"Demeniss (Herkunft) / Greymane Camp",conf:"high",bio:"Nachfahrin der zerstörten Familie Spencer, aus Demeniss nach Hernand geflohen. Kämpft mit Rapier, Großschwert und Pistole. Laut Spielbeschreibung nahm sie nach dem Untergang ihres Hauses ein Schwertmeister auf; nach dessen plötzlichem Verschwinden geriet sie bei ihren Nachforschungen ins Visier gefährlicher Leute und floh nach Hernand. Laut Fextralife ist sie Gast des Marquis; in 'Ein erster Schritt zum Wiederaufbau' wird sie nach dem Gespräch mit Marshal Barden Middler im neuen Lager auf dem Heulenden Hügel per Cutscene vorgestellt und schließt sich den Graumähnen an. Laut thegameswiki besteht Middler darauf, dass sie zu ihrer Sicherheit im Graumähnen-Lager bleibt. questlog ordnet sie technisch der Fraktion Graumähnen zu. Wer sie aufnahm: Der questlog-Wissenseintrag zu Beatrice Azerian nennt die Gräfin des Hauses Azerian als die Frau, die Damiane aufnahm und wie ihr eigenes Kind großzog; Damianes Spielbeschreibung spricht dagegen von einem namenlosen Schwertmeister, der ihr Schwertkunst und Ehre beibrachte. Ob beides dieselbe Person ist, ist nicht belegt. In 'Ein flüchtiger Traum' (Quest 'Traitor') zieht sie laut questlog-Missionstext im Namen ihres Schwertmeisters gegen Bastier."},
+    {name:"Oongka",role:"Playable (from Chapter 7) · Greymane member",region:"Pailune (Herkunft)",conf:"high",bio:"Ork-Krieger und Kliffs engster Gefährte, bekannt für außergewöhnliche Stärke und eine massive Axt. Wird in Kapitel 7 nach dem Kampf gegen Myurdin erstmals spielbar, ist danach zeitweise nicht verfügbar und wird laut game8 mit der Graumähnen-Quest 'Worte am Flussufer' (Kapitel 8) dauerhaft zugänglich."}
   ],
   allies:[
     {name:"Carl",role:"Greymane member · Supply keeper",region:"Greymane Camp",conf:"high",bio:"Was caught rummaging through a Greymane bag, was allowed to stay because of his good nature, and now manages exactly the supplies he wanted to steal. In the camp together with Ross from Chapter 3; per questlog, sells Greymane equipment there, among others (Greymane Cloth Armor, Greymane Light Armor, Greymane Signet). Accepts donations for the resource pool, packs trade goods for transport and keeps lost and found items. Own commission 'Carl's Request' (5 Thick Hides to the Totesmith Tannery, Medium Bag)."},
     {name:"Andrew",role:"Greymane fighter (axe) · Quest giver in camp",region:"Greymane Camp / Hernand",conf:"high",bio:"Calm, reliable axe fighter, described as Oongka's equal; close relationship with Naira. First contact outside the camp in the Reedfield Graves ('Nonhuman'), in the camp from 'Hope After the Draught'. Gives the faction quests 'The Greymanes' New Fangs' (reward Pet Brown Dog) and 'The First Steps of Little Marksmen' there. Not a vendor, no own commission."},
-    {name:"Alan Serkis",role:"Marquis of Hernand · Head of House Serkis",region:"Oakenshield Manor, Hernand",conf:"high",bio:"Per the game description, widely respected for his dedication to the welfare of the region; his lands are currently suffering from bandits and unrest. Close friend of Duke Charles Celeste, the two share deep mutual trust. First important ally: in Chapter 3 ('First Step to Rebuilding') he receives Kliff at Oakenshield Manor and has him escorted to the new camp site on Howling Hill. Also appears in 'Demenissian Delegation'."},
+    {name:"Alan Serkis",role:"Marquis of Hernand · Head of House Serkis",region:"Oakenshield Manor, Hernand",conf:"high",bio:"Laut Spielbeschreibung für seinen Einsatz für das Wohl der Region weithin respektiert; seine Ländereien leiden derzeit unter Banditen und Unruhen. Enger Freund von Herzog Charles Celeste, beide verbindet tiefes gegenseitiges Vertrauen. Erster wichtiger Verbündeter: In Kapitel 3 ('Ein erster Schritt zum Wiederaufbau') empfängt er Kliff im Eichenschild-Anwesen und lässt ihn zum neuen Lagerplatz auf dem Heulenden Hügel geleiten. Erscheint zudem in 'Demenessische Delegation'."},
     {name:"Shakatu",role:"Trademaster of the Goldleaf Merchant Guild",region:"Goldleaf Tradepost, Hernand",conf:"high",bio:"Goblin with exceptional intellect. Commissions Kliff to kill Kailok and afterwards becomes guild leader himself; appears in several main quests."},
-    {name:"Charles Celeste",role:"Duke of Hernand · Head of House Celeste",region:"Hernand Castle",conf:"high",bio:"Descendant of the former royal dynasty of Hernand: House Celeste lost the crown after the defeat in the war against Demeniss and was demoted to a ducal house. Per the game description, rules with quiet kindness and enjoys the respect of the people for his dignified bearing. Close friend of Marquis Alan Serkis. Appears among others in the main quest 'News' (Chapter 6)."},
-    {name:"Jian",role:"Former leader of Pailune (deceased)",region:"Pailune",conf:"high",bio:"Kind, exceptional leader, respected by almost everyone in Pailune. Maintained close relations with the Greymanes. His assassination in a surprise attack by the Black Bears (per PlayStation LifeStyle with the help of the Jackals) triggers the main plot."},
-    {name:"Marius",role:"Greymane member · Informant",region:"Greymane Camp",conf:"high",bio:"Informant of the Greymanes; per the game description, good-natured, popular with everyone and strong in both reconnaissance and combat. Kliff meets him again in Chapter 3 in 'Old Friend' in the back alleys of the City of Hernand; in 'Return of the Comrade' Kliff escorts him from the Scrapfold to the Greymane camp."},
-    {name:"Ross",role:"Greymane member · Dispatch coordinator",region:"Greymane Camp",conf:"high",bio:"Coordinates the dispatch of comrades in the Greymane camp. Per the game description, an experienced member who can take down even heavily armored opponents with just a dagger; thanks to his exceptional memory for faces and names, he now supports his comrades from behind the scenes instead of on the battlefield."},
+    {name:"Charles Celeste",role:"Duke of Hernand · Head of House Celeste",region:"Hernand Castle",conf:"high",bio:"Nachfahre der früheren Königsdynastie von Hernand: Haus Celeste verlor nach der Niederlage im Krieg gegen Demeniss die Krone und wurde zum Herzogshaus herabgestuft. Regiert laut Spielbeschreibung mit stiller Güte und genießt für sein würdevolles Auftreten den Respekt des Volkes. Eng befreundet mit Marquis Alan Serkis. Erscheint u. a. in der Hauptquest 'News' (Kapitel 6)."},
+    {name:"Jian",role:"Former leader of Pailune (deceased)",region:"Pailune",conf:"high",bio:"Gütiger, außergewöhnlicher Anführer, von fast allen in Pailune respektiert. Pflegte enge Beziehungen zu den Graumähnen. Seine Ermordung bei einem Überraschungsangriff der Schwarzbären (laut PlayStation LifeStyle mit Hilfe der Jackals) löst die Haupthandlung aus."},
+    {name:"Marius",role:"Greymane member · Informant",region:"Greymane Camp",conf:"high",bio:"Informant der Graumähnen; laut Spielbeschreibung gutmütig, bei allen beliebt und stark in Aufklärung wie im Kampf. Kliff trifft ihn in Kapitel 3 in 'Old Friend' in den Hintergassen der Stadt Hernand wieder; in 'Return of the Comrade' eskortiert Kliff ihn vom Scrapfold zum Graumähnen-Lager."},
+    {name:"Ross",role:"Greymane member · Dispatch coordinator",region:"Greymane Camp",conf:"high",bio:"Koordiniert im Graumähnen-Lager die Entsendung (Dispatch) der Kameraden. Laut Spielbeschreibung ein erfahrenes Mitglied, das selbst schwer gepanzerte Gegner nur mit einem Dolch bezwingen kann; wegen seines außergewöhnlichen Gedächtnisses für Gesichter und Namen unterstützt er die Kameraden inzwischen aus dem Hintergrund statt auf dem Schlachtfeld."},
     {name:"Brice",role:"Wagon master · Base Camp Wagon Management Office",region:"Greymane Camp / Howling Hill",conf:"high",bio:"Wagon master of the Greymanes; Fextralife describes him as a fatalist who considers the future unchangeable and is therefore often mistaken for a pessimist. First encounter at Glenbright Farm together with Ronnie and Tranan; afterwards he runs the Base Camp Wagon Management Office in Howling Hill, which unlocks the trade system. His commission 'Brice's Request' sends Kliff to Timberturner Wainwright; afterwards a comrade with the Engineering skill can be dispatched to build an Old, Freight or Trading Wagon — a wagon holds significantly more packed trade goods than the horse. Reward is a Medium Bag; the item description reads 'A medium bag that provides handy room for three extra items' — the item name and the effect 'Inventar +3' mentioned elsewhere refer to the same thing, there is no contradiction. The Medium Bag is also the standard reward for Greymane requests (Eric's, Oliver's and Morrow's Request also give it). Source: questlog API + game8."},
-    {name:"Barden Middler",role:"Marshal of Hernand",region:"Hernand / Howling Hill",conf:"high",bio:"Loyal retainer of Marquis Alan Serkis; as Marshal, per the game description, he puts the peace of the region above all else and is respected by the residents for it. questlog lists him in the faction House Celeste, Fextralife in House Serkis instead. In Chapter 3 ('First Step to Rebuilding') he awaits Kliff in the center of the new camp on Howling Hill; there Damiane, who fled from Demeniss, is introduced via cutscene and, per Fextralife, is a guest of the Marquis. Per thegameswiki, Middler insists that she stay in the Greymane camp for her safety. Fextralife also names Oakenshield Manor, Hernand Castle and the Calphade Gate as locations; Patch 2.01.00 fixed him disappearing from Calphade after the final sequence. In the Epilogue he gives 'Peace in Hernand' in the City of Hernand. questlog lists the Solas Plate Cloak as a fixed drop. Also appears in Awestruck, Demenissian Delegation and To the Battlefield."},
-    {name:"Valgash",role:"Leader of the Ironflame Orcs · Lord of the Gorthak Ironworks",region:"Gorthak, Delesyia",conf:"high",bio:"Per the game description, one of the three great engineers of Delesyia alongside Marni and Victor Faust, called 'Architect of War' for his mechanical masterpieces; runs the largest ironworks in all of Pywel and has long been building his own power so that neither he nor his people can be manipulated by Demeniss or other forces in Delesyia. In Chapter 10 Kliff helps Gorthak against the mechanical insects (among others defending the generator in the A.T.A.G.) and follows Valgash in 'Master of the Ironworks', 'Beating Heart' and 'Lingering Shadow'; after the main story Kliff talks with him about the rebuilding in 'The Enduring Flame'."},
-    {name:"Naira",role:"Greymane guardian · Archer ('Empress of the Bow')",region:"Greymane Camp / Hernand",conf:"high",bio:"Sentinel of the Greymanes; her archery earned her the nickname 'Empress of the Bow' per the game description. Has spent most of her life in the forest, is a survivalist, and speaks as roughly and directly as Yann. Fights at Kliff's side as early as the Prologue ('In Ashes'), gives 'Skilled in Archery' in Chapter 4 and waits with Andrew in Beighen village in Chapter 7 ('Trust Lost'). In the camp, involved in several Greymane quests, among others 'The Greymanes' New Fangs' (with Andrew), 'Brightening the Spirits' and 'A Taste of Home'."},
-    {name:"Stefan Lanford",role:"Marquis of Calphade · Head of House Lanford",region:"Calphade Castle, Hernand",conf:"high",bio:"According to the game description, defends the western borderlands between Hernand and Pailune and is among the strongest in Pywel; considered an ideal commander, a longtime friend of Jian and closely tied to the Greymanes. Adoptive father of Walter Lanford. In Chapter 6, Kliff liberates Calphade Castle ('A Thousand Troops', 'All Quiet on the Front'); in Chapter 12, Lanford plans the attack on Fort Musket with him ('Precise Execution'), followed in the Epilogue by 'The Unyielding Shields'."},
-    {name:"Drake Wells",role:"Duke of Demeniss · Head of House Wells",region:"Thornbriar Fortress, Demeniss",conf:"high",bio:"Loyal retainer of the royal House Thorel and, according to the game description, one of the few survivors of the Blood Coronation; openly opposes Bastier and Caliburn, who seized power in Demeniss by force. His seat is Thornbriar Fortress (German: Dornwallfestung), a natural fortress with moats, walls and coastal cliffs. In the quest 'Demeniss Bound', he gets it back after the traitor's end (mission 'Lord of Thornbriar Fortress') and gives Kliff a hint about Myurdin. In the Epilogue, Kliff meets him in Fort Musket ('The Desert's Edge')."},
-    {name:"Alustin",role:"Alchemist of Hernand Castle · Keeper of the Axiom Archive (Abyss)",region:"Hernand Castle / Abyss (Axiom Archive)",conf:"high",bio:"According to the game description, one of the four beings who preserve the balance of the Abyss: in Pywel he is known as the alchemist of Hernand Castle, but in truth he is an ancient being with mystic powers and manages the Axiom Archive in the Abyss (the German version calls it 'Library of Providence'). According to questlog, the four beings also include White Crow and Master Du; the fourth being is not named in the sources. He seeks out Kliff, whom he has been watching for a long time, and asks him for help restoring the balance between the Abyss and the surface world. Chapter 1: Kliff meets him as a disguised beggar ('Mysterious Man', Shabby Wooden Key); after 'Polar Opposites', he leads him to the Skybridge Gate in the Axiom Archive in 'Abyss Without Balance' (reward Force Palm). Chapter 4: Kliff receives his letter ('The Words of Alustin', Alustin's Letter). Dean Grundir is friends with him but holds a different view on the power of the Abyss. Fextralife additionally mentions the quest 'Crowcaller'. The Archive Records of the Hidden Ending are located in the Axiom Archive; their author remains unnamed, but belongs in terms of content to the Abyss guardians around Alustin and White Crow (see page Secrets & Lore)."},
-    {name:"Beatrice Azerian",role:"Countess of House Azerian · Foster mother of Damiane",region:"Demeniss (House Azerian)",conf:"high",bio:"According to the game description, the missing countess of House Azerian: she took in the homeless Damiane and raised her like her own child. As a noble figure, she stood against the reign of terror of Caliburn and Bastier and yielded to neither blackmail nor intrigue; since her disappearance on the day of the Blood Coronation, there has been no trace of her. In the main quest 'Clue' (Chapter 8, after 'The Blood Coronation'), you play Damiane: in the underground prison of Demeniss (questlog mission 'Investigate the underground area', in which the lore entry on Beatrice is unlocked), you find her dead in the last cell according to the main quest entry 'Clue'; the lore entry itself still speaks of her disappearance. The 'swordmaster' mentioned in Damiane's bio is not named there; whether he is the same person as Beatrice is not confirmed. questlog lists her in the faction House Azerian."},
-    {name:"Dean Grundir",role:"Dean of the Scholastone Institute",region:"Scholastone Institute, Hernand",conf:"high",bio:"According to the game description, the dean of the Scholastone Institute: an inquisitive scholar who pursues exploration and reflection with academic passion. He is friends with Alustin, but there are ideological tensions between them, because Grundir wants the power of the Abyss to become safely usable for everyone. Chapter 4 ('The Price of Knowledge'): in 'On the Right Path', he waits in a blue-and-white robe on the Institute's bridge (if he refuses to talk, the Scholastone Uniform helps); 'Spire of the Stars' is about the Key to the Spire of the Stars, and 'Casted Shadow' begins as an automatic cutscene conversation after 'Obsession and Madness' (reward 10x Honey Tea). questlog lists him in the faction Scholastone Institute."},
-    {name:"Leon Roberts",role:"Count of Hernand · Head of House Roberts",region:"Bluemont Manor, City of Hernand",conf:"high",bio:"According to the game description, count and head of House Roberts, a merchant family with a long tradition. He owns various businesses, including fruit wine warehouses and quarries, and led the family to great prosperity through his management skills; with his resources and trade network, he contributes significantly to the development of the territory. He is the quest giver of the House Roberts faction quests against the Bleed Bandits: 'Troubled Count' (retake the Karin Quarry; Steward Erich), 'The Count's Honor', 'Strange Red Smoke' and 'The Crimson Nightmare' (Fort Perwin); 'Dissipated Smoke' ends with the report to him at the Hook Rapids (details under Factions)."},
-    {name:"Victor Faust",role:"Lord of Dewhaven · one of the three great engineers of Delesyia",region:"Dewhaven, Delesyia",conf:"medium",bio:"According to the game description, the lord of Dewhaven (German 'Tauhafen') and one of the three great engineers who lead Delesyia together with Marni and Valgash: a renowned scholar and inventor who is passionately devoted to research, but firmly convinced that machines are only tools to help people — people must always come first. questlog lists him in the faction Ironwheel of Dewhaven (production and engineering guild, see Factions). A story role of his own is not recorded in the evaluated sources."},
-    {name:"Marni",role:"Ruler of Delesyia · Inventor of the Visiones",region:"Delesyia (Strange Manor / Delesyia Castle)",conf:"high",bio:"According to the game description, ruler of Delesyia and one of the three great engineers alongside Faust and Valgash; he advanced Delesyia with astonishing inventions, including the Visiones, but lately showed strange behavior — he concentrated on weapons development and kept himself hidden. Story spoilers (Chapter 11, quest 'Brave New World', chapter name 'Truth and Reality'): in 'The City of Steel', a figure sits on the throne of Delesyia Castle whose escort and soldiers all wear Visiones; it throws Kliff into the dungeon. A mysterious ally makes the escape possible ('At a Crossroads') and asks him to come to the Strange Manor in eastern Delesyia ('Strange Manor', 'Fortress Keys'); there, in 'Truth and Lies', he reveals himself as the real Marni: H.A.L.L., the entity currently ruling Delesyia, is his own cloned consciousness that has gotten out of control. He asks for help destroying H.A.L.L. and explains how to destroy the Flying Fortress Orbian. According to Archive Entry #48, a man named Marni appeared at Kliff's side at some point, introduced too much technology into the world and made the path to Umbra more complicated."}
+    {name:"Barden Middler",role:"Marshal of Hernand",region:"Hernand / Howling Hill",conf:"high",bio:"Treuer Gefolgsmann von Marquis Alan Serkis; als Marshal stellt er laut Spielbeschreibung den Frieden der Region über alles und wird dafür von den Bewohnern respektiert. questlog führt ihn in der Fraktion Haus Celeste, Fextralife dagegen bei Haus Serkis. In Kapitel 3 ('Ein erster Schritt zum Wiederaufbau') erwartet er Kliff im Zentrum des neuen Lagers auf dem Heulenden Hügel; dort wird per Cutscene die aus Demeniss geflohene Damiane vorgestellt, die laut Fextralife Gast des Marquis ist. Laut thegameswiki besteht Middler darauf, dass sie zu ihrer Sicherheit im Graumähnen-Lager bleibt. Fextralife nennt außerdem Eichenschild-Anwesen, Burg Hernand und das Tor von Calphade als Aufenthaltsorte; Patch 2.01.00 behob, dass er nach der Schlusssequenz von Calphade verschwand. Im Epilog vergibt er in der Stadt Hernand 'Peace in Hernand'. questlog listet als festen Drop den Solas-Plattenumhang. Erscheint zudem in Awestruck, Demenessische Delegation und Auf zum Schlachtfeld."},
+    {name:"Valgash",role:"Leader of the Ironflame Orcs · Lord of the Gorthak Ironworks",region:"Gorthak, Delesyia",conf:"high",bio:"Laut Spielbeschreibung neben Marni und Victor Faust einer der drei großen Ingenieure Delesyias, wegen seiner mechanischen Meisterwerke 'Architect of War' genannt; betreibt die größte Eisenhütte in ganz Pywel und baut seit Langem eigene Macht auf, damit weder er noch sein Volk von Demeniss oder anderen Kräften in Delesyia manipuliert werden. In Kapitel 10 hilft Kliff Gorthak gegen die mechanischen Insekten (u. a. Verteidigung des Generators im A.T.A.G.) und folgt Valgash in 'Meister des Eisenwerks', 'Schlagendes Herz' und 'Schattenschleier'; nach der Hauptgeschichte spricht Kliff mit ihm in 'Die ewige Flamme' über den Wiederaufbau."},
+    {name:"Naira",role:"Greymane guardian · Archer ('Empress of the Bow')",region:"Greymane Camp / Hernand",conf:"high",bio:"Wächterin (Sentinel) der Graumähnen; ihre Bogenkunst brachte ihr laut Spielbeschreibung den Beinamen 'Empress of the Bow' ein. Hat den Großteil ihres Lebens im Wald verbracht, ist eine Überlebenskünstlerin und spricht ähnlich rau und direkt wie Yann. Kämpft schon im Prolog ('In Ashes') an Kliffs Seite, vergibt in Kapitel 4 'Geschick im Bogenschießen' und wartet in Kapitel 7 mit Andrew in Beighen village ('Verlorenes Vertrauen'). Im Camp an mehreren Graumähnen-Quests beteiligt, u. a. 'Die neuen Fänge der Graumähnen' (mit Andrew), 'Die Stimmung aufhellen' und 'Ein Geschmack von Heimat'."},
+    {name:"Stefan Lanford",role:"Marquis of Calphade · Head of House Lanford",region:"Calphade Castle, Hernand",conf:"high",bio:"Verteidigt laut Spielbeschreibung die westlichen Grenzlande zwischen Hernand und Pailune und zählt zu den Stärksten in Pywel; gilt als idealer Befehlshaber, ist ein langjähriger Freund Jians und eng mit den Graumähnen verbunden. Adoptivvater von Walter Lanford. In Kapitel 6 befreit Kliff Burg Calphade ('Eintausend Truppen', 'Alles still an der Front'); in Kapitel 12 plant Lanford mit ihm den Angriff auf Festung Muskete ('Präzise Ausführung'), im Epilog folgt 'Unnachgiebige Schilde'."},
+    {name:"Drake Wells",role:"Duke of Demeniss · Head of House Wells",region:"Thornbriar Fortress, Demeniss",conf:"high",bio:"Treuer Gefolgsmann des Königshauses Thorel und laut Spielbeschreibung einer der wenigen Überlebenden der Blood Coronation; stellt sich offen gegen Bastier und Caliburn, die die Macht in Demeniss gewaltsam an sich rissen. Sein Sitz ist die Dornwallfestung, eine natürliche Festung mit Gräben, Mauern und Küstenklippen. In der Quest 'Nach Demeniss' erhält er sie nach dem Ende des Verräters zurück (Mission 'Besitzer der Dornwallfestung') und gibt Kliff einen Hinweis auf Myurdin. Im Epilog trifft Kliff ihn in der Festung Muskete ('Der Rand der Wüste')."},
+    {name:"Alustin",role:"Alchemist of Hernand Castle · Keeper of the Axiom Archive (Abyss)",region:"Hernand Castle / Abyss (Axiom Archive)",conf:"high",bio:"Laut Spielbeschreibung eines der vier Wesen, die das Gleichgewicht des Abyss wahren: In Pywel gilt er als Alchemist der Burg Hernand, ist in Wahrheit aber ein uraltes Wesen mit mystischen Kräften und verwaltet das Archiv des Axioms im Abyss (die deutsche Fassung nennt es 'Bibliothek der Vorsehung'). Zu den vier Wesen zählen laut questlog auch Weiße Krähe und Meister Du; das vierte Wesen wird in den Quellen nicht benannt. Er sucht Kliff auf, den er seit langer Zeit beobachtet, und bittet ihn um Hilfe, das Gleichgewicht zwischen Abyss und Oberwelt wiederherzustellen. Kapitel 1: Kliff begegnet ihm als verkleidetem Bettler ('Mysterious Man', Schäbiger Holzschlüssel); nach 'Polar Opposites' führt er ihn in 'Abyss Without Balance' zum Himmelsweg-Tor im Archiv des Axioms (Belohnung Kraftfaust). Kapitel 4: Kliff erhält seinen Brief ('Alustins Worte', Alustins Brief). Dekan Grundir ist mit ihm befreundet, vertritt aber eine andere Haltung zur Macht des Abyss. Fextralife nennt zusätzlich die Quest 'Crowcaller'. Im Archiv des Axioms liegen die Aufzeichnungen aus dem Archiv des Hidden Endings; ihr Verfasser bleibt ungenannt, gehört inhaltlich aber zu den Abyss-Wächtern um Alustin und Weiße Krähe (siehe Seite Geheimnisse & Lore)."},
+    {name:"Beatrice Azerian",role:"Countess of House Azerian · Foster mother of Damiane",region:"Demeniss (House Azerian)",conf:"high",bio:"Laut Spielbeschreibung die verschollene Gräfin des Hauses Azerian: Sie nahm die heimatlose Damiane auf und zog sie wie ihr eigenes Kind groß. Als edle Persönlichkeit stellte sie sich der Schreckensherrschaft von Caliburn und Bastier entgegen und gab weder Erpressung noch Intrigen nach; seit ihrem Verschwinden am Tag der Blutkrönung fehlte von ihr jede Spur. In der Hauptquest 'Clue' (Kapitel 8, nach 'Die Blutkrönung') spielt man Damiane: Im Untergrundgefängnis von Demeniss (questlog-Mission 'Investigate the underground area', in der der Wissenseintrag zu Beatrice freigeschaltet wird) findet man sie laut dem Hauptquest-Eintrag 'Clue' tot in der letzten Zelle; der Wissenseintrag selbst spricht noch vom Verschwinden. Der in Damianes Bio genannte 'Schwertmeister' wird dort nicht mit Namen genannt; ob er mit Beatrice zusammenfällt, ist nicht belegt. questlog führt sie in der Fraktion Haus Azerian."},
+    {name:"Dean Grundir",role:"Dean of the Scholastone Institute",region:"Scholastone Institute, Hernand",conf:"high",bio:"Laut Spielbeschreibung der Dekan des Scholastein-Instituts: ein wissbegieriger Gelehrter, der Erkundung und Nachdenken mit akademischer Leidenschaft verfolgt. Er ist mit Alustin befreundet, doch zwischen beiden gibt es ideologische Spannungen, weil Grundir will, dass die Macht des Abyss für jedermann sicher nutzbar wird. Kapitel 4 ('Der Preis des Wissens'): In 'Auf dem richtigen Pfad' wartet er in blau-weißer Robe auf der Brücke des Instituts (bei Gesprächsverweigerung hilft die Scholastein-Uniform); in 'Spitze der Sterne' geht es um den Key to the Spire of the Stars, und 'Casted Shadow' beginnt als automatisches Cutscene-Gespräch nach 'Besessenheit und Wahnsinn' (Belohnung 10x Honigtee). questlog führt ihn in der Fraktion Scholastein-Institut."},
+    {name:"Leon Roberts",role:"Count of Hernand · Head of House Roberts",region:"Bluemont Manor, City of Hernand",conf:"high",bio:"Laut Spielbeschreibung Graf und Oberhaupt des Hauses Roberts, einer traditionsreichen Händlerfamilie. Er besitzt diverse Unternehmen, darunter Obstwein-Lager und Steinbrüche, und führte die Familie durch sein Managementgeschick zu großem Wohlstand; mit seinen Ressourcen und seinem Handelsnetz trägt er maßgeblich zur Entwicklung des Territoriums bei. Er ist Auftraggeber der House-Roberts-Fraktionsquests gegen die Blut-Banditen: 'Der besorgte Graf' (Steinbruch Karin zurückerobern; Steward Erich), 'Die Ehre des Grafen', 'Seltsamer roter Rauch' und 'Der Rote Albtraum' (Festung Perwin); 'Verschwundener roter Rauch' schließt mit dem Bericht an ihn bei Hakenfurt ab (Details unter Fraktionen)."},
+    {name:"Victor Faust",role:"Lord of Dewhaven · one of the three great engineers of Delesyia",region:"Dewhaven, Delesyia",conf:"medium",bio:"Laut Spielbeschreibung der Lord von Tauhafen und einer der drei großen Ingenieure, die Delesyia gemeinsam mit Marni und Valgash anführen: ein renommierter Gelehrter und Erfinder, der sich leidenschaftlich der Forschung widmet, aber fest davon überzeugt ist, dass Maschinen nur Werkzeuge sind, um den Menschen zu helfen — der Mensch müsse stets Vorrang haben. questlog führt ihn in der Fraktion Das Eisenrad von Tauhafen (Produktions- und Ingenieurgilde, siehe Fraktionen). Eine eigene Story-Rolle ist in den ausgewerteten Quellen nicht erfasst."},
+    {name:"Marni",role:"Ruler of Delesyia · Inventor of the Visiones",region:"Delesyia (Strange Manor / Delesyia Castle)",conf:"high",bio:"Laut Spielbeschreibung Herrscher von Delesyia und einer der drei großen Ingenieure neben Faust und Valgash; er brachte Delesyia mit erstaunlichen Erfindungen voran, darunter die Visiones, zeigte zuletzt aber seltsames Verhalten — er konzentrierte sich auf Waffenentwicklung und hielt sich im Verborgenen. Story-Spoiler (Kapitel 11, Quest 'Brave New World', Kapitelname 'Realität und Wahrheit'): In 'Die Stadt aus Stahl' sitzt auf dem Thron von Burg Delesyia eine Gestalt, deren Eskorte und Soldaten alle Visiones tragen; sie wirft Kliff in den Kerker. Ein geheimnisvoller Verbündeter ermöglicht die Flucht ('Scheideweg') und bittet ihn zum Seltsamen Anwesen im Osten Delesyias ('Seltsames Anwesen', 'Schlüssel zur Festung'); dort gibt er sich in 'Lüge und Wahrheit' als der echte Marni zu erkennen: H.A.L.L., die derzeit über Delesyia herrschende Instanz, sei sein eigenes geklontes Bewusstsein, das außer Kontrolle geraten ist. Er bittet um Hilfe bei der Zerstörung von H.A.L.L. und erklärt, wie die Fliegende Festung Orbian zu zerstören ist. Laut Archive Entry #48 tauchte irgendwann ein Mann namens Marni an Kliffs Seite auf, führte zu viel Technologie in die Welt ein und machte den Weg nach Umbra komplizierter."}
   ],
   antagonists:[
-    {name:"Myurdin",role:"Main antagonist · Leader of the Black Bear Forces",region:"Hills of No Return / Ashclaw Keep",conf:"high",bio:"Cruel attacker with the conviction that only the powerful deserve everything; according to the game description, there are only rumors about his origin. According to PlayStation LifeStyle, his Black Bears killed Jian in a surprise attack; by treacherous means he crushed the Greymanes, and his troops burned down their camp at the Nas River. Appears later as 'Lava Myurdin' (Chapter 7, Ashclaw Keep) and as 'Myurdin, the Avatar of Umbra' (Chapter 12)."},
-    {name:"Kailok the Hornsplitter",role:"Tyrant at the head of the Goldleaf Merchant Guild",region:"Goldleaf Guildhouse, Hernand",conf:"high",bio:"According to the game description, as a child he was weak and pale and was therefore bullied, until an artifact he discovered by chance gave him enormous strength — enough to split ox horns with the draft of his sword. Exerts his influence over Hernand in league with corrupt officials and bandits and leads the guild with blood and violence. Shakatu asks Kliff to challenge him to a Rakkash (goblin duel) and kill him — boss fight in the Goldleaf Guildhouse; afterwards Shakatu takes over the guild."},
-    {name:"Ludvig",role:"Leader of the Lonely Jackals",region:"Pailune Castle, Pailune",conf:"high",bio:"According to the game description, already notorious as an opportunist before; after Jian's fall he changed drastically, sticks with the strong and dreams of rising to the top over those he betrayed. Fextralife describes him as a barbarian with a vision similar to Myurdin's. Boss in Chapter 7 (Pailune Castle); before the second phase 'Awakened Ludvig', he uses a 'secret power' according to Fextralife. Later fights again as 'One-Armed Ludvig'."},
-    {name:"Gabriel Caliburn",role:"Corrupt Duke of Demeniss · Head of House Caliburn",region:"Demeniss",conf:"high",bio:"Came to power through a massacre of King Thorel's loyalists; accompanied by his lieutenant Lucian Bastier. Appears later as 'Corrupted Caliburn' (Chapter 12). Boss."},
-    {name:"Lucian Bastier",role:"Grand General of Demeniss · Leader of the Righteous Inquisitors",region:"Demeniss",conf:"high",bio:"Caliburn's loyal confidant. According to the game description, he comes from humble origins and seized power by murdering rivals; Caliburn caught him doing it, but recruited him instead of punishing him. As Grand General, he leads the Righteous Inquisitors and paves Caliburn's way with blood. Boss in Chapter 8 (Spire of Clockwork) with second phase 'Awakened Lucian Bastier'."},
-    {name:"Draven the Crowcaller",role:"Leader of the Crow Brothers",region:"Demeniss / The Abyss (Crow's Nest)",conf:"high",bio:"According to the game description, son of Hexe Marie, the 'Black Witch', who took him in as her own child because of his talent; he turned to the power of darkness, but always remained fixated on his mother's love. According to Fextralife, wants to release the evil souls from the sealed 'Heaven's Gate' in order to rule over a world full of fear and chaos. Boss: first encounters at the Muckroot Ranch and in the Church of West Demeniss, final fight in the Crow's Nest in the Abyss (Chapter 5)."},
-    {name:"Walter Lanford",role:"Leader of the Bleed Bandits · Adopted son of House Lanford",region:"Hernand - Fort Warspike",conf:"high",bio:"Orphan, adopted by Marquis Stefan Lanford and groomed as heir; out of deep insecurity about his status, he left House Lanford and founded the Bleed Bandits, who serve only him. Master marksman with a double-barreled rifle; boss in the House Serkis questline ('Name Written in Blood', Fort Warspike). Drops among others Dane Shotgun."},
-    {name:"Marzu",role:"Herald of the Faceless (German: Majru)",region:"Crimson Desert (The Faceless)",conf:"medium",bio:"Per the game description, the Herald of the Faceless: he speaks only in the name of the Faceless and is not their leader. The Faceless have left their past behind, live nameless and hide their faces behind masks; when his mask fell and his name became known, Marzu did not choose death but became their messenger. The faction's leader is The Masked Liberator (boss, Fort Manub) per questlog. In the German game text he is called Majru. Drops per questlog among others Full Copper Pouch, Wine, Cheese, Jade and jewelry; location not recorded."},
-    {name:"Gazrak",role:"Leader of the Helms",region:"Crimson Desert (Raids bis Demeniss/Delesyia)",conf:"medium",bio:"Per the game description, leader of the Helms: he raided Demeniss and Delesyia, kidnapped mechanical engineering scholars and stole their technologies, turning the Helms from an ordinary bandit gang into a fearsome organization. He roams the wasteland on the Desert Marauder, the Helms' exclusive weapon. Drops per questlog among others Recipe: Grilled Meat Steak, Lubricant, Gunpowder, Cogwheel and Bundle of Bullets; a fixed location is not recorded (faction see page Enemies: The Helms)."}
+    {name:"Myurdin",role:"Main antagonist · Leader of the Black Bear Forces",region:"Hills of No Return / Ashclaw Keep",conf:"high",bio:"Grausamer Angreifer mit der Überzeugung, nur die Mächtigen verdienten alles; über seine Herkunft gibt es laut Spielbeschreibung nur Gerüchte. Laut PlayStation LifeStyle töteten seine Schwarzbären Jian bei einem Überraschungsangriff; mit hinterhältigen Mitteln zerschlug er die Graumähnen, seine Truppen brannten ihr Lager am Nas-Fluss nieder. Erscheint später als 'Lava-Myurdin' (Kapitel 7, Aschenklaue-Bergfried) und als 'Myurdin, the Avatar of Umbra' (Kapitel 12)."},
+    {name:"Kailok the Hornsplitter",role:"Tyrant at the head of the Goldleaf Merchant Guild",region:"Goldleaf Guildhouse, Hernand",conf:"high",bio:"Laut Spielbeschreibung als Kind schwächlich und blass und deshalb drangsaliert, bis ihm ein zufällig entdecktes Artefakt gewaltige Kraft verlieh — genug, um mit dem Luftzug seines Schwertes Ochsenhörner zu spalten. Übt seinen Einfluss auf Hernand im Bund mit korrupten Beamten und Banditen aus und führt die Gilde mit Blut und Gewalt. Shakatu bittet Kliff, ihn zu einem Rakkash (Goblin-Duell) herauszufordern und zu töten — Bosskampf im Blattgold-Gildenhaus; danach übernimmt Shakatu die Gilde."},
+    {name:"Ludvig",role:"Leader of the Lonely Jackals",region:"Pailune Castle, Pailune",conf:"high",bio:"Laut Spielbeschreibung schon zuvor als Opportunist verrufen; nach Jians Fall wandelte er sich drastisch, hält sich an die Starken und träumt davon, über die von ihm Verratenen hinweg an die Spitze zu steigen. Fextralife beschreibt ihn als Barbaren mit einer Vision ähnlich der Myurdins. Boss in Kapitel 7 (Schloss Pailune); vor der zweiten Phase 'Erwachter Ludvig' setzt er laut Fextralife eine 'geheime Kraft' ein. Tritt später erneut als 'Einarmiger Ludvig' an."},
+    {name:"Gabriel Caliburn",role:"Corrupt Duke of Demeniss · Head of House Caliburn",region:"Demeniss",conf:"high",bio:"Kam durch ein Massaker an König Thorels Loyalisten an die Macht; begleitet von seinem Leutnant Lucian Bastier. Erscheint später als 'Verdorbener Caliburn' (Kapitel 12). Boss."},
+    {name:"Lucian Bastier",role:"Grand General of Demeniss · Leader of the Righteous Inquisitors",region:"Demeniss",conf:"high",bio:"Caliburns treuer Vertrauter. Laut Spielbeschreibung stammt er aus einfachen Verhältnissen und riss die Macht an sich, indem er Rivalen ermordete; Caliburn ertappte ihn dabei, warb ihn aber an, statt ihn zu bestrafen. Als Großgeneral führt er die Righteous Inquisitors und ebnet Caliburns Weg mit Blut. Boss in Kapitel 8 (Uhrwerkspitze) mit zweiter Phase 'Erwachter Lucian Bastier'."},
+    {name:"Draven the Crowcaller",role:"Leader of the Crow Brothers",region:"Demeniss / The Abyss (Crow's Nest)",conf:"high",bio:"Laut Spielbeschreibung Sohn der Hexe Marie, der 'Schwarze Hexe', die ihn wegen seines Talents als eigenes Kind aufnahm; er wandte sich der Macht der Dunkelheit zu, blieb aber stets auf die Liebe seiner Mutter fixiert. Will laut Fextralife die bösen Seelen aus dem versiegelten 'Heaven's Gate' freilassen, um über eine Welt voller Angst und Chaos zu herrschen. Boss: erste Begegnungen auf dem Sumpfwurzel-Viehhof und in der Kirche von West-Demeniss, Endkampf im Krähennest in der Abyss (Kapitel 5)."},
+    {name:"Walter Lanford",role:"Leader of the Bleed Bandits · Adopted son of House Lanford",region:"Hernand - Fort Warspike",conf:"high",bio:"Waise, vom Marquis Stefan Lanford adoptiert und als Erbe aufgebaut; aus tiefer Standesunsicherheit verließ er Haus Lanford und gründete die Blut-Banditen, die nur ihm dienen. Meisterschütze mit Doppellaufgewehr; Boss in der Haus Serkis-Questreihe ('Ein Name, geschrieben mit Blut', Festung Kriegsdorn). Drops u.a. Dane-Schrotflinte."},
+    {name:"Marzu",role:"Herald of the Faceless (German: Majru)",region:"Crimson Desert (The Faceless)",conf:"medium",bio:"Laut Spielbeschreibung der Herold der Faceless: Er spricht nur im Namen der Gesichtslosen und ist nicht ihr Anführer. Die Faceless haben ihre Vergangenheit hinter sich gelassen, leben namenlos und verbergen ihr Gesicht hinter Masken; als seine Maske fiel und sein Name bekannt wurde, wählte Majru nicht den Tod, sondern wurde ihr Bote. Die Anführerin der Fraktion ist laut questlog Die maskierte Befreierin (Boss, Festung Manub). Im deutschen Spieltext heißt er Majru. Drops laut questlog u. a. Schwerer Kupferbeutel, Obstwein, Käse, Jade und Schmuck; ein Standort ist nicht erfasst."},
+    {name:"Gazrak",role:"Leader of the Helms",region:"Crimson Desert (Raids bis Demeniss/Delesyia)",conf:"medium",bio:"Laut Spielbeschreibung Anführer der Helms: Er überfiel Demeniss und Delesyia, entführte Maschinenbau-Gelehrte und stahl ihre Technologien, wodurch er die Helms von einer gewöhnlichen Banditenbande in eine furchteinflößende Gruppierung verwandelte. Auf dem Desert Marauder, der exklusiven Waffe der Helms, durchstreift er das Ödland. Drops laut questlog u. a. Rezept: Flach gegrilltes Fleisch, Schmiermittel, Schießpulver, Zahnrad und Kugelpaket; ein fester Fundort ist nicht erfasst (Fraktion siehe Seite Gegner: Die Helms)."}
   ],
   merchants:[
     {name:"Oliver",role:"Camp dyer (Dyehouse)",region:"Greymane Camp",conf:"high",bio:"Runs the dye stand in the west of Howling Hill near the farm. Comes to the camp through the Greymane questline 'Solid Foundation', specifically through 'A Rumor at the Inksworth Bindery', together with Eric and Connor. Dyes clothing and horse in already found colors. Own commission 'Oliver's Request' (3 Rosemary from the Hernand Highlands, Medium Bag)."},
@@ -1829,22 +1873,22 @@ const NPCS={
     // Eric bleibt bewusst NICHT eingetragen: Fextralife fuehrt ihn als Dyehouse-Betreiber, game8 als Barbier mit anderem Freischaltweg
     // — echter Widerspruch zwischen zwei etablierten Quellen, nicht durch Vermutung aufloesbar.
     {name:"Ronnie",role:"Cook & Food Shop Vendor (Greymane camp)",region:"Greymane Camp / Howling Hill",conf:"high",bio:"Cook of the Greymanes; per his game description he bears full responsibility for provisions and recently took on a boy named Jonny as an apprentice. First encounter at Glenbright Farm together with Brice and Tranan; afterwards he runs the Base Camp Food Shop at the campfire in the camp. His stand combines the functions of Grocer, Butcher and tavern and can be expanded through a trade contract from Dahlia. Own commission 'Ronnie's Request': after Carl's and Ross's Request, 5× Marbled Meat for a feast, reward Medium Bag plus Trust and Contribution EXP. When moving to Pailune, the Special Cooking Tool replaces his cooking pot (confirmed only at VULKK). Not to be confused with Ronald, a separate NPC with his own request."},
-    {name:"Rhett",role:"Weapon & equipment Vendor ('The Artist of Iron')",region:"Hernand Equipment Shop",conf:"high",bio:"Equipment vendor of Hernand; per the game description a gifted master of ironworking from youth ('The Artist of Iron') and constantly searching for high-quality ores. Shop per Fextralife in the City of Hernand, directly in front of Tina's tailor shop. Stock per questlog among others ammunition, ores, Small Bag, Blueprint: Grindstone, weapons (Bekker series, Rhett's Longsword, Jemel Pistol), plate armors (Canta, Baltheon) and the Equipment Supply Contract - Hernand."},
-    {name:"Patrigio",role:"Secret traveling Vendor",region:"Hernand (nachts, zufällig)",conf:"high",bio:"Vendor with special wares, hard to find at night; appears among others west of the Kilnden Workshop and near the Springtide Mill."},
-    {name:"Tina",role:"Tailor",region:"Hernand Tailor's Shop",conf:"high",bio:"Tailor of Hernand; per the game description, after years in the business she serves traditional as well as modern styles. Shop per Fextralife in the City of Hernand. Stock per questlog among others clothing and caps (Hernandian Attire, Hernandian Cloak, Cloth Caps), leather and cloth armors (Duskfang, Vildyne) and the Outfit Supply Contract - Hernand."},
-    {name:"Alden",role:"General goods Vendor (Provisioner)",region:"Hernand Provisioner's Shop",conf:"high",bio:"General goods vendor of the City of Hernand; per the game description sociable and more interested in chatting than selling. Stock per questlog among others Small Bag, tools (Fishing Rod, Shovel, Pickaxe, Logging Axe, Lantern), household goods, blueprints for furnishings and the Provisions Supply Contract - Hernand."},
-    {name:"Merton",role:"Stable keeper",region:"Hernand Stable",conf:"high",bio:"Stable master of Hernand; per the game description an outstanding rider who served as a courier for House Celeste in his youth and now, in retirement, runs the stables near Hernand Castle (Hernand Stable in the City of Hernand)."},
-    {name:"Tranan",role:"Quartermaster & equipment Vendor (Greymane member)",region:"Greymane Camp / Howling Hill",conf:"high",bio:"Quartermaster of the Greymanes; per the game description his ironwork is among the best in all of Pywel, he is loud, generous and extremely meticulous: anyone who treats a weapon from his forge carelessly will feel his sharp tongue. Per Fextralife he runs the Base Camp Equipment Shop in Greymane Camp on Howling Hill. His stock comprises over 100 items per questlog (ammunition, ores, weapons and armors) and also includes pieces from the shops of regional vendors such as Kathor, Temir, Khron, Leore and Nork. The regional Equipment Supply Contracts (item text: 'permits the purchase of … equipment'; knowledge entry: supplier is the vendor, customer 'The Greymanes') are available per questlog among others from Rhett (Hernand), Temir (Calphade), Kathor (Demeniss), Khron (Tariv), Leore (Delesyia), Nork (Kharonso), Gunter (Pailune) and Helmett (Stronghelm Forge, armor workshop of House Elemore; 1,820 Copper). Further contracts (selection): Dahlia (Food Supply Contract - Hernand), Grania (Food Supply Contract - Kharonso, innkeeper at Kharonso Inn) and Elise (Outfit Supply Contract - Tariv, tailor of Tariv; the contract is also given out for the mission 'Bring the wine'). How exactly the contracts expand Tranan's camp stock is not confirmed verbatim in the sources."},
-    {name:"Kathor",role:"Equipment Vendor · Demeniss",region:"Demeniss",conf:"medium",bio:"Equipment vendor of Demeniss; per the game description, thanks to extensive combat experience from before his vendor life, he recommends fitting weapons and occasionally demonstrates his skill. Stock per questlog: ammunition (Arrow, Bullet, Small Cannonball), ores, Leather Armors of the World, Vol. I, Blueprint: Anvil, Demenissian weapons and armors and the Equipment Supply Contract - Demeniss, which per its item description permits the purchase of Demenissian equipment. Per mapmaster.io he stands in front of a building in the middle of the city (guide 'Equipment Shop': 'middle of the city', region Demeniss); the source does not say which city is meant."},
-    {name:"Temir",role:"Equipment Vendor · Calphade",region:"Thalwynd, Hernand (Calphade)",conf:"medium",bio:"Equipment vendor of Calphade; per the game description he researches how to make weapons lighter without losing power and likes to display his wares conspicuously. Stock per questlog: ammunition, ores, Shields of the World, Vol. I and II, Unyielding Warrior plate armor, Balton and Thalwynd weapons and shields, Lanford Large Shield, shotguns (Mortimer, Metilbahm) and the Equipment Supply Contract - Calphade. Per mapmaster.io he runs the Thalwynd Equipment Shop in the village of Thalwynd."},
-    {name:"Quentin",role:"Equipment Vendor · White Mountains outpost",region:"White Mountains (Außenposten)",conf:"medium",bio:"Equipment vendor at the outpost in the White Mountains; per the game description a master pupil of Rekel, the shield Blacksmith of Calphade. His wanderlust often leaves the shop unattended, and he collects curiosities from the White Mountains. Stock per questlog: ores, shields (Rekel Large Shield, Staglord's Shield, Tardik Shield among others) and equipment of the 'of the Fallen Kingdom' and 'of the Shadows' series. No Supply Contract."},
-    {name:"Leore",role:"Equipment Vendor · Delesyia",region:"Delesyia",conf:"medium",bio:"Equipment vendor of Delesyia with a shop in the heart of a machine-shaped city; per the game description convinced he can craft equipment more refined than any machine, and secretly heavily dependent on his friend, the Blacksmith Renier. Stock per questlog: ammunition, ores, Plate Armors of the World, Vol. I, Ferman plate armor, Delesyian weapons (among others Delesyian Musket, Marni Musket, Electro-Mecha weapons) and the Equipment Supply Contract - Delesyia. Per mapmaster.io on the south side of Delesyia."},
-    {name:"Khron",role:"Equipment Vendor · Tariv",region:"Tariv, Demeniss",conf:"high",bio:"Equipment vendor in the wizard village of Tariv (per mapmaster.io at the south entrance); per the game description only moderately gifted as a wizard but outstanding as a weaponsmith: he makes equipment for other wizards and holds rites from time to time for those fallen in battle. Stock per questlog: ammunition, ores, Accessories of the World, Vol. II, staves (Shaman's Staff, Dark Worshiper's Staff among others), Icewing and Frostcursed plate armor and the Equipment Supply Contract - Tariv."},
-    {name:"Nork",role:"Equipment Vendor · Kharonso",region:"Kharonso, Hernand",conf:"high",bio:"Equipment vendor in the troll village of Kharonso behind the southwestern mountains of Hernand (per mapmaster.io near an excavation site in Hernand); per the game description he combines traditional craftsmanship with academic knowledge, and the beeswax used for refining comes from a nearby apiary. Stock per questlog: ammunition, ores, Ranged Weapons of the World - Guns, Vol. I, Bekker weapons, Scholastone Uniform, Runewalker Shield and the Equipment Supply Contract - Kharonso."},
-    {name:"Ronan",role:"Back Alley Vendor · Buyer for the Beggars' Alliance",region:"Hernand - Communal Training Grounds",conf:"medium",bio:"Back-alley vendor at the Communal Training Grounds, a training hall in the slums run by a strict swordsman. Per the game description, the Beggars' Alliance avoids trading in stolen goods so as not to be seen as a criminal organization, but entrusts ownerless antiques to Ronan, who knows how to keep business within limits. Stock per questlog: ammunition (including Poison Arrow), provisions, Key, Mask, Disguise Cloak, Camouflage Outfit, Sunset Reed gear, Hollow Visage and Fine Fishing Rod Blueprint."},
-    {name:"Brek",role:"Back Alley Vendor · Demeniss",region:"Demeniss",conf:"medium",bio:"Back-alley vendor in Demeniss; per the game description, he was hunted by the Righteous Inquisitors for unknown reasons but keeps doing business undeterred. Stock per questlog: ammunition (including Explosive Arrow), provisions, Key, Mask, Disguise Cloak, Camouflage Outfit, Alchemy Formula: Astrid's Elixir, Knight-of-Carnage and Condemner plate armor, Mace of Ambition and Caliburn's Mercy Pistol. Per mapmaster.io (Back-Alley Shop list), he stands next to a rock at the castle wall in Demeniss; the town is not named there."},
-    {name:"Dahlia",role:"Innkeeper of Hernand Inn · Food shop and recipe vendor",region:"Hernand Inn, City of Hernand",conf:"high",bio:"Innkeeper of Hernand; per the game description, her tavern is always visited by travelers and Freeswords, but where many come and go, there are also people who skip out on their bill, which worries her greatly. Per Fextralife, the Hernand Inn is in the center of the City of Hernand near the tailor, forge and equipment shop. Stock per questlog: Small Bag (50 Copper), basic food (Water, Bread, Beer, Cheese, Jerky, Wine, Fruit Tea, Fruit Juice), hot dishes (among others Braised Fish, Pickled Vegetables, Pan-Fried Rice Cakes, Fish Stew, Bird Soup) and the recipes Pickled Vegetables, Braised Fish and Pan-Fried Rice Cakes. She also sells the Food Supply Contract - Hernand (1,053 Copper); per the item text, it allows the purchase of Hernandian dishes, and the associated knowledge entry names her as the supplier and the Greymanes as customers. Fextralife lists it as Food Trade Agreement, which is only unlocked at maximum trust."},
-    {name:"Conrad",role:"Greymane carpenter (furniture maker) and Vendor",region:"Greymane Camp",conf:"medium",bio:"Carpenter of the Greymanes; per the game description, a spirited young man who acts impulsively rather than brooding for long, often causing chaos but not letting himself be discouraged (he is convinced that it will work next time). Own commission 'Conrad's Request': He wants the craft secret of the best bed; Kliff is to ask a scholar at the Scholastone Institute about it and deliver the secret (reward Medium Bag). Stock per questlog (over 25 items): dishes (e.g. Satisfying Fish Porridge, Hearty Steamed Seafood), the finished elixirs Apollonia's and Freya's Elixir (300 Copper each), Recipe: Pickled Vegetables, cloth armor (among others Fundamentalist's, Antumbra and Demenissian Rebel), Blazing Spear (1,300 Copper), Runewalker Shield (1,057 Copper), Spring Green Dye and pet housing. Where exactly in the camp his stand is located is not recorded."},
-    {name:"Grimnir",role:"Master craftsman of Kilnden Workshop · Kuku Blacksmith",region:"Kilnden Workshop, Hernand",conf:"high",bio:"Per the game description, a master of the Kilnden Workshop who stands out in Hernand for his Visione, which is rare there: a brilliant engineer who restored the Kuku pot solely from the ancient image in a memory fragment, but whose arrogant and egocentric manner often makes him create obstacles for himself. For repairing the generator and kiln, he promises Kliff an iron pot (mission 'The Mysterious Pot', Chapter 4; unlocks the Kuku workshop). Kuku items and packs are crafted at his workshop and upgraded with Sanctum Cores (details on the page Locations & Bells: Kilnden Workshop); per questlog, he also crafts ammunition (Arrow, Bullet, Small Cannonball, Poison Arrow), jewelry and numerous armors, including The Masked Liberator's, Blackwing and Skyblazer."}
+    {name:"Rhett",role:"Weapon & equipment Vendor ('The Artist of Iron')",region:"Hernand Equipment Shop",conf:"high",bio:"Ausrüstungshändler von Hernand; laut Spielbeschreibung von Jugend an ein begabter Meister der Eisenbearbeitung ('The Artist of Iron') und ständig auf der Suche nach hochwertigen Erzen. Laden laut Fextralife in der Stadt Hernand, direkt vor Tinas Schneiderei. Sortiment laut questlog u. a. Munition, Erze, Kleine Tasche, Blaupause: Wetzstein, Waffen (Bekker-Reihe, Rhetts Langschwert, Jemel-Pistole), Plattenrüstungen (Canta, Baltheon) sowie den Ausrüstungsliefervertrag aus Hernand."},
+    {name:"Patrigio",role:"Secret traveling Vendor",region:"Hernand (nachts, zufällig)",conf:"high",bio:"Nachts schwer auffindbarer Händler mit besonderen Waren; erscheint u.a. westlich der Kilnden-Werkstatt und nahe der Frühlingsmühle."},
+    {name:"Tina",role:"Tailor",region:"Hernand Tailor's Shop",conf:"high",bio:"Schneiderin von Hernand; laut Spielbeschreibung bedient sie nach Jahren im Geschäft traditionelle wie moderne Stile. Laden laut Fextralife in der Stadt Hernand. Sortiment laut questlog u. a. Kleidung und Mützen (Hernandische Bankettkleidung, Hernandischer Bankett-Umhang, Cloth Caps), Leder- und Stoffrüstungen (Duskfang, Vildyne) sowie den Bekleidungsliefervertrag aus Hernand."},
+    {name:"Alden",role:"General goods Vendor (Provisioner)",region:"Hernand Provisioner's Shop",conf:"high",bio:"Gemischtwarenhändler der Stadt Hernand; laut Spielbeschreibung umgänglich und mehr am Plaudern als am Verkaufen interessiert. Sortiment laut questlog u. a. Kleine Tasche, Werkzeuge (Angelrute, Schaufel, Spitzhacke, Holzfälleraxt, Laterne), Haushaltswaren, Baupläne für Einrichtung sowie den Gemischtwaren-Liefervertrag aus Hernand."},
+    {name:"Merton",role:"Stable keeper",region:"Hernand Stable",conf:"high",bio:"Stallmeister von Hernand; laut Spielbeschreibung ein herausragender Reiter, der in jungen Jahren als Kurier für Haus Celeste diente und heute im Ruhestand die Ställe nahe Burg Hernand führt (Hernand Stable in der Stadt Hernand)."},
+    {name:"Tranan",role:"Quartermaster & equipment Vendor (Greymane member)",region:"Greymane Camp / Howling Hill",conf:"high",bio:"Quartiermeister der Graumähnen; laut Spielbeschreibung zählt seine Eisenkunst zu den besten in ganz Pywel, er ist laut, großherzig und äußerst penibel — wer eine Waffe aus seiner Schmiede achtlos behandelt, bekommt seine scharfe Zunge zu spüren. Führt laut Fextralife den Base Camp Ausrüstungsladen im Graumähnen-Camp auf dem Heulenden Hügel. Sein Sortiment umfasst laut questlog über 100 Posten (Munition, Erze, Waffen und Rüstungen) und enthält auch Stücke aus den Läden regionaler Händler wie Kathor, Temir, Khron, Leore und Nork. Die regionalen Ausrüstungslieferverträge (Item-Text: 'permits the purchase of … equipment'; Wissenseintrag: Lieferant ist der Händler, Kunde 'The Greymanes') gibt es laut questlog u. a. bei Rhett (Hernand), Temir (Calphade), Kathor (Demeniss), Khron (Tariv), Leore (Delesyia), Nork (Kharonso), Gunter (Pailune) und Helmett (Starkhelm-Schmiede, Rüstungswerkstatt von Haus Elemore; 1.820 Kupfer). Weitere Contracts (Auswahl): Dahlia (Hernand Essen-Liefervertrag), Grana (Liefervertrag für Kochzutaten aus Kharonso, Wirtin im Kharonso Inn) und Elise (Liefervertrag für Tarivs Kleidung, Schneiderin von Tariv; der Contract wird auch für die Mission 'Bring the wine' vergeben). Wie genau die Contracts Tranans Camp-Sortiment erweitern, ist in den Quellen nicht wörtlich belegt."},
+    {name:"Kathor",role:"Equipment Vendor · Demeniss",region:"Demeniss",conf:"medium",bio:"Ausrüstungshändler von Demeniss; laut Spielbeschreibung empfiehlt er dank großer Kampferfahrung aus der Zeit vor seinem Händlerleben passende Waffen und führt sein Können gelegentlich vor. Sortiment laut questlog: Munition (Pfeil, Bullet, Kleine Kanonenkugel), Erze, Leather Armors of the World, Vol. I, Blaupause: Amboss, demenissische Waffen und Rüstungen sowie den Demeniss-Ausrüstungsliefervertrag, der laut Item-Beschreibung den Kauf demenissischer Ausrüstung erlaubt. Laut mapmaster.io steht er vor einem Gebäude in der Stadtmitte (Guide 'Ausrüstungsladen': 'middle of the city', Region Demeniss); welche Stadt gemeint ist, nennt die Quelle nicht."},
+    {name:"Temir",role:"Equipment Vendor · Calphade",region:"Thalwynd, Hernand (Calphade)",conf:"medium",bio:"Ausrüstungshändler von Calphade; laut Spielbeschreibung erforscht er, wie sich Waffen leichter machen lassen, ohne an Kraft zu verlieren, und präsentiert seine Ware gern auffällig. Sortiment laut questlog: Munition, Erze, Shields of the World, Vol. I und II, Unyielding-Warrior-Plattenrüstung, Balton- und Thalwynd-Waffen und -Schilde, Lanford-Großschild, Schrotflinten (Mortimer, Metilbahm) sowie den Calphade-Ausrüstungsliefervertrag. Laut mapmaster.io betreibt er den Thalwynd Ausrüstungsladen im Dorf Thalwynd."},
+    {name:"Quentin",role:"Equipment Vendor · White Mountains outpost",region:"White Mountains (Außenposten)",conf:"medium",bio:"Ausrüstungshändler am Außenposten in den White Mountains; laut Spielbeschreibung Meisterschüler von Rekel, dem Schildschmied von Calphade. Sein Fernweh lässt den Laden oft unbesetzt, und er sammelt Kuriositäten aus den White Mountains. Sortiment laut questlog: Erze, Schilde (Rekel-Großschild, Hirschkönigs Schild, Tardik-Schild u. a.) sowie Ausrüstung der Reihen 'of the Fallen Kingdom' und 'of the Shadows'. Kein Supply Contract."},
+    {name:"Leore",role:"Equipment Vendor · Delesyia",region:"Delesyia",conf:"medium",bio:"Ausrüstungshändler von Delesyia mit Laden im Herzen einer von Maschinen geprägten Stadt; laut Spielbeschreibung überzeugt, Ausrüstung raffinierter als jede Maschine zu fertigen, und insgeheim stark auf seinen Freund, den Schmied Renier, angewiesen. Sortiment laut questlog: Munition, Erze, Plate Armors of the World, Vol. I, Ferman-Plattenrüstung, delesyische Waffen (u. a. Delesyische Muskete, Marnis Muskete, Electro-Mecha-Waffen) sowie den Ausrüstungsliefervertrag mit Delesyia. Laut mapmaster.io auf der Südseite von Delesyia."},
+    {name:"Khron",role:"Equipment Vendor · Tariv",region:"Tariv, Demeniss",conf:"high",bio:"Ausrüstungshändler im Zaubererdorf Tariv (laut mapmaster.io am Südeingang); laut Spielbeschreibung als Zauberer nur mäßig begabt, als Waffenschmied aber herausragend: Er fertigt Ausrüstung für andere Zauberer und hält von Zeit zu Zeit Riten für im Kampf Gefallene. Sortiment laut questlog: Munition, Erze, Accessories of the World, Vol. II, Stäbe (Schamanenstab, Stab des dunklen Anbeters u. a.), Icewing- und Frostcursed-Plattenrüstung sowie den Liefervertrag für Ausrüstung von Tariv."},
+    {name:"Nork",role:"Equipment Vendor · Kharonso",region:"Kharonso, Hernand",conf:"high",bio:"Ausrüstungshändler im Trolldorf Kharonso hinter dem südwestlichen Gebirge Hernands (laut mapmaster.io bei einer Ausgrabungsstätte in Hernand); laut Spielbeschreibung verbindet er traditionelles Handwerk mit akademischem Wissen, das Bienenwachs zur Veredelung stammt von einer nahen Imkerei. Sortiment laut questlog: Munition, Erze, Ranged Weapons of the World - Feuerwaffen, Vol. I, Bekker-Waffen, Scholastein-Uniform, Runenläufer-Schild sowie den Ausrüstungsliefervertrag von Kharonso."},
+    {name:"Ronan",role:"Back Alley Vendor · Buyer for the Beggars' Alliance",region:"Hernand - Communal Training Grounds",conf:"medium",bio:"Hinterhof-Händler bei den Schwerthalle in den Bruchbuden, einer von einem strengen Schwertkämpfer geführten Trainingshalle im Armenviertel. Laut Spielbeschreibung meidet die Bettlerallianz den Handel mit Diebesgut, um nicht als kriminelle Organisation zu gelten, vertraut herrenlose Antiquitäten aber Ronan an, der Geschäfte in Grenzen zu halten weiß. Sortiment laut questlog: Munition (auch Giftpfeil), Proviant, Key, Mask, Tarnumhang, Tarngewand, Sunset-Reed-Ausrüstung, Hohles Antlitz und Blaupause: Feine Angelrute."},
+    {name:"Brek",role:"Back Alley Vendor · Demeniss",region:"Demeniss",conf:"medium",bio:"Hinterhof-Händler in Demeniss; laut Spielbeschreibung wurde er aus unbekanntem Grund von den Righteous Inquisitors gejagt, macht aber unbeirrt weiter Geschäfte. Sortiment laut questlog: Munition (auch Explosionspfeil), Proviant, Key, Mask, Tarnumhang, Tarngewand, Alchemieformel: Astrids Elixier, Knight-of-Carnage- und Condemner-Plattenrüstung, Streitkolben des Ehrgeizes und Caliburns Gnadenpistole. Laut mapmaster.io (Back-Alley-Shop-Liste) steht er neben einem Felsen an der Burgmauer in Demeniss; die Stadt wird dort nicht genannt."},
+    {name:"Dahlia",role:"Innkeeper of Hernand Inn · Food shop and recipe vendor",region:"Hernand Inn, City of Hernand",conf:"high",bio:"Tavernenwirtin von Hernand; laut Spielbeschreibung ist ihre Taverne stets von Reisenden und Freeswords besucht, doch wo viele ein- und ausgehen, gibt es auch Zechpreller, was ihr große Sorgen bereitet. Laut Fextralife liegt das Hernand Inn im Zentrum der Stadt Hernand nahe Schneiderei, Schmiede und Ausrüstungsladen. Sortiment laut questlog: Kleine Tasche (50 Kupfer), Grundnahrung (Water, Brot, Bier, Käse, Trockenfleisch, Obstwein, Früchtetee, Fruchtsaft), warme Gerichte (u. a. Gedünsteter Fisch, Eingelegtes Gemüse, Gebratener Reiskuchen, Fischsuppe, Vogelfleischsuppe) sowie die Rezepte Eingelegtes Gemüse, Gedünsteter Fisch und Gebratener Reiskuchen. Außerdem verkauft sie den Hernand Essen-Liefervertrag (1.053 Kupfer); laut Item-Text erlaubt er den Kauf hernandischer Gerichte, der zugehörige Wissenseintrag nennt sie als Lieferantin und die Graumähnen als Kunden. Fextralife führt ihn als Food Trade Agreement, das erst bei höchstem Vertrauen freigeschaltet wird."},
+    {name:"Conrad",role:"Greymane carpenter (furniture maker) and Vendor",region:"Greymane Camp",conf:"medium",bio:"Zimmermann der Graumähnen; laut Spielbeschreibung ein temperamentvoller junger Mann, der eher impulsiv handelt, als lange zu grübeln, und dabei oft für Chaos sorgt, sich aber nicht entmutigen lässt (er ist überzeugt, dass es beim nächsten Mal klappt). Eigene Commission 'Anfrage von Conrad's Request': Er will das Handwerksgeheimnis des besten Bettes, Kliff soll dazu einen Gelehrten am Scholastein-Institut fragen und das Geheimnis überbringen (Belohnung Mittelgroße Tasche). Sortiment laut questlog (über 25 Posten): Gerichte (z. B. Vollgeladener Fischbrei, Reichliche gedünstete Meeresfrüchte), die fertigen Elixiere Apollonia's und Freyas Elixier (je 300 Kupfer), Rezept: Eingelegtes Gemüse, Stoffrüstungen (u. a. Fundamentalist's, Antumbra und Demeniss-Rebell), Feuerspeer (1.300 Kupfer), Runenläufer-Schild (1.057 Kupfer), Färbemittel: Frühlingsgrün und Haustier-Unterkünfte. Wo genau im Lager sein Stand liegt, ist nicht erfasst."},
+    {name:"Grimnir",role:"Master craftsman of Kilnden Workshop · Kuku Blacksmith",region:"Kilnden Workshop, Hernand",conf:"high",bio:"Laut Spielbeschreibung ein Meister der Kilnden-Werkstatt, der in Hernand durch die dort seltene Visione auffällt: ein brillanter Ingenieur, der den Kuku-Topf allein anhand des uralten Bildes aus einem Erinnerungsfragment wiederherstellte, dessen arrogante und egozentrische Art ihn aber oft selbst Hindernisse schaffen lässt. Für die Reparatur von Generator und Brennofen verspricht er Kliff einen Eisentopf (Mission 'Der geheimnisvolle Topf', Kapitel 4; schaltet die Kuku-Werkstatt frei). Bei ihm werden Kuku-Items und -Packs gefertigt und mit Sanktum-Cores ausgebaut (Details auf der Seite Orte & Glocken: Kilnden-Werkstatt); laut questlog fertigt er außerdem Munition (Pfeil, Bullet, Kleine Kanonenkugel, Giftpfeil), Schmuck und zahlreiche Rüstungen, darunter The Masked Liberator's, Blackwing und Skyblazer."}
   ]
 };

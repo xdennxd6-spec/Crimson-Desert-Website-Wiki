@@ -12,8 +12,7 @@
    "dub": [
     "d02:ARMOR[name=Schtump Cloth Cloak].source",
     "d02:ARMOR[name=Shadowleaf Cloak].source",
-    "d02:ARMOR[name=Scarecrow Cloak].source",
-    "d02:ARMOR[name=Elegant Carmine Leather Cloak].source"
+    "d02:ARMOR[name=Scarecrow Cloak].source"
    ]
   },
   {
@@ -30,7 +29,9 @@
     "d02:ARMOR[name=Light of the Battlefield Cloth Cloak].effect",
     "d02:ARMOR[name=Beighen Cloth Cloak].effect",
     "d02:ARMOR[name=Tariv Cloth Cloak].effect",
-    "d02:ARMOR[name=The Masked Liberator's Cloth Cloak].effect"
+    "d02:ARMOR[name=The Masked Liberator's Cloth Cloak].effect",
+    "d02:ARMOR[name=Demenissian Noble's Cloak].effect",
+    "d02:ARMOR[name=Hernandian Noble's Cloak].effect"
    ]
   },
   {
@@ -133,10 +134,11 @@
   },
   {
    "id": "d02:ARMOR[name=Axiom Bracelet].source",
-   "de": "questlog: Missionsbelohnung 'Defeat Myurdin' (Quest 'Ambush')",
-   "hash": "3c4a4db8bd37",
+   "de": "questlog: Missionsbelohnung 'Besiege Myurdin' (Quest 'Überfall')",
+   "hash": "9ba91ab55bea",
    "art": "kurz",
-   "en": "questlog: Mission reward 'Defeat Myurdin' (Quest 'Ambush')"
+   "en": null,
+   "en_alt": "questlog: Mission reward 'Defeat Myurdin' (Quest 'Ambush')"
   },
   {
    "id": "d02:ARMOR[name=Axiom Bracelet].effect",
@@ -171,7 +173,10 @@
     "d02:ARMOR[name=Delesyian Cloth Cloak].effect",
     "d02:ARMOR[name=Northern Fighter's Chain Cloak].effect",
     "d02:ARMOR[name=Lauques Cloth Cloak].effect",
-    "d02:ARMOR[name=Scarecrow Cloak].effect"
+    "d02:ARMOR[name=Scarecrow Cloak].effect",
+    "d02:ARMOR[name=Delesyian Noble's Cloak].effect",
+    "d02:ARMOR[name=Pailunese Cloak].effect",
+    "d02:ARMOR[name=Varnian Noble's Cloak].effect"
    ]
   },
   {
@@ -190,10 +195,11 @@
   },
   {
    "id": "d02:ARMOR[name=Stirrups of the Open Sky].source",
-   "de": "questlog: Belohnung der Mission „Defeat the Queen Spider“; Händler Sumore",
-   "hash": "9ca7a2509880",
+   "de": "questlog: Belohnung der Mission „Bezwinge die Spinnenkönigin“; Händler Smaya",
+   "hash": "010a9bd46669",
    "art": "kurz",
-   "en": "questlog: reward for the mission \"Defeat the Queen Spider\"; Vendor Sumore"
+   "en": null,
+   "en_alt": "questlog: reward for the mission \"Defeat the Queen Spider\"; Vendor Sumore"
   },
   {
    "id": "d02:ARMOR[name=Stirrups of the Open Sky].effect",
@@ -312,13 +318,6 @@
    "en": "Def +0: 5; max level (+10): 18 per questlog (item ID 1001236). Wiki value 3 unconfirmed, replaced."
   },
   {
-   "id": "d02:ARMOR[name=Great Thief's Gloves].source",
-   "de": "Händler Grimrak; Missionsbelohnung „Return the house seal“ (laut questlog; Ort nicht erfasst)",
-   "hash": "0e02d20ff550",
-   "art": "kurz",
-   "en": "Vendor Grimrak; Mission reward \"Return the house seal\" (per questlog; location not recorded)"
-  },
-  {
    "id": "d02:ARMOR[name=Great Thief's Gloves].effect",
    "de": "ATK +31, DEF +16",
    "hash": "69655d2d7ae5",
@@ -337,10 +336,11 @@
   },
   {
    "id": "d02:ARMOR[name=Catfish Plate Helm].source",
-   "de": "questlog: Belohnung der Mission „Talk to Marek“ / „Defeat Sir Catfish“; Händler Slywek",
-   "hash": "3aac30fe721a",
+   "de": "questlog: Belohnung der Mission „Sprich mit Marek“ / „Besiege Welsmensch“; Händler Slywek",
+   "hash": "113153da2fbb",
    "art": "kurz",
-   "en": "questlog: reward for the mission \"Talk to Marek\" / \"Defeat Sir Catfish\"; Vendor Slywek"
+   "en": null,
+   "en_alt": "questlog: reward for the mission \"Talk to Marek\" / \"Defeat Sir Catfish\"; Vendor Slywek"
   },
   {
    "id": "d02:ARMOR[name=Catfish Plate Helm].notes",
@@ -409,13 +409,6 @@
    "en": "Def +0: 8; max level (+10): 39 per questlog (item ID 1001402)."
   },
   {
-   "id": "d02:ARMOR[name=Windmere Standard Plate Armor].source",
-   "de": "Händler Brek; Missionsbelohnung „Hand over the bismuth ore“ (laut questlog; Ort nicht erfasst)",
-   "hash": "ca64d9f487af",
-   "art": "kurz",
-   "en": "Vendor Brek; Mission reward \"Hand over the bismuth ore\" (per questlog; location not recorded)"
-  },
-  {
    "id": "d02:ARMOR[name=Windmere Standard Plate Armor].notes",
    "de": "Def +0: 8; Höchststufe (+10): 39 laut questlog (Item-ID 1001413).",
    "hash": "d9d6b79389ea",
@@ -424,10 +417,11 @@
   },
   {
    "id": "d02:ARMOR[name=Bear Hide Cloak].source",
-   "de": "questlog: Händler Tobit; Drop: Bear, Black Bear, Grizzly Bear, Captured Bear u. a.",
-   "hash": "545f58607024",
+   "de": "questlog: Händler Tobit; Drop: Bear, Schwarzbär, Graubär, Gefangener Bär u. a.",
+   "hash": "2a8a542e815c",
    "art": "kurz",
-   "en": "questlog: Vendor Tobit; Drop: Bear, Black Bear, Grizzly Bear, Captured Bear among others"
+   "en": null,
+   "en_alt": "questlog: Vendor Tobit; Drop: Bear, Black Bear, Grizzly Bear, Captured Bear among others"
   },
   {
    "id": "d02:ARMOR[name=Bear Hide Cloak].effect",
@@ -516,7 +510,9 @@
     "d02:ARMOR[name=St. Halssius Priest's Cloak].effect",
     "d02:ARMOR[name=Shadowleaf Cloak].effect",
     "d02:ARMOR[name=Jackal Cloth Cloak].effect",
-    "d02:ARMOR[name=Blinding Arrow Cloth Cloak].effect"
+    "d02:ARMOR[name=Blinding Arrow Cloth Cloak].effect",
+    "d02:ARMOR[name=Demeniss Ceremonial Cloak].effect",
+    "d02:ARMOR[name=Scholastone Cloak].effect"
    ]
   },
   {
@@ -549,10 +545,11 @@
   },
   {
    "id": "d02:ARMOR[name=Deceiver's Fedora].source",
-   "de": "questlog: Drop von Noble Punter (5 %); Händler Seratien",
-   "hash": "95089ef62ce5",
+   "de": "questlog: Drop von Adliger Glückspieler (5 %); Händler Seratien",
+   "hash": "26fabe488278",
    "art": "kurz",
-   "en": "questlog: drop from Noble Punter (5%); Vendor Seratien"
+   "en": null,
+   "en_alt": "questlog: drop from Noble Punter (5%); Vendor Seratien"
   },
   {
    "id": "d02:ARMOR[name=Deceiver's Fedora].notes",

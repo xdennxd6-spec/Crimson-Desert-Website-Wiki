@@ -13,7 +13,10 @@
 //   glossar   steht ein Begriff aus i18n/glossar.json in de, muss der englische Wert in en stehen (Groß-/Klein egal;
 //             längere Begriffe zuerst, Werte mit ?-Präfix werden nicht erzwungen)
 //   laenge    en/de zwischen 0,5 und 2,0 (erst ab 12 Zeichen de, darunter sind Wortlängen zu zufällig)
-//   rest      keine deutschen Restwörter (Liste häufiger Wörter); Umlaute in en nur als Warnung (Eigennamen)
+//   rest      keine deutschen Restwörter (Liste häufiger Wörter); Umlaute in en nur als Warnung (Eigennamen). Nicht
+//             gezählt: Zitate direkt nach German/DE, die wörtlich im deutschen Text stehen (deutscher Spielname als
+//             Wortlaut), und Wörter in Mischschreibung (BiS)
+//   laenge    Ausnahme: Kapitelnamen "Deutsch (English)" werden genau der Klammerinhalt (nur CHAPTERS[…].title)
 // Zwei Arten von Befunden:
 //   offen   en fehlt, oder der deutsche Text an einer Fundstelle hat sich geändert (dann zuerst i18n-extract). Mit einem
 //           Paketnamen sind das Fehler (das Paket soll fertig sein), mit --alle nur Zählung: das Paket bleibt "offen",
@@ -55,6 +58,9 @@ verteidigung wert werte erhält besiegen besiegt kaufen nördlich südlich östl
 hinter oben unten links rechts zwischen danach dann zuerst immer jeder jede alle mehr weniger erst zweite dritte letzte neue neu
 teil teile oben eisenerz kupfererz bauplan questreihe startwaffe startausrüstung missionsbelohnung nachbau erfasst`.split(/\s+/).filter(Boolean));
 
+// Zitat direkt nach "German"/"DE" (höchstens 25 Zeichen dazwischen, ohne Satzende), in " " „ “ “ ” ' ' ‚ ‘
+const DE_ZITAT = /\b(?:German|DE)\b[^"„“'‚.;:<>]{0,25}?(?:"([^"]*)"|„([^“”"]*)[“”"]|“([^”]*)”|'([^']*)'|‚([^‘’']*)[‘’'])/g;
+
 function pruefeEintrag(e, fehler, warn, offen) {
   const F = (t) => fehler.push(`${e.id}: ${t}`);
   const O = (t) => offen.push(`${e.id}: ${t}`);
@@ -78,7 +84,11 @@ function pruefeEintrag(e, fehler, warn, offen) {
     rest = rest.replace(new RegExp(re.source, "g"), " ".repeat(de.length));
     if (!enKlein.includes(wert.toLowerCase())) F(`Glossar: „${de}“ verlangt „${wert}“`);
   }
-  if (e.de.length >= 12) {
+  // Ausnahme (08.11.2026): Kapitelnamen "Deutscher Titel (English Title)" werden zu "English Title", das ist kürzer als
+  // die Hälfte. Nur für CHAPTERS[…].title, sonst könnte ein ganzer Satz vor einer Klammer wegfallen (Gegenprüfung).
+  const klammer = /^(.+?)\s*\(([^()]+)\)$/.exec(e.de.trim());
+  const nurKlammer = klammer && en.trim() === klammer[2].trim() && [e.id, ...(e.dub || [])].every((id) => /:CHAPTERS\[[^\]]*\]\.title$/.test(id));
+  if (e.de.length >= 12 && !nurKlammer) {
     const q = en.length / e.de.length;
     if (q < 0.5 || q > 2.0) F(`Länge en/de = ${q.toFixed(2)} (erlaubt 0,5 bis 2,0)`);
   }
@@ -86,7 +96,12 @@ function pruefeEintrag(e, fehler, warn, offen) {
   let pruef = en;
   for (const v of glossarEn) pruef = pruef.split(v).join(" ");
   pruef = pruef.replace(/<[^>]+>/g, " ");
-  const w = pruef.toLowerCase().match(/[a-zäöüß]+/g) || [];
+  // Ausnahmen (08.11.2026): ausdrücklich als deutsch markierte Zitate (German "Aus der Asche", DE 'Morgen in der neuen
+  // Heimstatt', German quest name is „…“) bleiben Wortlaut (stil.md Regel 2); Wörter in Mischschreibung (BiS) sind Kürzel.
+  // Nur Zitate, die wörtlich auch im deutschen Text stehen (Gegenprüfung 08.11.2026: sonst ließe "DE '…'" beliebig viel
+  // Deutsch durch).
+  pruef = pruef.replace(DE_ZITAT, (m, ...g) => { const q = g.slice(0, 5).find((x) => x != null) || ""; return q.length >= 3 && e.de.includes(q) ? " " : m; });
+  const w = (pruef.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter((x) => !/[a-zäöüß][A-ZÄÖÜ]/.test(x)).map((x) => x.toLowerCase());
   const treffer = [...new Set(w.filter((x) => REST.has(x)))];
   if (treffer.length) F(`deutsche Restwörter: ${treffer.join(", ")}`);
   const uml = [...new Set(pruef.match(/[A-Za-z]*[äöüÄÖÜß][A-Za-zäöüß]*/g) || [])];

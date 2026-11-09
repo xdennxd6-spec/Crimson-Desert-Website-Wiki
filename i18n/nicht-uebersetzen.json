@@ -31,13 +31,19 @@
    "SANCTUM_IDS",
    "CRAFT_TIER_PREFIX",
    "CRAFT_HP_RE",
-   "SIGIL_AMULETS"
+   "SIGIL_AMULETS",
+   "DE_NAMES",
+   "REIT_ARTEN",
+   "_reitArt"
   ],
   "_einzelgruende": {
    "ENEMY_DROPS": "Itemnamen der Spieldaten (englisch) und NPC-Schlüssel, die Bestiarium-Einträge verknüpfen.",
    "DLC_GEAR_TOOLS_DE": "Deutsche Zweitnamen der DLC-Alltagswerkzeuge (Bratpfanne ...), in der englischen Fassung nicht nötig; Anzeige ggf. per Code-Patch ausblenden.",
    "SIGIL_AMULETS": "Namensliste, nach der der Code Sigil-Amulette erkennt.",
-   "TROPHY_GRADES": "Schlüssel und Farbwerte der Trophäenstufen."
+   "TROPHY_GRADES": "Schlüssel und Farbwerte der Trophäenstufen.",
+   "DE_NAMES": "Zuordnung englischer Spielnamen zu deutschen Anzeigenamen (data/d00-de-namen.js, seit 06.11.2026), kein Fließtext. Die englische App zeigt die englischen Spielnamen: i18n-apply schreibt data-en/d00-de-namen.js mit leerem DE_NAMES ({}), damit deN/deT/deQ/deE/_deS dort unverändert durchreichen (Liste LEERE_KONSTANTEN in scripts/i18n-apply.mjs).",
+   "REIT_ARTEN": "Filterwerte der Reit- und Tierausrüstung (d14-reit.js: _reitArt===a, x.art===a, c(Sattel)). Anzeige-Übersetzung braucht einen Code-Patch, keine Datenänderung.",
+   "_reitArt": "Laufzeitvariable des Reit-Filters (d14-reit.js), Startwert alle ist ein Filterwert."
   }
  },
  "konstanten_muster": {
@@ -77,7 +83,8 @@
   "char": "Figurenkennung (Kliff/Damiane/Oongka), Filterwert.",
   "reg": "Regionswert, der Code vergleicht x.reg===r und x.reg==='Pailune'.",
   "lbl": "Bezeichner, an dem der Code die Herkunft eines Rüstungswerts erkennt (ARMOR_PROV).",
-  "region": "Regionswert, Schlüssel für Farben und Gruppen (REGION_COLORS[normReg(o.region)], Nebenquest-Bahnen q.region===r). Vorsorglich ausgeschlossen (Gegenprüfung 03.11.2026); Phase 2 kann einzelne Konstanten nach Code-Prüfung über felder_erlaubt_je_konstante freigeben und die Anzeige per Code-Patch übersetzen."
+  "region": "Regionswert, Schlüssel für Farben und Gruppen (REGION_COLORS[normReg(o.region)], Nebenquest-Bahnen q.region===r). Vorsorglich ausgeschlossen (Gegenprüfung 03.11.2026); Phase 2 kann einzelne Konstanten nach Code-Prüfung über felder_erlaubt_je_konstante freigeben und die Anzeige per Code-Patch übersetzen.",
+  "c": "Belegstatus ok/unb/nb (DLC_*, ROM_*): _dlcV/_romCell rechnen damit (c==='nb', dlc-unb). Seit 08.11.2026 ausdrücklich; vorher nur über die Kollision mit Literalen in index.html geschützt."
  },
  "felder_je_konstante": {
   "_grund": "Feldnamen, die nur in einzelnen Konstanten Schlüssel sind.",
@@ -113,6 +120,39 @@
   "RESSORTS": {
    "glyph": "Symbolzeichen.",
    "col": "Spaltenkennung."
+  },
+  "REIT_AUSRUESTUNG": {
+   "art": "Filterwert (data-art, Vergleich mit REIT_ARTEN und c(Sattel) im Renderer von d14-reit.js).",
+   "q": "Questname, Sprungziel (cdGoLink(quests,o.q,…)); Anzeige steht in t."
+  },
+  "REIT_VERWEISE": {
+   "sec": "App-Bereich (cdGoLink(v.sec,…))."
+  },
+  "BESCHAFFUNG": {
+   "art": "Schlüssel von _BE_ART in index.html (welt, haendler, boss, quest, rezept, dlc, sonst).",
+   "ort": "Schlüssel in ORTE.",
+   "beleg": "Interner Herkunftsvermerk des Generators (scripts/gen-beschaffung.mjs), wird nirgends angezeigt (Gegenprüfung 08.11.2026: 1.964 Einträge gespart)."
+  },
+  "ORTE": {
+   "marker": "Kennung genau/ort/region (o.marker===region in _beBild).",
+   "en": "Englischer Ortsname, schon englisch (Kartensuche _beSuche); die englische App zeigt ihn per Code-Patch statt name.",
+   "beleg": "Interner Herkunftsvermerk, wird nirgends angezeigt."
+  },
+  "SAMMEL_UEBERSICHT": {
+   "bereich": "Schlüssel von SAMMEL_BEREICHE (e.bereich===b.k).",
+   "karte": "Name in COLLECTIBLES, Sprungziel (colJump).",
+   "sec": "App-Bereich (showSec).",
+   "bsp": "Paare [englischer Spielname, deutscher Spielname]; der englische Name steht schon im ersten Feld. Englische Anzeige (nur das erste Feld) braucht einen Code-Patch, keine Übersetzung."
+  },
+  "ZUTAT_GRUPPEN": {
+   "mitglieder": "Englische Spielnamen der Zutaten (Anzeige über deN), Schlüssel wie name."
+  },
+  "ROM_WITCHES": {
+   "series": "Englischer Spielname der Romanze-Reihe (lang=\"en\"), schon englisch.",
+   "seriesDe": "Deutscher Spielname der Reihe (wie Feld de); der englische steht in series."
+  },
+  "ROM_PERKS": {
+   "i": "Symbolschlüssel (pin/go/info) im Romanze-Renderer."
   }
  },
  "felder_erlaubt_je_konstante": {
@@ -128,7 +168,9 @@
   "datei": "\\.(webp|png|jpe?g|svg|gif|mp4|webm|json|js|html)$",
   "farbe": "^(#[0-9a-fA-F]{3,8}|rgba?\\(|var\\(--|linear-gradient)",
   "kennung": "^[a-z0-9]+(?:[_-][a-z0-9]+)+$",
-  "ohne_buchstaben": "^[^A-Za-zÄÖÜäöüß]*$"
+  "ohne_buchstaben": "^[^A-Za-zÄÖÜäöüß]*$",
+  "fx_schluessel": "^(hp|dur|spirit|ice|fire|rev|stam|def|atk|atkspd)$",
+  "_grund_fx_schluessel": "Erstes Feld der FOOD_ELIXIRS-Tripel fx [Schlüssel, Bezeichnung, Wert]: Symbol- und CSS-Schlüssel (FD_FX[x[0]], fd-fx-<x>). Ohne eigenes Feld nur über den Wert ausschließbar (atkspd fiel 08.11.2026 als einziger durch das Lexikon)."
  },
  "sprachneutral": "Zeichenketten, deren Wörter alle schon englisch sind (Lexikon aus den Spielnamen der Daten plus englischer Grundwortschatz in i18n-extract.mjs), werden nicht übersetzt, z. B. eingebaute Cores 'Destruction I, Insight I'. Sie stehen zur Kontrolle in i18n/uebersprungen.json. Ein Wort, das nicht im Lexikon steht, macht die Zeichenkette übersetzungspflichtig.",
  "kollision": "Datenwerte, die wortgleich als Zeichenketten-Literal oder value-/data-Attribut in index.html vorkommen, werden nicht übersetzt: der Code könnte damit vergleichen oder filtern. Sie stehen mit Grund 'kollision' in i18n/uebersprungen.json. Für ihre Anzeige braucht es eine Anzeige-Übersetzung (Code-Patch in gen-en oder ui-en), keine Datenänderung.",
@@ -148,6 +190,7 @@
   "_r2b1Kind und Rezept-Kurven": "/nicht erfasst/i auf Crafting-Effekttexten (index.html ca. Z. 15424, 15524) -> vor dem Übersetzen von CRAFTING.effect Code-Patch für 'not recorded'.",
   "_locKap": "/Kap\\.\\s*(\\d+)/ auf LOCATIONS.desc (ca. Z. 16524) -> vor dem Übersetzen Code-Patch für 'Ch.'.",
   "_locSplit": "teilt LOCATIONS-Texte an deutschen Abkürzungen (ca. Z. 16526) -> beim Übersetzen prüfen.",
-  "stationIcon, witchSvcIcon": "Symbolwahl per Regex auf deutsche Stations- und Dienstnamen (Kessel, Synthese ...) -> Werte sind derzeit per Kollision ausgeschlossen; bei Freigabe englische Alternativen ergänzen."
+  "stationIcon, witchSvcIcon": "Symbolwahl per Regex auf deutsche Stations- und Dienstnamen (Kessel, Synthese ...) -> Werte sind derzeit per Kollision ausgeschlossen; bei Freigabe englische Alternativen ergänzen.",
+  "_dlcV": "/nicht belegt/i auf DLC-Datenwerten mit c==='nb' (Kennzeichen nicht doppelt zeigen) -> Code-Patch in gen-en erkennt auch 'not confirmed' (08.11.2026)."
  }
 }

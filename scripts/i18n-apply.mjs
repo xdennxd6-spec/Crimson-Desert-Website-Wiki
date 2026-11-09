@@ -11,14 +11,41 @@
 // Ersetzt wird nur an den Fundstellen des Eintrags (id und dub) und nur, wenn der deutsche Text dort noch genau dem
 // Eintrag entspricht (Hash). Texte, die nach dem letzten i18n-extract geändert wurden, bleiben also
 // deutsch, bis das Paket nachgezogen ist.
+//
+// LEERE_KONSTANTEN (seit 08.11.2026): Konstanten, die in data-en/ als leeres Literal ({} bzw. []) stehen. Einziger Fall
+// ist DE_NAMES aus d00-de-namen.js (englischer Spielname -> deutscher Anzeigename). Die englische App soll die
+// englischen Spielnamen zeigen; mit leerem DE_NAMES reichen deN/deT/deQ/deE/_deS den Text unverändert durch, alle
+// Funktionen der Datei bleiben erhalten (index.html ruft sie überall auf). Ausschluss aus den Paketen:
+// i18n/nicht-uebersetzen.json, konstanten.liste.
 
 import fs from "fs";
 import path from "path";
 import vm from "vm";
 import { fileURLToPath } from "url";
-import { ROOT, I18N, sha12, leseJson, datenDateien, dateiKurz, zeichenketten, quote, allePakete } from "./i18n-lib.mjs";
+import { ROOT, I18N, sha12, leseJson, datenDateien, dateiKurz, zeichenketten, quote, allePakete, tokens } from "./i18n-lib.mjs";
 
 export const DATA_EN = path.join(ROOT, "data-en");
+export const LEERE_KONSTANTEN = { "d00-de-namen.js": ["DE_NAMES"] };
+
+// Ersetzt das Objekt- oder Array-Literal der Konstante name durch {} bzw. []. Fehler, wenn die Konstante fehlt oder kein
+// Literal ist (dann hat sich die Datei geändert und die Regel muss nachgezogen werden).
+export function leereKonstante(src, name, datei) {
+  const T = tokens(src);
+  for (let i = 0; i + 3 < T.length; i++) {
+    if (!(T[i].typ === "id" && /^(const|let|var)$/.test(T[i].v) && T[i + 1].typ === "id" && T[i + 1].v === name && T[i + 2].typ === "op" && T[i + 2].v === "=")) continue;
+    const auf = T[i + 3];
+    if (auf.typ !== "p" || (auf.v !== "{" && auf.v !== "[")) break;
+    let tief = 0;
+    for (let j = i + 3; j < T.length; j++) {
+      const t = T[j];
+      if (t.typ !== "p") continue;
+      if (t.v === "{" || t.v === "[" || t.v === "(") tief++;
+      else if (t.v === "}" || t.v === "]" || t.v === ")") { tief--; if (tief === 0) return src.slice(0, auf.s) + (auf.v === "{" ? "{}" : "[]") + src.slice(t.e); }
+    }
+    break;
+  }
+  throw new Error(`i18n-apply: ${datei}: Konstante ${name} nicht als Objekt-/Array-Literal gefunden (LEERE_KONSTANTEN)`);
+}
 
 export function applyEn({ leise = false } = {}) {
   const status = leseJson(path.join(I18N, "STATUS.json"), { pakete: {} });
@@ -49,6 +76,7 @@ export function applyEn({ leise = false } = {}) {
       nErsetzt++;
     }
     out += src.slice(pos);
+    for (const k of LEERE_KONSTANTEN[f] || []) out = leereKonstante(out, k, f);
     // Syntax prüfen, bevor etwas geschrieben wird
     try { new vm.Script(out, { filename: "data-en/" + f }); }
     catch (err) { throw new Error(`data-en/${f}: Syntaxfehler nach dem Ersetzen: ${err.message}`); }

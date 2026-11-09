@@ -1,0 +1,430 @@
+{
+ "paket": "541-romanze",
+ "bereich": "romanze",
+ "art": "kurz",
+ "eintraege": [
+  {
+   "id": "d13:ROM_MULTI.rows[0][1]",
+   "de": "Mehrere Romanzen laufen parallel. Die Notice sagt dazu nichts, die Guides stimmen überein.",
+   "hash": "a199673dc926",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_MULTI.rows[1][0]",
+   "de": "Neuer Partner",
+   "hash": "192031c8728d",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_MULTI.rows[1][1]",
+   "de": "Dafür musst du dich zuerst trennen.",
+   "hash": "d812e1daf94b",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_MULTI.rows[2][0]",
+   "de": "Eine Ehe je Figur?",
+   "hash": "85501d431aff",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_MULTI.rows[3][0]",
+   "de": "Figurenwechsel",
+   "hash": "ab8acb92743a",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_MULTI.rows[3][1]",
+   "de": "Je Zielperson nur eine Figur verwenden; warum, steht bei den Stolperfallen.",
+   "hash": "713bcb8140ae",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Zu früh flirten].t",
+   "de": "Zu früh flirten",
+   "hash": "bd1b149f6e7b",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Zu früh flirten].d",
+   "de": "Flirten vor normalem Vertrauen 100 wird abgelehnt und kostet 10 Vertrauen je Versuch.",
+   "hash": "0a5cf014d0d8",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Zu früher Antrag].t",
+   "de": "Zu früher Antrag",
+   "hash": "10e9ace8e995",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Zu früher Antrag].d[0]",
+   "de": "Ein zu früher Antrag wird abgelehnt.",
+   "hash": "a32bce7c6081",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Zu früher Antrag].d[1].v",
+   "de": "Das kostet 15 Vertrauen.",
+   "hash": "f62a4488fe0d",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Figurenwechsel kostet].t",
+   "de": "Figurenwechsel kostet",
+   "hash": "287b121f8819",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Figurenwechsel kostet].d[1].v",
+   "de": "Betrag und betroffene Leiste nennt keine geprüfte Quelle.",
+   "hash": "101b7794032a",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Scheidung hat ihren Preis].t",
+   "de": "Scheidung hat ihren Preis",
+   "hash": "80146dd805e2",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Scheidung hat ihren Preis].d[1].v",
+   "de": "Art und Höhe des Preises nennt keine geprüfte Quelle.",
+   "hash": "df5b1598662b",
+   "art": "kurz",
+   "en": null,
+   "dub": [
+    "d13:ROM_FAQ[q=Kann ich mich scheiden lassen?].a[1].v"
+   ]
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Als Oongka oder Damiane].t",
+   "de": "Als Oongka oder Damiane",
+   "hash": "1ea32dcc0d22",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Als Oongka oder Damiane].d[1].v",
+   "de": "Die Romanze-Reihen sind intern solche Fraktionsquests und dürften betroffen sein.",
+   "hash": "b181297ec747",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Flirten fehlt bei einer Hexe].t",
+   "de": "Flirten fehlt bei einer Hexe",
+   "hash": "bd36e8f6c230",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Quest erscheint nicht].t",
+   "de": "Quest erscheint nicht",
+   "hash": "905f9dddeafa",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Quest erscheint nicht].d.v",
+   "de": "Neue Quests erscheinen nicht immer sofort; Briefe und Tagebuch prüfen.",
+   "hash": "8d8f1f332bed",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Interaktion fehlt].t",
+   "de": "Interaktion fehlt",
+   "hash": "f87f15942136",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Interaktion fehlt].d[1].v",
+   "de": "Das Kennenlern-Gespräch schließt sich sofort: anderes versuchen und am nächsten Tag wiederholen.",
+   "hash": "2d16eab74db3",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Gespräche].t",
+   "de": "Gespräche",
+   "hash": "3f748e9fd58b",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Gespräche].d[q=Game Overdrive].v",
+   "de": "Dieselbe Aktion am selben Tag zu wiederholen bringt nichts, schadet aber nicht.",
+   "hash": "0cac85c137ee",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_TRAPS[t=Gespräche].d[q=NoobFeed].v",
+   "de": "Grobe Dialogantworten können die Beziehung bremsen.",
+   "hash": "590ccc844177",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FIXES[2].d",
+   "de": "Teile des Schenken-Menüs auf Koreanisch: behoben.",
+   "hash": "43de72df0894",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FIXES[5].d",
+   "de": "Nichts zur Romanze.",
+   "hash": "56adf9f60246",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Wie beginne ich eine Romanze?].q",
+   "de": "Wie beginne ich eine Romanze?",
+   "hash": "7724f1b0dc73",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Wie beginne ich eine Romanze?].a",
+   "de": "Herzsymbol prüfen, normales Vertrauen auf 100 bringen, dann über Interagieren > Flirten. Danach steigt die erweiterte Stufe über Schenken und Erzählen.",
+   "hash": "1e861ef10c3a",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Wen kann ich heiraten?].q",
+   "de": "Wen kann ich heiraten?",
+   "hash": "acc2072365f9",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Wen kann ich heiraten?].a[0]",
+   "de": "Die Hexen Elowen, Bari, Lyselia und Areciel sowie NPCs mit Herzsymbol.",
+   "hash": "9454d0a0a1e3",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Wen kann ich heiraten?].a[1].v",
+   "de": "Eine Namensliste weiterer Kandidaten gibt es nirgends.",
+   "hash": "1f42e892b058",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Können Oongka und Damiane heiraten?].q",
+   "de": "Können Oongka und Damiane heiraten?",
+   "hash": "a60e112789fc",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Können Oongka und Damiane heiraten?].a[0]",
+   "de": "Romanze und Heirat gelten für alle drei Figuren, die Hexen heiraten aber nur als Kliff.",
+   "hash": "a5f22da95b10",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Können Oongka und Damiane heiraten?].a[1].v",
+   "de": "Oongka und Damiane heiraten NPCs mit Herz und müssen erst einen Wohnsitz bauen.",
+   "hash": "bb12f2497aac",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Brauche ich das DLC?].q",
+   "de": "Brauche ich das DLC?",
+   "hash": "354b885438e5",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Brauche ich das DLC?].a[0]",
+   "de": "Ja, Romanze und Heirat kamen mit „Charting the Unknown“. Einen abgeschlossenen Hauptstrang braucht es nicht.",
+   "hash": "cd89d2a004c4",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Brauche ich das DLC?].a[1].v",
+   "de": "Ohne DLC gibt es keine Flirten-Option.",
+   "hash": "b68cf64e2d81",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Wie viele Tage dauert es bis zur Hochzeit?].q",
+   "de": "Wie viele Tage dauert es bis zur Hochzeit?",
+   "hash": "01e45c3415bc",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Was bringt ein Goldbarren, was bringt Platin?].q",
+   "de": "Was bringt ein Goldbarren, was bringt Platin?",
+   "hash": "793cefc26442",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Was bringt die Ehe?].q",
+   "de": "Was bringt die Ehe?",
+   "hash": "89013824747e",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Was bringt die Ehe?].a",
+   "de": "Kartensymbol, gemeinsames Reisen, regelmäßige Geschenke, Friseur und einen Wohnort für den Partner. Kampfboni nennt keine Quelle.",
+   "hash": "a2ad5a95c275",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Kann ich mich scheiden lassen?].q",
+   "de": "Kann ich mich scheiden lassen?",
+   "hash": "50cae8a3238c",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_FAQ[q=Kann ich mich scheiden lassen?].a[0]",
+   "de": "Ja, die Ehe lässt sich auflösen, „dies hat jedoch seinen Preis“.",
+   "hash": "04bfdc76e3bb",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[0]",
+   "de": "Punktwerte je Flirt und Geschenk auf der erweiterten Stufe (beim Erzählen nur Game8: bis +20), Mindestzahl der Spieltage bis 100",
+   "hash": "565687b12897",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[1]",
+   "de": "Wert eines Goldbarrens; Platin als Geschenk",
+   "hash": "8ef746244dee",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[2]",
+   "de": "Vertrauensverlust bei den anderen Figuren: Betrag und betroffene Leiste",
+   "hash": "de6dc0b1653b",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[3]",
+   "de": "Preis der Scheidung; ob erneute Heirat oder eine neue Romanze mit derselben Person möglich ist",
+   "hash": "aac7394000f5",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[5]",
+   "de": "Ob ein Wohnsitz vor der Hochzeit Pflicht ist; Namen, Orte und Kosten der 17 Wohnsitze",
+   "hash": "8327d2229d41",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[6]",
+   "de": "Ob jede Figur einen eigenen Ehepartner haben kann",
+   "hash": "310d0db2ed12",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[7]",
+   "de": "Belohnungen der Romanze-Reihen, Art und Takt der Ehepartner-Geschenke, Spielwerte der Ehe, Trophäen, Kinder",
+   "hash": "c51a7f6c5b08",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[8]",
+   "de": "Titel und Fundorte der neuen Vorlieben-Bücher",
+   "hash": "8f4e61928b59",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[9]",
+   "de": "Fest: Vertrauensschwelle, Faktor, benötigte Ausbaustufe; Zweitquelle für Kosten und Dauer",
+   "hash": "dc93267ab88a",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[10]",
+   "de": "Amtliche Reihenfolge der Questschritte; welche Hexen der Fehler aus 2.04.05 betraf",
+   "hash": "f0014123c4dd",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_GAPS[11]",
+   "de": "Spieldaten reichen nur bis 2.04.03, alles ist ungetestet im Spiel",
+   "hash": "d1ffcff4b1c5",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_LEGEND",
+   "de": "Normaler Text ist amtlich, aus den Spieldaten oder von mindestens zwei unabhängigen Guides.",
+   "hash": "0971481a0c72",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_SOURCES[t=Pearl Abyss, Patch Notes 2.04.00 (29.10.2026)].t",
+   "de": "Pearl Abyss, Patch Notes 2.04.00 (29.10.2026)",
+   "hash": "de67839ffad4",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_SOURCES[t=Feature-Übersicht (20.10.2026)].t",
+   "de": "Feature-Übersicht (20.10.2026)",
+   "hash": "3492a5efcc16",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_SOURCES[t=Bekannte Probleme (05.11.2026)].t",
+   "de": "Bekannte Probleme (05.11.2026)",
+   "hash": "95167e459553",
+   "art": "kurz",
+   "en": null
+  },
+  {
+   "id": "d13:ROM_SOURCES[t=Game8 Fest (03.11.2026)].t",
+   "de": "Game8 Fest (03.11.2026)",
+   "hash": "1f533b423561",
+   "art": "kurz",
+   "en": null
+  }
+ ]
+}

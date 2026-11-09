@@ -18,28 +18,6 @@
    "en": "Best value dish for cold zones."
   },
   {
-   "id": "d02:FOOD_ELIXIRS[name=Fish Porridge].fx[2][0]",
-   "de": "dur",
-   "hash": "c38409509b5a",
-   "art": "kurz",
-   "en": "dur",
-   "dub": [
-    "d02:FOOD_ELIXIRS[name=Clear Soup].fx[2][0]",
-    "d02:FOOD_ELIXIRS[name=Meat Soup].fx[2][0]",
-    "d02:FOOD_ELIXIRS[name=Braised Ribs].fx[3][0]",
-    "d02:FOOD_ELIXIRS[name=Fishball Soup].fx[2][0]",
-    "d02:FOOD_ELIXIRS[name=Vegetable and Seafood Porridge].fx[3][0]",
-    "d02:FOOD_ELIXIRS[name=Fruit Punch].fx[3][0]",
-    "d02:FOOD_ELIXIRS[name=Pan-Fried Marinated Meat].fx[3][0]",
-    "d02:FOOD_ELIXIRS[name=Battered Seafood].fx[3][0]",
-    "d02:FOOD_ELIXIRS[name=Vegetable Rice Cake].fx[3][0]",
-    "d02:FOOD_ELIXIRS[name=Salt-Roasted Bird Meat].fx[2][0]",
-    "d02:FOOD_ELIXIRS[name=Battered Harvest Roll].fx[2][0]",
-    "d02:FOOD_ELIXIRS[name=Haiden's Lesser Elixir].fx[1][0]",
-    "d02:FOOD_ELIXIRS[name=Astrid's Lesser Elixir].fx[1][0]"
-   ]
-  },
-  {
    "id": "d02:FOOD_ELIXIRS[name=Fish Porridge].fx[2][1]",
    "de": "Dauer",
    "hash": "f6e58177bf91",
@@ -57,6 +35,9 @@
     "d02:FOOD_ELIXIRS[name=Vegetable Rice Cake].fx[3][1]",
     "d02:FOOD_ELIXIRS[name=Salt-Roasted Bird Meat].fx[2][1]",
     "d02:FOOD_ELIXIRS[name=Battered Harvest Roll].fx[2][1]",
+    "d02:FOOD_ELIXIRS[name=Freya's Elixir].fx[1][1]",
+    "d02:FOOD_ELIXIRS[name=Meliara's Lesser Elixir].fx[2][1]",
+    "d02:FOOD_ELIXIRS[name=Apollonia's Elixir].fx[1][1]",
     "d02:FOOD_ELIXIRS[name=Haiden's Lesser Elixir].fx[1][1]",
     "d02:FOOD_ELIXIRS[name=Astrid's Lesser Elixir].fx[1][1]"
    ]
@@ -82,9 +63,7 @@
     "d02:FOOD_ELIXIRS[name=Clear Soup].recipe[1][1]",
     "d02:FOOD_ELIXIRS[name=Meat Soup].recipe[1][1]",
     "d02:FOOD_ELIXIRS[name=Fishball Soup].recipe[1][1]",
-    "d02:FOOD_ELIXIRS[name=Vegetable and Seafood Porridge].recipe[1][1]",
-    "d04:PETS[name=Sand Grouse].food",
-    "d04:PETS[name=Three-Toed Woodpecker].food"
+    "d02:FOOD_ELIXIRS[name=Vegetable and Seafood Porridge].recipe[1][1]"
    ]
   },
   {
@@ -126,10 +105,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Clear Soup].lead",
-   "de": "Günstiges frühes Ice-Resistance-Gericht.",
-   "hash": "bc24fae98714",
+   "de": "Günstiges frühes Eisresistenz-Gericht.",
+   "hash": "8c8fc7718cb1",
    "art": "kurz",
-   "en": "Cheap early Ice Resistance dish."
+   "en": null,
+   "en_alt": "Cheap early Ice Resistance dish."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Clear Soup].fx[2][2]",
@@ -177,10 +157,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Meat Soup].lead",
-   "de": "Günstige fleischbasierte Ice-Resistance-Alternative zu Fish Porridge.",
-   "hash": "ce94b05c544d",
+   "de": "Günstige fleischbasierte Eisresistenz-Alternative zu Fischbrei.",
+   "hash": "981279ee3e24",
    "art": "kurz",
-   "en": "Cheap meat-based Ice Resistance alternative to Fish Porridge."
+   "en": null,
+   "en_alt": "Cheap meat-based Ice Resistance alternative to Fish Porridge."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Meat Soup].alt",
@@ -191,24 +172,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Braised Ribs].lead",
-   "de": "Heilung, Spirit und Ice Resistance in einem Gericht.",
-   "hash": "4f3da560d418",
+   "de": "Heilung, Geist und Eisresistenz in einem Gericht.",
+   "hash": "4ada66adac50",
    "art": "kurz",
-   "en": "Healing, Spirit and Ice Resistance in one dish."
-  },
-  {
-   "id": "d02:FOOD_ELIXIRS[name=Braised Ribs].recipe[1][1]",
-   "de": "Onion",
-   "hash": "6c06b27fe0c6",
-   "art": "kurz",
-   "en": "Onion",
-   "dub": [
-    "d02:FOOD_ELIXIRS[name=Fishball Soup].recipe[2][1]",
-    "d02:FOOD_ELIXIRS[name=Vegetable and Seafood Porridge].recipe[2][1]",
-    "d02:FOOD_ELIXIRS[name=Pan-Fried Marinated Meat].recipe[2][1]",
-    "d02:FOOD_ELIXIRS[name=Battered Seafood].recipe[1][1]",
-    "d02:FOOD_ELIXIRS[name=Vegetable Rice Cake].recipe[0][1]"
-   ]
+   "en": null,
+   "en_alt": "Healing, Spirit and Ice Resistance in one dish."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Braised Ribs].recipe[1][2]",
@@ -259,10 +227,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Vegetable and Seafood Porridge].lead",
-   "de": "Spirit-lastiges Erkundungsessen mit Ice Resistance.",
-   "hash": "286cbbc856da",
+   "de": "Geist-lastiges Erkundungsessen mit Eisresistenz.",
+   "hash": "8276f23e9e13",
    "art": "kurz",
-   "en": "Spirit-focused exploration food with Ice Resistance."
+   "en": null,
+   "en_alt": "Spirit-focused exploration food with Ice Resistance."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Vegetable and Seafood Porridge].alt",
@@ -273,20 +242,18 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Fruit Punch].lead",
-   "de": "Günstigste verlässliche Fire-Resistance-Quelle.",
-   "hash": "9391c3bebe32",
+   "de": "Günstigste verlässliche Feuerresistenz-Quelle.",
+   "hash": "bfe31561f5e9",
    "art": "kurz",
-   "en": "Cheapest reliable Fire Resistance source."
+   "en": null,
+   "en_alt": "Cheapest reliable Fire Resistance source."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Fruit Punch].recipe[1][1]",
    "de": "Barley",
    "hash": "1f516a83adef",
    "art": "kurz",
-   "en": "Barley",
-   "dub": [
-    "d04:PETS[name=Desert Wheatear].food"
-   ]
+   "en": "Barley"
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Pan-Fried Marinated Meat].loc",
@@ -297,10 +264,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Pan-Fried Marinated Meat].lead",
-   "de": "Starkes gegrilltes Fire-Resistance-Gericht.",
-   "hash": "99356526f1e1",
+   "de": "Starkes gegrilltes Feuerresistenz-Gericht.",
+   "hash": "9312326d7e63",
    "art": "kurz",
-   "en": "Strong grilled Fire Resistance dish."
+   "en": null,
+   "en_alt": "Strong grilled Fire Resistance dish."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Pan-Fried Marinated Meat].alt",
@@ -329,10 +297,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Battered Seafood].lead",
-   "de": "Gegrillte Fire-Resistance- und Spirit-Option.",
-   "hash": "d44a1321e280",
+   "de": "Gegrillte Feuerresistenz- und Geist-Option.",
+   "hash": "ae98a784500f",
    "art": "kurz",
-   "en": "Grilled Fire Resistance and Spirit option."
+   "en": null,
+   "en_alt": "Grilled Fire Resistance and Spirit option."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Battered Seafood].recipe[0][2]",
@@ -361,24 +330,27 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Vegetable Rice Cake].lead",
-   "de": "Bestes Fire-Resistance-Gericht rein aus farmbarem Gemüse und Ei.",
-   "hash": "0ac6b4f7f767",
+   "de": "Bestes Feuerresistenz-Gericht rein aus farmbarem Gemüse und Ei.",
+   "hash": "1e8e7010939c",
    "art": "kurz",
-   "en": "Best Fire Resistance dish made purely from farmable vegetables and egg."
+   "en": null,
+   "en_alt": "Best Fire Resistance dish made purely from farmable vegetables and egg."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Salt-Roasted Bird Meat].lead",
-   "de": "Günstigste frühe Fire Resistance.",
-   "hash": "2d417f05d5c2",
+   "de": "Günstigste frühe Feuerresistenz.",
+   "hash": "9afc52a2b100",
    "art": "kurz",
-   "en": "Cheapest early Fire Resistance."
+   "en": null,
+   "en_alt": "Cheapest early Fire Resistance."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Battered Harvest Roll].lead",
-   "de": "Hochwertiges Fire-Resistance-Grillgericht.",
-   "hash": "0fc398971e59",
+   "de": "Hochwertiges Feuerresistenz-Grillgericht.",
+   "hash": "2dee6139b410",
    "art": "kurz",
-   "en": "High-quality Fire Resistance grilled dish."
+   "en": null,
+   "en_alt": "High-quality Fire Resistance grilled dish."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Battered Harvest Roll].fx[0][2]",
@@ -410,10 +382,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Freya's Elixir].lead",
-   "de": "Wichtigstes OFFENSIV-Elixir vor Bossen.",
-   "hash": "c5bb6f6cd885",
+   "de": "Wichtigstes OFFENSIV-Elixier vor Bossen.",
+   "hash": "9d64e9c43347",
    "art": "kurz",
-   "en": "Most important OFFENSIVE elixir before bosses."
+   "en": null,
+   "en_alt": "Most important OFFENSIVE elixir before bosses."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Freya's Elixir].recipe[0][1]",
@@ -463,10 +436,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Meliara's Lesser Elixir].lead",
-   "de": "Anhaltende Überlebensfähigkeit plus Offense aus dem Basis-Cauldron.",
-   "hash": "7ac87b27376a",
+   "de": "Anhaltende Überlebensfähigkeit plus Offense aus dem Basis-Kessel.",
+   "hash": "100295025016",
    "art": "kurz",
-   "en": "Sustained survivability plus offense from the base Cauldron."
+   "en": null,
+   "en_alt": "Sustained survivability plus offense from the base Cauldron."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Meliara's Lesser Elixir].recipe[0][1]",
@@ -484,17 +458,19 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Meliara's Lesser Elixir].learn",
-   "de": "Formel bei Mudridge Cabin (nördlich von Pororin Woods, Hernand; Schiebebild-Rätsel lösen).",
-   "hash": "b20c4fced6cb",
+   "de": "Formel bei Schlammgrat-Hütte (nördlich von Pororin Woods, Hernand; Schiebebild-Rätsel lösen).",
+   "hash": "38457168f797",
    "art": "kurz",
-   "en": "Formula at Mudridge Cabin (north of Pororin Woods, Hernand; solve the sliding puzzle)."
+   "en": null,
+   "en_alt": "Formula at Mudridge Cabin (north of Pororin Woods, Hernand; solve the sliding puzzle)."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Apollonia's Elixir].lead",
-   "de": "Defensive Named-Elixir-Linie - Defense Up, KEIN Offensiv-Buff.",
-   "hash": "38cba172718a",
+   "de": "Defensive Named-Elixier-Linie - Defense Up, KEIN Offensiv-Buff.",
+   "hash": "36d8a7bc8618",
    "art": "kurz",
-   "en": "Defensive named elixir line - Defense Up, NOT an offensive buff."
+   "en": null,
+   "en_alt": "Defensive named elixir line - Defense Up, NOT an offensive buff."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Apollonia's Elixir].tiers[2][0]",
@@ -512,10 +488,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Apollonia's Elixir].learn",
-   "de": "Formel bei Bari für 1000 Kupfer bzw. Belohnung der Mission 'Talk to the witch at the Sanctum of Veneration' (Quest The Witch of Humility).",
-   "hash": "6a05a7568fd0",
+   "de": "Formel bei Bari für 1000 Kupfer bzw. Belohnung der Mission 'Talk to the witch at the Sanctum of Veneration' (Quest Hexe der Demut).",
+   "hash": "fd228a98aeff",
    "art": "kurz",
-   "en": "Formula from Bari for 1000 Copper or reward for the mission 'Talk to the witch at the Sanctum of Veneration' (Quest The Witch of Humility)."
+   "en": null,
+   "en_alt": "Formula from Bari for 1000 Copper or reward for the mission 'Talk to the witch at the Sanctum of Veneration' (Quest The Witch of Humility)."
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Apollonia's Elixir].buy",
@@ -526,10 +503,11 @@
   },
   {
    "id": "d02:FOOD_ELIXIRS[name=Haiden's Lesser Elixir].lead",
-   "de": "Erlaubt eine kurze Kette aus Spirit-kostenden Spezialmoves.",
-   "hash": "5e12ce1983ae",
+   "de": "Erlaubt eine kurze Kette aus Geist-kostenden Spezialmoves.",
+   "hash": "cde40cdb8d7a",
    "art": "kurz",
-   "en": "Allows a short chain of Spirit-consuming special moves."
+   "en": null,
+   "en_alt": "Allows a short chain of Spirit-consuming special moves."
   }
  ]
 }

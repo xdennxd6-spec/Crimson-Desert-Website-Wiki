@@ -16,7 +16,8 @@
 //        en.html          = Startseite (/en)
 //        en/<slug>.html   = Unterseite (/en/<slug>), öffnet beim Laden den App-Bereich (wie die SEO-Seiten von gen-seo).
 //                           Liegt eine Ebene tiefer, deshalb <base href="/"> plus kleiner Hash-Schutz (siehe BASIS_SKRIPT).
-//   4. Prüfungen: jedes Inline-Skript muss kompilieren, keine data/-Verweise übrig, keine doppelten ids.
+//   4. Prüfungen: jedes Inline-Skript muss kompilieren, keine data/-Verweise übrig (auch keine Ladepfade nachgeladener
+//      Dateien, siehe NACHGELADEN), keine doppelten ids.
 //
 // Format von i18n/ui-en.json: { "<id>": { "de": "...", "en": "...", "ctx": "...", "vor": "...", "nach": "...", "n": 1, "js": "'" } }
 //   Gesucht wird vor+de+nach, ersetzt durch vor+en+nach. n = erwartete Anzahl Fundstellen (Standard 1, "*" = beliebig
@@ -44,8 +45,19 @@ const apply = applyEn({ leise: true });
 
 // Zähler für {n} in Titeln (aus den deutschen Daten, Mengen sind sprachunabhängig)
 const ZAEHL_SRC = datenDateien().map((f) => fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
+// Seit 05.11.2026 enthalten Datendateien auch Browser-Code, der beim Laden läuft (d13-romanze.js, d14-reit.js:
+// document.addEventListener('cd-pills', …)). Im vm-Kontext stehen dafür Platzhalter: jedes Feld, jeder Aufruf und jedes
+// new liefert wieder den Platzhalter, als Text ist er leer. Gezählt werden nur die Datenkonstanten.
+const BROWSER_STUB = new Proxy(function () {}, {
+  get: (_, k) => (k === Symbol.toPrimitive ? () => "" : k === "then" ? undefined : BROWSER_STUB),
+  apply: () => BROWSER_STUB,
+  construct: () => BROWSER_STUB,
+  has: () => true,
+});
 function zaehle(konst) {
-  const ctx = {};
+  const ctx = { document: BROWSER_STUB, window: BROWSER_STUB, navigator: BROWSER_STUB, location: BROWSER_STUB,
+    localStorage: BROWSER_STUB, sessionStorage: BROWSER_STUB, history: BROWSER_STUB, matchMedia: BROWSER_STUB,
+    requestAnimationFrame: () => 0, setTimeout: () => 0, clearTimeout: () => {}, setInterval: () => 0, clearInterval: () => {} };
   vm.createContext(ctx);
   vm.runInContext(ZAEHL_SRC.join("\n;\n") + `\n;globalThis.__n=(typeof ${konst}!=="undefined"&&Array.isArray(${konst}))?${konst}.length:null;`, ctx);
   if (ctx.__n == null) throw new Error(`zaehle: ${konst} ist kein Array`);
@@ -68,7 +80,16 @@ function ersetzeGenau(alt, neu, n, name) {
 // bis es in Phase 2 mit übersetzt wird)
 if (!/^<!DOCTYPE html>\r?\n<html lang="de">/.test(app)) fehler.push("html lang: Dokumentanfang nicht gefunden");
 app = app.replace(/^(<!DOCTYPE html>\r?\n<html lang=")de(">)/, "$1en$2");
-for (const f of datenDateien()) ersetzeGenau(`<script src="data/${f}"`, `<script src="data-en/${f}"`, 1, `Skript data/${f}`);
+// Nachgeladene Datendateien (kein <script src> in index.html, der Code lädt sie erst bei Bedarf): ihr Ladepfad wird hier
+// auf data-en/ umgebogen. [Datei, Stelle im Code]; die Stelle muss genau einmal vorkommen.
+const NACHGELADEN = {
+  "d14-beschaffung.js": "s.src='data/d14-beschaffung.js'", // beschLaden(), Beschaffungsfenster (seit 06.11.2026)
+};
+for (const f of datenDateien()) {
+  if (NACHGELADEN[f]) ersetzeGenau(NACHGELADEN[f], NACHGELADEN[f].replace("'data/", "'data-en/"), 1, `Nachladen data/${f}`);
+  else ersetzeGenau(`<script src="data/${f}"`, `<script src="data-en/${f}"`, 1, `Skript data/${f}`);
+}
+for (const f of Object.keys(NACHGELADEN)) if (!datenDateien().includes(f)) fehler.push(`NACHGELADEN: data/${f} gibt es nicht mehr`);
 
 // 2b Oberflächentexte
 const UI = leseJson(path.join(I18N, "ui-en.json"), {});
@@ -105,6 +126,12 @@ const CODE_PATCHES = [
   ["Zahlenformat en-US", "toLocaleString('de-DE')", "toLocaleString('en-US')", "*"],
   ["Datumsformat en-US", "toLocaleDateString('de-DE'", "toLocaleDateString('en-US'", "*"],
   ["Ländernamen englisch", 'Intl.DisplayNames(["de"]', 'Intl.DisplayNames(["en"]', 1],
+  // Beschaffungsfenster: ORTE.name ist der deutsche Ortsname (Feld name wird nie übersetzt), ORTE.en der englische
+  // Spielname (711 von 713 Orten). Die englische Fassung zeigt en, ohne en den Namen wie bisher.
+  ["Beschaffung: englischer Ortsname", "deT(o.name)", "deT(o.en||o.name)", 3],
+  // Werte mit c:'nb', deren Text den Vorbehalt schon selbst nennt, bekommen kein zweites Kennzeichen (_dlcV, _dlcCell,
+  // Boss-Kurzchips; stil.md: „nicht belegt“ -> „not confirmed“).
+  ["Belegstatus nb: Vorbehalt im Text erkennen", "c==='nb'&&/nicht belegt/i.test(", "c==='nb'&&/nicht belegt|not confirmed/i.test(", 3],
   // Trefferzahl: im Deutschen "1 Treffer"/"5 Treffer", im Englischen braucht es Einzahl und Mehrzahl
   ["Trefferzahl Suche", "cnt.textContent=total+' Treffer'+(", "cnt.textContent=total+(total===1?' result':' results')+(", 1],
   ["Trefferzahl Waffen", "cnt.textContent=shown+' Treffer';", "cnt.textContent=shown+(shown===1?' result':' results');", 1],
@@ -196,6 +223,8 @@ for (const [k, s] of Object.entries(SLUGS)) {
   const datei = k === "" ? "en.html" : `en/${s.en}.html`;
   const html = seite(k, s);
   if (/<script src="data\/d\d\d/.test(html)) fehler.push(`${datei}: verweist noch auf data/`);
+  // Ladepfade in Skripten ('data/d14-…' als Zeichenkette); Kommentare dürfen data/ weiter nennen
+  for (const m of html.matchAll(/['"`]data\/(d\d\d-[^'"`]*)['"`]/g)) fehler.push(`${datei}: Code lädt noch data/${m[1]}`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const ohneSkript = html.replace(/<script[\s\S]*?<\/script>/g, "");
   const idsHtml = [...ohneSkript.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
