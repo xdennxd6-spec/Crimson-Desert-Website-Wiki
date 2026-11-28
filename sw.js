@@ -1,6 +1,6 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v72';
+const CACHE_VERSION = 'cd-guide-v73';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -11,12 +11,12 @@ const CORE_ASSETS = [
   './app.css',
   './consent.js?v=2',
   './data/d00-de-namen.js?v=44f5996f27',
-  './data/d01-weapons.js?v=bfa76d6879',
-  './data/d02-crafting.js?v=1a4cc3aaf1',
+  './data/d01-weapons.js?v=355f39c2ce',
+  './data/d02-crafting.js?v=cdba313faf',
   './data/d03-main-quests.js?v=d9e95bbd08',
   './data/d04-armor-imgs.js?v=96dd1f7141',
-  './data/d05-fac-data.js?v=4517311cb3',
-  './data/d06-items.js?v=966af5998e',
+  './data/d05-fac-data.js?v=857b581d47',
+  './data/d06-items.js?v=3ea46afc6c',
   './data/d07-patches.js?v=6b2ba89458',
   './data/d08-ruins-data.js?v=1584c23442',
   './data/d09-scenes.js?v=09b7712c8d',
