@@ -8553,3 +8553,7 @@ h3.sub-t.ins-band::after{content:'';order:2;flex:1;min-width:20px;height:1px;bac
   .seo-more .loes-seo-steps{padding-left:20px}
 }
 /* LOES Ende */
+/* KONZENTRISCH 30.11.2026: verschachtelte Rundungen laufen parallel (innen = aussen - Abstand) */
+.seo-more .tbl-wrap>table{border-radius:calc(var(--radius) - 1px)}
+:is(#boss-grid,#dlc-boss-grid) .record-card.boss-compact .record-rail .boss-img-wrap{border-top-left-radius:calc(var(--radius) - 1px)}
+/* KONZENTRISCH Ende */

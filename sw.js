@@ -1,6 +1,6 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v73';
+const CACHE_VERSION = 'cd-guide-v74';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -36,7 +36,7 @@ const CORE_ASSETS = [
   // 11/2026 (Performance-Paket): die ausgelagerten App-Blöcke aus js/app-*.js —
   // gleiche Behandlung wie data/*.js (network-first, ?v=-Prüfwert), sonst fehlen sie offline.
   './js/app-01-fundament.js?v=3d44d0d874',
-  './js/app-02-core.js?v=e15753a7f2',
+  './js/app-02-core.js?v=f30d5609ce',
   './js/app-03-sync.js?v=65b3ea6cb2',
   './js/app-04-ruinen.js?v=0a812ea75d',
   './js/app-05-motion-kern.js?v=834da11c34',
