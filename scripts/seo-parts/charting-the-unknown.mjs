@@ -21,6 +21,7 @@
 // verify-seo.mjs rechnet die Soll-Menge unabhaengig aus denselben Datenstrukturen nach.
 
 import { deN, deT } from "./_de.mjs";
+import { loesungenSeo, loesungenVerweise } from "./_loesungen.mjs";
 
 export const SLUG = "charting-the-unknown";
 export const NAV_LABEL = "Charting the Unknown";
@@ -166,7 +167,9 @@ export function build(ctx) {
   const stepsHtml = (steps) => `<ol class="ctu-st">${steps.map((st) => {
     const o = typeof st === "string" ? { name: st } : st || {}, bad = o.c && o.c !== "ok";
     const d = val(o.d), rw = val(o.reward);
-    return `<li${bad ? ' class="ctu-unb"' : ""}><b>${esc(o.name || "Schritt")}</b>${d ? "<br>" + d : ""}${rw ? "<br>Belohnung: " + rw : ""}${bad ? " " + flag(o.c, o.q) : ""}</li>`;
+    // 17.11.2026: deutscher Name (Google-Suchen nach „Schicksalhafte Begegnung“ fanden bisher nur „Fateful Encounter“).
+    const en = o.name || "Schritt", de = deN(en);
+    return `<li${bad ? ' class="ctu-unb"' : ""}><b>${esc(de)}</b>${de !== en ? ` (${esc(en)})` : ""}${d ? "<br>" + d : ""}${rw ? "<br>Belohnung: " + rw : ""}${bad ? " " + flag(o.c, o.q) : ""}</li>`;
   }).join("")}</ol>`;
 
   const z = ZAHLEN(ctx);
@@ -205,7 +208,7 @@ ${table(["Teil", "Typ", "Größe", "Händler / Erhalt", "Preis", "Boni"],
 
   const iCols = optCols(D.ISLANDS, [["where", "Lage"], ["nexus", "Abyss Nexus"], ["unlock", "Erschließung"]]);
   const inseln = `<h2>Inseln (${D.ISLANDS.length})</h2>
-<p class="note">Benannte Inseln aus den Guides. Eine Gesamtzahl nennt Pearl Abyss nicht; in der App lassen sich die Inseln abhaken.</p>
+<p class="note">Benannte Inseln aus den Guides. Eine Gesamtzahl nennt Pearl Abyss nicht; in der App lassen sich die Inseln abhaken. Orte, Höhlen, Quests und Spieltexte jeder Insel stehen auf der Seite <a href="/inseln">Inseln</a>.</p>
 ${table(["Insel", ...iCols.map(([, kopf]) => kopf), "Angaben"],
     D.ISLANDS.map((i) => tr(rid("insel", i.name), i, [name(i), ...iCols.map(([k]) => cell(i[k], true)), val(i.info)])))}
 <h3 class="ctu-h">Ozean, Erschließung, Häfen</h3>
@@ -236,6 +239,7 @@ ${facts(D.MOUNT_FACTS)}
     return o.c && o.c !== "ok" ? `<span class="ctu-unb">${teile2}</span> ${flag(o.c, o.q)}` : teile2;
   };
   const quests = `<h2>DLC-Quests (${D.QUESTS.length})</h2>
+<p class="note">Jeder Schritt mit eigener Überschrift, Ablauf und Belohnung steht auf der Seite <a href="/dlc-quests">DLC-Quests</a>.</p>
 ${list(D.QUEST_NOTES)}
 ${table(["Questreihe", "Figur / Start", D.QUESTS.some((q) => stepsOf(q).length) ? "Schritte und Unterquests (Reihenfolge laut Guide)" : "Unterquests (Reihenfolge laut Guide)", "Belohnungen"],
     D.QUESTS.map((q) => tr(rid("quest", q.name), q, [name(q),
@@ -297,6 +301,8 @@ ${tools.length ? `<p class="note">Offiziell neu sind außerdem im Kampf einsetzb
   const body = `
 <a class="cta" href="${DEEPLINK}">Alles zum DLC interaktiv in der App öffnen &rarr;</a>
 <p class="note">In der App hakst du besuchte Inseln ab und filterst die Schiffsteile nach Typ. <strong>Belegt</strong> heißt: offizielle Notes von Pearl Abyss oder mindestens zwei unabhängige Guides. Grau mit Vermerk ${flag("unb")} nennt nur eine Quelle, ${flag("nb")} heißt gesucht, aber nichts gefunden. Release, Preis und die vollständige Featureliste stehen bei den <a href="/patch-notes">Patch-Notes</a>.</p>
+${/* LOES: Loesungen zu dieser Seite, muss vor der ersten h2 stehen (sonst eingeklappt) */ loesungenSeo(ctx.helpers, SLUG)}
+${/* LOES K5: Verweis auf die eigenen Loesungsseiten (leer, solange es die Eintraege nicht gibt), vor der ersten h2 */ loesungenVerweise(ctx.helpers, ["der-weg-jenseits-des-sandsturms", "uralter-tempel", "jenseits-der-raender"], "Lösungen zu einzelnen DLC-Quests:")}
 ${zugang}
 ${schiffe}
 ${bau}

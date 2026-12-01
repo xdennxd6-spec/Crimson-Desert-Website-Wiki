@@ -316,7 +316,7 @@ const PETS=[
   {name:"Steppe Eagle",type:"critter",food:"Mageres Fleisch",icon:"cd_knowledgeimage_knowledge_steppe_eagle.webp",cat:"Vogel (Greifvogel)"},
   {name:"Hyacinth Macaw",type:"critter",food:"Wüstenmelone / Goldener Apfel (+100)",icon:"cd_knowledgeimage_knowledge_parrot.webp",cat:"Vogel (Legendary/Papagei; Challenge 'Unbekanntes Tier')"},
   {name:"Phoenix",type:"critter",food:"",icon:"cd_assets/pets/cd_pet_phoenix.webp",cat:"Vogel (Legendary/Sonder)"},
-  {name:"Iron Eagle",type:"critter",food:"Platin",icon:"cd_assets/pets/cd_pet_iron-eagle.webp",cat:"Vogel (Legendary/mechanisch)"},
+  {name:"Iron Eagle",type:"critter",food:"Platinbarren oder 20 Quecksilber",icon:"cd_assets/pets/cd_pet_iron-eagle.webp",cat:"Vogel (Legendary/mechanisch)"},
   {name:"Citron-Crested Cockatoo",type:"critter",food:"Orange",icon:"cd_assets/pets/cd_pet_citron-crested-cockatoo.webp",cat:"Vogel (Papagei)"},
   {name:"Eclectus Parrot",type:"critter",food:"Holunder",icon:"cd_knowledgeimage_knowledge_eclectusparrot.webp",cat:"Vogel (Papagei)"},
   {name:"Grey Parrot",type:"critter",food:"Fig",icon:"cd_knowledgeimage_knowledge_grayparrot.webp",cat:"Vogel (Papagei)"},
@@ -1523,6 +1523,7 @@ const SEC_RENDERERS={
   secrets:['renderSecrets','renderFragmentTracker','renderCressetTracker'],
   romanze:['renderRomanze'],
   dlc:['renderDlc'],
+  inseln:['renderInseln'],
   'dlc-kampf':['renderDlcKampf'],
   'dlc-ausruestung':['renderDlcAusruestung'],
   'dlc-quests':['renderDlcQuests'],
@@ -1589,7 +1590,9 @@ const SECTIONS = [
   // 31.10.2026: erster DLC als eigene Seite (Renderer renderDlc in index.html, Daten data/d12-dlc.js)
   // 01.11.2026: die Seite dlc bleibt die DLC-Übersicht (Welt-Teil); Bosse, Ausrüstung, Quests und Schiffsteile stehen als
   // eigene Seite „Charting the Unknown“ jeweils als letzter Eintrag ihrer Kategorie (dlc-kampf, dlc-ausruestung, dlc-quests, dlc-sammeln)
-  {id:'dlc',         res:'welt', name:'Charting the Unknown', en:'DLC', desc:'Der erste DLC: Schiffe, Inseln, Tauchen, Reittiere, Burgen und Ehe, dazu Wegweiser in alle DLC-Bereiche', aka:['DLC','Charting the Unknown','Erweiterung','Expansion','Schiff','Schiffe','Segelschiff','Ozean','Großer Ozean','Insel','Inseln','Tauchen','Tauchanzug','Hai','Orca','Burg Drachensturz','Burg der Flammenritter','Ehe','Heirat','Romanze','Seehandel'], glyph:'⚓', count:'DLC', plate:'', coord:''},
+  {id:'dlc',         res:'welt', name:'Charting the Unknown', en:'DLC', desc:'Der erste DLC: Schiffe, Inseln, Tauchen, Reittiere, Burgen und Ehe, dazu Wegweiser in alle DLC-Bereiche', aka:['DLC','Charting the Unknown','Erweiterung','Expansion','Schiff','Schiffe','Segelschiff','Ozean','Großer Ozean','Insel','Inseln','Tauchen','Tauchanzug','Hai','Orca','Burg Drachensturz','Burg der Flammenritter','Ehe','Heirat','Romanze','Seehandel'], glyph:'⚓︎', count:'DLC', plate:'', coord:''},
+  // 11.11.2026: Inseln direkt hinter dem DLC (Daten data/d15-inseln.js, Renderer data/d15-inseln-app.js, beide nachgeladen)
+  {id:'inseln',      res:'welt', name:'Inseln', en:'Islands', desc:'Alle 19 Inseln mit Orten, Höhlen, Quests, Spieltexten und Fundorten', aka:['Insel','Inseln','Island','Islands','Isle','Inselseite','Krähenklaueninsel','Crowtalon Isle','Insel der roten Hänge','Red Hangs Island','Insel Satyros','Satyros Island','Insel Iliya','Iliya Island','Insel Bergel','Bergel Island','Insel Samora','Samora Island','Insel Estra','Estra Island','Insel Ocula','Ocula Island','Insel Nirakan','Nirakan Island','Insel Spalthuf','Cloven Hoof Isle','Insel Saeon','Saeon Island','Insel Navrah','Navrah Island','Insel Phragma','Phragma Island','Insel Carcano','Carcano Island','Insel Auronui','Auronui Island','Insel Razanui','Razanui Island','Insel Xamaca','Xamaca Island','Insel Spagnola','Spagnola Island','Insel Drangar','Drangar Island','Crowtalon','Red Hangs','roten Hänge','Satyros','Iliya','Bergel','Samora','Estra','Ocula','Nirakan','Cloven Hoof','Spalthuf','Saeon','Navrah','Phragma','Carcano','Auronui','Razanui','Xamaca','Spagnola','Drangar'], glyph:'◒', count:'19', plate:'', coord:''},
   {id:'crafting',    res:'sammeln', name:'Herstellen & Farmen', en:'Crafting', desc:'Rezepte, Materialien und Farm-Routen', aka:['Crafting','Rezept','farmen','herstellen','Schmied','Kuku'], glyph:'⚙', count:'453', plate:'§07', coord:'C6'},
   {id:'food',        res:'sammeln', name:'Kochen & Elixiere', en:'Cooking & Elixirs', desc:'Gerichte und Elixiere mit Wirkung und Zutaten', aka:['Food','Essen','Gericht','kochen','Elixier','Trank','Elixir','Buff'], glyph:'⚗', count:'Rezepte', plate:'§23', coord:'E6'},
   {id:'items',       res:'sammeln', name:'Materialien & Items', en:'Materials', desc:'Nachschlagewerk für Materialien und sonstige Gegenstände', aka:['Item','Material','Gegenstand','Inventar','Dokument','Malachit','Malachite','Glänzendes Erz','Shiny Ore','Manganknolle','Manganese Nodule'], glyph:'❒', count:'Kompendium', plate:'§03', coord:'C5'},

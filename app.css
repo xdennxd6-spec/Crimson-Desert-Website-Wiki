@@ -1028,9 +1028,14 @@ input:focus-visible,textarea:focus-visible,
 .boss-notes-area:focus{border-color:var(--survey-red);box-shadow:0 0 0 3px rgba(255,90,68,.25)}
 
 /* ── Tooltip-System ── */
-#tt-float{position:fixed;z-index:800;pointer-events:none;display:none;max-width:280px;padding:9px 12px;background:var(--iron-gall);border:1px solid var(--brass);color:var(--vellum);font-size:var(--fs-11-5);line-height:1.55;box-shadow:4px 4px 0 rgba(0,0,0,.35);font-family:var(--f-body);border-radius:8px}
-#tt-float.show{display:block;animation:ttFadeIn .12s ease-out}
-@keyframes ttFadeIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+/* #tt-float ist nur der Anker: Position ausschließlich per transform (kein Layout-Schreibzugriff je Mausbewegung,
+   vorher left/top + getBoundingClientRect pro mousemove). Aussehen und Einblendung sitzen am inneren .tt-in,
+   das bei jedem Zielwechsel neu aufgebaut wird und dadurch weich aufploppt wie die Textfenster (cdFoldIn/cdxPop). */
+#tt-float{position:fixed;z-index:800;left:0;top:0;pointer-events:none;display:none;transform:translate3d(0,0,0)}
+#tt-float.show{display:block}
+#tt-float .tt-in{max-width:280px;padding:9px 12px;background:var(--iron-gall);border:1px solid var(--brass);color:var(--vellum);font-size:var(--fs-11-5);line-height:1.55;box-shadow:4px 4px 0 rgba(0,0,0,.35);font-family:var(--f-body);border-radius:8px;opacity:1}
+html.cd-motion #tt-float .tt-in{animation:ttIn .3s cubic-bezier(.22,.7,.2,1) both}
+@keyframes ttIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #tt-float .tt-title{font-family:var(--f-mono);font-weight:700;color:var(--brass-hi);font-size:var(--fs-10-5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 #tt-float .tt-body{color:var(--vellum);font-size:var(--fs-11)}
 [data-tip]{cursor:help;border-bottom:1px dotted var(--brass);text-decoration:none}
@@ -2440,7 +2445,7 @@ thead tr{background:rgba(22,24,40,.75)}
 .livedot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red-glow);animation:hg-pulse 1.7s ease-in-out infinite}
 @keyframes hg-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 @media(prefers-reduced-motion:reduce){.livedot{animation:none}}
-@media(prefers-reduced-motion:reduce){#ee-overlay,#ee-box,.mim-box,#tt-float.show{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#ee-overlay,#ee-box,.mim-box,html:not(.cd-motion) #tt-float .tt-in{animation:none!important}}
 
 /* HUD-Scrollbar */
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -2995,6 +3000,39 @@ button.sheet-grip:hover{color:var(--rhi)}
 .nj-en{font-family:var(--f-mono);font-size:var(--fs-9-5);color:var(--ink-faint)}
 @media(max-width:860px){.finder .kbd-hint{display:none}}
 .nj-go{font-family:var(--f-mono);font-size:var(--fs-10);color:var(--rhi);white-space:nowrap}
+
+/* Globale Suchtreffer in der Konsole: ersetzt die Blattliste, solange gesucht wird.
+   Die geöffnete Seite wird weiter gefiltert und markiert; hier stehen die Treffer ALLER
+   Seiten, gruppiert nach Seite. Ein Klick springt zum Eintrag (Seite öffnen, aufklappen,
+   hinscrollen, kurz hervorheben). */
+#sres{display:none;flex:1;min-height:0;overflow-y:auto;padding:2px 9px 14px}
+#sidebar.searching #sres{display:block}
+#sidebar.searching #conList,#sidebar.searching #sb-recent{display:none}
+.sres-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 3px 4px}
+.sres-hd-l{font-family:var(--f-mono);font-size:var(--fs-8-5);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.sres-hd-n{font-family:var(--f-mono);font-size:var(--fs-9-5);color:var(--ink-faint);text-align:right;font-variant-numeric:tabular-nums}
+.sres-grp{margin:6px 0 2px;border-top:1px solid var(--grid);padding-top:4px}
+.sres-grp:first-of-type{border-top:0;padding-top:0}
+.sres-gh{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;padding:5px 4px;border:0;border-radius:7px;background:transparent;color:var(--amber);font-family:var(--f-mono);font-size:var(--fs-9);font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;cursor:pointer}
+.sres-gh:hover,.sres-gh:focus-visible{background:rgba(198,204,236,.07);color:var(--rhi);outline:none}
+.sres-gg{color:var(--red);text-align:center;font-size:12px;line-height:1}
+.sres-gn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sres-gc{color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.sres-hit{display:block;width:100%;padding:6px 7px 6px 23px;border:0;border-left:2px solid transparent;border-radius:0 7px 7px 0;background:transparent;color:var(--text);font-family:var(--f-body);font-size:13px;line-height:1.34;text-align:left;cursor:pointer}
+.sres-hit:hover,.sres-hit:focus-visible{background:rgba(198,204,236,.08);color:var(--ink-hi);border-left-color:var(--red);outline:none}
+.sres-hit[aria-current="true"]{background:rgba(255,90,68,.12);color:var(--ink-hi);border-left-color:var(--red)}
+.sres-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sres-hit mark.hl{padding:0 1px}
+.sres-s{display:-webkit-box;margin-top:2px;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--fs-10-5);color:var(--ink-faint);line-height:1.4}
+.sres-more{padding-left:23px;color:var(--rhi);font-family:var(--f-mono);font-size:var(--fs-9-5);letter-spacing:.02em}
+.sres-empty{padding:12px 5px 4px;color:var(--ink-faint);font-size:12.5px;line-height:1.55}
+.sres-empty b{color:var(--text)}
+.sres-empty--more{margin-top:6px;padding:8px 3px 2px;border-top:1px solid var(--grid);font-size:var(--fs-9-5)}
+.sres-x{display:block;margin-top:1px;font-family:var(--f-mono);font-size:var(--fs-9-5);color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes sresFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,90,68,0)}30%,70%{box-shadow:0 0 0 3px rgba(255,90,68,.55)}}
+.sres-flash{animation:sresFlash 1.8s ease-in-out}
+@media (prefers-reduced-motion:reduce){.sres-flash{animation:none;outline:2px solid var(--red);outline-offset:2px}}
+@media(max-width:860px){#sres{flex:none;overflow:visible;padding-bottom:6px}}
 
 /* ── Übersichtsseite „Start“ (#sec-start) ── */
 #sec-start .so-lead{max-width:72ch;margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--dim)}
@@ -3857,11 +3895,27 @@ html.cd-still .cd-flash{outline:2px solid var(--gold);outline-offset:3px}
   html.cd-motion :is(.card,.so-tile,.so-chip,.pet-card,.set-card,.sk-c,.witch-card,.witch-svc,.te-grp,.ch-card,.chap,.build-card,.ov-card,.ach-card,.rm-task,.fac-reg,.sec-block,.qhero-stat,.qst-node,.upg-fact,.col-stat,.fav-item,.sg-card,.comm-it,.loc-pc,.cmt-item,.bo-saved-card,.sim-stat,.ov-miss-it,.disarm-hero,.sec-hero,.qhero,.qst-hero,.cd-spot,.cd-fold,.cd-hero,.cd-check)::after{
     content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;transition-duration:.25s!important;
     background:radial-gradient(var(--sr,260px) circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--cd-spot-c,var(--red)) 13%,transparent),transparent 70%)} /* --cd-spot-c: Kegelfarbe je Karte (R2 Integration, Wunsch B11) */
-  html.cd-motion :is(.card,.so-tile,.so-chip,.pet-card,.set-card,.sk-c,.witch-card,.witch-svc,.te-grp,.ch-card,.chap,.build-card,.ov-card,.ach-card,.rm-task,.fac-reg,.sec-block,.qhero-stat,.qst-node,.upg-fact,.col-stat,.fav-item,.sg-card,.comm-it,.loc-pc,.cmt-item,.bo-saved-card,.sim-stat,.ov-miss-it,.disarm-hero,.sec-hero,.qhero,.qst-hero,.cd-spot,.cd-fold,.cd-hero,.cd-check):hover::after{opacity:1}
+  /* Hover-Intent statt Sofort-Trigger: Beim Scrollen zieht der Zeiger über viele Karten; ohne Verzögerung
+     blendet jede unter dem Cursor ihren Lichtkegel ein (Hauptquests rucklig). 0,14 s zart: absichtliches
+     Verweilen zeigt den Kegel, schnelles Durchscrollen nicht. Verlassen blendet sofort aus (Delay nur hier). */
+  html.cd-motion :is(.card,.so-tile,.so-chip,.pet-card,.set-card,.sk-c,.witch-card,.witch-svc,.te-grp,.ch-card,.chap,.build-card,.ov-card,.ach-card,.rm-task,.fac-reg,.sec-block,.qhero-stat,.qst-node,.upg-fact,.col-stat,.fav-item,.sg-card,.comm-it,.loc-pc,.cmt-item,.bo-saved-card,.sim-stat,.ov-miss-it,.disarm-hero,.sec-hero,.qhero,.qst-hero,.cd-spot,.cd-fold,.cd-hero,.cd-check):hover::after{opacity:1;transition-delay:.14s}
   html.cd-motion :is(.so-chip,.comm-it,.ov-miss-it,.qhero-stat,.sim-stat,.col-stat,.upg-fact,.cd-check){--sr:130px}
   html.cd-motion :is(.pet-card,.qst-node,.loc-pc){--sr:160px}
   html.cd-motion :is(.te-grp,.fac-reg,.chap,.sec-block,.qhero,.qst-hero,.cd-hero,.disarm-hero,.sec-hero){--sr:420px}
   html.cd-motion .cd-fold[open]::after{--sr:360px}
+}
+
+/* -- Hover-Intent fuer die Karten selbst (21.11.2026): Der Lichtkegel wartet seit dem 19.11. 0,14 s
+   (Zeile 3901), die eigenen Animationen der Karte taten das nicht. Szenenbild-Zoom, Schatten und
+   Icon-Filter starteten damit weiter sofort, sobald der Zeiger beim Scrollen ueber eine Karte zog.
+   Hier bekommen Kartenflaeche und Bild-Ebene denselben Delay; Verlassen bleibt sofort, weil der
+   Delay nur in der Hover-Regel steht (dasselbe Muster wie beim Lichtkegel). -- */
+@media (hover:hover) and (pointer:fine){
+  html.cd-motion :is(.card,.sk-c,.set-card,.pet-card,.build-card,.witch-card,.ch-card,.chap,.sec-block,.rt-card,.rm-task,.r2b13-core,.r2b13-fam,.r2b13-dye,.r2b1-card,.ins-karte,.dlcs-t,.r2b4-ruin,.so-tile,.so-chip,.r2b11-t,.q5-next):hover{transition-delay:.14s}
+  html.cd-motion :is(.r2b2-npc,.r2b3-ch,.r2b7-card,.r2b9-pick,.rom-cand,.cd-fold):hover .cd-scene-img{transition-delay:.14s!important}
+  html.cd-motion :is(.r2b4-shot,.q5-shot):hover img{transition-delay:.14s!important}
+  html.cd-motion :is(.r2b11-t,.dlcs-t):hover :is(.r2b11-arr,.r2b11-cta .cd-i,.dlcs-arr){transition-delay:.14s!important}
+  html.cd-motion .cd-fold.q5-fac>summary:hover .cd-fold-ico>img{transition-delay:.14s}
 }
 
 /* -- Performance (gemessen 21.10.2026, redesign-2/FUNDAMENT.md):
@@ -4630,6 +4684,11 @@ html.cd-motion .r2b4-dot:hover{transform:translateY(-2px)}
 .r2b4-list{gap:8px}
 .r2b4-list>.cd-fold{contain-intrinsic-size:auto 86px}   /* echte Kopfhöhe statt 76 px: kein Nachrutschen beim ersten Rendern */
 @media (max-width:600px){.r2b4-list>.cd-fold{contain-intrinsic-size:auto 180px}}
+/* Ruinen ohne content-visibility (20.11.2026): Die 37 geschlossenen Faltkarten sind real 80 bis 88 px hoch, der
+   Platzhalter steht auf 86 px. Beim Entsperren verschiebt jede Karte die Liste, deshalb ruckelt das Scrollen.
+   Gemessen mit scroll.mjs, 4x CPU-Drossel, 40 Mausrad-Schritte: 26 statt 1 Ruckel-Frame bei 1440 px,
+   22 statt 2 bei 412 px. Die Sektion ist nur 5.180 px hoch, das eine Rendern beim Öffnen kostet 11 ms. */
+.r2b4-list>.cd-fold{content-visibility:visible}
 .r2b4-ruin:hover{border-color:color-mix(in srgb,var(--rc) 42%,var(--line))}
 .r2b4-ruin .cd-fold-ico{display:flex;flex-direction:column;gap:2px;width:54px;height:54px;border-color:color-mix(in srgb,var(--rc) 42%,var(--line));background:color-mix(in srgb,var(--rc) 13%,var(--panel));color:var(--rc-t)}
 .r2b4-ruin .cd-fold-ico::before{content:'AR';font:600 11px/1 var(--f-mono);letter-spacing:.12em;color:var(--dim)}
@@ -6813,6 +6872,18 @@ a.r2b13-tok:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .r2b13-fam-ico img{width:44px;height:44px;object-fit:contain}
 .r2b13-fam-ico.no-img::before,.r2b13-gem.no-img::before{content:attr(data-r) / "";font-size:22px;line-height:1;color:var(--t,var(--violet));opacity:.85}
 .r2b13-fam-fx.is-none{opacity:.85}
+/* Abyss-Synthese: Blaupausen-Fundorte je Familie (15.11.2026, Daten data/d18-synthese-blaupausen.js) */
+.r2b13-bp{display:grid;gap:6px;margin-top:2px;padding:9px 11px 10px;border:1px dashed color-mix(in srgb,var(--gold) 30%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--gold) 4%,transparent)}
+.r2b13-bp-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.r2b13-bp-n{font-size:13px;font-weight:600;color:var(--text,inherit)}
+.r2b13-bp-l{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.r2b13-bp-q{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start;font-size:12.5px;line-height:1.45}
+.r2b13-bp-t{display:inline-flex;align-items:center;gap:4px;min-width:88px;font:600 10.5px/1.6 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.r2b13-bp-t .cd-g{font-style:normal}
+.r2b13-bp-x{color:var(--dim);min-width:0;overflow-wrap:anywhere}
+.r2b13-bp-q.is-u .r2b13-bp-t{color:var(--gdim,var(--dim))}
+.r2b13-bp-u{font-style:normal;font-size:11px;padding:0 6px;margin-left:4px;border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:999px;color:var(--warn);white-space:nowrap}
+@media (max-width:520px){.r2b13-bp-q{grid-template-columns:1fr}.r2b13-bp-t{min-width:0}}
 .r2b13-noeff{font-size:12.5px;font-style:italic;color:var(--ink-faint)}
 .r2b13-chain{display:grid;margin:0;padding:0;list-style:none}
 .r2b13-step{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:start;gap:10px;padding:9px 0;border-top:1px dashed var(--line-soft)}
@@ -8207,3 +8278,282 @@ summary.lm-be-kopf:hover{border-color:var(--brass)}
 .su-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .45em;margin:0 0 .3em;font-size:.98rem}.su-en{color:var(--gdim);font-weight:400;font-size:.84em}.su-n{margin-left:auto;font-weight:700;color:var(--gold)}
 .su-card p{margin:.32em 0 0;font-size:.88em;line-height:1.5;overflow-wrap:anywhere}.su-card p b{font-weight:600;margin-right:.25em}.su-h,.su-dlc{color:var(--gdim)}.su-v{margin-top:.5em}.su-link{max-width:100%;white-space:normal;text-align:left}
 /* SU Ende */
+/* INSELN Anfang (11.11.2026, Neugestaltung im Fundament-Stil 13.11.2026) */
+/* Seite Inseln (#sec=inseln): Renderer in data/d15-inseln-app.js, alle Klassen mit Präfix ins-. .ins-link und .ins-dlc-hin nutzen DLC-Seite und Textlinks. */
+.ins-link{color:var(--glo);text-decoration:underline;text-underline-offset:2px}
+.ins-link:hover{color:var(--rhi)}
+.ins-dlc-hin{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--dim);overflow-wrap:anywhere}
+.ins-ueb,.ins-detail{min-width:0}
+.ins-ueb>.cd-note{margin:0 0 14px}
+.ins-h-n{display:inline-block;min-width:26px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-family:var(--f-mono);font-size:var(--fs-11);font-weight:700;line-height:1.7;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums}
+.ins-t-en{display:block;margin-top:1px;font-family:var(--f-body);font-size:12px;font-weight:400;letter-spacing:0;color:var(--dim)}
+/* Kopf: Besucht-Fortschritt */
+.ins-kz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--cd-fx-ice) 8%,var(--panel-2)),var(--panel-2))}
+.ins-kz-l{font-family:var(--f-mono);font-size:var(--fs-11);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cd-fx-ice)}
+.ins-kz-p .cd-prog-bar{width:110px}
+.ins-kz-h{flex:1 1 220px;font-size:12px;line-height:1.45;color:var(--dim)}
+/* Leiste: Filter + Sortierung */
+.ins-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:4px 0 14px}
+.ins-bar .cd-pills{margin:0}
+.ins-pf{flex:1 1 auto;min-width:0}
+.ins-sort{display:flex;align-items:center;gap:10px;min-width:0}
+.ins-sort-l{font-family:var(--f-mono);font-size:var(--fs-11);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.ins-ps .cd-pill{--c:var(--cd-fx-ice);min-height:36px;padding:4px 13px}
+/* Sortierung ist zweitrangig: aktiv getönt statt voll gefüllt, damit der Filter die Hauptwahl bleibt */
+.ins-ps .cd-pill[aria-pressed="true"]{background:color-mix(in srgb,var(--cd-fx-ice) 16%,transparent);border-color:color-mix(in srgb,var(--cd-fx-ice) 60%,transparent);color:var(--cd-fx-ice)}
+/* Gruppenband wie Fraktionen */
+.ins-grp{margin-top:6px}
+.ins-grp[hidden]{display:none}
+h3.sub-t.ins-band{--cd-acc:var(--cd-fx-ice);position:relative;margin:30px 0 14px;font-size:19px;color:var(--ink-hi);gap:12px}
+.ins-grp[data-grp="haupt"] h3.sub-t.ins-band{--cd-acc:var(--gold)}
+h3.sub-t.ins-band::before{display:none}
+h3.sub-t.ins-band::after{content:'';order:2;flex:1;min-width:20px;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--cd-acc) 60%,transparent),transparent)}
+.ins-band-g{flex:none;display:grid;place-items:center;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--cd-acc) 45%,transparent);border-radius:12px;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--cd-acc) 28%,transparent),color-mix(in srgb,var(--cd-acc) 6%,var(--card)));color:var(--cd-acc);font-size:19px;
+  box-shadow:0 0 24px -8px color-mix(in srgb,var(--cd-acc) 70%,transparent)}
+.ins-band-t{order:1;min-width:0;overflow-wrap:anywhere}
+.ins-band-n{order:3;flex:none;padding:4px 10px;border:1px solid color-mix(in srgb,var(--cd-acc) 40%,transparent);border-radius:999px;background:color-mix(in srgb,var(--cd-acc) 10%,transparent);
+  font:700 12.5px/1 var(--f-mono);color:var(--cd-acc);font-variant-numeric:tabular-nums}
+/* Inselkarten */
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.ins-karte{--cd-acc:var(--cd-fx-ice);display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:start;gap:4px 14px;min-width:0;min-height:142px;padding:16px 14px 16px 16px;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel-2);box-shadow:var(--shadow-soft);color:var(--text);text-decoration:none;
+  content-visibility:auto;contain-intrinsic-size:auto 150px;transition:border-color .18s,transform .18s}
+.ins-grp[data-grp="haupt"] .ins-karte{--cd-acc:var(--gold)}
+.ins-karte::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--cd-acc);opacity:.75;box-shadow:0 0 12px color-mix(in srgb,var(--cd-acc) 50%,transparent)}
+.ins-karte:hover,.ins-karte:focus-visible,.ins-karte.is-hot{border-color:color-mix(in srgb,var(--cd-acc) 55%,var(--line))}
+.ins-karte:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ins-karte.is-hot .ins-k-ico{box-shadow:0 0 0 2px var(--cd-acc),0 0 22px -4px var(--cd-acc)}
+.ins-karte.ins-off{display:none}
+.ins-k-ico{display:grid;place-items:center;width:64px;height:64px;border:1px solid color-mix(in srgb,var(--cd-acc) 45%,var(--line));border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--cd-acc) 26%,transparent),var(--panel));box-shadow:0 6px 18px -8px rgba(0,0,0,.6);transition:box-shadow .18s}
+.ins-k-ico img{width:100%;height:100%;object-fit:cover}
+.ins-k-ico.is-g .cd-g{font-size:30px;color:var(--cd-acc)}
+.ins-k-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ins-k-tt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ins-k-de{font-family:var(--f-display);font-size:17px;font-weight:700;line-height:1.25;color:var(--ink-hi);overflow-wrap:anywhere}
+.ins-k-en{font-size:12px;line-height:1.35;color:var(--dim);overflow-wrap:anywhere}
+.ins-k-txt{max-width:46ch;font-size:13px;line-height:1.45;color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ins-k-chips{margin-top:4px}
+.ins-k-go{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;color:var(--dim);background:color-mix(in srgb,var(--card) 55%,transparent);transition:color .18s,border-color .18s}
+.ins-k-go .cd-i{width:14px;height:14px}
+.ins-karte:hover .ins-k-go,.ins-karte:focus-visible .ins-k-go{color:var(--rhi);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+/* Faltkarte Lage + Skizze */
+.ins-lage-w{margin:0 0 6px}
+.ins-fig{margin:0}
+.ins-skizze{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;overflow:visible}
+.ins-meer-0{stop-color:color-mix(in srgb,var(--cd-fx-ice) 13%,var(--panel))}
+.ins-meer-1{stop-color:color-mix(in srgb,var(--cd-fx-ice) 3%,var(--panel))}
+.ins-rahmen{stroke:color-mix(in srgb,var(--cd-fx-ice) 28%,var(--line))}
+.ins-gitter line{stroke:color-mix(in srgb,var(--cd-fx-ice) 16%,transparent);stroke-width:1;stroke-dasharray:2 6}
+.ins-nord circle{fill:color-mix(in srgb,var(--panel) 70%,transparent);stroke:color-mix(in srgb,var(--cd-fx-ice) 40%,transparent);stroke-width:1}
+.ins-nord-s{fill:color-mix(in srgb,var(--dim) 45%,transparent)}
+.ins-nord-n{fill:var(--cd-fx-ice)}
+.ins-nord text{fill:var(--dim);font-family:var(--f-mono);font-size:11px;font-weight:700}
+.ins-pkt{cursor:pointer;outline:none}
+.ins-pkt-hit{fill:rgba(0,0,0,0);stroke:none;pointer-events:all}
+.ins-pkt-r{fill:color-mix(in srgb,var(--cd-fx-ice) 12%,transparent);stroke:color-mix(in srgb,var(--cd-fx-ice) 55%,transparent);stroke-width:1.2;transition:stroke .15s,fill .15s}
+.ins-pkt-p{fill:var(--cd-fx-ice);stroke:var(--bg);stroke-width:1.2;transition:fill .15s}
+.ins-pkt-l{stroke:color-mix(in srgb,var(--cd-fx-ice) 40%,transparent);stroke-width:1}
+.ins-pkt-t{fill:var(--text);font-family:var(--f-body);font-size:16px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;transition:fill .15s}
+.ins-pkt:hover .ins-pkt-p,.ins-pkt:focus-visible .ins-pkt-p,.ins-pkt.is-hot .ins-pkt-p,.ins-pkt.is-hier .ins-pkt-p{fill:var(--gold)}
+.ins-pkt:hover .ins-pkt-r,.ins-pkt:focus-visible .ins-pkt-r,.ins-pkt.is-hot .ins-pkt-r,.ins-pkt.is-hier .ins-pkt-r{stroke:var(--gold);fill:color-mix(in srgb,var(--gold) 18%,transparent)}
+.ins-pkt:hover .ins-pkt-t,.ins-pkt:focus-visible .ins-pkt-t,.ins-pkt.is-hot .ins-pkt-t{fill:var(--ink-hi)}
+.ins-pkt:focus-visible .ins-pkt-hit{fill:color-mix(in srgb,var(--red) 14%,transparent);stroke:var(--red);stroke-width:1.5}
+.ins-pkt.is-blass{opacity:.55}
+.ins-pkt.is-hier .ins-pkt-t{fill:var(--ink-hi)}
+.ins-cap{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--dim);text-align:center;overflow-wrap:anywhere}
+.ins-ohne-lage{margin:0}
+.ins-ol{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
+.ins-ol:hover,.ins-ol:focus-visible{color:var(--glo)}
+/* Ohne Inselbezug */
+.ins-ohne-w{margin-top:30px}
+.ins-ohne .cd-fold-body .ins-h{margin:4px 0 0}
+.ins-meere{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ins-meere li{display:flex;flex-direction:column;gap:3px;max-width:100%}
+.ins-meer-h{max-width:40ch;font-size:12px;line-height:1.4;color:var(--dim)}
+.ins-zl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;margin:0;padding:0;list-style:none}
+.ins-zr{display:flex;flex-direction:column;gap:1px;min-width:0;padding:7px 10px;border-left:2px solid var(--line);font-size:13px;line-height:1.4;color:var(--ink-hi);overflow-wrap:anywhere}
+.ins-zr b{font-weight:600}
+.ins-zr-en,.ins-zr-t{font-size:12px;color:var(--dim)}
+/* Detailansicht: Kopf */
+.ins-hero-k{display:inline-block;margin-top:6px;color:var(--text)}
+.ins-name{outline:none}
+.ins-kopfleiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 14px}
+.ins-kopfleiste .dr-jump{margin:0}
+.ins-pfeil{font-size:15px;line-height:1;color:var(--cd-fx-ice)}
+.ins-besucht{flex:0 1 300px;min-width:min(100%,240px)}
+.ins-besucht .cd-check{content-visibility:visible}
+/* Steckbrief */
+.ins-sb{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--cd-fx-ice) 7%,transparent),transparent 60%),var(--panel-2);box-shadow:var(--shadow-soft)}
+.ins-sb.has-mini{grid-template-columns:minmax(0,1fr) minmax(180px,250px);align-items:start}
+.ins-sb .ins-h{margin:0 0 10px}
+.ins-sb-p{margin:0}
+.ins-sb-p+.ins-sb-p{margin-top:6px}
+.ins-sb-h{display:block;margin-top:4px;font-size:12.5px;color:var(--dim)}
+.ins-facts dd .cd-chip{margin-left:4px;vertical-align:middle}
+.ins-sb-m{margin:0}
+/* Abschnitte */
+.ins-anker{margin:0 0 6px}
+.ins-anker .cd-pill{--c:var(--cd-fx-ice);min-height:36px;padding:4px 13px}
+.ins-abs{margin-top:22px;min-width:0;scroll-margin-top:calc(var(--cdx-bb-h,0px) + 14px)}
+.ins-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 12px;font-family:var(--f-display);font-size:clamp(16px,1.8vw,18px);font-weight:700;line-height:1.3;color:var(--ink-hi)}
+.ins-abs>.ins-h::before{content:'';width:12px;height:12px;flex-shrink:0;background-image:linear-gradient(var(--survey-red),var(--survey-red)),linear-gradient(var(--survey-red),var(--survey-red));
+  background-size:100% 1.5px,1.5px 100%;background-position:center;background-repeat:no-repeat}
+.ins-abs>.ins-h::after{content:'';order:3;flex:1;min-width:20px;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+.ins-fg{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));align-items:start}
+.ins-og .cd-fold>summary{min-height:84px}
+.cd-fold.ins-unb{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--warn) 70%,transparent),var(--shadow-soft)}
+.ins-gol{margin:0}
+.ins-en-z{margin:0;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.ins-bz{margin:0}
+.ins-beleg{font-size:max(11.5px,var(--fs-11));line-height:1.5;color:var(--ink-faint);overflow-wrap:anywhere}
+.ins-beleg a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+.ins-beleg a:hover{color:var(--rhi)}
+.ins-sub{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--dim)}
+/* Quests ohne Text: kompakte Liste */
+.ins-ql{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;margin:0;padding:0;list-style:none}
+.ins-ql>li{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;min-width:0;padding:9px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--panel-2);font-size:13.5px;line-height:1.4}
+.ins-ql>li .cd-chip{margin-top:3px}
+.ins-ql>li.ins-unb{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--warn) 70%,transparent)}
+.ins-ql b{font-weight:600;color:var(--ink-hi);overflow-wrap:anywhere}
+.ins-ql-en{font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+/* Quellen */
+.ins-qw{margin-top:26px}
+.ins-quellen,.ins-belege{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ins-belege li{display:flex;flex-direction:column;gap:1px;padding-left:10px;border-left:2px solid var(--line-soft)}
+.ins-belege li.ins-unb,.ins-quellen li.ins-unb{border-left-color:color-mix(in srgb,var(--warn) 70%,transparent)}
+.ins-belege b{font-size:12.5px;font-weight:600;color:var(--text)}
+.ins-qf .ins-sub{margin:4px 0 0}
+/* Vorherige / naechste Insel */
+.ins-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.ins-nav-a{--cd-acc:var(--cd-fx-ice);display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:76px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);color:var(--text);text-decoration:none;overflow-wrap:anywhere;transition:border-color .18s}
+.ins-nav-n{grid-column:2}
+.ins-nav-a:hover,.ins-nav-a:focus-visible{border-color:color-mix(in srgb,var(--cd-acc) 55%,var(--line))}
+.ins-nav-l{font-family:var(--f-mono);font-size:var(--fs-11);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ins-nav-a b{font-family:var(--f-display);font-size:16px;color:var(--ink-hi)}
+.ins-nav-a{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.ins-nav-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ins-nav-n .ins-nav-tx{flex:1}
+.ins-nav-p{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;color:var(--dim);background:color-mix(in srgb,var(--card) 60%,transparent);transition:color .18s,border-color .18s}
+.ins-nav-p .cd-i{width:14px;height:14px}
+.ins-nav-v .ins-nav-p .cd-i{transform:scaleX(-1)}
+.ins-nav-a:hover .ins-nav-p,.ins-nav-a:focus-visible .ins-nav-p{color:var(--rhi);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+/* Lageskizze: Beschriftung ab Tablet kleiner, sonst lauter als die Kartentitel (viewBox 480 wird bis 620 px skaliert) */
+@media (min-width:700px){.ins-skizze:not(.ins-skizze--mini) .ins-pkt-t{font-size:13px;font-weight:600}}
+@media (max-width:760px){
+  .ins-sb.has-mini{grid-template-columns:minmax(0,1fr)}
+  .ins-sb-m{max-width:300px}
+}
+@media (max-width:600px){
+  .ins-karte{grid-template-columns:52px minmax(0,1fr);padding:14px 12px 14px 14px;gap:4px 12px;min-height:0}
+  .ins-k-ico{width:52px;height:52px}
+  .ins-k-go{display:none}
+  .ins-sb{padding:14px 13px}
+  .ins-bar{gap:4px}
+  .ins-sort{width:100%}
+  .ins-kopfleiste{gap:8px}
+  .ins-besucht{flex:1 1 100%}
+}
+@media (max-width:420px){
+  .ins-nav{grid-template-columns:minmax(0,1fr)}
+  .ins-nav-n{grid-column:1}
+}
+/* INSELN Ende */
+
+/* WELTKARTE Anfang (14.11.2026) */
+/* Seite Karte (#sec=map): Renderer in data/d17-weltkarte-app.js, Leaflet aus vendor/. Alle Klassen mit Präfix wk-. */
+.wk{min-width:0}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 12px}
+.wk-bar .cd-pills{margin:0}
+.wk-tabs .cd-pill{min-height:38px;padding:5px 14px}
+.wk-such{position:relative;flex:1 1 240px;min-width:0;max-width:440px}
+.wk-such input{width:100%;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink-hi);font:inherit;font-size:14px}
+.wk-such input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wk-liste{position:absolute;z-index:1200;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;border:1px solid var(--line-strong,var(--bdr));border-radius:14px;background:var(--bg2);box-shadow:0 18px 36px -18px rgba(0,0,0,.9);max-height:min(60vh,360px);overflow:auto}
+.wk-liste li{display:flex;flex-direction:column;gap:1px;padding:8px 11px;border-radius:9px;cursor:pointer;line-height:1.35}
+.wk-liste li b{font-weight:600;color:var(--ink-hi);font-size:14px}
+.wk-liste li small{font-size:12px;color:var(--dim)}
+.wk-liste li:hover,.wk-liste li.wk-sel{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.wk-liste li.wk-leer{cursor:default;color:var(--dim);font-size:13px}
+.wk-nam{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--dim);cursor:pointer;user-select:none}
+.wk-nam input{accent-color:var(--red);width:16px;height:16px}
+.wk-rahmen{position:relative;border:1px solid var(--bdr);border-radius:14px;overflow:hidden;background:#466876;box-shadow:0 16px 34px -26px rgba(0,0,0,.85)}
+.wk-rahmen[hidden],#wk-mg[hidden],.wk-such[hidden],.wk-nam[hidden]{display:none}
+.wk-karte{height:min(72vh,720px);min-height:380px;font-family:var(--f-body)}
+.wk-karte.leaflet-container,.wk-karte{background:#466876}
+.wk-rahmen:fullscreen .wk-karte{height:100vh}
+.wk-voll{position:absolute;z-index:1000;right:10px;top:10px;width:36px;height:36px;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:#fffffff0;color:#2b2218;font-size:18px;line-height:1;cursor:pointer}
+.wk-voll:hover{background:#fff}
+.wk-voll:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wk-hin{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--dim)}
+#wk-mg{margin-top:0}
+/* Marker: Punkt + Name; die Zoomstufe schaltet per Klasse am Kartenrahmen */
+.wk-karte .wk-ort{display:flex;align-items:center;gap:5px;white-space:nowrap;pointer-events:auto}
+.wk-ort i{display:block;flex:none;width:9px;height:9px;border-radius:50%;background:#7a2a1f;border:1.5px solid #f6efe0;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.wk-ort span{font:600 12px/1.2 var(--f-body);color:#2b2218;text-shadow:0 0 3px #f6efe0,0 0 3px #f6efe0,0 0 2px #f6efe0}
+.wk-z-punkt .wk-ort span,.wk-ohne-namen .wk-ort span{display:none}
+.wk-karte.wk-z-aus .wk-ort{display:none}
+.wk-ort.wk-an{z-index:2000!important}
+.wk-ort.wk-an i{width:14px;height:14px;background:var(--red);border-color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 35%,transparent)}
+.wk-ort.wk-an span{display:inline!important;font-size:14px;color:#000}
+/* Bei krummer Bildschirmskalierung (z. B. 125 %) zeigen Kachelkanten Fugen: Leaflets plus-lighter macht sie hell, ohne es
+   bleiben Spalte. Normal mischen und einen halben Pixel überlappen lassen. */
+.wk-karte.leaflet-container img.leaflet-tile{mix-blend-mode:normal;width:256.5px!important;height:256.5px!important}
+.wk-karte .leaflet-control-attribution{font-size:10px;background:#ffffffcc}
+.wk-karte .leaflet-bar a{color:#2b2218}
+@media (max-width:600px){
+  .wk-karte{height:68vh;min-height:320px}
+  .wk-such{flex-basis:100%;max-width:none}
+}
+/* WELTKARTE Ende */
+
+/* LOES Anfang: Lösungsabschnitte (data/d16-loesungen-app.js, Lauf quest-loesungen 14.11.2026) */
+/* Lösung-Chip am Kartenkopf (S3, 20.11.2026): kleiner Hinweis auf die Lösung im Detailteil */
+.loes-chip{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:2px 9px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line-soft));border-radius:999px;background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold);font:600 11px/1.55 var(--f-mono);letter-spacing:.03em;vertical-align:middle}
+.loes-chip svg{width:11px;height:11px}
+.aset-body>.loes-chip{display:inline-flex;margin:0 0 10px}
+.loes{display:grid;gap:12px;min-width:0;margin:2px 0 0;padding:14px 16px 16px;border:1px solid color-mix(in srgb,var(--gold) 32%,var(--line-soft));border-left:3px solid var(--gold);border-radius:12px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 7%,transparent),transparent 180px);scroll-margin-top:90px}
+.loes-h{margin:0;font-family:var(--f-display);font-size:16px;font-weight:700;line-height:1.35;color:var(--ink-hi);overflow-wrap:anywhere}
+.loes-k{color:var(--gold)}
+.loes-en{margin:-8px 0 0;font-family:var(--f-mono);font-size:var(--fs-11);letter-spacing:.04em;color:var(--dim)}
+.loes-kurz{margin:0;max-width:70ch;font-size:14px;line-height:1.6;color:var(--ink-hi)}
+.loes-l{margin:0;padding-left:18px}
+.loes-l>li+li{margin-top:3px}
+.loes-steps{margin:2px 0 0}
+.loes-st-unb .cd-step-t,.loes-st-unb .cd-step-d{color:var(--dim)}
+.loes-unb{display:inline-block;margin-top:3px;padding:1px 7px;border:1px solid var(--line-soft);border-radius:999px;font-family:var(--f-mono);font-size:max(11px,var(--fs-11));letter-spacing:.03em;color:var(--ink-faint)}
+#main .loes>.cd-note{margin:0}
+.loes .cd-src{overflow-wrap:anywhere}
+.loes-top,.loes-verweis{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:13px;line-height:1.5;color:var(--dim)}
+.loes-verweis{margin:0 0 12px}
+.loes-top-k{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--gold)}
+.loes-top-k .cd-i{width:14px;height:14px}
+.loes-top .cd-go,.loes-verweis .cd-go{min-height:28px}
+.loes-top-sep{color:var(--ink-faint)}
+.loes-extra{margin-top:14px}
+/* SEO-Fassung im Block „Mehr zu diesem Thema“ (scripts/seo-parts/_loesungen.mjs) */
+.seo-more .loes-seo{margin:18px 0;padding:14px 18px 12px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));border-left:3px solid var(--gold);border-radius:12px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 6%,transparent),transparent 200px);overflow-wrap:anywhere}
+.seo-more .loes-seo h3{margin:0 0 8px;font-size:18px;line-height:1.35}
+.seo-more .loes-seo p{margin:8px 0;max-width:72ch}
+.seo-more .loes-seo-kurz{font-size:15px;color:var(--ink-hi)}
+.seo-more .loes-seo-steps{margin:10px 0;padding-left:24px;max-width:72ch}
+.seo-more .loes-seo-steps>li{margin:6px 0;padding-left:2px}
+.seo-more .loes-seo-steps>li::marker{color:var(--gold);font-weight:700}
+.seo-more .loes-seo-unb{display:inline-block;margin-left:4px;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink-faint)}
+.seo-more .loes-seo-q{font-size:12.5px;color:var(--ink-faint)}
+.seo-more .loes-seo-app{margin-top:10px}
+@media (max-width:640px){
+  .loes{padding:12px 12px 14px}
+  .loes-h{font-size:15px}
+  .seo-more .loes-seo{padding:12px 12px 10px}
+  .seo-more .loes-seo-steps{padding-left:20px}
+}
+/* LOES Ende */
+/* KONZENTRISCH 30.11.2026: verschachtelte Rundungen laufen parallel (innen = aussen - Abstand) */
+.seo-more .tbl-wrap>table{border-radius:calc(var(--radius) - 1px)}
+:is(#boss-grid,#dlc-boss-grid) .record-card.boss-compact .record-rail .boss-img-wrap{border-top-left-radius:calc(var(--radius) - 1px)}
+/* KONZENTRISCH Ende */

@@ -1,4 +1,8 @@
 import { createHash } from "crypto";
+
+// Prüfwerte über den Inhalt mit LF-Zeilenenden: Der PC checkt Dateien teils als CRLF aus,
+// der Pi und Worktrees als LF. Über rohe Bytes sprangen die Werte je Rechner hin und her (16.11.2026).
+const lfText = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -15,10 +19,21 @@ const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"')
 // ── 1. Bild-Maps: absolute URLs + lokale Existenz ────────────────────────────
 // Seit dem Split (23.08.2026) liegen die Daten-Konstanten in data/*.js;
 // fuer extract() zaehlt index.html + alle Datendateien als EIN Quelltext.
+const JS_DIR = path.join(ROOT, "js");
+// Fehlt der js/-Ordner (aelterer Checkout oder Rueckbau des Performance-Pakets), klar melden statt
+// mit rohem ENOENT/Stacktrace abzubrechen. Der Erfolgsfall aendert sich nicht.
+const appDateien = fs.existsSync(JS_DIR)
+  ? fs.readdirSync(JS_DIR).filter(f => /^app-[A-Za-z0-9_-]+\.js$/.test(f)).sort()
+  : [];
+if (!fs.existsSync(JS_DIR)) ok(false, "js/app-*.js fehlen: Ordner js/ nicht gefunden (Performance-Paket nicht eingespielt?)");
+const appTexte = appDateien.map(f => ({ file: "js/" + f, text: fs.readFileSync(path.join(JS_DIR, f), "utf8") }));
 const html = [
   fs.readFileSync(path.join(ROOT, "index.html"), "utf8"),
   ...fs.readdirSync(path.join(ROOT, "data")).filter(f => f.endsWith(".js")).sort()
     .map(f => fs.readFileSync(path.join(ROOT, "data", f), "utf8")),
+  // 21.11.2026 (Performance-Paket): App-Quelltext = index.html + data/*.js + js/app-*.js.
+  // extract() braucht das z.B. fuer INSEL_LINKS, das mit dem Paket in js/app-02-core.js steht.
+  ...appTexte.map(a => a.text),
 ].join("\n");
 function extract(name) {
   const re = new RegExp("const " + name + "\\s*=\\s*(\\[|\\{)");
@@ -119,6 +134,8 @@ const ACCESSORIES = extract("ACCESSORIES");
 const ROM_WITCHES = extract("ROM_WITCHES"), ROM_FIGS = extract("ROM_FIGS");
 // NEU (08.11.2026): reitausruestung.html, Daten in data/d14-reit.js
 const REIT = extract("REIT_AUSRUESTUNG"), REIT_VERWEISE = extract("REIT_VERWEISE"), REIT_ARTEN = extract("REIT_ARTEN");
+// NEU (11.11.2026): inseln.html, Daten in data/d15-inseln.js; INSEL_LINKS (Namensliste fuer Verlinkungen) steht in index.html
+const INSELN = extract("INSELN");
 // NEU (31.10.2026): charting-the-unknown.html (erster DLC, Daten in data/d12-dlc.js). Soll-Menge hier selbst
 // gerechnet: je Datenzeile ein <tr id="dlc-...">, dazu die in WEAPONS/ARMOR mit dem Feld dlc gekennzeichneten Teile.
 const DLC = Object.fromEntries(["DLC_META", "DLC_SHIPS", "DLC_SHIP_PARTS", "DLC_ISLANDS", "DLC_MOUNTS", "DLC_QUESTS",
@@ -131,7 +148,10 @@ Object.assign(DLC, Object.fromEntries(["DLC_TRADE", "DLC_HOMES", "DLC_RELIC_SHOP
 const DLC_GEAR_W = extract("WEAPONS").filter((w) => w && w.dlc), DLC_GEAR_A = extract("ARMOR").filter((a) => a && a.dlc);
 const N_DLC_ROWS = DLC.SHIPS.length + DLC.SHIP_PARTS.length + DLC.ISLANDS.length + DLC.MOUNTS.length + DLC.QUESTS.length
   + DLC.BOSSES.length + DLC.GARDEN.length + DLC_GEAR_W.length + DLC_GEAR_A.length
-  + DLC.TRADE.length + DLC.HOMES.length + DLC.RELIC_SHOPS.length + DLC.GEAR_EXTRA.length;const allImgVals = [...Object.values(B), ...Object.values(W)];
+  + DLC.TRADE.length + DLC.HOMES.length + DLC.RELIC_SHOPS.length + DLC.GEAR_EXTRA.length;
+// 17.11.2026: dlc-quests.html zaehlt jeden Schritt (DLC_QUESTS[].steps) als eigenes <h3 class="dq-step">.
+const N_DLC_STEPS = DLC.QUESTS.reduce((n, q) => n + (Array.isArray(q.steps) ? q.steps.filter(Boolean).length : 0), 0);
+const allImgVals = [...Object.values(B), ...Object.values(W)];
 const absUrls = allImgVals.filter((v) => /^https?:/i.test(v));
 console.log(`\n[Bild-Maps] BOSS_IMGS=${Object.keys(B).length}, WEAPON_IMGS=${Object.keys(W).length}, absolute URLs=${absUrls.length}`);
 const localImgs = allImgVals.filter((v) => !/^https?:/i.test(v));
@@ -182,10 +202,19 @@ const pages = {
   "geheimnisse.html": { sec: "/#sec-secrets", count: { regex: /<(?:article class="card"|tr) id="geh-/g, expected: N_SECRETS, label: "Geheimnis-Karten und -Zeilen" } },
   // NEU (31.10.2026): Regex und Label aus COUNT_CHECK von parts/charting-the-unknown.mjs.
   "charting-the-unknown.html": { sec: "/#sec-dlc", count: { regex: /<tr id="dlc-/g, expected: N_DLC_ROWS, label: "DLC-Datenzeilen" } },
+  // NEU (17.11.2026): Regex und Label aus COUNT_CHECK von parts/dlc-quests.mjs.
+  "dlc-quests.html": { sec: "/#sec-dlc-quests", count: { regex: /<h3 class="dq-step" id="dq-/g, expected: N_DLC_STEPS, label: "Quest-Schritte" } },
   // NEU (05.11.2026): Regex und Label aus COUNT_CHECK von parts/romanze.mjs.
   "romanze.html": { sec: "/#sec-romanze", count: { regex: /<article class="card rom-seo" id="rom-/g, expected: ROM_WITCHES.length + 1, label: "Kandidaten-Karten" } },
   // NEU (08.11.2026): Regex und Label aus COUNT_CHECK von parts/reitausruestung.mjs.
   "reitausruestung.html": { sec: "/#sec-reitausruestung", count: { regex: /<article class="card" id="reit-/g, expected: REIT.length, label: "Ausrüstungs-Karten" } },
+  // NEU (11.11.2026): Regex und Label aus COUNT_CHECK von parts/inseln.mjs.
+  "inseln.html": { sec: "/#sec-inseln", count: { regex: /<article class="card ins-seo" id="insel-/g, expected: INSELN.length, label: "Insel-Karten" } },
+  // LOES K5 (14.11.2026): drei eigene Loesungsseiten, je genau ein Loesungsabschnitt (COUNT_CHECK aus parts/_loesung-seite.mjs);
+  // der Startbereich enthaelt &go=loes-<slug>, die App springt beim Laden zur Loesung.
+  "der-weg-jenseits-des-sandsturms.html": { sec: "/#sec=dlc-quests&go=loes-der-weg-jenseits-des-sandsturms", count: { regex: /<section class="loes-seo" id="loes-seo-/g, expected: 1, label: "Lösungsabschnitte" } },
+  "uralter-tempel.html": { sec: "/#sec=dlc-quests&go=loes-uralter-tempel", count: { regex: /<section class="loes-seo" id="loes-seo-/g, expected: 1, label: "Lösungsabschnitte" } },
+  "jenseits-der-raender.html": { sec: "/#sec=dlc-quests&go=loes-jenseits-der-raender", count: { regex: /<section class="loes-seo" id="loes-seo-/g, expected: 1, label: "Lösungsabschnitte" } },
 };
 // 05.11.2026: Googlebot liest HTML nur bis rund 2 MB (unkomprimiert). Was dahinter steht, sieht Google nicht; in der
 // Search Console brach /ruestungen mitten im Hauptskript ab, die App lief bei Google nicht. Puffer: Grenze 1,9 Mio. Byte.
@@ -195,8 +224,40 @@ for (const file of ["index.html", ...Object.keys(pages)]) {
   const groesse = fs.statSync(path.join(ROOT, file)).size;
   ok(groesse <= MAX_HTML_BYTES, `${file}: ${groesse} Byte (hoechstens ${MAX_HTML_BYTES}, Googlebot liest rund 2 MB)`);
   const appV = (fs.readFileSync(path.join(ROOT, file), "utf8").match(/href="app\.css\?v=([0-9a-f]+)"/) || [])[1];
-  const istV = createHash("sha256").update(fs.readFileSync(path.join(ROOT, "app.css"))).digest("hex").slice(0, 10);
+  const istV = createHash("sha256").update(lfText(path.join(ROOT, "app.css"))).digest("hex").slice(0, 10);
   ok(appV === istV, `${file}: app.css-Pruefwert aktuell (${appV}, Soll ${istV}), sonst gen-seo laufen lassen`);
+}
+// 10.11.2026: data/*.js traegt einen Pruefwert (?v=<Inhalts-Hash>) und wird ein Jahr unveraenderlich ausgeliefert.
+// Ein veralteter oder fehlender Pruefwert hiesse: Besucher behalten den alten Inhalt. Deshalb je Seite und in sw.js pruefen.
+// 21.11.2026 (Performance-Paket): die fuenf Nachlade-Verweise (s.src='data/...') stehen nur noch im
+// App-Code js/app-*.js, den index.html und die SEO-Seiten per <script src="js/app-..."> laden. Fuer
+// die Datendatei-Pruefung zaehlt der App-Code deshalb mit; die App-Dateien selbst tragen jetzt
+// denselben Pruefwert-Mechanismus (gen-seo setzt ?v=<Inhalts-Hash> in index.html, sw.js und den Seiten).
+console.log(`\n[Pruefwerte der Datendateien]`);
+{
+  const datenV = Object.fromEntries(fs.readdirSync(path.join(ROOT, "data")).filter(f => f.endsWith(".js")).sort()
+    .map(f => [f, createHash("sha256").update(lfText(path.join(ROOT, "data", f))).digest("hex").slice(0, 10)]));
+  const appV = Object.fromEntries(appDateien.map(f => ["js/" + f, createHash("sha256").update(lfText(path.join(ROOT, "js", f))).digest("hex").slice(0, 10)]));
+  for (const file of ["index.html", ...Object.keys(pages), "sw.js"]) {
+    const basis = fs.readFileSync(path.join(ROOT, file), "utf8");
+    // sw.js ist eine statische Precache-Liste und muss die Eintraege selbst vollstaendig halten;
+    // fuer index.html und die SEO-Seiten zaehlt der App-Code mit, den sie per <script src> laden.
+    const text = file === "sw.js" ? basis
+      : [basis, ...appTexte.map(a => a.text)].join("\n");
+    const falsch = [];
+    for (const m of text.matchAll(/(?:<script src="|s\.src='|'\.\/)data\/([A-Za-z0-9_-]+\.js)(\?v=([0-9a-f]+))?["']/g)) {
+      if (datenV[m[1]] && m[3] !== datenV[m[1]]) falsch.push(`${m[1]} (${m[3] || "ohne"}, Soll ${datenV[m[1]]})`);
+    }
+    const fehlt = Object.keys(datenV).filter(f => !text.includes(`data/${f}?v=${datenV[f]}`));
+    ok(!falsch.length && !fehlt.length, `${file}: Pruefwerte aller ${Object.keys(datenV).length} Datendateien aktuell${falsch.length ? ", falsch: " + falsch.join(", ") : ""}${fehlt.length ? ", fehlt: " + fehlt.join(", ") : ""}, sonst gen-seo laufen lassen`);
+    // App-Dateien: derselbe Pruefwert-Mechanismus wie fuer die Datendateien.
+    const falschApp = [];
+    for (const m of text.matchAll(/(?:<script src="|'\.\/)js\/(app-[A-Za-z0-9_-]+\.js)(\?v=([0-9a-f]+))?["']/g)) {
+      if (appV["js/" + m[1]] && m[3] !== appV["js/" + m[1]]) falschApp.push(`${m[1]} (${m[3] || "ohne"}, Soll ${appV["js/" + m[1]]})`);
+    }
+    const fehltApp = Object.keys(appV).filter(f => !text.includes(`${f}?v=${appV[f]}`));
+    ok(!falschApp.length && !fehltApp.length, `${file}: Pruefwerte aller ${appDateien.length} App-Dateien (js/app-*.js) aktuell${falschApp.length ? ", falsch: " + falschApp.join(", ") : ""}${fehltApp.length ? ", fehlt: " + fehltApp.join(", ") : ""}, sonst gen-seo laufen lassen`);
+  }
 }
 
 const titles = new Set(), descs = new Set();
@@ -413,6 +474,10 @@ const ERLAUBTE_ZAHLEN = {
   "romanze.html": [ROM_WITCHES.length, ROM_FIGS.length, 100, 10],
   // NEU (08.11.2026): Gesamtzahl, Anzahl je Art, höchste Sattel-Gesundheit, Zahl der Verweise
   "reitausruestung.html": [REIT.length, ...REIT_ARTEN.map((a) => REIT.filter((x) => x.art === a).length), Math.max(...REIT.map((x) => x.hp || 0)), REIT_VERWEISE.length],
+  // NEU (11.11.2026): Intro und FAQ nennen die Zahl der Inseln
+  "inseln.html": [INSELN.length],
+  // LOES K5: Intro der drei Loesungsseiten enthaelt keine Zahlen (Zahlen in Intro/FAQ duerfen es nur geben, wenn sie in den Daten stehen)
+  "der-weg-jenseits-des-sandsturms.html": [], "uralter-tempel.html": [], "jenseits-der-raender.html": [],
 };
 
 ok(PATCHES_1X.some((p) => p.ver.startsWith("1.13.")) && PATCHES_1X.some((p) => p.ver.startsWith("1.18.")),
@@ -594,6 +659,11 @@ for (const [datei, erlaubt] of Object.entries(ERLAUBTE_ZAHLEN)) {
       ...DLC.RELIC_SHOPS.map((x) => "dlc-relic-" + slugUnabh(x.name)), ...DLC.GEAR_EXTRA.map((x) => "dlc-geraet-" + slugUnabh(x.name))],
     "romanze.html": [...ROM_WITCHES.map((w) => "rom-" + slugUnabh(w.name)), "rom-npcs"],
     "reitausruestung.html": REIT.map((x) => "reit-" + slugUnabh(x.name)),
+    "inseln.html": INSELN.map((x) => "insel-" + slugUnabh(x.slug)),
+    // LOES K5: der Abschnittsanker der eigenen Loesungsseiten entspricht dem Seiten-slug (a-<slug>), dazu der Abschnitt loes-seo-<slug>
+    "der-weg-jenseits-des-sandsturms.html": ["a-der-weg-jenseits-des-sandsturms", "loes-seo-der-weg-jenseits-des-sandsturms"],
+    "uralter-tempel.html": ["a-uralter-tempel", "loes-seo-uralter-tempel"],
+    "jenseits-der-raender.html": ["a-jenseits-der-raender", "loes-seo-jenseits-der-raender"],
   };
   for (const datei of Object.keys(pages)) {
     // 01.11.2026: nur der Seiteninhalt der App-Fassung (die App-ids prüft gen-seo beim Bauen auf Kollision)
@@ -625,10 +695,16 @@ for (const [datei, erlaubt] of Object.entries(ERLAUBTE_ZAHLEN)) {
 }
 // Boss-Seite: "ueberwiegend Welt- und Fraktionsbosse" (FAQ) und die Ueberschrift der
 // kapitellosen Bosse stuetzen sich auf bossType() der App. Die Funktion wird als Text
-// aus index.html gelesen (nicht importiert) und auf die Daten angewandt.
+// gelesen (nicht importiert) und auf die Daten angewandt. Seit dem Performance-Paket
+// (21.11.2026) liegt sie in js/app-02-core.js — gesucht wird in index.html und js/app-*.js.
 {
-  const bt = /function bossType\(b\)\{[\s\S]*?\n\}/.exec(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"));
-  ok(!!bt, "index.html: bossType() lesbar");
+  let bt = null, btQuelle = null;
+  for (const q of [{ file: "index.html", text: fs.readFileSync(path.join(ROOT, "index.html"), "utf8") },
+    ...appDateien.map(f => ({ file: "js/" + f, text: fs.readFileSync(path.join(ROOT, "js", f), "utf8") }))]) {
+    bt = /function bossType\(b\)\{[\s\S]*?\n\}/.exec(q.text);
+    if (bt) { btQuelle = q.file; break; }
+  }
+  ok(!!bt, `${btQuelle || "index.html/js/app-*.js"}: bossType() lesbar${bt ? "" : " (function bossType(b){...} nicht gefunden)"}`);
   if (bt) {
     const bossType = new Function(bt[0] + "; return bossType;")();
     const ohneKap = extract("BOSSES").filter((b) => b.chapter == null);
@@ -655,7 +731,8 @@ const SEITEN_MIT_WERKZEUG = ["bosse", "waffen", "ruestungen", "crafting",
   "bestiarium", "side-quests", "trophaeen", "true-ending",
   "hauptquests", "patch-notes", "fraktionen", "npcs",
   "skills", "hexen", "abyss-cores", "accessoires", "kapitel-guide",
-  "mounts", "pets", "ruinen", "raetsel", "geheimnisse", "patch-notes-1", "charting-the-unknown", "romanze", "reitausruestung"];
+  "mounts", "pets", "ruinen", "raetsel", "geheimnisse", "patch-notes-1", "charting-the-unknown", "romanze", "reitausruestung", "inseln",
+  "der-weg-jenseits-des-sandsturms", "uralter-tempel", "jenseits-der-raender"];
 {
   const app = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
   const appRumpf = app.slice(app.indexOf("</head>")).replace(/<h1 class="vh">[\s\S]*?<\/h1>/, "");
@@ -683,7 +760,8 @@ const sm =fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 ["/", "/bosse", "/bestiarium", "/waffen", "/ruestungen", "/crafting",
  "/hauptquests", "/fraktionen", "/side-quests", "/trophaeen", "/true-ending",
  "/npcs", "/patch-notes", "/patch-notes-1", "/skills", "/hexen", "/abyss-cores", "/accessoires",
- "/kapitel-guide", "/mounts", "/pets", "/ruinen", "/raetsel", "/geheimnisse", "/charting-the-unknown", "/romanze", "/reitausruestung"].forEach((u) =>
+ "/kapitel-guide", "/mounts", "/pets", "/ruinen", "/raetsel", "/geheimnisse", "/charting-the-unknown", "/romanze", "/reitausruestung", "/inseln",
+ "/der-weg-jenseits-des-sandsturms", "/uralter-tempel", "/jenseits-der-raender"].forEach((u) =>
   ok(sm.includes(`<loc>https://crimson-desert-wiki.com${u}</loc>`), `sitemap enthaelt ${u}`));
 
 // ── 6. Startseite verlinkt jede SEO-Seite ────────────────────────────────────
@@ -763,6 +841,95 @@ console.log("\n[Fragment-Links zwischen Seiten]");
   ok(tote.length === 0, `${geprueft} Fragment-Links zwischen Seiten treffen eine vorhandene id (tot: ${tote.length})`);
   tote.slice(0, 8).forEach((u) => console.log("       TOT:", u));
 }
+
+// 11.11.2026: INSEL_LINKS (index.html, Namensliste fuer Verlinkungen von aussen, z. B. DLC-Seite und Beschaffungsfenster) muss
+// Slugs, Reihenfolge und Namen von INSELN (data/d15-inseln.js) 1:1 spiegeln, sonst fuehren Links ins Leere oder zeigen alte Namen.
+console.log("\n[INSEL_LINKS gegen INSELN]");
+{
+  let links = null;
+  try { links = extract("INSEL_LINKS"); } catch { links = null; }
+  ok(Array.isArray(links), "INSEL_LINKS in index.html gefunden");
+  if (Array.isArray(links)) {
+    ok(links.length === INSELN.length, `INSEL_LINKS: ${links.length} Einträge, INSELN: ${INSELN.length}`);
+    const slugs = links.map((l) => l[0]).join(",") === INSELN.map((i) => i.slug).join(",");
+    ok(slugs, "INSEL_LINKS: dieselben Slugs in derselben Reihenfolge wie INSELN");
+    const abweich = INSELN.filter((i, n) => !links[n] || links[n][1] !== i.de || links[n][2] !== i.en)
+      .map((i) => i.slug);
+    ok(abweich.length === 0, `INSEL_LINKS: deutsche und englische Namen gleich INSELN (abweichend: ${abweich.length}${abweich.length ? " -> " + abweich.slice(0, 5).join(", ") : ""})`);
+  }
+}
+
+// LOES Anfang
+// Lauf quest-loesungen (14.11.2026): Eintraege aus data/d16-loesungen.js (LOESUNGEN_PFLICHT + LOESUNGEN_KUER) und ihre
+// SEO-Abschnitte (scripts/seo-parts/_loesungen.mjs). LOESUNGEN selbst ist kein Array-Literal, daher beide Bloecke einzeln.
+console.log("\n[Lösungen: Daten und SEO-Abschnitte]");
+{
+  let pflicht = null, kuer = null, secs = null;
+  try { pflicht = extract("LOESUNGEN_PFLICHT"); } catch { pflicht = null; }
+  try { kuer = extract("LOESUNGEN_KUER"); } catch { kuer = null; }
+  try { secs = Object.keys(extract("SEC_RENDERERS")); } catch { secs = null; }
+  ok(Array.isArray(pflicht), "LOESUNGEN_PFLICHT in data/d16-loesungen.js lesbar");
+  ok(Array.isArray(kuer), "LOESUNGEN_KUER in data/d16-loesungen.js lesbar");
+  ok(Array.isArray(secs) && secs.length > 0, "SEC_RENDERERS lesbar (Seitenschluessel fuer sec)");
+  const alle = [...(pflicht || []), ...(kuer || [])];
+  const slugRe = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  const slugs = alle.map((e) => e && e.slug);
+  ok(slugs.every((x) => typeof x === "string" && slugRe.test(x)), `Lösungen: ${alle.length} Einträge, alle slugs passen zu ${slugRe}`);
+  const dupl = slugs.filter((x, i) => slugs.indexOf(x) !== i);
+  ok(dupl.length === 0, `Lösungen: slugs eindeutig (doppelt: ${dupl.join(", ") || "keine"})`);
+  const nichtLeer = (x) => typeof x === "string" && x.trim() !== "";
+  const datumRe = /^\d{4}-\d{2}-\d{2}$/;
+  const feldFehler = [];
+  for (const e of alle) {
+    const f = [];
+    if (!nichtLeer(e.de)) f.push("de");
+    if (!nichtLeer(e.sec) || !(secs || []).includes(e.sec)) f.push("sec");
+    if (!nichtLeer(e.kurz)) f.push("kurz");
+    if (!Array.isArray(e.schritte) || !e.schritte.length || !e.schritte.every((st) => st && nichtLeer(st.d))) f.push("schritte");
+    if (!Array.isArray(e.quellen) || !e.quellen.length
+      || !e.quellen.every((q) => q && /^https:\/\/[^\s"<>]+$/.test(String(q.url || "")) && datumRe.test(String(q.datum || "")))) f.push("quellen");
+    if (!["belegt", "einzelquelle"].includes(e.conf)) f.push("conf");
+    if (f.length) feldFehler.push(`${e.slug}: ${f.join("/")}`);
+  }
+  ok(feldFehler.length === 0, `Lösungen: Pflichtfelder (de, sec, kurz, schritte, quellen, conf) vollständig (Fehler: ${feldFehler.length})`);
+  feldFehler.slice(0, 8).forEach((u) => console.log("       FEHLT:", u));
+
+  // keine Gedankenstriche (U+2013, U+2014) in irgendeinem Textfeld
+  const strich = alle.filter((e) => /[–—]/.test(JSON.stringify(e))).map((e) => e.slug);
+  ok(strich.length === 0, `Lösungen: keine Gedankenstriche in den Textfeldern (betroffen: ${strich.join(", ") || "keine"})`);
+
+  // SEO-Abschnitte: genau ein id="a-<slug>" im SEO-Inhalt der Seite, offen (vor "Komplette Liste"), mit <li>-Schritten
+  const mitSeo = alle.filter((e) => e.seo);
+  const seoFehler = [];
+  for (const e of mitSeo) {
+    const fehler = [];
+    const seite = e.seo && e.seo.seite;
+    const datei = path.join(ROOT, `${seite}.html`);
+    if (!seite || !/^[a-z0-9-]+$/.test(seite) || !fs.existsSync(datei)) { seoFehler.push(`${e.slug}: Seite ${seite}.html fehlt`); continue; }
+    const c = fs.readFileSync(datei, "utf8");
+    const si = c.indexOf("<!--seo-inhalt-->"), se = c.indexOf("<!--/seo-inhalt-->");
+    if (si < 0 || se < si) { seoFehler.push(`${e.slug}: ${seite}.html ohne SEO-Inhalt`); continue; }
+    const block = c.slice(si, se);
+    const idRe = new RegExp(`id="a-${e.slug}"`, "g");
+    const n = (block.match(idRe) || []).length;
+    if (n !== 1) fehler.push(`id="a-${e.slug}" ${n}x`);
+    if (n >= 1) {
+      const pos = block.indexOf(`id="a-${e.slug}"`);
+      const daten = block.indexOf('<details class="seo-daten"');
+      if (daten >= 0 && pos > daten) fehler.push("steht im eingeklappten Teil");
+      const ende = block.indexOf("</section>", pos);
+      const teil = block.slice(pos, ende < 0 ? block.length : ende);
+      if (!/<li[\s>]/.test(teil)) fehler.push("kein <li>-Schritt");
+      const h3 = new RegExp(`<h3 id="a-${e.slug}">([^<]*)</h3>`).exec(block);
+      if (!h3 || !decode(h3[1]).trim()) fehler.push("h3 leer");
+    }
+    if (new RegExp(`id="loes-${e.slug}"`).test(block)) fehler.push(`id="loes-${e.slug}" im SEO-Inhalt (App-ID)`);
+    if (fehler.length) seoFehler.push(`${e.slug} (${seite}): ${fehler.join(", ")}`);
+  }
+  ok(seoFehler.length === 0, `Lösungen: ${mitSeo.length} SEO-Abschnitte je genau einmal, offen, mit Schritten, ohne App-ID-Dublette (Fehler: ${seoFehler.length})`);
+  seoFehler.slice(0, 8).forEach((u) => console.log("       FEHLER:", u));
+}
+// LOES Ende
 
 console.log(`\n${fail === 0 ? "ALLE CHECKS BESTANDEN" : fail + " CHECK(S) FEHLGESCHLAGEN"}`);
 process.exit(fail === 0 ? 0 : 1);

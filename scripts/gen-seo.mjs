@@ -24,6 +24,10 @@ import fs from "fs";
 import path from "path";
 import { execFileSync } from "child_process";
 import { createHash } from "crypto";
+
+// Prüfwerte über den Inhalt mit LF-Zeilenenden: Der PC checkt Dateien teils als CRLF aus,
+// der Pi und Worktrees als LF. Über rohe Bytes sprangen die Werte je Rechner hin und her (16.11.2026).
+const lfText = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 import { fileURLToPath } from "url";
 
 import * as partRuestungen from "./seo-parts/ruestungen.mjs";
@@ -49,10 +53,20 @@ import * as partRuinen from "./seo-parts/ruinen.mjs";
 import * as partGeheimnisse from "./seo-parts/geheimnisse.mjs";
 // Erster DLC (31.10.2026): Schiffe, Inseln, Tauchen, Quests, Garten der Pruefungen, Daten in data/d12-dlc.js.
 import * as partChartingTheUnknown from "./seo-parts/charting-the-unknown.mjs";
+import * as partDlcQuests from "./seo-parts/dlc-quests.mjs";
 // Romanze & Ehe (05.11.2026), Daten in data/d13-romanze.js.
 import * as partRomanze from "./seo-parts/romanze.mjs";
 // Reit- & Tierausrüstung (08.11.2026), Daten in data/d14-reit.js.
 import * as partReit from "./seo-parts/reitausruestung.mjs";
+// Inseln (11.11.2026), Daten in data/d15-inseln.js.
+import * as partInseln from "./seo-parts/inseln.mjs";
+// Weltkarte (14.11.2026), Daten in data/d17-weltkarte.js, Kacheln in cd_assets/weltkarte/.
+import * as partKarte from "./seo-parts/karte.mjs";
+// Eigene Loesungsseiten (K5, Lauf quest-loesungen 14.11.2026): schlanke Module um den Baustein _loesung-seite.mjs,
+// Inhalt aus data/d16-loesungen.js (Eintrag mit seo.seite = slug).
+import * as partLoesSandsturm from "./seo-parts/der-weg-jenseits-des-sandsturms.mjs";
+import * as partLoesTempel from "./seo-parts/uralter-tempel.mjs";
+import * as partLoesRaender from "./seo-parts/jenseits-der-raender.mjs";
 // 01.11.2026: Abschnitt "Neu mit Charting the Unknown" oben auf den Themen-Seiten (kein eigenes Seitenmodul)
 import { dlcNeu } from "./seo-parts/_dlc-neu.mjs";
 import { deN, deT } from "./seo-parts/_de.mjs";
@@ -62,12 +76,61 @@ const ROOT = path.join(__dirname, "..");
 // 05.11.2026: Das grosse Stylesheet liegt in app.css (Googlebot liest HTML nur bis rund 2 MB, siehe verify-seo).
 // Der Pruefwert im Link sorgt dafuer, dass Browser und Cloudflare nach einer CSS-Aenderung sofort die neue Datei holen.
 {
-  const cssV = createHash("sha256").update(fs.readFileSync(path.join(ROOT, "app.css"))).digest("hex").slice(0, 10);
+  const cssV = createHash("sha256").update(lfText(path.join(ROOT, "app.css"))).digest("hex").slice(0, 10);
   const indexPfad = path.join(ROOT, "index.html");
   const alt = fs.readFileSync(indexPfad, "utf8");
   if (!/href="app\.css\?v=[0-9a-f]+"/.test(alt)) throw new Error('index.html: <link href="app.css?v=..."> fehlt');
-  const neu = alt.replace(/href="app\.css\?v=[0-9a-f]+"/, `href="app.css?v=${cssV}"`);
+  let neu = alt.replace(/href="app\.css\?v=[0-9a-f]+"/, `href="app.css?v=${cssV}"`);
+  // 10.11.2026: Dasselbe fuer die Datendateien. Ohne Pruefwert fragte Cloudflare jede data/*.js bei jedem Seitenaufruf
+  // durch den Tunnel beim Pi nach (15 Rueckfragen je Aufruf). Mit ?v=<Inhalts-Hash> liefert nginx sie als unveraenderlich
+  // aus (ein Jahr, map $cdw_cache_control in pi-hosting), Cloudflare und Browser halten sie ohne Rueckfrage.
+  // WICHTIG: Wer data/*.js aendert, MUSS gen-seo laufen lassen, sonst bleibt unter der alten Adresse der alte Inhalt
+  // im Cache (verify-seo prueft die Pruefwerte in index.html, allen SEO-Seiten und sw.js).
+  const datenV = Object.fromEntries(fs.readdirSync(path.join(ROOT, "data")).filter(f => f.endsWith(".js")).sort()
+    .map(f => [f, createHash("sha256").update(lfText(path.join(ROOT, "data", f))).digest("hex").slice(0, 10)]));
+  const mitV = (text, vor, nach) => text.replace(new RegExp(`${vor}data/([A-Za-z0-9_-]+\\.js)(?:\\?v=[0-9a-f]+)?${nach}`, "g"),
+    (m, f) => (datenV[f] ? `${m.slice(0, m.indexOf("data/"))}data/${f}?v=${datenV[f]}${m.slice(-1)}` : m));
+  // 21.11.2026 (Performance-Paket): Die App-Logik liegt in js/app-*.js. Die Nachlade-Verweise auf
+  // data/*.js stehen jetzt IM App-Code (beschLaden()/inselnLaden()/weltkarteLaden() in
+  // js/app-02-core.js, Muster s.src='data/...'). Deshalb: erst dort die Datendatei-Pruefwerte
+  // auf den Stand von datenV bringen, DANACH den Pruefwert der App-Datei selbst bilden —
+  // eine geaenderte data-Datei veraendert auch den Hash ihrer App-Datei (Reihenfolge ist Pflicht).
+  // Fehlt der js/-Ordner (aelterer Checkout oder Rueckbau des Performance-Pakets), klar abbrechen
+  // statt mit rohem ENOENT/Stacktrace zu sterben. Der Erfolgsfall aendert sich nicht.
+  if (!fs.existsSync(path.join(ROOT, "js"))) {
+    console.error("js/app-*.js fehlen: Ordner js/ nicht gefunden (Performance-Paket nicht eingespielt?)");
+    process.exit(1);
+  }
+  const appDateien = fs.readdirSync(path.join(ROOT, "js")).filter(f => /^app-[A-Za-z0-9_-]+\.js$/.test(f)).sort();
+  const appTexte = Object.fromEntries(appDateien.map(f => [f, lfText(path.join(ROOT, "js", f))]));
+  for (const f of appDateien) {
+    const t = mitV(appTexte[f], "s\\.src='", "'");
+    if (t !== appTexte[f]) { fs.writeFileSync(path.join(ROOT, "js", f), t); appTexte[f] = t; }
+  }
+  // Pruefwert je App-Datei nach demselben Muster wie datenV (sha256 ueber den Text mit
+  // \n-Zeilenenden, erste 10 Hex-Zeichen) — damit nginx js/app-*.js genauso als immutable ausliefern
+  // kann und eine Aenderung unter neuer Adresse ankommt. Ein Lauf ohne Aenderung schreibt nichts.
+  const appV = Object.fromEntries(appDateien.map(f => [f, createHash("sha256").update(appTexte[f]).digest("hex").slice(0, 10)]));
+  const mitAppV = (text, vor, nach) => text.replace(new RegExp(`${vor}js/(app-[A-Za-z0-9_-]+\\.js)(?:\\?v=[0-9a-f]+)?${nach}`, "g"),
+    (m, f) => (appV[f] ? `${m.slice(0, m.indexOf("js/"))}js/${f}?v=${appV[f]}${m.slice(-1)}` : m));
+  neu = mitV(neu, '<script src="', '"');          // <script src="data/dNN-….js">
+  neu = mitV(neu, "s\\.src='", "'");               // beschLaden(): nachgeladene data/d14-beschaffung.js
+  neu = mitAppV(neu, 'src="', '"');                // <script src="js/app-NN-….js"> (inkl. type=module)
+  // Jede Datendatei ist mit Pruefwert verlinkt — direkt in index.html oder aus dem App-Code
+  // heraus (js/app-*.js); seit dem Performance-Paket stehen die fuenf Nachlade-Verweise nur noch dort.
+  const neuMitApp = [neu, ...appDateien.map(f => appTexte[f])].join("\n");
+  for (const f of Object.keys(datenV)) if (!neuMitApp.includes(`data/${f}?v=${datenV[f]}`)) throw new Error(`index.html/js/app-*.js: Verweis auf data/${f} mit Pruefwert fehlt`);
+  for (const f of Object.keys(appV)) if (!neu.includes(`js/${f}?v=${appV[f]}`)) throw new Error(`index.html: Verweis auf js/${f} mit Pruefwert fehlt`);
   if (neu !== alt) fs.writeFileSync(indexPfad, neu);
+  // sw.js: derselbe Pruefwert im Offline-Vorrat (CORE_ASSETS), damit der Service Worker die Dateien aus dem
+  // Browser-Cache nimmt statt sie unter der Adresse ohne Pruefwert ein zweites Mal zu laden.
+  const swPfad = path.join(ROOT, "sw.js");
+  const swAlt = fs.readFileSync(swPfad, "utf8");
+  let swNeu = mitV(swAlt, "'\\./", "'");
+  swNeu = mitAppV(swNeu, "'\\./", "'");            // './js/app-NN-….js'-Eintraege in CORE_ASSETS
+  for (const f of Object.keys(datenV)) if (!swNeu.includes(`'./data/${f}?v=${datenV[f]}'`)) throw new Error(`sw.js: CORE_ASSETS-Eintrag fuer data/${f} fehlt`);
+  for (const f of Object.keys(appV)) if (!swNeu.includes(`'./js/${f}?v=${appV[f]}'`)) throw new Error(`sw.js: CORE_ASSETS-Eintrag fuer js/${f} fehlt`);
+  if (swNeu !== swAlt) fs.writeFileSync(swPfad, swNeu);
 }
 const SITE = "https://crimson-desert-wiki.com";
 // Seit dem Split (23.08.2026) liegen die Daten-Konstanten in data/*.js;
@@ -175,7 +238,10 @@ const imgSrc = (v) => /^https?:/i.test(v) ? v : "/" + v;
 const SEO_PARTS = [partRuestungen, partCrafting, partBestiarium, partSideQuests, partTrophaeen,
   partHauptquests, partFraktionen, partPatchNotes, partNpcs,
   partSkills, partHexen, partAbyssCores, partAccessoires, partKapitelGuide,
-  partMounts, partPets, partRuinen, partRaetsel, partGeheimnisse, partChartingTheUnknown, partRomanze, partReit,
+  partMounts, partPets, partRuinen, partRaetsel, partGeheimnisse, partChartingTheUnknown, partRomanze, partReit, partInseln, partKarte,
+  // DLC-Quests einzeln (17.11.2026, Search-Console-Ausbau)
+  partDlcQuests,
+  partLoesSandsturm, partLoesTempel, partLoesRaender,
   // Patch-Archiv 1.x (Patch-Notes-Umbau, fest aktiv seit 29.10.2026, siehe seo-parts/patch-notes.mjs)
   partPatchNotes1];
 
@@ -227,6 +293,11 @@ const NAV = [
   ["ruinen", "Uralte Ruinen", "quests"],
   ["raetsel", "Rätsel", "quests"],
   ["trophaeen", "Trophäen & Errungenschaften", "quests"],
+  ["dlc-quests", "DLC-Quests", "quests"],
+  // K5 (14.11.2026): drei Loesungsseiten, bewusst ohne "kopf" (das Kopf-Menue bleibt bei 13); sie stehen in der Fussleiste "Alle Guides".
+  ["der-weg-jenseits-des-sandsturms", "Der Weg jenseits des Sandsturms", "quests"],
+  ["uralter-tempel", "Uralter Tempel", "quests"],
+  ["jenseits-der-raender", "Jenseits der Ränder", "quests"],
   ["npcs", "Charaktere & NPCs", "welt"],
   ["romanze", "Romanze & Ehe", "welt"],
   ["mounts", "Reittiere", "welt", "kopf"],
@@ -234,6 +305,8 @@ const NAV = [
   ["reitausruestung", "Reit- & Tierausrüstung", "welt"],
   ["geheimnisse", "Geheimnisse & Lore", "welt"],
   ["charting-the-unknown", "Charting the Unknown", "welt", "kopf"],
+  ["inseln", "Inseln", "welt"],
+  ["karte", "Karte", "welt"],
   ["crafting", "Herstellen & Farmen", "sammeln", "kopf"],
 ];
 const KAT_NAME = Object.fromEntries(KATEGORIEN);
@@ -1262,7 +1335,8 @@ ${faqSektion(faq)}`;
 // lastmod je URL = Tag der letzten INHALTLICHEN Aenderung der Seite, nicht der
 // Lauf-Tag (bis 10/2026 trug jede URL das Lauf-Datum, die Angabe war damit
 // wertlos). Reihenfolge der Quellen je Seite:
-//   1. Die Seite aendert sich in diesem Lauf        -> TODAY
+//   1. Der EIGENE Inhalt der Seite aendert sich in diesem Lauf (eigenerInhalt(),
+//      also nicht App-Code oder Pruefwerte, die alle Seiten teilen) -> TODAY
 //   2. sonst der bisherige Wert aus sitemap.xml      -> unveraendert
 //   3. kein bisheriger Wert: letzter Commit der Datei (git), sonst TODAY
 // Damit bleibt sitemap.xml byte-gleich, solange sich keine Seite aendert, und
@@ -1415,8 +1489,9 @@ const APP_HTML = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 // Seiten aus gen-seo selbst fest.
 const APP_ZIEL = { bosse: "sec=bosses", waffen: "sec=weapons", "true-ending": "sec=quests&tab=te" };
 for (const p of SEO_PARTS) {
-  const m = /^\/#(?:sec-([a-z0-9-]+)|(sec=[a-z0-9-]+(?:&tab=[a-z0-9-]+)?))$/.exec(p.DEEPLINK || "");
-  if (!m) throw new Error(`${p.SLUG}: DEEPLINK "${p.DEEPLINK}" passt nicht zu #sec-x oder #sec=x&tab=y`);
+  // K5: optional &go=loes-<slug> (die App springt beim Laden zur Loesung, _applyUrlState wertet go aus)
+  const m = /^\/#(?:sec-([a-z0-9-]+)|(sec=[a-z0-9-]+(?:&tab=[a-z0-9-]+)?(?:&go=loes-[a-z0-9-]+)?))$/.exec(p.DEEPLINK || "");
+  if (!m) throw new Error(`${p.SLUG}: DEEPLINK "${p.DEEPLINK}" passt nicht zu #sec-x, #sec=x&tab=y oder #sec=x&go=loes-<slug>`);
   APP_ZIEL[p.SLUG] = m[1] ? `sec=${m[1]}` : m[2];
 }
 // CSS der bisherigen Seiten auf den Block begrenzen: jede Regel bekommt ".seo-more " davor, :root wird zum Block
@@ -1553,10 +1628,29 @@ const seiten = [
 // Welche Seiten sich in diesem Lauf inhaltlich aendern (Zeilenenden egal, siehe
 // unten) -- Grundlage fuer lastmod in buildSitemap(). Muss VOR dem Schreiben
 // ermittelt werden, danach sind alte und neue Fassung gleich.
+// Verglichen wird nur der EIGENE Inhalt der Seite (Titel, Description, canonical,
+// og:image, JSON-LD, Hauptüberschrift, Block "Mehr zu diesem Thema"). Seit der
+// App-Fassung (01.11.2026) ist jede Seite eine Kopie von index.html; ein Vergleich
+// der ganzen Datei setzte bei jeder Daten- oder CSS-Änderung (Prüfwerte, App-Code)
+// alle 29 lastmod auf heute, damit war die Angabe für Google wieder wertlos (16.11.2026).
 const ohneCR = (t) => t.replace(/\r\n/g, "\n");
+function eigenerInhalt(html) {
+  const t = ohneCR(html);
+  const eins = (re) => (re.exec(t) || [""])[0];
+  const i = t.indexOf(SEO_START), j = t.indexOf(SEO_ENDE);
+  return [
+    eins(/<title>[\s\S]*?<\/title>/),
+    eins(/<meta name="description" content="[^"]*">/),
+    eins(/<link rel="canonical" href="[^"]*">/),
+    eins(/<meta property="og:image" content="[^"]*">/),
+    eins(/<script type="application\/ld\+json">[\s\S]*?<\/script>/),
+    eins(/<h1 class="vh">[\s\S]*?<\/h1>/),
+    i >= 0 && j > i ? t.slice(i, j) : t,
+  ].join("\n");
+}
 const geaendert = new Set(seiten.filter(([file, content]) => {
   const ziel = path.join(ROOT, file);
-  return !fs.existsSync(ziel) || ohneCR(fs.readFileSync(ziel, "utf8")) !== ohneCR(content);
+  return !fs.existsSync(ziel) || eigenerInhalt(fs.readFileSync(ziel, "utf8")) !== eigenerInhalt(content);
 }).map(([file]) => file));
 // Mit SEO_ONLY keine Sitemap: sie braucht alle Seiten fuer ein stimmiges lastmod.
 const outputs = ONLY ? seiten : [...seiten, ["sitemap.xml", buildSitemap(geaendert)]];
