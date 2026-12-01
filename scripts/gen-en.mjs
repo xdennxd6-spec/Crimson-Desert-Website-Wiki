@@ -44,7 +44,8 @@ const fehler = [], warnungen = [];
 const apply = applyEn({ leise: true });
 
 // Zähler für {n} in Titeln (aus den deutschen Daten, Mengen sind sprachunabhängig)
-const ZAEHL_SRC = datenDateien().map((f) => fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
+// *-app.js sind Browser-Code und laufen alphabetisch vor ihren Daten (d16-loesungen-app.js vor d16-loesungen.js, TDZ), fürs Zählen weglassen.
+const ZAEHL_SRC = datenDateien().filter((f) => !f.endsWith("-app.js")).map((f) => fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
 // Seit 05.11.2026 enthalten Datendateien auch Browser-Code, der beim Laden läuft (d13-romanze.js, d14-reit.js:
 // document.addEventListener('cd-pills', …)). Im vm-Kontext stehen dafür Platzhalter: jedes Feld, jeder Aufruf und jedes
 // new liefert wieder den Platzhalter, als Text ist er leer. Gezählt werden nur die Datenkonstanten.

@@ -4,20 +4,6 @@
  "art": "lang",
  "eintraege": [
   {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[0].trigger",
-   "de": "Sieben Außenposten-Container laut questlog (je 1-2 Missionen, Start-NPC nicht belegt): Gefrorene Iris (Skull-Knight-Anhänger besetzen Eiswacht-Altar), Verborgener Raum (Frosthort, danach Belagerte Festung), Im Wald verborgene Krallen (Einsame Schakale am Anleger am Wisperwald), Grenze mit zwei Klippe (Schwarzbären am Posten am Zwillingspfad), Vom Nebel verschlungene Gerberei (Nebelforstjäger an den Lederwaren des Berggratjägers), Schwarzer Odem auf einem Grat (Schwarzbären am Posten am Kammpfad), Spurensucher (Schwarzbären im Bestienjäger-Lager). Die bisherigen Ortsnamen Auge des Eises Altar/Frostfort/Doublestep Pass/Wild Hunt Camp weichen von questlog ab; Brokenford nicht belegt.",
-   "hash": "35ae0ca2b7fe",
-   "art": "lang",
-   "en": "Seven outpost containers per questlog (1-2 missions each, start NPC not confirmed): Frozen Iris (Skull Knight followers occupy Icewatch Altar), Hidden Space (Frosthold, then Besieged Fort), Claws Hidden in the Forest (Lonely Jackals at Whispering Forest Dock), Border with Two Cliffs (Black Bears at Twinpath Post), Fog-swallowed Tannery (Mistwood Hunters at the Ridgehunter's leather goods), Black Breath on a Ridge (Black Bears at Ridgepath Post), Trace Trackers (Black Bears in Beast Hunters' Camp). The previous location names Eye of Ice Altar/Frostfort/Doublestep Pass/Wild Hunt Camp differ from questlog; Brokenford not confirmed."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[0].reward",
-   "de": "questlog: Frozen Iris Frostbone Shield x1 + Bambuszweig x1; Claws Hidden Bauholz x20; Border Full Copper Pouch x1; Fog-swallowed Tannery Savage Woodland Spirit Killer x1 (+ Khrons Plakat x2); Black Breath Fine Jerky x10; Trace Trackers Thick Hide x5; Verborgener Raum ohne Reward.",
-   "hash": "756de00d3297",
-   "art": "lang",
-   "en": "questlog: Frozen Iris Frostbone Shield x1 + Bamboo Stalk x1; Claws Hidden Timber x20; Border Full Copper Pouch x1; Fog-swallowed Tannery Savage Woodland Spirit Killer x1 (+ Khron's Poster x2); Black Breath Fine Jerky x10; Trace Trackers Thick Hide x5; Hidden Space without reward."
-  },
-  {
    "id": "d05:FAC_DATA.regions[1].factions[name=Skoghorn Tribe].overview",
    "de": "Bergstamm im rauen westlichen Gebirge Pailunes, der den Berggeist der verschneiten Gipfel verehrt; Fraktionsquest 'Seelenhirte' um das entführte Kind und den Boss White Horn. Teil der Pailune-Kette Militia -> Skoghorn -> Langblatt.",
    "hash": "05d7a5768f48",
@@ -25,14 +11,7 @@
    "en": "Mountain tribe in the rugged western mountains of Pailune that worships the mountain spirit of the snowy peaks; faction quest 'Soul Shepherd' about the kidnapped child and the boss White Horn. Part of the Pailune chain Militia -> Skoghorn -> Longleaf."
   },
   {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Skoghorn Tribe].quests[0].trigger",
-   "de": "Weinen in einem Haus in Skoghorn nachgehen (Dorfbewohner ansprechen), entführtes Kind in den Argent Peaks suchen, Boss White Horn am Rastplatz Schneezuflucht besiegen, Eltern informieren.",
-   "hash": "e5f76300e37a",
-   "art": "lang",
-   "en": "Investigate the crying in a house in Skoghorn (talk to villagers), search for the kidnapped child in the Argent Peaks, defeat boss White Horn at Snowhaven Hearth, inform the parents."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Skoghorn Tribe].quests[0].prereq",
+   "id": "d05:FAC_DATA.regions[1].factions[name=Skoghorn Tribe].quests[q=Deep-Rooted Sorrow].prereq",
    "de": "Laut Bestand nach den Nicht-Bounty-Quests der Pailunischen Miliz; schaltet den Langblatt-Stamm frei; Kapitel 8+.",
    "hash": "f2c24b940a8b",
    "art": "lang",
@@ -40,17 +19,11 @@
   },
   {
    "id": "d05:FAC_DATA.regions[2].factions[name=House Wells].overview",
-   "de": "Herzogliches Haus, das den Süden von Demeniss regiert; schwört dem Königshaus Thorel Treue und widersetzt sich offen Caliburn und Bastier. Die questlog-Fraktionsliste 'Haus Wells' ist eine Sammelkarte mit 83 Einträgen aus ganz Demeniss (u. a. Mitternachtszirkus, Mondurteil, Gesetzlose in Demeniss, Tales-Reihen sowie zahlreiche Befreiungs- und Blockade-Knoten ohne eigene Belohnung). Die größeren Ketten stehen im Wiki bei ihren eigentlichen Fraktionen, einzelne weitere Einträge unter Nebenquests; hier bleibt 'Todesglocke' als einzige eigene Fraktionsquest.",
-   "hash": "812857a19e24",
+   "de": "Herzogliches Haus, das den Süden von Demeniss regiert; schwört dem Königshaus Thorel Treue und widersetzt sich offen Caliburn und Bastier. Die questlog-Fraktionsliste 'Haus Wells' ist eine Sammelkarte mit 83 Einträgen aus ganz Demeniss (u. a. Mitternachtszirkus, Mondurteil, Gesetzlose in Demeniss, Tales-Reihen sowie zahlreiche Befreiungs- und Blockade-Knoten ohne eigene Belohnung). Die größeren Ketten stehen im Wiki bei ihren eigentlichen Fraktionen, einzelne weitere Einträge unter Nebenquests; hier bleibt 'Todesglocke' (2 Quests) als einzige eigene Fraktionskette.",
+   "hash": "25535b6f08ea",
    "art": "lang",
-   "en": "Ducal house that rules the south of Demeniss; swears loyalty to the royal House Thorel and openly opposes Caliburn and Bastier. The questlog faction list 'House Wells' is a collection card with 83 entries from all over Demeniss (among others Midnight Circus, Lunar Judgment, Outlaws in Demeniss, Tales series, and numerous liberation and blockade nodes without their own reward). The larger chains are listed in the wiki under their actual factions, some further entries under side quests; here 'Deathchime' remains the only dedicated faction quest."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Wells].quests[0].reward",
-   "de": "Rad des letzten Läutens x1, Bote des reinen Weiß x1, Gesandten-Lederhut x1, Huskarl-Stoffumhang x1, Blaupause: Windspeer x1, Abyss-Artefakt x1 (questlog, Mission 'Heiliges Echo'; danach 'Veil of Raining Arrows' ohne Reward).",
-   "hash": "23dcde4a5965",
-   "art": "lang",
-   "en": "Wheel of the Last Toll x1, The Ivory Messenger x1, Delegation Leather Hat x1, Huskall Cloth Cloak x1, Propeller Spear Blueprint x1, Abyss Artifact x1 (questlog, mission 'The Divine Echoes'; then 'Veil of Raining Arrows' without reward)."
+   "en": null,
+   "en_alt": "Ducal house that rules the south of Demeniss; swears loyalty to the royal House Thorel and openly opposes Caliburn and Bastier. The questlog faction list 'House Wells' is a collection card with 83 entries from all over Demeniss (among others Midnight Circus, Lunar Judgment, Outlaws in Demeniss, Tales series, and numerous liberation and blockade nodes without their own reward). The larger chains are listed in the wiki under their actual factions, some further entries under side quests; here 'Deathchime' remains the only dedicated faction quest."
   },
   {
    "id": "d05:FAC_DATA.regions[2].factions[name=House Thorel].quests[q=Outlaws in Demeniss (13 Outlaws)].trigger",
@@ -88,18 +61,11 @@
    "en": "Wealthy county house of Demeniss (Brookfield Manor) with the Lunar Judgment chain against 3 Lunar Reapers."
   },
   {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Lunar Judgment - Time to Face Justice].reward",
+   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Time to Face Justice].reward",
    "de": "Fortschritt; öffnet die drei Hof-Ziele. questlog-Rewards: Arthur Elemore (Wissenseintrag), Höhle voller Pilze x2, Zylindrische Holzkiste x2, Thomas' Aushang x2.",
    "hash": "30f70b2a27e2",
    "art": "lang",
    "en": "Progress; opens the three court targets. questlog rewards: Arthur Elemore (lore entry), Mushroom Cave x2, Cylindrical Wooden Box x2, Thomas's Poster x2."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Lunar Judgment - Eastern/Western/Southern Court].trigger",
-   "de": "Vollmondschnitter / Halbmondschnitter / Neumondschnitter in den jeweiligen Höfen besiegen; Reihenfolge laut questlog Eastern > Western > Südliches Tribunal.",
-   "hash": "fd872746044d",
-   "art": "lang",
-   "en": "Defeat Full Moon / Half Moon / New Moon Reaper in their respective courts; order per questlog Eastern > Western > Southern Tribunal."
   }
  ]
 }

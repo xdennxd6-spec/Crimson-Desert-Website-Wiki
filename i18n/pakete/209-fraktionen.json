@@ -18,21 +18,14 @@
    "en": "Longleaf Forest - Lost to Darkness + Fog over the Forest completed."
   },
   {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Where Lightning Strikes].trigger",
-   "de": "Skallbucht von den Einsamen Schakalen befreien (Erstquest).",
-   "hash": "8278c0e8afe6",
-   "art": "kurz",
-   "en": "Free Skallcove from the Lonely Jackals (first quest)."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Where Lightning Strikes].prereq",
+   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=The Jackals' Scheme].prereq",
    "de": "Kapitel 7; Pailune-Fraktionsfortschritt.",
    "hash": "27088e775418",
    "art": "kurz",
    "en": "Chapter 7; Pailune faction progress."
   },
   {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Where Lightning Strikes].reward",
+   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=The Jackals' Scheme].reward",
    "de": "Skallbucht befreit; Pailune Beitrag.",
    "hash": "7506471589f0",
    "art": "kurz",
@@ -40,10 +33,11 @@
   },
   {
    "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Ancient Barrier].prereq",
-   "de": "Wo der Blitz einschlägt + 'The Clue for Chaos'; Fähigkeiten Anheben/Drehhieb.",
-   "hash": "59a15bafc2e0",
+   "de": "The Clue for Chaos abgeschlossen; Fähigkeiten Anheben/Drehhieb.",
+   "hash": "6a8b7d462e3b",
    "art": "kurz",
-   "en": "Where Lightning Strikes + 'The Clue for Chaos'; abilities Nature's Grasp/Turning Slash."
+   "en": null,
+   "en_alt": "Where Lightning Strikes + 'The Clue for Chaos'; abilities Nature's Grasp/Turning Slash."
   },
   {
    "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Ancient Barrier].reward",
@@ -53,14 +47,7 @@
    "en": "Trace of the Thunder God x1 (at the end of the chain); summons Titan."
   },
   {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Fallen God (Titan-Boss)].trigger",
-   "de": "Titan an den Windsinger-Gipfeln besiegen.",
-   "hash": "b39cbf5d477c",
-   "art": "kurz",
-   "en": "Defeat the Titan at Windsong Peaks."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Fallen God (Titan-Boss)].prereq",
+   "id": "d05:FAC_DATA.regions[1].factions[name=Stjar Clan].quests[q=Fallen God].prereq",
    "de": "Alte Barriere; andere Pailune-Linien laut Guide.",
    "hash": "8d103e39fafb",
    "art": "kurz",
@@ -81,32 +68,14 @@
    "en": "Fallen God completed."
   },
   {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Odeck Tribe].quests[q=Executioner of Justice].trigger",
-   "de": "'Person in Need of Help' an der Odeck-Schleuse; 3-Phasen (Red Smoke, Boss Tarandus, Camps säubern).",
-   "hash": "6c7a2beef742",
-   "art": "kurz",
-   "en": "'Person in Need of Help' at Odeck Floodgate; 3 phases (Red Smoke, Boss Tarandus, clear camps)."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Odeck Tribe].quests[q=Executioner of Justice].prereq",
-   "de": "Kapitel 8+; Militia -> Skoghorn -> komplette Langblatt-Kette.",
-   "hash": "b7954a2c24b4",
-   "art": "kurz",
-   "en": "Chapter 8+; Militia -> Skoghorn -> complete Longleaf chain."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Odeck Tribe].quests[q=Slumbering Soul (Forgotten General)].trigger",
-   "de": "General's Tomb im NW-Pailune-Gebirge; Boss Fraktion des Vergessenen Generals (Odeck).",
-   "hash": "bbd751472be4",
-   "art": "kurz",
-   "en": "General's Tomb in the NW Pailune mountains; boss Forgotten General faction (Odeck)."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Odeck Tribe].quests[q=Slumbering Soul (Forgotten General)].prereq",
+   "id": "d05:FAC_DATA.regions[1].factions[name=Odeck Tribe].quests[q=The Guardian's Tomb].prereq",
    "de": "Kapitel 8+; Odeck-Fraktion freigeschaltet/fortgeschritten.",
    "hash": "28718bdea4ef",
    "art": "kurz",
-   "en": "Chapter 8+; Odeck faction unlocked/advanced."
+   "en": "Chapter 8+; Odeck faction unlocked/advanced.",
+   "dub": [
+    "d05:FAC_DATA.regions[1].factions[name=Odeck Tribe].quests[q=Odeck Ruins].prereq"
+   ]
   },
   {
    "id": "d05:FAC_DATA.regions[1].factions[name=Blue Fangs (Beighen Militia)].quests[q=Bared Fang (questlog: Bared Fangs)].prereq",
@@ -181,9 +150,9 @@
    "art": "kurz",
    "en": "No item reward listed in the database.",
    "dub": [
-    "d05:FAC_DATA.regions[1].factions[name=Pailune Requests].quests[q=Struggle for Survival].reward",
     "d05:FAC_DATA.regions[1].factions[name=Pailune Requests].quests[q=Forest of Deception].reward",
-    "d05:FAC_DATA.regions[1].factions[name=Pailune Requests].quests[q=Ancient Mine].reward"
+    "d05:FAC_DATA.regions[1].factions[name=Pailune Requests].quests[q=Ancient Mine].reward",
+    "d05:FAC_DATA.regions[1].factions[name=Pailune Requests].quests[q=Struggle for Survival].reward"
    ]
   },
   {
@@ -288,21 +257,22 @@
    "en": "'Tales After Pailune' series; complete previous Pailune leadership events."
   },
   {
-   "id": "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[0].prereq",
+   "id": "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[q=Followers from Frost].prereq",
    "de": "Nicht belegt (nur questlog-Container; vermutlich Pailune-Erreichbarkeit).",
    "hash": "6682bf970191",
    "art": "kurz",
-   "en": "Not confirmed (questlog container only; presumably Pailune accessibility)."
+   "en": "Not confirmed (questlog container only; presumably Pailune accessibility).",
+   "dub": [
+    "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[q=Where Followers Hail From].prereq",
+    "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[q=Blockaded Waterway].prereq",
+    "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[q=Path of the Black Bears].prereq",
+    "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[q=Uninvited Guests of Wayward Woods].prereq",
+    "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[q=Footprint of the Black Bears].prereq",
+    "d05:FAC_DATA.regions[1].factions[name=Pailune's Politics].quests[q=Trace in the Hunting Grounds].prereq"
+   ]
   },
   {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Wells].quests[0].trigger",
-   "de": "Dorfbewohner im Westen von Demeniss City (Südliches Tribunal); Bloodsteel Fortress, Boss Bradie Gu.",
-   "hash": "47054339d37f",
-   "art": "kurz",
-   "en": "Villager in western Demeniss City (Southern Court); Bloodsteel Fortress, boss Bradie Gu."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Wells].quests[0].prereq",
+   "id": "d05:FAC_DATA.regions[2].factions[name=House Wells].quests[q=The Divine Echoes].prereq",
    "de": "Unbestätigt (SEO-Quellen: Kapitel 8; nur Demeniss-Erreichbarkeit gesichert).",
    "hash": "c37e9483b3b8",
    "art": "kurz",
@@ -358,49 +328,32 @@
    "en": "Letter of Silence completed."
   },
   {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Lunar Judgment - Time to Face Justice].trigger",
-   "de": "Count Elemore im Bruchau-Anwesen; drei Lunar Reapers in den Höfen töten.",
-   "hash": "87f5dee36437",
-   "art": "kurz",
-   "en": "Count Elemore in Brookfield Manor; kill three Lunar Reapers in the courts."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Lunar Judgment - Time to Face Justice].prereq",
+   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Time to Face Justice].prereq",
    "de": "Quellen widersprechen sich: nach Bastier Ende Kapitel 8 (vulkk) vs. Kapitel 10 (game8).",
    "hash": "fa3fac51f8c0",
    "art": "kurz",
    "en": "Sources contradict each other: after Bastier, end of Chapter 8 (vulkk) vs. Chapter 10 (game8)."
   },
   {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Lunar Judgment - Eastern/Western/Southern Court].prereq",
+   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Eastern Court].prereq",
    "de": "Mondurteil gestartet.",
    "hash": "fc8e9b7df290",
    "art": "kurz",
-   "en": "Lunar Judgment started."
+   "en": "Lunar Judgment started.",
+   "dub": [
+    "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Western Court].prereq",
+    "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Southern Court].prereq"
+   ]
   },
   {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Lunar Judgment - The Count's Reward].trigger",
-   "de": "Zu Count Elemore (Bruchau-Anwesen) nach Befreiung aller drei Höfe.",
-   "hash": "dd9245a69598",
-   "art": "kurz",
-   "en": "To Count Elemore (Brookfield Manor) after freeing all three courts."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=Lunar Judgment - The Count's Reward].prereq",
+   "id": "d05:FAC_DATA.regions[2].factions[name=House Elemore].quests[q=The Count's Reward].prereq",
    "de": "Alle drei Höfe abgeschlossen.",
    "hash": "f3cfb730a72a",
    "art": "kurz",
    "en": "All three courts completed."
   },
   {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Marshell].quests[q=Midnight Circus].trigger",
-   "de": "Marshell-Bote westl. Demeniss; nachts in den Mitternachtszirkus, Boss Keglord Garnier.",
-   "hash": "e26f70ca5998",
-   "art": "kurz",
-   "en": "Marshell messenger west of Demeniss; go to the Midnight Circus at night, boss Keglord Garnier."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[2].factions[name=House Marshell].quests[q=Midnight Circus].prereq",
+   "id": "d05:FAC_DATA.regions[2].factions[name=House Marshell].quests[q=Mysterious Messenger].prereq",
    "de": "Demeniss befreit (Kapitel 8); nachts (Azerian-Anwesen zum Zeitverstreichen).",
    "hash": "107fa10b10f6",
    "art": "kurz",

@@ -119,13 +119,6 @@
    ]
   },
   {
-   "id": "d12:DLC_SHIP_PARTS[name=Giant Golden Compass Sail].vendor",
-   "de": "nur herstellbar: Handbuch aus der Truhe hinter dem Wasserfall in Refugium der Gestrandeten (Insel Ocula), dann an einer Werkbank",
-   "hash": "d0bb999b8ec8",
-   "art": "kurz",
-   "en": "craftable only: manual from the chest behind the waterfall in Castaway's Shelter (Ocula Island), then at a workbench"
-  },
-  {
    "id": "d12:DLC_SHIP_PARTS[name=Giant Golden Compass Sail].price",
    "de": "Material: Naturperle x1, Glänzendes Erz x30, „Giant Hydrothermal Salam“ (so geschrieben, Menge fehlt), Hervorragendes Holz x200, Wolle x90",
    "hash": "6e3bd2c96400",
@@ -194,13 +187,6 @@
    "en": "12 Ancient Relics (blueprint)"
   },
   {
-   "id": "d12:DLC_SHIP_PARTS[name=Chain-Breaking Wolf Figurehead].vendor",
-   "de": "Blaupause in einer Truhe der Höhle hinter einem Wasserfall an der Südseite von Insel Samora (Eingang per Stoßangriff), dann herstellen",
-   "hash": "81c4c3370941",
-   "art": "kurz",
-   "en": "Blueprint in a chest in the cave behind a waterfall on the south side of Samora Island (entrance via dash attack), then craft"
-  },
-  {
    "id": "d12:DLC_SHIP_PARTS[name=Chain-Breaking Wolf Figurehead].bonus",
    "de": "Schiffs-Health +1.000",
    "hash": "2f735c87ebf3",
@@ -248,14 +234,10 @@
    "de": "Südöstlich von Vellua",
    "hash": "88948d288e2c",
    "art": "kurz",
-   "en": "Southeast of Vellua"
-  },
-  {
-   "id": "d12:DLC_ISLANDS[name=Auronui Island].unlock",
-   "de": "Erste unerschlossene Insel der Reihe „Auf in eine größere Welt“; Erschließungs-Mission „Schritte in unbekannten Ländern“ am Ankerplatz",
-   "hash": "e6d37f0a2983",
-   "art": "kurz",
-   "en": "First undeveloped island of the \"A Wider World\" series; development mission \"Footsteps in Unfamiliar Lands\" at the anchorage"
+   "en": "Southeast of Vellua",
+   "dub": [
+    "d15:INSELN[slug=auronui].wissen[4].txt"
+   ]
   },
   {
    "id": "d12:DLC_ISLANDS[name=Auronui Island].info[0]",
@@ -269,7 +251,10 @@
    "de": "Höhle mit der Vergessenen Schatzkarte (Quest „Das Geheimnis der gewundenen Insel“).",
    "hash": "7574f6ee7445",
    "art": "kurz",
-   "en": "Cave with the Forgotten Treasure Map (quest \"Secret of the Winding Island\")."
+   "en": "Cave with the Forgotten Treasure Map (quest \"Secret of the Winding Island\").",
+   "dub": [
+    "d15:INSELN[slug=auronui].wissen[6].txt"
+   ]
   },
   {
    "id": "d12:DLC_ISLANDS[name=Auronui Island].info[2].v",
@@ -283,7 +268,10 @@
    "de": "Relikt-Händler Cartaine mit Beruf- und Haustier-Outfits.",
    "hash": "f88479722bb9",
    "art": "kurz",
-   "en": "Relic Vendor Cartaine with occupation and pet outfits."
+   "en": "Relic Vendor Cartaine with occupation and pet outfits.",
+   "dub": [
+    "d15:INSELN[slug=samora].bewohner[de=Cartaine].txt"
+   ]
   },
   {
    "id": "d12:DLC_ISLANDS[name=Samora Island].info[1]",
@@ -304,7 +292,10 @@
    "de": "Im südöstlichen Ozean",
    "hash": "10d480c1259a",
    "art": "kurz",
-   "en": "In the southeastern ocean"
+   "en": "In the southeastern ocean",
+   "dub": [
+    "d15:INSELN[slug=ocula].wissen[0].txt"
+   ]
   },
   {
    "id": "d12:DLC_ISLANDS[name=Ocula Island].info[0].q",
@@ -318,7 +309,10 @@
    "de": "Östlich von Delesyia, zwei Landmassen",
    "hash": "6a463e56b959",
    "art": "kurz",
-   "en": "East of Delesyia, two landmasses"
+   "en": "East of Delesyia, two landmasses",
+   "dub": [
+    "d15:INSELN[slug=cloven-hoof].wissen[2].txt"
+   ]
   },
   {
    "id": "d12:DLC_ISLANDS[name=Cloven Hoof Isle].info[0].v",
@@ -388,7 +382,10 @@
    "de": "Keine DLC-Insel, liegt aber im Haigebiet nahe der Küste von Delesyia.",
    "hash": "88649412d495",
    "art": "kurz",
-   "en": "Not a DLC island, but located in the Shark area near the coast of Delesyia."
+   "en": "Not a DLC island, but located in the Shark area near the coast of Delesyia.",
+   "dub": [
+    "d15:INSELN[slug=red-hangs].wissen[1].txt"
+   ]
   },
   {
    "id": "d12:DLC_ISLAND_FACTS[2][1][2].v",

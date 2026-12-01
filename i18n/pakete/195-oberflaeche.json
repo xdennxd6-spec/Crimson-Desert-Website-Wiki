@@ -83,6 +83,7 @@
    "art": "kurz",
    "en": "Builds",
    "dub": [
+    "d04:FAV_KINDS.build.label",
     "d04:SECTIONS[id=builds].en"
    ]
   },
@@ -192,7 +193,11 @@
    "de": "Waffen",
    "hash": "a5359882434c",
    "art": "kurz",
-   "en": "Weapons"
+   "en": "Weapons",
+   "dub": [
+    "d04:FAV_KINDS.weapon.label",
+    "d05:WEAPON_UPGRADES[3].kosten[0][0]"
+   ]
   },
   {
    "id": "d04:SECTIONS[id=weapons].desc",
@@ -206,7 +211,15 @@
    "de": "Waffe",
    "hash": "785ad2d4dd19",
    "art": "kurz",
-   "en": "Weapon"
+   "en": "Weapon",
+   "dub": [
+    "d04:BUILDS[name=Spirit Striker].slots[label=Waffe].label",
+    "d04:BUILDS[name=Counter King].slots[label=Waffe].label",
+    "d04:BUILDS[name=Elementalist].slots[label=Waffe].label",
+    "d04:BUILDS[name=Greatsword Colossus].slots[label=Waffe].label",
+    "d04:SLOT_DE.Weapon",
+    "d15:_INS_ZIEL.weapons"
+   ]
   },
   {
    "id": "d04:SECTIONS[id=weapons].aka[1]",
@@ -283,7 +296,16 @@
    "de": "Rüstung",
    "hash": "219669d1fc69",
    "art": "kurz",
-   "en": "Armor"
+   "en": "Armor",
+   "dub": [
+    "d04:BUILDS[name=Spirit Striker].slots[label=Rüstung].label",
+    "d04:BUILDS[name=Counter King].slots[label=Rüstung].label",
+    "d04:BUILDS[name=Elementalist].slots[label=Rüstung].label",
+    "d04:BUILDS[name=Greatsword Colossus].slots[label=Rüstung].label",
+    "d04:SLOT_DE.Armor",
+    "d05:WEAPON_UPGRADES[3].kosten[2][0]",
+    "d15:_INS_ZIEL.armor"
+   ]
   },
   {
    "id": "d04:SECTIONS[id=armor].aka[2]",
@@ -405,7 +427,10 @@
    "de": "Schmuck",
    "hash": "d59e87a787ba",
    "art": "kurz",
-   "en": "Jewelry"
+   "en": "Jewelry",
+   "dub": [
+    "d15:_INS_ZIEL.accessories"
+   ]
   },
   {
    "id": "d04:SECTIONS[id=accessories].aka[2]",

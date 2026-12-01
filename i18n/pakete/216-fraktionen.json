@@ -33,10 +33,11 @@
   },
   {
    "id": "d05:FAC_DATA.regions[0].factions[name=House Grace].overview",
-   "de": "Altes Adelshaus im südlichen Hernand (Glenbright-Anwesen, Count Alistair Grace) rund um Wolkenwagen-Forschung; 4 Quests.",
-   "hash": "c533852041b0",
+   "de": "Altes Adelshaus im südlichen Hernand (Glenbright-Anwesen, Count Alistair Grace) rund um Wolkenwagen-Forschung; 5 Quests.",
+   "hash": "89f515af09ed",
    "art": "lang",
-   "en": "Old noble house in southern Hernand (Glenbright Estate, Count Alistair Grace) centered on cloudcart research; 4 quests."
+   "en": null,
+   "en_alt": "Old noble house in southern Hernand (Glenbright Estate, Count Alistair Grace) centered on cloudcart research; 4 quests."
   },
   {
    "id": "d05:FAC_DATA.regions[0].factions[name=House Lanford].overview",
@@ -46,25 +47,11 @@
    "en": "Marquis house of Calphade/Hernand (Calphade Castle, Marquis Stefan Lanford) with the White Blizzard line. A previously listed placeholder 'House Lanford Contribution / Faction Requests' (repeatable contribution tasks with Lanford soldiers) was removed: neither the questlog faction list (Hernand collective card without its own Lanford quest) nor Fextralife names any concrete Lanford contribution quests. The statement 'several House Lanford contribution tasks' in the prerequisite of 'Cursed Mountain' comes from legacy data and is unconfirmed."
   },
   {
-   "id": "d05:FAC_DATA.regions[0].factions[name=House Lanford].quests[q=Cursed Mountain (White Blizzard 1/2)].trigger",
-   "de": "Verwundete Soldaten am Außenposten am Weißgebirge (östlich der Hohenmark-Ruinen) ansprechen; wurde der Außenposten schon vor Kapitel 6 besucht, kann der Einführungsdialog automatisch übersprungen werden und die Quest geht direkt zur Untersuchung über.",
-   "hash": "629958018d8a",
-   "art": "lang",
-   "en": "Talk to the wounded soldiers at the White Mountains outpost (east of the Hohenmark Ruins); if the outpost was already visited before Chapter 6, the intro dialogue can be skipped automatically and the quest goes straight to the investigation."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[0].factions[name=House Lanford].quests[q=Cursed Mountain (White Blizzard 1/2)].prereq",
+   "id": "d05:FAC_DATA.regions[0].factions[name=House Lanford].quests[q=Cursed Mountain].prereq",
    "de": "Kapitel 6 'Risse im Schild' abgeschlossen und mehrere House-Lanford-Beitragsaufgaben erledigt (Altbestand, ungesichert).",
    "hash": "14ce48f9d9ea",
    "art": "lang",
    "en": "Chapter 6 'Cracks in the Shield' completed and several House Lanford contribution tasks done (legacy data, unconfirmed)."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[0].factions[name=House Lanford].quests[q=Wraith in the Frost].reward",
-   "de": "Schlag des Eisgespensts (Abyss-Ausrüstung) + Graumähnen-Stoffrüstung x1 + Abyss-Artefakt x1; Armor of the Shadows Set (5 Teile: Plattenhelm, Schützende Plattenausrüstung der Welt, Plattenumhang, Plattenhandschuhe, Plattenschuhwerk der Schatten). Quellen uneins über die Verteilung: game8 führt alle fünf als Beloth-Drop, die questlog-Lootmission vier ohne Helm, allthings.how nur Helm und Handschuhe als Boss-Drop und die übrigen drei aus den umliegenden Ruinen.",
-   "hash": "3d8bef7c3f8a",
-   "art": "lang",
-   "en": "Ice Specter's Strike (Abyss Gear) + Greymanes Cloth Armor x1 + Abyss Artifact x1; Armor of the Shadows Set (5 pieces: Plate Helm, Protective Plate Armor of the World, Plate Cloak, Plate Gloves, Plate Footwear of Shadows). Sources disagree on the distribution: game8 lists all five as Beloth drops, the questlog loot mission lists four without the helm, allthings.how lists only helm and gloves as boss drops and the other three from the surrounding ruins."
   },
   {
    "id": "d05:FAC_DATA.regions[0].factions[name=Scholastone Institute].overview",
@@ -81,21 +68,14 @@
    "en": "Main mission Ch. 4 'The Price of Knowledge' (chain 'Forbidden Knowledge'); pick up the disguise from the fence named by Alustin, then go to the Scholastone Institute."
   },
   {
-   "id": "d05:FAC_DATA.regions[0].factions[name=Scholastone Institute].quests[q=Constellation Research / Troll Studying Steles (What the Stars Left Behind)].trigger",
-   "de": "Sternbildforschung schließt automatisch nach Lesen der Tagebücher in der Scholastein-Bibliothek; Sternbildhelm zu Beginn von 'Troll, der die Stele studiert' (Kette 'What the Stars Left Behind').",
-   "hash": "508b5c6793cb",
-   "art": "lang",
-   "en": "Constellation research completes automatically after reading the diaries in the Scholastone Library; constellation helm at the start of 'Troll Studying Steles' (chain 'What the Stars Left Behind')."
-  },
-  {
-   "id": "d05:FAC_DATA.regions[0].factions[name=Scholastone Institute].quests[q=Constellation Research / Troll Studying Steles (What the Stars Left Behind)].prereq",
+   "id": "d05:FAC_DATA.regions[0].factions[name=Scholastone Institute].quests[q=Constellation Research].prereq",
    "de": "Laut Guide langer Hernand-Vorlauf bis Abschluss des Kharonso-Troll-Alliance-Arcs + Scholastein-Forschungen (Abyssal Environment, Cloudcart Efficiency/Altitude); questlog nennt keine Vorquest (Gate nicht belegt).",
    "hash": "c85deec9f78b",
    "art": "lang",
    "en": "Per guide, long Hernand lead-up until completing the Kharonso Troll Alliance arc + Scholastone researches (Abyssal Environment, Cloudcart Efficiency/Altitude); questlog names no prerequisite quest (gate not confirmed)."
   },
   {
-   "id": "d05:FAC_DATA.regions[0].factions[name=Scholastone Institute].quests[q=Where Starlight Converges (The Maps of the Night Unveiled)].prereq",
+   "id": "d05:FAC_DATA.regions[0].factions[name=Scholastone Institute].quests[q=The Maps of the Night Unveiled].prereq",
    "de": "Sternbildhelm + alle 13 Sternbilder beobachtet (Patch 1.04). Achtung: Areal gesperrt, solange Kliffs Kapitel-9-Hauptquest dort aktiv ist (game8).",
    "hash": "f632a7bce72d",
    "art": "lang",
