@@ -3,6 +3,20 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.06.01",date:"30.11.2026",size:"Hotfix für alle Plattformen, veröffentlicht am 30.11.2026 um 12:55 UTC laut Notice, also 13:55 MEZ (boardNo 164; Steam 12:57 UTC). 5 Fehlerbehebungen, kein neuer Inhalt: Grafik (Gelbstich im Schatten, unscharfe Pupillen, unscharfes Interaktions-UI), Klettern ohne DLC und die Treibenden Kisten aus Piratenschiffen. Keine Downloadgröße, keine Build-Nummer.",features:[
+    {cat:"Fehlerbehebungen",items:[
+      "Behoben: Im <b>Schatten</b> traten gelbe Farbtöne zu stark hervor (<em>noticeable yellow tint in shaded areas</em>).",
+      "Behoben: Ohne <b>DLC</b> konnten Charaktere nicht ordnungsgemäß auf Wände und andere Geländeobjekte <b>klettern</b>.",
+      "Behoben: Das <b>Interaktions-UI</b> wurde gelegentlich unscharf angezeigt.",
+      "Behoben: Die <b>Pupillen</b> der Charaktere erschienen in bestimmten Situationen unscharf.",
+      "Behoben: <b>„Treibende Kisten“</b> (<em>Drifting Box</em>), die Belohnung für die Zerstörung eines <b>Piratenschiffs</b>, erschienen im Innenbereich des Schiffs."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX und Epic Games Store: <em>Patch jetzt verfügbar</em>. Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 01.12.2026). Keine Downloadgröße, keine Build-Nummer.",
+      "Bekannte Probleme: Die offizielle Liste (boardNo 68) trägt weiterhin den Stand 26.11.2026, 15:00 UTC (geprüft 01.12.2026); keiner der hier behobenen Fehler stand darauf. Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
+      "Quelle: offizielle Patch-Notizen Version 2.06.01, Pearl Abyss, 30.11.2026 12:55 UTC (boardNo 164), deutsche und englische Fassung gegengeprüft."
+    ]}
+  ]},
   {ver:"2.06.00",date:"26.11.2026",size:"Regulärer Patch für alle Plattformen, veröffentlicht am 26.11.2026 um 12:20 UTC laut Notice, also 13:20 MEZ (boardNo 163; Steam-Zweitveröffentlichung erst 14:22 UTC). Ohne Titelzusatz „Hotfix für alle Plattformen“. Rund 50 Punkte, Schwerpunkt ist ein Umbau des Wohn-Systems: Aufstellgegenstände werden einmal registriert und lassen sich danach gegen Camp-Mittel beliebig oft platzieren, die Platzierungskosten und Einrichtungsstufen wurden neu berechnet. Dazu die Tauhafen-Schrotflinte beim Händler, verbesserbare Kochutensilien, ein entschärfter vergrößerter Titan und 24 Fehlerbehebungen. Keine Downloadgröße, keine Build-Nummer.",features:[
     {cat:"Wohn-System und Aufstellgegenstände",items:[
       "<b>Aufstellgegenstände</b> lassen sich jetzt platzieren, ohne sie zu besitzen: Einmal registriert, kann man weitere Exemplare gegen <b>Camp-Mittel</b> aufstellen. Bereits platzierte Möbel werden automatisch registriert.",
