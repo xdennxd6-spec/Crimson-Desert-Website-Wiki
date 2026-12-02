@@ -316,7 +316,7 @@ const PETS=[
   {name:"Steppe Eagle",type:"critter",food:"Lean Meat",icon:"cd_knowledgeimage_knowledge_steppe_eagle.webp",cat:"Vogel (Greifvogel)"},
   {name:"Hyacinth Macaw",type:"critter",food:"Desert Melon / Golden Apple (+100)",icon:"cd_knowledgeimage_knowledge_parrot.webp",cat:"Vogel (Legendary/Papagei; Challenge 'Unbekanntes Tier')"},
   {name:"Phoenix",type:"critter",food:"",icon:"cd_assets/pets/cd_pet_phoenix.webp",cat:"Vogel (Legendary/Sonder)"},
-  {name:"Iron Eagle",type:"critter",food:"Platin",icon:"cd_assets/pets/cd_pet_iron-eagle.webp",cat:"Vogel (Legendary/mechanisch)"},
+  {name:"Iron Eagle",type:"critter",food:"Platinum Bars or 20 Quicksilver",icon:"cd_assets/pets/cd_pet_iron-eagle.webp",cat:"Vogel (Legendary/mechanisch)"},
   {name:"Citron-Crested Cockatoo",type:"critter",food:"Orange",icon:"cd_assets/pets/cd_pet_citron-crested-cockatoo.webp",cat:"Vogel (Papagei)"},
   {name:"Eclectus Parrot",type:"critter",food:"Elderberry",icon:"cd_knowledgeimage_knowledge_eclectusparrot.webp",cat:"Vogel (Papagei)"},
   {name:"Grey Parrot",type:"critter",food:"Fig",icon:"cd_knowledgeimage_knowledge_grayparrot.webp",cat:"Vogel (Papagei)"},
@@ -1109,12 +1109,12 @@ const BUILDS=[
     desc:"Curved Sword with Force Palm Loop — highest burst damage, ideal for boss stagger. Crow's Pursuit summons a swarm of crows against nearby enemies on Heavy Attacks.",
     tags:["DPS","Force Palm","Ch. 5+"],
     slots:[
-      {label:"Waffe",val:"Tauria Curved Sword"},
-      {label:"Rüstung",val:"Frostcursed Plate + Blackwing Mask"},
+      {label:"Weapon",val:"Tauria Curved Sword"},
+      {label:"Armor",val:"Frostcursed Plate + Blackwing Mask"},
       {label:"Key Cores",val:"Crow's Pursuit · Groundsurge · Insight III"},
       {label:"Skills",val:"Force Palm Expertise Lv3 · Blinding Flash Finisher · Focus · Aerial Force Palm"},
-      {label:"Stat-Prio",val:"Spirit → Stamina → HP"},
-      {label:"Verfügbar ab",val:"Chapter 5 (after Draven kill)"}
+      {label:"Stat priority",val:"Spirit → Stamina → HP"},
+      {label:"Available from",val:"Chapter 5 (after Draven kill)"}
     ],
     tip:"Loop: activate Focus → Blinding Flash Finisher (keeps Spirit up) → Force Palm 3-Chain for maximum boss stagger. Crow's Pursuit benefits from every Heavy — never skip it."
   },
@@ -1123,26 +1123,26 @@ const BUILDS=[
     desc:"Parry + Counter + Nature's Echo — resource-efficient, can safely counter almost any boss. Per questlog, Hernandian Cloak gives Ice Resistance Lv 3 and up to -10% Stamina cost (Refinement +10); stronger Food effects come from the Core Gourmet III (Food Effect Lv +3).",
     tags:["Defensive","Parry","Ch. 2+"],
     slots:[
-      {label:"Waffe",val:"Hollow Visage / Sword of the Lord"},
-      {label:"Rüstung",val:"Hernandian Cloak + Leather Helm of the Fallen Kingdom"},
+      {label:"Weapon",val:"Hollow Visage / Sword of the Lord"},
+      {label:"Armor",val:"Hernandian Cloak + Leather Helm of the Fallen Kingdom"},
       {label:"Key Cores",val:"Wind Slash · Momentum · Gourmet III"},
       {label:"Skills",val:"Parry · Counter · Evasive Roll · Nature's Echo · Quick Swap"},
-      {label:"Stat-Prio",val:"HP → Stamina → Spirit"},
-      {label:"Verfügbar ab",val:"Kapitel 2"}
+      {label:"Stat priority",val:"HP → Stamina → Spirit"},
+      {label:"Available from",val:"Chapter 2"}
     ],
     tip:"Parry → Counter interrupts enemy combos and opens a free attack window. Per guides, Nature's Echo boosts Heavy attacks (double Heavy damage); the Core Momentum gives +35% Turning Slash damage. Pan-Fried Marinated Meat before long boss fights (Fire Res + HP)."
   },
   {
     name:"Elementalist",
     desc:"Switches elements depending on boss weakness. Lightning Surge uses Golden Star's lightning weakness; a 3× bonus is not confirmed. Volcanic Eruption after Turning Slash for free AoE.",
-    tags:["Utility","Elemente","Ch. 9+"],
+    tags:["Utility","Elements","Ch. 9+"],
     slots:[
-      {label:"Waffe",val:"Vow of the Dead King (Halberd)"},
-      {label:"Rüstung",val:"Scorchflame Gloves + Lightning Bolt Boots + Frostcursed"},
+      {label:"Weapon",val:"Vow of the Dead King (Halberd)"},
+      {label:"Armor",val:"Scorchflame Gloves + Lightning Bolt Boots + Frostcursed"},
       {label:"Key Cores",val:"Volcanic Eruption · +4% vs Humanoid (Built-in)"},
       {label:"Skills",val:"Lightning Surge · Flame Strike · Frost Mantle · Imbue Element Lv4"},
-      {label:"Stat-Prio",val:"HP → Spirit → Stamina"},
-      {label:"Verfügbar ab",val:"Chapter 9+ (all elements available)"}
+      {label:"Stat priority",val:"HP → Spirit → Stamina"},
+      {label:"Available from",val:"Chapter 9+ (all elements available)"}
     ],
     tip:"Frost Mantle creates a frost barrier around Kliff (a 2–3 second window against ice bosses is not confirmed). Imbue Element Lv4 buffs all skills with the element. Against Golden Star, Lightning Surge can be useful due to its lightning weakness; a 3× bonus is not confirmed."
   },
@@ -1151,12 +1151,12 @@ const BUILDS=[
     desc:"Twisted Verdict with Rend Armor — maximum raw damage, ignores Super Armor Frames. Diving Force Palm is this build's burst skill; that it delivers the highest single-hit damage in the game is not confirmed.",
     tags:["DPS","Endgame","2H","Ch. 12"],
     slots:[
-      {label:"Waffe",val:"Twisted Verdict"},
-      {label:"Rüstung",val:"Plate Armor of the Shadows + Frostcursed Plate"},
+      {label:"Weapon",val:"Twisted Verdict"},
+      {label:"Armor",val:"Plate Armor of the Shadows + Frostcursed Plate"},
       {label:"Key Cores",val:"Abyssal Rays · Ator's Orb · Destruction III"},
       {label:"Skills",val:"Turning Slash Rend Armor · Nature's Echo · Diving Force Palm · Stab Rend Armor"},
-      {label:"Stat-Prio",val:"HP → Stamina → Spirit"},
-      {label:"Verfügbar ab",val:"Chapter 12 (after Corrupted Caliburn)"}
+      {label:"Stat priority",val:"HP → Stamina → Spirit"},
+      {label:"Available from",val:"Chapter 12 (after Corrupted Caliburn)"}
     ],
     tip:"Combine Turning Slash Rend Armor + Nature's Echo (effect of both skills not confirmed in the game data; per game8/TheGamer, Nature's Echo doubles Heavy damage). Abyssal Rays as a free projectile stack. Always perform Diving Force Palm from maximum height — terminal fall speed is mandatory."
   }
@@ -1367,11 +1367,11 @@ const SECRETS_CRESSET_REGIONS=[
   {name:'Crimson Desert (Region)',info:'20 Cressets (game8 list) · largest region, e.g. Trial of the Sandscale (quicksand, Forebearer\'s Barrens)'}
 ];
 const SECRETS_TOOLS=[
-  {tool:'Laterne',input:'CTRL / L1 / LB (hold, out-of-combat)',effect:'Nearby loot, Memory Fragments, destructible objects, Illusory Walls'},
+  {tool:'Lantern',input:'CTRL / L1 / LB (hold, out-of-combat)',effect:'Nearby loot, Memory Fragments, destructible objects, Illusory Walls'},
   {tool:'Guiding Light',input:'L1+R1 / LB+RB',effect:'Distant Artifacts, fast travel spots, puzzle markers on the horizon'},
   {tool:'Visione (equipped)',input:'Inventory or Quick Slot',effect:'Memory Fragment Playback (all Memory Fragments; 201 per th.gl map, as of 07.04.2026)'},
   {tool:'Blinding Flash',input:'see Abilities',effect:'Reflect light with the sword: blinds enemies, reveals weak points and sealed Abyss Artifacts nearby; focused light activates certain mechanisms. Per VULKK, it can also be used to spot the "107" marks in Goyen\'s cave'},
-  {tool:'Dark Fog Lantern',input:'Alfonso-House-Quest „Transcendent Structure“',effect:'Upgraded lantern — per the game description, its light penetrates even the thickest fog; per dropreference, it also reveals Memory Fragments, clues, sealed Abyss Artifacts and ghost holograms'}
+  {tool:'Dark Fog Lantern',input:'Alfonso House quest "Transcendent Structure"',effect:'Upgraded lantern — per the game description, its light penetrates even the thickest fog; per dropreference, it also reveals Memory Fragments, clues, sealed Abyss Artifacts and ghost holograms'}
 ];
 const FRAGMENT_REGIONS=[
   {key:'hernand',name:'Hernand',cap:60,note:'Lioncrest Watchtower (Visione, Ch. 2); other locations not individually cross-checked'},
@@ -1392,9 +1392,9 @@ const CRESSET_REGIONS=[
 ];
 const CRESSET_TOTAL=60;
 const FAV_KINDS={
-  boss:{ico:'🗡️',label:'Bosse',pl:'Bosse'},
+  boss:{ico:'🗡️',label:'Bosses',pl:'Bosse'},
   skill:{ico:'⚡',label:'Skills',pl:'Skills'},
-  weapon:{ico:'⚔️',label:'Waffen',pl:'Waffen'},
+  weapon:{ico:'⚔️',label:'Weapons',pl:'Waffen'},
   mount:{ico:'🐴',label:'Mounts',pl:'Mounts'},
   build:{ico:'⚙️',label:'Builds',pl:'Builds'}
 };
@@ -1523,6 +1523,7 @@ const SEC_RENDERERS={
   secrets:['renderSecrets','renderFragmentTracker','renderCressetTracker'],
   romanze:['renderRomanze'],
   dlc:['renderDlc'],
+  inseln:['renderInseln'],
   'dlc-kampf':['renderDlcKampf'],
   'dlc-ausruestung':['renderDlcAusruestung'],
   'dlc-quests':['renderDlcQuests'],
@@ -1589,7 +1590,9 @@ const SECTIONS = [
   // 31.10.2026: erster DLC als eigene Seite (Renderer renderDlc in index.html, Daten data/d12-dlc.js)
   // 01.11.2026: die Seite dlc bleibt die DLC-Übersicht (Welt-Teil); Bosse, Ausrüstung, Quests und Schiffsteile stehen als
   // eigene Seite „Charting the Unknown“ jeweils als letzter Eintrag ihrer Kategorie (dlc-kampf, dlc-ausruestung, dlc-quests, dlc-sammeln)
-  {id:'dlc',         res:'welt', name:'Charting the Unknown', en:'DLC', desc:'The first DLC: ships, islands, diving, mounts, castles and marriage, plus signposts to every DLC area', aka:['DLC','Charting the Unknown','Expansion','Expansion','Ship','Ships','Sailing ship','Ocean','Great Ocean','Island','Islands','Diving','Diving suit','Shark','Orca','Drakesfall Castle','Flame Knights Castle','Marriage','Wedding','Romanze','Sea trade'], glyph:'⚓', count:'DLC', plate:'', coord:''},
+  {id:'dlc',         res:'welt', name:'Charting the Unknown', en:'DLC', desc:'The first DLC: ships, islands, diving, mounts, castles and marriage, plus signposts to every DLC area', aka:['DLC','Charting the Unknown','Expansion','Expansion','Ship','Ships','Sailing ship','Ocean','Great Ocean','Island','Islands','Diving','Diving suit','Shark','Orca','Drakesfall Castle','Flame Knights Castle','Marriage','Wedding','Romanze','Sea trade'], glyph:'⚓︎', count:'DLC', plate:'', coord:''},
+  // 11.11.2026: Inseln direkt hinter dem DLC (Daten data/d15-inseln.js, Renderer data/d15-inseln-app.js, beide nachgeladen)
+  {id:'inseln',      res:'welt', name:'Islands', en:'Islands', desc:'All 19 islands with places, caves, quests, in-game texts and locations', aka:['Island','Islands','Island','Islands','Isle','Island page','Crowtalon Isle','Crowtalon Isle','Red Hangs Island','Red Hangs Island','Satyros Island','Satyros Island','Iliya Island','Iliya Island','Bergel Island','Bergel Island','Samora Island','Samora Island','Estra Island','Estra Island','Ocula Island','Ocula Island','Nirakan Island','Nirakan Island','Spalthuf Island','Cloven Hoof Isle','Saeon Island','Saeon Island','Navrah Island','Navrah Island','Phragma Island','Phragma Island','Carcano Island','Carcano Island','Auronui Island','Auronui Island','Razanui Island','Razanui Island','Xamaca Island','Xamaca Island','Spagnola Island','Spagnola Island','Drangar Island','Drangar Island','Crowtalon','Red Hangs','Red Hangs','Satyros','Iliya','Bergel','Samora','Estra','Ocula','Nirakan','Cloven Hoof','Spalthuf','Saeon','Navrah','Phragma','Carcano','Auronui','Razanui','Xamaca','Spagnola','Drangar'], glyph:'◒', count:'19', plate:'', coord:''},
   {id:'crafting',    res:'sammeln', name:'Crafting & Farming', en:'Crafting', desc:'Recipes, materials and farming routes', aka:['Crafting','Recipe','farming','crafting','Blacksmith','Kuku'], glyph:'⚙', count:'453', plate:'§07', coord:'C6'},
   {id:'food',        res:'sammeln', name:'Cooking & Elixirs', en:'Cooking & Elixirs', desc:'Dishes and elixirs with effects and ingredients', aka:['Food','Food','Dish','cooking','Elixir','Potion','Elixir','Buff'], glyph:'⚗', count:'Recipes', plate:'§23', coord:'E6'},
   {id:'items',       res:'sammeln', name:'Materials & Items', en:'Materials', desc:'Reference for materials and other items', aka:['Item','Material','Item','Inventory','Document','Malachit','Malachite','Shiny Ore','Shiny Ore','Manganknolle','Manganese Nodule'], glyph:'❒', count:'Compendium', plate:'§03', coord:'C5'},
@@ -1620,7 +1623,7 @@ const CORE_TIERS={
   "Swift III":{stat:"Attack Speed",lv:true,vals:[1,2,3]},
   "Fortification III":{stat:"Defense",vals:[3,6,9]}
 };
-const SLOT_DE={Weapon:'Waffe',Armor:'Rüstung',Both:'Waffe/Hand/Fuß'};
+const SLOT_DE={Weapon:'Weapon',Armor:'Armor',Both:'Weapon/Hand/Foot'};
 const SYNTH_CDN='cd_assets/ql';
 const SIGIL_AMULETS={
   "Riding Bear Amulet":{mount:"White Bear",sigil:"Sigil of Solidarity (White Bear)"},

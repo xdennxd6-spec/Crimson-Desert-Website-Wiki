@@ -9,8 +9,8 @@
 // Die SEO-Seite (scripts/seo-parts/romanze.mjs) liest dieselben Konstanten per extract(): reine Datenliterale, keine Funktionen.
 
 const ROM_META = {
-  checked: "08.11.2026",
-  stand: "2.04.08",
+  checked: "13.11.2026",
+  stand: "2.05.00",
   since: "29.10.2026",
   planNote: "Recommendation of this wiki, derived from the evidence. There is no calculated fastest or cheapest route, because the point values for the advanced tier are missing except for a single figure."
 };
@@ -43,8 +43,8 @@ const ROM_FIGS = [
 const ROM_MATRIX = [
   {t: "Romance in general", kliff: {k: "yes", t: "Ja"}, oongka: {k: "yes", t: "Ja"}, damiane: {k: "yes", t: "Ja"}},
   {t: "Courting witches", kliff: {k: "yes", t: "Ja"},
-    oongka: {k: "open", t: "Unclear", flag: "nicht belegt", q: "Game8 sagt ja, VICE sagt nein."},
-    damiane: {k: "open", t: "Unclear", flag: "nicht belegt", q: "Game8 sagt ja, VICE sagt nein."}},
+    oongka: {k: "open", t: "Unclear", flag: "not confirmed", q: "Game8 sagt ja, VICE sagt nein."},
+    damiane: {k: "open", t: "Unclear", flag: "not confirmed", q: "Game8 sagt ja, VICE sagt nein."}},
   {t: "Marrying witches", kliff: {k: "yes", t: "Ja"}, oongka: {k: "no", t: "Nein"}, damiane: {k: "no", t: "Nein"}},
   {t: "Marrying NPCs with a heart", kliff: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}, oongka: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}, damiane: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}},
   {t: "Same-sex also possible", kliff: {k: "yes", t: "Yes, with heart"}, oongka: {k: "yes", t: "Yes, with heart"}, damiane: {k: "yes", t: "Yes, with heart"}},
@@ -73,8 +73,7 @@ const ROM_WITCHES = [
       {en: "On Knowing", de: "Über das Wissen", d: "Seek out Elowen and talk about her thoughts."},
       {en: "New Questions", de: "Eine neue Frage", d: ["After the conversation about wisdom, a letter arrives. Read the letter.", {v: "Meet at a cliff in the Reventine Monastery area.", c: "unb", q: "Game Overdrive"}]},
       {en: "An Evening Toast", de: "Ein Prost zum Abend", d: ["Prepare a special gift that softens her reason.", {v: "Recipe in the cauldron: 2 Water, 1 Sugar, 2 Fruit.", c: "unb", q: "Game Overdrive"}]},
-      {en: "Known Answers", de: "Die Antwort vor Augen", d: "Tell Elowen your true feelings."},
-      {en: "Propose to Elowen", de: "Mache Elowen einen Heiratsantrag", d: "Separate task after the questline.", last: true}
+      {en: "Known Answers", de: "Die Antwort vor Augen", d: "Tell Elowen your true feelings. This mission has two objectives: \"Express your feelings to Elowen\", then \"Propose to Elowen\". The proposal is not a separate task (game data)."}
     ],
     goals: "\"Make fruit wine to drink with Elowen\" and \"Bring drinks to share with Elowen\"",
     extra: {v: "After the marriage, Elowen remains a vendor for Abyss Gear.", c: "unb", q: "Game Overdrive"},
@@ -96,8 +95,7 @@ const ROM_WITCHES = [
       {en: "The Heart Held Within", de: "Das behütete Herz", d: "Visit Bari and find out what is behind her curt remarks."},
       {en: "Longing for the Ordinary", de: "Sehnsucht nach einem gewöhnlichen Leben", d: "The answer went over well, her letter has arrived. Read the letter."},
       {en: "An Unpredictable Heart", de: "Ein unberechenbares Herz", d: ["Help the young man with the secret method that only you know from her.", {v: "This includes the Force Palm herbal lozenge.", c: "unb", q: "Game Overdrive"}]},
-      {en: "Kind Words", de: "Freundliche Worte", d: "Confess to Bari what you have carried in your heart for a long time."},
-      {en: "Propose to Bari", de: "Mache Bari einen Heiratsantrag", d: "Separate task after the questline.", last: true}
+      {en: "Kind Words", de: "Freundliche Worte", d: "Confess to Bari what you carried in your heart for so long. This mission has two objectives: \"Reveal your feelings to Bari\", then \"Propose to Bari\". The proposal is not a separate task (game data)."}
     ],
     goals: "\"Make the Palmar Pill Bari told you about\", \"Deliver medicine to Bari\" and \"A Village Date with Bari\"",
     imgs: [
@@ -118,8 +116,7 @@ const ROM_WITCHES = [
       {en: "The Cave's Calling", de: "Der Ruf der Höhle", d: "Visit Lyselia in the cave and speak to her carefully."},
       {en: "A World Beyond", de: "Jenseits der bekannten Welt", d: "Her letter has arrived. Read the letter."},
       {en: "One Starry Night", de: "Sternennacht", d: "Hope that she will remember the night sky."},
-      {en: "Life Ahead of Us", de: "Die Welt, die vor uns liegt", d: "Together under the stars."},
-      {en: "Propose to Lyselia", de: "Mache Lyselia einen Heiratsantrag", d: "Separate task after the questline.", last: true}
+      {en: "Life Ahead of Us", de: "Die Welt, die vor uns liegt", d: "Together under the stars. This mission has two objectives: \"Confess your feelings to Lyselia\", then \"Propose to Lyselia\". The proposal is not a separate task (game data)."}
     ],
     imgs: [
       {f: "lyselia-reihe", alt: "Single large tree in a meadow in front of rocky cliffs and blue sky"},
@@ -139,8 +136,7 @@ const ROM_WITCHES = [
       {en: "Resilience in the Sandstorm", de: "Standhaftigkeit im Sandsturm", d: "Visit Areciel and ask why she never takes a break."},
       {en: "The Undrawn Blade", de: "Das ungezogene Schwert", d: "Her letter has arrived. Read the letter."},
       {en: "Power Yet Unleashed", de: "Noch nicht entfesselte Kraft", d: "Talk to her where she watches events from a distance."},
-      {en: "Someone to Lean On", de: "Ein Mensch zum Anlehnen", d: "Confess your feelings to her."},
-      {en: "Propose to Areciel", de: "Mache Areciel einen Heiratsantrag", d: "Separate task after the questline.", last: true}
+      {en: "Someone to Lean On", de: "Ein Mensch zum Anlehnen", d: "Confess your feelings to her. This mission has two objectives: \"Express your feelings to Areciel\", then \"Propose to Areciel\". The proposal is not a separate task (game data)."}
     ],
     goals: "„Return to Areciel“",
     imgs: [
@@ -169,7 +165,7 @@ const ROM_NPCS = {
   rows: [
     ["How to tell", "Only by the heart icon on the trust bar in the interaction menu. Crossed out: not romanceable, regardless of trust."],
     ["Examples", {v: "Blacksmith, priest, beggar.", c: "unb", q: "OutputLag"}],
-    ["Questreihe", {v: "No series of their own; at milestones they give recipes or items.", c: "unb", q: "Game8"}],
+    ["Questline", {v: "No series of their own; at milestones they give recipes or items.", c: "unb", q: "Game8"}],
     ["Proposal", {v: "The bar is enough. This fits the notice, which names additional requirements only for some NPCs.", c: "unb", q: "Game8"}],
     ["Playable characters", "All three. Also same-sex, as long as the heart is shown; so Kliff also with men."],
     ["Spieldaten", {v: "The tables know a proposal in the shop and a condition \"marriageable\"; this fits shop owners as candidates.", c: "unb", q: "eigene Auslegung"}]
@@ -228,9 +224,9 @@ const ROM_RULES = {
     ["Talk", "Shares knowledge with the NPC and gives trust, depending on their interest."],
     ["Heart icon", ["Depending on the source, the game shows it as a heart or as a person with a heart; the same symbol is meant. It does not appear in the notices or game texts, and no screenshot of our own exists.", {v: "It applies to the character currently being played.", c: "unb", q: "games.gg, not tested"}]],
     ["Getting-to-know-you conversation", "\"Getting to Know Them\" exists only for main love interests; choose empathetic answers. The option does not appear in the unpacked game texts."],
-    ["Ausrüstung", ["Solidarity I to III, Kindred Spirit and the Hare Leather Mask increase trust gain.", {v: "Kindred Spirit applies to animal trust.", c: "unb", q: "Game8, before the DLC"}]],
+    ["Equipment", ["Solidarity I to III, Kindred Spirit and the Hare Leather Mask increase trust gain.", {v: "Kindred Spirit applies to animal trust.", c: "unb", q: "Game8, before the DLC"}]],
     ["Books", "New books reveal the residents' preferences. No checked source names titles and locations."],
-    ["Hauptstory", "Romance does not require a completed main story, only the DLC."],
+    ["Main Story", "Romance does not require a completed main story, only the DLC."],
     ["Without the DLC", ["Saves with the DLC cannot be loaded without the DLC.", {v: "Without the DLC there is no Flirt option; the free update only brings the changes to Talk and Gifting.", c: "unb", q: "OutputLag"}]]
   ]
 };
@@ -244,7 +240,7 @@ const ROM_GIFTS = {
     ["Value of a gold bar", [{v: "+10 for GIGA, 100 for Lyselia in a community database, +20 for the Troll Grovand in a search excerpt. Presumably this depends on the NPC and the bar.", c: "nb"}, {v: "Helps with normal trust.", c: "unb", q: "KeenGamer"}, {v: "Quickly helps the romance bar.", c: "unb", q: "OutputLag"}]],
     ["Example: Lyselia", {v: "Gold Bar, Mysterious Gift and Ring of the Witches 100 points each; poster: Shield Constellation Poster 40 points; Horn Tea and certain flower vases 20 points each. \"Horn Tea\" does not appear like this in the game texts. The article itself recommends checking in-game.", c: "unb", q: "Game Overdrive, Fremddatenbank"}],
     ["By race", {v: "Dwarf beer and ores +10, Orc wine +10 and ivory +20, Goblin gemstone +10, Shai Palmar leaf +30.", c: "unb", q: "Game8, before the DLC"}],
-    ["Platin", {v: "Not mentioned as a gift in any source. The game text calls it a material for catalysts.", c: "nb"}],
+    ["Platinum", {v: "Not mentioned as a gift in any source. The game text calls it a material for catalysts.", c: "nb"}],
     ["Gift multiple", ["Since 2.04.03, multiple items with quantity selection.", {v: "A multi-gift counts as one gift action toward the daily limit.", c: "unb", q: "OutputLag, Spielerbericht"}]],
     ["Gold bars otherwise", {v: "Can also be sold, deposited at the bank and stolen.", c: "unb", q: "KeenGamer"}]
   ]
@@ -256,8 +252,8 @@ const ROM_WEDDING = {
   cap: "The wedding scene as a game image from the game data. Who stands under the veil remains open.",
   rows: [
     {t: "Basic rule", d: "Proposal at 100 on the extended tier."},
-    {t: "Hexen", d: "Additionally the quests in their Sanctums, the confession and the complete romance line. Then the proposal option appears."},
-    {t: "Andere NPCs", d: ["Some have additional requirements.", {v: "For normal NPCs, the bar is enough.", c: "unb", q: "Game8"}]},
+    {t: "Witches", d: "Additionally the quests in their Sanctums and the first three missions of the romance line. The fourth mission has two objectives: first the confession, then the proposal (game data)."},
+    {t: "Other NPCs", d: ["Some have additional requirements.", {v: "For normal NPCs, the bar is enough.", c: "unb", q: "Game8"}]},
     {t: "Rejection", d: "Proposals can be rejected."},
     {t: "Residence beforehand?", d: [{v: "Unresolved: Game8 requires it, OutputLag calls that unconfirmed, the notice only mentions the assignment after the marriage. Kliff has a home anyway.", c: "nb"}]},
     {t: "The scene", d: ["Dedicated scene with flower arch, guests and priest.", {v: "The player character wears a fixed outfit, no choice.", c: "unb", q: "OutputLag"}, "\"Wedding Attire\" and three other wedding items are broken, non-equippable armor according to the game text."]}
@@ -267,8 +263,8 @@ const ROM_WEDDING = {
 const ROM_PERKS = [
   {i: "pin", t: "Icon on the map", d: "The spouse appears on the world map and minimap."},
   {i: "go", t: "Travel together", d: "Travel together via the \"Travel together\" interaction."},
-  {g: "❖", t: "Geschenke", d: ["The spouse regularly hands over gifts. The notice does not state type or timing.", {v: "Letters count as well.", c: "unb", q: "OutputLag"}]},
-  {g: "✂", t: "Friseur", d: ["New in larger cities; also changes the spouse's appearance.", {v: "For the spouse, makeup only: eyeshadow, blush, lipstick.", c: "unb", q: "GIGA"}]},
+  {g: "❖", t: "Gifts", d: ["The spouse regularly hands over gifts. The notice does not state type or timing.", {v: "Letters count as well.", c: "unb", q: "OutputLag"}]},
+  {g: "✂", t: "Hairdresser", d: ["New in larger cities; also changes the spouse's appearance.", {v: "For the spouse, makeup only: eyeshadow, blush, lipstick.", c: "unb", q: "GIGA"}]},
   {g: "⌂", t: "Residence", d: ["17 new residences, buildable via mission dispatches. An assigned one becomes the spouse's place of residence; the map shows Kliff, Oongka or Damiane as owner.", {v: "The wedding does not grant a house.", c: "unb", q: "Game Overdrive"}, {v: "Costs in camp resources.", c: "unb", q: "OutputLag"}]},
   {g: "♥", t: "More closeness", d: {v: "Further interactions: hug and head pat.", c: "unb", q: "OutputLag"}},
   {i: "info", t: "No stats stated", d: ["No source mentions combat bonuses from marriage; that is no proof that there are none.", {v: "Children, family and trophies for marrying are not confirmed.", c: "nb"}]}
@@ -279,11 +275,11 @@ const ROM_FEST = {
   de: "Fest der Graumähnen-Gäste im Camp",
   lead: "A mission hosts a time-limited festival at the camp. NPCs with enough trust come to visit, and their trust rises faster there.",
   chips: [
-    {v: "3", t: "Members"}, {v: "18", t: "Game hours"}, {v: "13.000", t: "Holz"}, {v: "43.000", t: "Food"}, {v: "35.000", t: "Camp resources"}
+    {v: "3", t: "Members"}, {v: "18", t: "Game hours"}, {v: "13.000", t: "Wood"}, {v: "43.000", t: "Food"}, {v: "35.000", t: "Camp resources"}
   ],
   chipsQ: "Game8",
   steps: [
-    {t: "Voraussetzung", d: ["The camp line at Howling Hill; the notice's preview mentions a certain upgrade stage.", {v: "More precisely: the two \"Camp Expansion\" quests.", c: "unb", q: "games.gg"}]},
+    {t: "Requirement", d: ["The camp line at Howling Hill; the notice's preview mentions a certain upgrade stage.", {v: "More precisely: the two \"Camp Expansion\" quests.", c: "unb", q: "games.gg"}]},
     {t: "Dispatch", d: ["\"Festival Preparations\" from Ross at the camp, at Howling Hill or in Pailune.", {v: "In Pailune Camp, first complete the construction jobs \"Pond\" and \"Insect Holders\".", c: "unb", q: "Game8"}]},
     {t: "Festival", d: [{v: "Starts after the dispatch and lasts 1 day 8 hours (32 game hours).", c: "unb", q: "Game8"}, {v: "The displayed wait times also apply during the festival.", c: "unb", q: "games.gg"}, "Since 2.04.03, the intervals between customer visits no longer get longer at night during festivals."]},
     {t: "Honorary Greymanes", d: ["Certain visitors can be hired as Honorary Greymanes and dispatched like Greymanes; some functions are missing for them.", {v: "Shop owners keep their shop.", c: "unb", q: "Game8"}]}
@@ -322,9 +318,10 @@ const ROM_FIXES = [
   {ver: "2.04.05", date: "01.11.", d: "Quests for the proposal could not be continued with some witches: fixed. The notice does not say which witches."},
   {ver: "2.04.06", date: "04.11.", d: "Fallback to the title screen when gifting multiple items: fixed. Multi-gifting is therefore no longer a known risk."},
   {ver: "2.04.07", date: "05.11.", d: "Nothing about romance."},
-  {ver: "2.04.08", date: "06.11.", d: "Fixed: the proposal quest with the witches did not complete even though the \"Proposal\" interaction was done. Also fixed: placed interior objects disappeared on \"Undo changes\", and Residence Mode sometimes moved you to a different residence."}
+  {ver: "2.04.08", date: "06.11.", d: "Fixed: the proposal quest with the witches did not complete even though the \"Proposal\" interaction was done. Also fixed: placed interior objects disappeared on \"Undo changes\", and Residence Mode sometimes moved you to a different residence."},
+  {ver: "2.05.00", date: "13.11.", d: "Items can now be gifted several times in a row without closing the interaction menu. Fixed: when visiting another character's house, their spouse appeared without the customized appearance, and an accompanying spouse fainted in the water after a while."}
 ];
-const ROM_FIX_NOTE = "Pearl Abyss's list of known issues has no entry on romance, flirting or marriage as of 05.11.2026. Still open there are the Greymanes faction quests as Damiane or Oongka and the temporarily missing interactions.";
+const ROM_FIX_NOTE = "Pearl Abyss's list of known issues has no entry on romance, flirting or marriage as of 13.11.2026 (as of 08:10 UTC). Still open there are the Greymanes faction quests as Damiane or Oongka and the temporarily missing interactions.";
 
 // In der App sichtbare FAQ. Die SEO-Seite hat eigene Texte in scripts/seo-content/seiten/romanze.json.
 const ROM_FAQ = [
@@ -364,6 +361,7 @@ const ROM_SOURCES = [
   {t: "Hotfix 2.04.06", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=150"},
   {t: "Hotfix 2.04.07", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=151"},
   {t: "Patch 2.04.08", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=152"},
+  {t: "Patch 2.05.00", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=157"},
   {t: "Known issues (05.11.2026)", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=68"},
   {t: "Game8 Romanze (04.11.2026)", url: "https://game8.co/games/Crimson-Desert/archives/584417"},
   {t: "Game8 Fest (03.11.2026)", url: "https://game8.co/games/Crimson-Desert/archives/636534"},
@@ -441,7 +439,7 @@ function _romWitchFold(w){
     w.steps.map(x=>x.en+' '+x.de+' '+_romFlat(x.d)).join(' '),w.goals||'',_romPlain(w.extra),ROM_WITCH_REQ.join(' '),_romPlain(ROM_ORDER_NOTE),ROM_IMG_NOTE,'Hexen-Marke Witch\'s Token Rezeptbuch Fraktionsreihe romanze heirat hexe witch'].join(' ');
   return cdFold({title:{h:cdEsc(w.name)+' <small class="rom-t-sub">'+cdEsc(w.title)+'</small>'},lead:w.lead,
     icon:{src:w.port,alt:'Porträt von '+w.name,photo:true},tone:w.color,id:'rom-c-'+w.id,cls:'rom-cand',h:4,
-    chips:[{i:'pin',t:w.region},{v:String(w.sanct.length),t:'Sanktums',c:'gold'},{v:'4',t:'Quests + Antrag'},{g:'♥',t:'Heirat als Kliff',c:'red'}],
+    chips:[{i:'pin',t:w.region},{v:String(w.sanct.length),t:'Sanktums',c:'gold'},{v:'4',t:'Quests, Antrag in der 4.'},{g:'♥',t:'Heirat als Kliff',c:'red'}],
     scene:{keys:['rom-'+w.id],tone:w.color,glyph:'♥'},
     aside:'<span class="rom-off-chip" aria-hidden="true"></span>',
     attrs:{'data-fig':'kliff','data-go-id':w.id},s,body:()=>_romWitchBody(w)});
