@@ -58,8 +58,15 @@ verteidigung wert werte erhält besiegen besiegt kaufen nördlich südlich östl
 hinter oben unten links rechts zwischen danach dann zuerst immer jeder jede alle mehr weniger erst zweite dritte letzte neue neu
 teil teile oben eisenerz kupfererz bauplan questreihe startwaffe startausrüstung missionsbelohnung nachbau erfasst`.split(/\s+/).filter(Boolean));
 
-// Eigennamen, die wie ein Restwort aussehen (siehe pruefeEintrag). Nur mit Beleg aufnehmen, dass es ein Name ist.
-const NAMEN_WIE_RESTWORT = ["Norden"]; // Händler Norden, Provisioner's Shop in Kharonso (questlog, d02 DYES Silver Grey Dye)
+// Eigennamen, die wie ein Restwort aussehen (siehe pruefeEintrag). Nur mit Beleg aufnehmen, dass es ein Name ist, und nur
+// im Kontext, der ihn in der Übersetzung als Namen ausweist; sonst käme ein unübersetztes „im Norden“ durch (Gegenprüfung
+// 02.12.2026). re: Treffer in en, Gruppe 1 bleibt stehen, der Name selbst zählt nicht als Restwort. anfang: Name am
+// Textanfang („Norden: …“), nur wenn auch der deutsche Text so beginnt.
+const NAMEN_WIE_RESTWORT = [
+  // Händler Norden, Provisioner's Shop in Kharonso (questlog, d02 DYES Silver Grey Dye): "Vendor Norden",
+  // "Vendors: Alden (8 Copper), Berto (8 Copper), Norden (8 Copper)", "Sold by Norden"
+  { name: "Norden", re: /(\b[Vv]endors?:?\s+(?:[A-Z][A-Za-z']+ \([^()]*\),\s+)*|\bSold by )Norden\b/g, anfang: true },
+];
 
 // Zitat direkt nach "German"/"DE" (höchstens 25 Zeichen dazwischen, ohne Satzende), in " " „ “ “ ” ' ' ‚ ‘
 const DE_ZITAT = /\b(?:German|DE)\b[^"„“'‚.;:<>]{0,25}?(?:"([^"]*)"|„([^“”"]*)[“”"]|“([^”]*)”|'([^']*)'|‚([^‘’']*)[‘’'])/g;
@@ -102,6 +109,15 @@ function pruefeEintrag(e, fehler, warn, offen) {
   }
   // Restwörter: Glossar-Werte (Namen) vorher entfernen
   let pruef = en;
+  // Ausnahme (02.12.2026): NPC-Namen, die zugleich ein deutsches Restwort sind (Händler „Norden“ in Kharonso, questlog).
+  // Steht vor dem Entfernen der Glossarwerte, sonst fehlt der Kontext („Vendor“, „Copper“ sind Glossarwerte).
+  // Nur im Händlerkontext (Liste NAMEN_WIE_RESTWORT) und nur, wenn der Name auch im deutschen Text steht. Ins Glossar passt
+  // er nicht: dort müsste jedes deutsche „Norden“ (Himmelsrichtung) als „Norden“ übersetzt werden.
+  for (const n of NAMEN_WIE_RESTWORT) {
+    if (!e.de.includes(n.name)) continue;
+    pruef = pruef.replace(n.re, "$1 ");
+    if (n.anfang && e.de.startsWith(n.name + ":") && pruef.startsWith(n.name + ":")) pruef = " " + pruef.slice(n.name.length);
+  }
   for (const v of glossarEn) pruef = pruef.split(v).join(" ");
   pruef = pruef.replace(/<[^>]+>/g, " ");
   // Ausnahmen (08.11.2026): ausdrücklich als deutsch markierte Zitate (German "Aus der Asche", DE 'Morgen in der neuen
@@ -109,10 +125,6 @@ function pruefeEintrag(e, fehler, warn, offen) {
   // Nur Zitate, die wörtlich auch im deutschen Text stehen (Gegenprüfung 08.11.2026: sonst ließe "DE '…'" beliebig viel
   // Deutsch durch).
   pruef = pruef.replace(DE_ZITAT, (m, ...g) => { const q = g.slice(0, 5).find((x) => x != null) || ""; return q.length >= 3 && e.de.includes(q) ? " " : m; });
-  // Ausnahme (02.12.2026): NPC-Namen, die zugleich ein deutsches Restwort sind (Händler „Norden“ in Kharonso, questlog).
-  // Gilt nur großgeschrieben und nur, wenn der Name auch im deutschen Text steht. Ins Glossar passt er nicht: dort müsste
-  // jedes deutsche „Norden“ (Himmelsrichtung) als „Norden“ übersetzt werden.
-  for (const n of NAMEN_WIE_RESTWORT) if (e.de.includes(n)) pruef = pruef.replace(new RegExp(`\\b${n}\\b`, "g"), " ");
   const w = (pruef.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter((x) => !/[a-zäöüß][A-ZÄÖÜ]/.test(x)).map((x) => x.toLowerCase());
   const treffer = [...new Set(w.filter((x) => REST.has(x)))];
   if (treffer.length) F(`deutsche Restwörter: ${treffer.join(", ")}`);

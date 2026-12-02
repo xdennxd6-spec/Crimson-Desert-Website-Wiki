@@ -110,8 +110,9 @@ app = app.replace(/^(<!DOCTYPE html>\r?\n<html lang=")de(">)/, "$1en$2");
 // Datendateien: index.html lädt sie als <script src="data/<datei>?v=<Prüfwert>">, einige lädt erst der App-Code bei Bedarf
 // (s.src='data/<datei>?v=<Prüfwert>' in js/app-02-core.js: Beschaffung, Inseln, Weltkarte). Beide Formen werden auf
 // data-en/ umgebogen, und zwar mit dem Prüfwert der ENGLISCHEN Datei (sha256 wie gen-seo). Begründung: nginx liefert
-// Adressen mit ?v= ein Jahr als unveränderlich aus. Mit dem deutschen Prüfwert bliebe eine neue Übersetzung, die nur
-// data-en/ ändert, bei Besuchern ein Jahr lang unsichtbar. Der Prüfwert stammt aus der Datei, die i18n-apply in diesem
+// data/ und js/app-* mit ?v= ein Jahr als unveränderlich aus; für data-en/ und js-en/ fehlt diese Regel noch (Stand
+// 02.12.2026: eine Stunde), soll aber vor Phase 3 dazukommen. Mit dem deutschen Prüfwert bliebe eine neue Übersetzung,
+// die nur data-en/ ändert, dann ein Jahr lang unsichtbar. Der Prüfwert stammt aus der Datei, die i18n-apply in diesem
 // Lauf geschrieben hat; gen-en ist der einzige Erzeuger von data-en/ und en*.html, beide passen deshalb immer zusammen.
 // Jede Datendatei muss in genau einer der beiden Formen genau einmal vorkommen.
 const DATA_EN_V = Object.fromEntries(datenDateien().map((f) => [f, pruefwert(fs.readFileSync(path.join(ROOT, "data-en", f), "utf8"))]));
