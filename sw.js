@@ -1,8 +1,10 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v74';
+const CACHE_VERSION = 'cd-guide-v75';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
-const ASSET_CACHE = `${CACHE_VERSION}-assets`;
+// Bildvorrat seit 01.12.2026 mit festem Namen: ein Sprung von CACHE_VERSION löscht die Bilder der Besucher nicht mehr.
+// Bilder tragen Dateinamen/URLs ohne Versionsbezug und werden per Stale-while-Revalidate ohnehin aufgefrischt.
+const ASSET_CACHE = 'cd-guide-assets';
 
 const CORE_ASSETS = [
   './',
@@ -12,12 +14,12 @@ const CORE_ASSETS = [
   './consent.js?v=2',
   './data/d00-de-namen.js?v=44f5996f27',
   './data/d01-weapons.js?v=355f39c2ce',
-  './data/d02-crafting.js?v=cdba313faf',
+  './data/d02-crafting.js?v=9483ecaf9c',
   './data/d03-main-quests.js?v=d9e95bbd08',
   './data/d04-armor-imgs.js?v=96dd1f7141',
   './data/d05-fac-data.js?v=857b581d47',
   './data/d06-items.js?v=3ea46afc6c',
-  './data/d07-patches.js?v=6b2ba89458',
+  './data/d07-patches.js?v=9ea847be03',
   './data/d08-ruins-data.js?v=1584c23442',
   './data/d09-scenes.js?v=09b7712c8d',
   './data/d10-enemy-drops.js?v=68d552c789',
@@ -63,10 +65,18 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys =>
+    caches.keys().then(keys => {
+      // Umstieg vom alten versionierten Bildvorrat (cd-guide-vNN-assets): Einträge einmal in den festen Vorrat
+      // übernehmen, erst danach den alten löschen. Fehler beim Umtragen sind egal, die Bilder kommen dann aus dem Netz.
+      const alteBilder = keys.filter(k => /^cd-guide-v\d+-assets$/.test(k));
+      const umtragen = alteBilder.length ? caches.open(ASSET_CACHE).then(neu =>
+        Promise.all(alteBilder.map(k => caches.open(k).then(alt => alt.keys().then(reqs =>
+          Promise.all(reqs.map(req => neu.match(req).then(da => da ? null : alt.match(req).then(r => r && neu.put(req, r)))))
+        )))).catch(() => {})
+      ) : Promise.resolve();
       // cd-weltkarte-offline: vom Besucher per Knopf gespeicherte Kartenkacheln, bleibt über Versionswechsel erhalten
-      Promise.all(keys.filter(k => !k.startsWith(CACHE_VERSION) && k !== 'cd-weltkarte-offline').map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+      return umtragen.then(() => Promise.all(keys.filter(k => !k.startsWith(CACHE_VERSION) && k !== ASSET_CACHE && k !== 'cd-weltkarte-offline').map(k => caches.delete(k))));
+    }).then(() => self.clients.claim())
   );
 });
 
