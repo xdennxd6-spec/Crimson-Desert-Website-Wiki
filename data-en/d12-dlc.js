@@ -79,8 +79,8 @@ const DLC_SHIPS = [
   {name: "Large Delesyian Naval Ship", c: "unb", q: "Spieldaten", price: {v: "not confirmed", c: "nb"}, vendor: {v: "not confirmed", c: "nb"}, obtain: [{v: "Acquisition not confirmed.", c: "nb"}, "Game text: large sailing ship of the navy of the Republic of Delesyia, a combat ship with multiple cannons that protects waterways and merchant ships."], stats: {v: "not confirmed", c: "nb"}}
 ];
 const DLC_SHIP_NOTES = [
-  "Ships can only be bought after you have your own Small Greymanes Sailing Ship. Each harbor sells the ships of its region: Hernandian ships in Vellua, Demenissian ships in the harbor of Demeniss, Delesyian ships in Delesyia and the small one in Stonewatch Harbor.",
-  {v: "The last seven ship cards (Medium and Large Greymanes Sailing Ship, Ghost Ship, Storm Ship of the East, Command Ship of the East, The Drunken Catfish and the navy's Delesyian Navy Sailing Ship (L)) only appear in the game data, without a vendor. According to the game text, four of them are \"legendary\" ships that you build yourself from a blueprint (Ghost Ship, Storm Ship of the East, Command Ship of the East, The Drunken Catfish). For the Ghost Ship and the Storm Ship of the East, there is one acquisition method from one source each; for the other five, acquisition is not confirmed.", c: "unb", q: "KeenGamer, th.gl, Spieldaten"},
+  "Ships can only be bought after you have your own Small Greymane Ship. Each harbor sells the ships of its region: Hernandian ships in Vellua, Demenissian ships in the harbor of Demeniss, Delesyian ships in Delesyia and the small one in Stonewatch Harbor.",
+  {v: "The last seven ship cards (Medium and Large Greymane Ship, Ghost Ship, Storm Ship of the East, Command Ship of the East, The Drunken Catfish and the navy's Delesyian Navy Sailing Ship (L)) only appear in the game data, without a vendor. According to the game text, four of them are \"legendary\" ships that you build yourself from a blueprint (Ghost Ship, Storm Ship of the East, Command Ship of the East, The Drunken Catfish). For the Ghost Ship and the Storm Ship of the East, there is one acquisition method from one source each; for the other five, acquisition is not confirmed.", c: "unb", q: "KeenGamer, th.gl, Spieldaten"},
   "Official German names per the patch notes 2.04.06: Ghost Ship is called German \"Geisterschiff\" there, Storm Ship of the East German \"Sturmschiff des Ostens\" and The Drunken Catfish German \"trunkener Wels\". Fixed since then: the Kite Pirates could get inside the Storm Ship of the East, and defeating Ghost Ship and Drunken Catfish now guarantees that the reward goods are granted (the English notice words it the opposite, the German version is authoritative).",
   {v: "Stats of the Demenissian and Delesyian ships and crew slots per ship", c: "nb"}
 ];
@@ -91,7 +91,7 @@ const DLC_SHIP_FACTS = [
   ["Vellua", "Hopkins in Grace's Realm sells and repairs ships and retrieves lost ships."],
   ["Demeniss and Delesyia", "Ship administrators at the Port of Demeniss (Cruise, Cruze in the German version) and at the Port of Delesyia (Barrett), plus a Vendor for ship equipment each (ship equipment shop): Juan at Demeniss Harbor, Joaquin at Delesyia Harbor."],
   ["Steinwacht-Hafen", "South of Tauhafen (Delesyia): another ship manager (Dwight) with the Delesyia Sailing Ship (S) and the ferry."],
-  ["When to buy?", ["Erst nach dem eigenen Kleinen Graumähnen-Segelschiff.", {v: "The vendors start selling once the dispatch to build a small sailing ship in Vellua has been completed in \"A Wider World\" (th.gl); Game8 names the follow-up quest \"Where the Wind Blows\" for this.", c: "unb", q: "th.gl, Game8"}]],
+  ["When to buy?", ["Only after your own Small Greymane Ship.", {v: "The vendors start selling once the dispatch to build a small sailing ship in Vellua has been completed in \"A Wider World\" (th.gl); Game8 names the follow-up quest \"Where the Wind Blows\" for this.", c: "unb", q: "th.gl, Game8"}]],
   ["Naval combat", "Cannons only fire with a gunner on board; the ship has its own health bar."],
   ["Sea trade", ["The sailing ship allows sea trade with new trade goods.", {v: "On Xamaca Island, Satyros Island and Samora Island, an island trading post each sells packaged island goods for Camp Funds (table below).", c: "unb", q: "th.gl"}, {v: "Where and at what price to sell the goods", c: "nb"}]],
   ["Wagon workshop", "Harbor areas now have a wagon workshop."]
@@ -108,7 +108,7 @@ const DLC_CREW = [
 const DLC_CREW_NOTES = ["The crew can only be changed in port. Only that a role is filled counts, not who fills it."];
 // C4 Schiffsbau per Entsendung
 const DLC_SHIPBUILD = [
-  ["Construction of a Small Sailing Ship", "Die Entsendung ergibt das Kleine Graumähnen-Segelschiff. Nötig ist ein Gefährte mit Engineering."],
+  ["Construction of a Small Sailing Ship", "The dispatch yields the Small Greymane Ship. A companion with Engineering is required."],
   ["Starting location", ["Vellua (Game8; the game data calls the dispatch \"small shipbuilding mission in Vellua\").", {v: "Output Lag names Pailune instead.", c: "unb", q: "Output Lag"}]],
   ["Cost and duration", {v: "Four sources give four different values; therefore no numbers are listed here.", c: "nb"}],
   ["Large Shipbuilding", {v: "2 days 10 hrs; 500,000 Camp Funds, 12,000 Camp Wood, 12,000 Camp Stone, 25,000 Camp Provisions; 20 companions (1 with Engineering); Shining Ore x100, Malachite x50, Hydrothermal Ore Deposit x45, Manganese x20. The source does not state which ship this produces.", c: "unb", q: "Game8"}],
@@ -281,13 +281,13 @@ const DLC_QUESTS = [
     {name: "Unidentified Attack", d: ["Return to the camp with the new knowledge from Scholastein, meet the companions and hear the news.", {v: "At Yann's abandoned wagon northeast of the Crimson Desert region: fight the Stoneback Crab Scrap Queen, then Iron Tyrant Harkan.", c: "unb", q: "Game8"}], reward: "Trajectory of Radiance, Abyss Artifact"}
   ], rewards: "Improved Fatum Hand Cannon, Echo of the Storm, Trajectory of Radiance, Abyss Artifact"},
   {name: "A Wider World", de: "Auf in eine größere Welt", who: "Greymanes, Ocean", start: "after \"Howling Hill\" and Camp expansion", subs: "A Call from Beyond the Horizon; Where the Wind Blows; A Beginning Beyond the Waves; Footsteps in Unfamiliar Lands; Secret of the Winding Island", steps: [
-    {name: "A Call from Beyond the Horizon", d: ["In the calmed camp, the companions have gathered for a conversation; go over and ask.", "Dispatch \"Building a Small Sailing Ship\" in Vellua, requires a companion with Engineering."], reward: "Small Greymanes Sailing Ship"},
+    {name: "A Call from Beyond the Horizon", d: ["In the calmed camp, the companions have gathered for a conversation; go over and ask.", "Dispatch \"Building a Small Sailing Ship\" in Vellua, requires a companion with Engineering."], reward: "Small Greymane Ship"},
     {name: "Where the Wind Blows", d: "The ship for the journey is ready; watch for news in the port town and get ready to set sail.", reward: "Harpoon Gun"},
     {name: "A Beginning Beyond the Waves", d: "Set sail with the ship and search for the unknown island in the south that the companions told about."},
     {name: "Footsteps in Unfamiliar Lands", d: ["Establish a foundation for the continued journey on the unfamiliar island.", "Development mission on Auronui Island; can be started from the starting location since the hotfix for 2.04.00."]},
     {name: "Secret of the Winding Island", d: ["There is still much to discover on the island; follow the winding paths and investigate every corner.", "Cave on Auronui Island."], reward: "Forgotten Treasure Map"},
     {name: "Signpost of the Great Ocean", d: "A first outpost stands on the island; plan the upcoming voyages with the companions.", reward: "5 Ancient Relics", c: "unb", q: "th.gl; position in the sequence not confirmed"}
-  ], rewards: "Small Greymanes Sailing Ship, Harpoon Gun, Forgotten Treasure Map, Ancient Relics"},
+  ], rewards: "Small Greymane Ship, Harpoon Gun, Forgotten Treasure Map, Ancient Relics"},
   {name: "Remote Islands", who: "Faction quest, Ocean", c: "unb", q: "th.gl", subs: {v: "not confirmed", c: "nb"}, steps: [
     {name: "The Seaborne Village", d: "Reach an island village occupied by pirates, defeat the pirates and bring the frightened residents to safety. The completion text names Samora Island as the pirate base and Catfish Man as the enemy."}
   ], rewards: "Abyss Artifact, 5 Ancient Relics, Baptism of Fire"},
@@ -502,7 +502,7 @@ const DLC_OPEN = [
   "Other items: Besides the DLC gear, more entries are in the game data (recorded since 05.11.2026: mount armor, accessories, elixirs, seafood dishes, sea crates); for many of them, location and thus DLC affiliation are not confirmed.",
   "Void set: the wiki now follows the game data database th.gl and GameRant (\"of Void\", e.g. German \"Plattenhelm der Leere\"); Mobalytics writes \"of the Void\". Numeric values of the Void pieces so far only appear at th.gl, no source mentions a set bonus.",
   "A second source for the attack value of the Lumen Longsword (th.gl: 64 at +10).",
-  "Cost and duration of the dispatch German \"Bau eines kleinen Segelschiffs\"; which ship German \"Schiffbau\" and German \"Bau eines großen Segelschiffs\" yield; how to get the Medium and Large Greymanes Sailing Ship, Command Ship of the East, The Drunken Catfish and the Delesyia Navy Sailing Ship (L) (one source each for Ghost Ship and Storm Ship of the East).",
+  "Cost and duration of the dispatch German \"Bau eines kleinen Segelschiffs\"; which ship German \"Schiffbau\" and German \"Bau eines großen Segelschiffs\" yield; how to get the Medium and Large Greymane Ship, Command Ship of the East, The Drunken Catfish and the Delesyia Navy Sailing Ship (L) (one source each for Ghost Ship and Storm Ship of the East).",
   "Stats of the Demenissian and Delesyian ships, crew slots per ship, cannon stats, bonuses of the Fair Wind parts and the blueprint parts.",
   "Exact position of the islands on the map (the game data gives no coordinates; route information from one source exists for only five islands) and the contents of Phragma, Carcano, Saeon, Drangar and Spagnola; solutions of the treasure maps.",
   "Where and at what price to sell the new trade goods (no source found in the 05.11.2026 cross-check), sea routes.",

@@ -58,6 +58,9 @@ verteidigung wert werte erhält besiegen besiegt kaufen nördlich südlich östl
 hinter oben unten links rechts zwischen danach dann zuerst immer jeder jede alle mehr weniger erst zweite dritte letzte neue neu
 teil teile oben eisenerz kupfererz bauplan questreihe startwaffe startausrüstung missionsbelohnung nachbau erfasst`.split(/\s+/).filter(Boolean));
 
+// Eigennamen, die wie ein Restwort aussehen (siehe pruefeEintrag). Nur mit Beleg aufnehmen, dass es ein Name ist.
+const NAMEN_WIE_RESTWORT = ["Norden"]; // Händler Norden, Provisioner's Shop in Kharonso (questlog, d02 DYES Silver Grey Dye)
+
 // Zitat direkt nach "German"/"DE" (höchstens 25 Zeichen dazwischen, ohne Satzende), in " " „ “ “ ” ' ' ‚ ‘
 const DE_ZITAT = /\b(?:German|DE)\b[^"„“'‚.;:<>]{0,25}?(?:"([^"]*)"|„([^“”"]*)[“”"]|“([^”]*)”|'([^']*)'|‚([^‘’']*)[‘’'])/g;
 
@@ -78,10 +81,15 @@ function pruefeEintrag(e, fehler, warn, offen) {
   if (platzhalter(e.de).join() !== platzhalter(en).join()) F(`Platzhalter weichen ab: de [${platzhalter(e.de)}] en [${platzhalter(en)}]`);
   // Glossar: längere Begriffe zuerst, Treffer maskieren
   let rest = e.de;
+  // Vergleichstext für die Längenprüfung: de mit den englischen Glossarwerten an Stelle der deutschen Begriffe
+  // (02.12.2026). Ein offizieller englischer Name, der viel kürzer ist („Kraftfaust-Kräuterpastille x1“ -> „Palmar Pill
+  // x1“), ist keine Kürzung der Übersetzung.
+  let deLaenge = e.de;
   const enKlein = en.toLowerCase();
   for (const [re, de, wert] of GLOSSAR_RE) {
     if (!re.test(rest)) continue;
     rest = rest.replace(new RegExp(re.source, "g"), " ".repeat(de.length));
+    deLaenge = deLaenge.replace(new RegExp(re.source, "g"), () => wert);
     if (!enKlein.includes(wert.toLowerCase())) F(`Glossar: „${de}“ verlangt „${wert}“`);
   }
   // Ausnahme (08.11.2026): Kapitelnamen "Deutscher Titel (English Title)" werden zu "English Title", das ist kürzer als
@@ -89,7 +97,7 @@ function pruefeEintrag(e, fehler, warn, offen) {
   const klammer = /^(.+?)\s*\(([^()]+)\)$/.exec(e.de.trim());
   const nurKlammer = klammer && en.trim() === klammer[2].trim() && [e.id, ...(e.dub || [])].every((id) => /:CHAPTERS\[[^\]]*\]\.title$/.test(id));
   if (e.de.length >= 12 && !nurKlammer) {
-    const q = en.length / e.de.length;
+    const q = en.length / deLaenge.length;
     if (q < 0.5 || q > 2.0) F(`Länge en/de = ${q.toFixed(2)} (erlaubt 0,5 bis 2,0)`);
   }
   // Restwörter: Glossar-Werte (Namen) vorher entfernen
@@ -101,6 +109,10 @@ function pruefeEintrag(e, fehler, warn, offen) {
   // Nur Zitate, die wörtlich auch im deutschen Text stehen (Gegenprüfung 08.11.2026: sonst ließe "DE '…'" beliebig viel
   // Deutsch durch).
   pruef = pruef.replace(DE_ZITAT, (m, ...g) => { const q = g.slice(0, 5).find((x) => x != null) || ""; return q.length >= 3 && e.de.includes(q) ? " " : m; });
+  // Ausnahme (02.12.2026): NPC-Namen, die zugleich ein deutsches Restwort sind (Händler „Norden“ in Kharonso, questlog).
+  // Gilt nur großgeschrieben und nur, wenn der Name auch im deutschen Text steht. Ins Glossar passt er nicht: dort müsste
+  // jedes deutsche „Norden“ (Himmelsrichtung) als „Norden“ übersetzt werden.
+  for (const n of NAMEN_WIE_RESTWORT) if (e.de.includes(n)) pruef = pruef.replace(new RegExp(`\\b${n}\\b`, "g"), " ");
   const w = (pruef.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter((x) => !/[a-zäöüß][A-ZÄÖÜ]/.test(x)).map((x) => x.toLowerCase());
   const treffer = [...new Set(w.filter((x) => REST.has(x)))];
   if (treffer.length) F(`deutsche Restwörter: ${treffer.join(", ")}`);

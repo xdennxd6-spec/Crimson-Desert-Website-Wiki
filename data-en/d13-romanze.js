@@ -94,7 +94,7 @@ const ROM_WITCHES = [
     steps: [
       {en: "The Heart Held Within", de: "Das behütete Herz", d: "Visit Bari and find out what is behind her curt remarks."},
       {en: "Longing for the Ordinary", de: "Sehnsucht nach einem gewöhnlichen Leben", d: "The answer went over well, her letter has arrived. Read the letter."},
-      {en: "An Unpredictable Heart", de: "Ein unberechenbares Herz", d: ["Help the young man with the secret method that only you know from her.", {v: "This includes the Force Palm herbal lozenge.", c: "unb", q: "Game Overdrive"}]},
+      {en: "An Unpredictable Heart", de: "Ein unberechenbares Herz", d: ["Help the young man with the secret method that only you know from her.", {v: "This includes the Palmar Pill.", c: "unb", q: "Game Overdrive"}]},
       {en: "Kind Words", de: "Freundliche Worte", d: "Confess to Bari what you carried in your heart for so long. This mission has two objectives: \"Reveal your feelings to Bari\", then \"Propose to Bari\". The proposal is not a separate task (game data)."}
     ],
     goals: "\"Make the Palmar Pill Bari told you about\", \"Deliver medicine to Bari\" and \"A Village Date with Bari\"",
