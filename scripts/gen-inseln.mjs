@@ -451,6 +451,15 @@ for (const w of H.wiki_inseln) {
   fail('wiki_inseln: unbekanntes Ziel ' + w.ziel);
 }
 
+// ---------------------------------------------------------------- Handtext Kurzbeschreibung (Inseln ohne Spieltext)
+// Nur für Inseln, zu denen weder Wissenseintrag noch Wiki-Text eine Kurzbeschreibung liefert (Stand: Krähenklaueninsel).
+for (const [slug, k] of Object.entries(H.kurz_hand || {})) {
+  const ins = insel(slug); if (!ins) { fail('kurz_hand: Slug ' + slug); continue; }
+  if (!k.txt || !k.beleg) { fail('kurz_hand: txt oder beleg fehlt ' + slug); continue; }
+  if (ins.kurz) { fail('kurz_hand: ' + slug + ' hat schon eine Kurzbeschreibung'); continue; }
+  ins.kurz = { txt: k.txt, beleg: k.beleg };
+}
+
 // ---------------------------------------------------------------- Wiki-Bezüge (Fundorte, Tiere, Quests)
 for (const b of H.wiki_bezuege) {
   const ins = insel(b.slug); if (!ins) { fail('wiki_bezuege: Slug ' + b.slug); continue; }

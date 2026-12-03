@@ -570,7 +570,7 @@ function _insDetail(i,O){
   var h='<article class="ins-detail" data-insel="'+cdEsc(i.slug)+'">'+_insSteckbrief(i,dlc);
   if(A.length>=3)h+='<nav class="cd-pills ins-anker" aria-label="Abschnitte">'+A.map(function(a){
     return '<button type="button" class="cd-pill" data-ins-sprung="ins-a-'+a[0]+'"><span>'+cdEsc(a[2])+'</span><span class="cd-pill-n">'+a[3]+'</span></button>';}).join('')+'</nav>';
-  if(!A.length)h+=cdNote('Zu dieser Insel sind bisher keine Einzelheiten erfasst.',{kind:'info'});
+  if(!A.length&&!(i.kurz&&i.kurz.txt))h+=cdNote('Zu dieser Insel sind bisher keine Einzelheiten erfasst.',{kind:'info'});
   h+=A.map(function(a){return _insAbs(a[0],a[1],a[3],a[4]);}).join('');
   h+=_insQuellen(i);
   if(pv||nx)h+='<nav class="ins-nav" aria-label="Weitere Inseln">'+_insNavKarte(pv,'v')+_insNavKarte(nx,'n')+'</nav>';
