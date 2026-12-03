@@ -1,6 +1,6 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v75';
+const CACHE_VERSION = 'cd-guide-v76';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 // Bildvorrat seit 01.12.2026 mit festem Namen: ein Sprung von CACHE_VERSION löscht die Bilder der Besucher nicht mehr.
 // Bilder tragen Dateinamen/URLs ohne Versionsbezug und werden per Stale-while-Revalidate ohnehin aufgefrischt.
@@ -12,25 +12,25 @@ const CORE_ASSETS = [
   './site.webmanifest',
   './app.css',
   './consent.js?v=2',
-  './data/d00-de-namen.js?v=44f5996f27',
-  './data/d01-weapons.js?v=355f39c2ce',
+  './data/d00-de-namen.js?v=b3637aa10d',
+  './data/d01-weapons.js?v=81fe52a807',
   './data/d02-crafting.js?v=9483ecaf9c',
-  './data/d03-main-quests.js?v=d9e95bbd08',
-  './data/d04-armor-imgs.js?v=96dd1f7141',
-  './data/d05-fac-data.js?v=857b581d47',
-  './data/d06-items.js?v=3ea46afc6c',
-  './data/d07-patches.js?v=9ea847be03',
+  './data/d03-main-quests.js?v=a2b4261956',
+  './data/d04-armor-imgs.js?v=90390e8038',
+  './data/d05-fac-data.js?v=459575b673',
+  './data/d06-items.js?v=6606b32255',
+  './data/d07-patches.js?v=38b1ae1e28',
   './data/d08-ruins-data.js?v=1584c23442',
   './data/d09-scenes.js?v=09b7712c8d',
   './data/d10-enemy-drops.js?v=68d552c789',
   './data/d11-fac-quest-imgs.js?v=13947fead7',
-  './data/d12-dlc.js?v=ca18096e80',
+  './data/d12-dlc.js?v=4e6bf7b3bd',
   './data/d13-romanze.js?v=1beb4059c6',
   './data/d14-beschaffung.js?v=cfab8a9b0f',
   './data/d14-reit.js?v=ebe0ae09b3',
-  './data/d15-inseln.js?v=a4a26ee859',
+  './data/d15-inseln.js?v=598e98a789',
   './data/d15-inseln-app.js?v=7e8bd04f7b',
-  './data/d16-loesungen.js?v=0af7b511cc',
+  './data/d16-loesungen.js?v=d47194fd4e',
   './data/d16-loesungen-app.js?v=fef338ee99',
   './data/d17-weltkarte.js?v=9e4a742ffb',
   './data/d17-weltkarte-app.js?v=0764dc55b9',
@@ -38,7 +38,7 @@ const CORE_ASSETS = [
   // 11/2026 (Performance-Paket): die ausgelagerten App-Blöcke aus js/app-*.js —
   // gleiche Behandlung wie data/*.js (network-first, ?v=-Prüfwert), sonst fehlen sie offline.
   './js/app-01-fundament.js?v=3d44d0d874',
-  './js/app-02-core.js?v=f30d5609ce',
+  './js/app-02-core.js?v=bac375ed85',
   './js/app-03-sync.js?v=65b3ea6cb2',
   './js/app-04-ruinen.js?v=0a812ea75d',
   './js/app-05-motion-kern.js?v=834da11c34',

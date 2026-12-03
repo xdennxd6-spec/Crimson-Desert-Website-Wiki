@@ -5,7 +5,7 @@ import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ctx = { console, window: {}, document: { addEventListener() {}, getElementById() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; }, createElement() { return {}; } }, localStorage: { getItem() { return null; }, setItem() {} }, navigator: {}, location: {} };
 ctx.self = ctx; vm.createContext(ctx);
-for (const f of fs.readdirSync(path.join(ROOT, "data")).filter((f) => /^d\d\d.*\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(ROOT, "data", f), "utf8"), ctx, { filename: f });
+for (const f of fs.readdirSync(path.join(ROOT, "data")).filter((f) => /^d\d\d.*\.js$/.test(f) && !/-app\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(ROOT, "data", f), "utf8"), ctx, { filename: f });
 const g = (n) => { try { return vm.runInContext(n, ctx); } catch { return undefined; } };
 const B = g("typeof BESCHAFFUNG==='undefined'?{}:BESCHAFFUNG"), O = g("typeof ORTE==='undefined'?{}:ORTE"), F = g("FUNDORTE");
 const zeilen = [], fehler = [];

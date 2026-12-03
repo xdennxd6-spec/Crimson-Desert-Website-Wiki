@@ -179,7 +179,7 @@ const LOESUNGEN_PFLICHT = [
   {t:"Mit Wynstan sprechen",d:"Geh im Graumähnen-Camp zu Wynstan, der gerade mit Marius redet, und hör dir an, was mit Yann passiert ist."},
   {t:"In die Wüste reisen",d:"Reise in die Region Crimson Desert und folge dem Questmarker zu Yanns verlassenem Wagen. Aus dem Sand taucht ein Gegner auf."},
   {t:"Schrottkönigin besiegen",d:"Die Schrottkönigin der Steinrückenkrebse ist eine Maschine mit Lasern und Raketen. Kletter auf ihren Rücken und triff die Schwachstellen (Game8); die verbesserte Handkanone hilft (Whisper of the House)."},
-  {t:"Raketen zurückschicken",d:"Fang ihre Raketen mit Schleier des Windes ab und schick sie zurück, das füllt ihre Betäubungsleiste schnell.",conf:"einzelquelle"},
+  {t:"Raketen zurückschicken",d:"Fange ihre Raketen mit Schleier des Windes ab und schick sie zurück, das füllt ihre Betäubungsleiste schnell.",conf:"einzelquelle"},
   {t:"Eisentyrann Harkan besiegen",d:"Direkt nach der Maschine kämpfst du gegen Harkan. Erst nach seinem Sieg ist die Quest geschafft."}
  ],
  belohnung:["Abyss-Artefakt","Flugbahn des Glanzes (Abyss-Ausrüstung)","Ein Erinnerungsfragment des Kampfes (Spieldaten)"],

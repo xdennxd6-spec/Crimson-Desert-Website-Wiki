@@ -1111,7 +1111,7 @@ const BUILDS=[
     slots:[
       {label:"Waffe",val:"Tauria Curved Sword"},
       {label:"Rüstung",val:"Frostcursed Plate + Blackwing Mask"},
-      {label:"Key Cores",val:"Crow's Pursuit · Groundsurge · Insight III"},
+      {label:"Wichtige Cores",val:"Crow's Pursuit · Groundsurge · Insight III"},
       {label:"Skills",val:"Force Palm Expertise Lv3 · Blinding Flash Finisher · Focus · Aerial Force Palm"},
       {label:"Stat-Prio",val:"Spirit → Stamina → HP"},
       {label:"Verfügbar ab",val:"Kapitel 5 (nach Draven-Kill)"}
@@ -1125,7 +1125,7 @@ const BUILDS=[
     slots:[
       {label:"Waffe",val:"Hollow Visage / Sword of the Lord"},
       {label:"Rüstung",val:"Hernandian Cloak + Leather Helm of the Fallen Kingdom"},
-      {label:"Key Cores",val:"Wind Slash · Momentum · Gourmet III"},
+      {label:"Wichtige Cores",val:"Wind Slash · Momentum · Gourmet III"},
       {label:"Skills",val:"Parry · Counter · Evasive Roll · Nature's Echo · Quick Swap"},
       {label:"Stat-Prio",val:"HP → Stamina → Spirit"},
       {label:"Verfügbar ab",val:"Kapitel 2"}
@@ -1139,7 +1139,7 @@ const BUILDS=[
     slots:[
       {label:"Waffe",val:"Vow of the Dead King (Halberd)"},
       {label:"Rüstung",val:"Scorchflame Gloves + Lightning Bolt Boots + Frostcursed"},
-      {label:"Key Cores",val:"Volcanic Eruption · +4% vs Humanoid (Built-in)"},
+      {label:"Wichtige Cores",val:"Volcanic Eruption · +4% vs Humanoid (Built-in)"},
       {label:"Skills",val:"Lightning Surge · Flame Strike · Frost Mantle · Imbue Element Lv4"},
       {label:"Stat-Prio",val:"HP → Spirit → Stamina"},
       {label:"Verfügbar ab",val:"Kapitel 9+ (alle Elemente verfügbar)"}
@@ -1153,7 +1153,7 @@ const BUILDS=[
     slots:[
       {label:"Waffe",val:"Twisted Verdict"},
       {label:"Rüstung",val:"Plate Armor of the Shadows + Frostcursed Plate"},
-      {label:"Key Cores",val:"Abyssal Rays · Ator's Orb · Destruction III"},
+      {label:"Wichtige Cores",val:"Abyssal Rays · Ator's Orb · Destruction III"},
       {label:"Skills",val:"Turning Slash Rend Armor · Nature's Echo · Diving Force Palm · Stab Rend Armor"},
       {label:"Stat-Prio",val:"HP → Stamina → Spirit"},
       {label:"Verfügbar ab",val:"Kapitel 12 (nach Corrupted Caliburn)"}

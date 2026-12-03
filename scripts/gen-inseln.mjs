@@ -69,7 +69,7 @@ const W = {};
   ctx.document = { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
   ctx.localStorage = { getItem: () => null, setItem() {} };
   vm.createContext(ctx);
-  const files = fs.readdirSync(path.join(ROOT, 'data')).filter(f => /^d\d\d.*\.js$/.test(f) && !f.startsWith('d15')).sort();
+  const files = fs.readdirSync(path.join(ROOT, 'data')).filter(f => /^d\d\d.*\.js$/.test(f) && !f.startsWith('d15') && !/-app\.js$/.test(f)).sort();
   for (const f of files) {
     const src = fs.readFileSync(path.join(ROOT, 'data', f), 'utf8');
     const ns = [...src.matchAll(/^(?:const|var|let)\s+([A-Za-z_$][\w$]*)\s*=/gm)].map(m => m[1]);
@@ -239,7 +239,9 @@ for (let n = 0; n < 19; n++) {
         if (h.wort_de && !z.txt.includes(h.wort_de)) fail(slug + ': Name ' + h.wort_de + ' steht nicht im Text ' + g.id);
         if (h.wort_en && !z.en.includes(h.wort_en)) fail(slug + ': Name ' + h.wort_en + ' steht nicht im EN-Text ' + g.id);
         if (!de) { const [a, b] = teile(z.txt); de = ohneArtikel(a); txt = b; en = ohneArtikel(teile(z.en)[0]); if (!de.includes(',') && en.includes(',')) en = en.slice(0, en.indexOf(',')); }
-        const o = { de, en, art: h.art }; if (txt) o.txt = txt; o.beleg = sb(g.datei, z.key);
+        const o = { de, en, art: h.art }; if (txt) o.txt = txt; o.beleg = sb(g.datei, z.key) + (h.zuordnung ? '; ' + h.zuordnung : '');
+        const da = h.ziel === 'bewohner' && ins.bewohner.find(b => b.de === de);
+        if (da) { if (txt) da.txt = da.txt ? da.txt + '\n\n' + txt : txt; da.beleg += '; ' + o.beleg; continue; }
         (h.ziel === 'orte' ? ins.orte : ins.bewohner).push(o); continue;
       }
       if (h.ziel === 'wissen') {
@@ -373,9 +375,9 @@ for (let n = 0; n < 19; n++) {
 for (const k of Object.keys(H.paket_klassen)) if (!handGenutzt.has(k)) fail('Handpflege trifft keinen Paket-Eintrag: ' + k);
 
 function cdSlug(s) { // wie cdSlug in index.html (Fold-IDs der DLC-Quests: dlc-q-<slug>)
-  const h = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const h = fs.readFileSync(path.join(ROOT, 'js', 'app-01-fundament.js'), 'utf8'); // seit der JS-Aufteilung dort, nicht mehr in index.html
   const m = /function cdSlug\(([^)]*)\)\{([^\n]*)\}/.exec(h);
-  if (!m) { fail('cdSlug in index.html nicht gefunden'); return String(s); }
+  if (!m) { fail('cdSlug in js/app-01-fundament.js nicht gefunden'); return String(s); }
   return new Function(m[1], m[2])(s);
 }
 const insel = slug => INSELN.find(i => i.slug === slug);
@@ -389,7 +391,8 @@ for (const b of H.bewohner_hand) {
   const l = paketGruppe(b.slug, b.datei, b.id);
   if (!l) { fail('bewohner_hand: Schlüssel fehlt ' + b.slug + ' ' + b.datei + ' ' + b.id); continue; }
   const t = l.find(x => clean(x.de).includes(b.wort)); if (!t) { fail('bewohner_hand: „' + b.wort + '“ nicht im Text ' + b.id); continue; }
-  insel(b.slug).bewohner.push({ de: b.de, en: b.en, art: b.art, beleg: 'Spieldaten: ' + b.datei + ' ' + t.key });
+  const bl = 'Spieldaten: ' + b.datei + ' ' + t.key, da = insel(b.slug).bewohner.find(x => x.de === b.de);
+  if (da) { da.beleg = bl + '; ' + da.beleg; if (b.en) da.en = b.en; } else insel(b.slug).bewohner.push({ de: b.de, en: b.en, art: b.art, beleg: bl });
 }
 for (const b of H.tiere_hand) {
   const l = paketGruppe(b.slug, b.datei, b.id);

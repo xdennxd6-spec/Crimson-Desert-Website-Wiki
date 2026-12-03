@@ -6127,6 +6127,8 @@ const _DE_NEUTRAL=new Set(['Lv','Kap','Set','Boss','Bosse','Quest','Quests','Dro
 let _deVok=null,_deF1=null;
 // Was eine fremde Quelle woertlich fuehrt oder nennt, bleibt wie dort geschrieben.
 const _DE_QUELLE=/(?:game8|fextralife|powerpyx|vulkk|gamerant|thegamer|keengamer|gamerpillar|questlog)\b[^.;]{0,70}?(?:führt|führen|nennt|nennen|heißt|heißen|schreibt|schreiben|gibt|geführt)\b[^.;'"„“‚]{0,50}['"„“‚]([^'"„“”‘’]{2,90})['"“”‘’]|\benglisch\s+([^,;)]{2,60})/gi;
+// Einwort-Schlüssel, die im deutschen Satzbau als gewöhnliches Wort stehen ("Nun sieht er…", "Fang die Raketen"): vor einem kleingeschriebenen Wort nicht ersetzen.
+const _DE_SATZ=new Set(['Nun','Fang']);
 const _DE_STOP=new Set(['the','of','and','with','from','is','are','to','by','for','at','on','or','this','that','you','your']);
 function _deIstDeutsch(w){
   if(!_deVok){_deVok=new Set();for(const k of Object.keys(DE_NAMES)){const d=DE_NAMES[k];if(d===k)continue;const m=d.match(_DE_TOK);if(m)for(const x of m)_deVok.add(x);}}
@@ -6144,7 +6146,7 @@ function deT(s){
     for(const n of l){
       if(i+n>t.length)continue;
       const k=s.slice(t[i][0],t[i+n-1][1]).replace(/’/g,"'");
-      if(_deHat(k)){const id=tr.length;tr.push({i,j:i+n-1,k,aus:false});for(let x=i;x<i+n;x++)an[x]=id;i+=n-1;break;}
+      if(_deHat(k)){if(n===1&&_DE_SATZ.has(k)&&i+1<t.length&&/^\s+$/.test(s.slice(t[i][1],t[i+1][0]))&&/^[a-zäöüß]/.test(s.slice(t[i+1][0],t[i+1][1])))continue;const id=tr.length;tr.push({i,j:i+n-1,k,aus:false});for(let x=i;x<i+n;x++)an[x]=id;i+=n-1;break;}
     }
   }
   if(tr.length){
