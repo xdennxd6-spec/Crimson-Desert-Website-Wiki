@@ -70,10 +70,10 @@ const ROM_WITCHES = [
     orders: {v: "5 quests: introduction and 4 Sanctums.", c: "unb", q: "Game Overdrive"},
     series: "Missing Final Page", seriesDe: "Ein Buch ohne letzte Seite", seriesFlag: {v: "Assignment of the questline name to Elowen", c: "unb", q: "own ending from Game Overdrive"},
     steps: [
-      {en: "On Knowing", de: "Über das Wissen", d: "Seek out Elowen and talk about her thoughts."},
-      {en: "New Questions", de: "Eine neue Frage", d: ["After the conversation about wisdom, a letter arrives. Read the letter.", {v: "Meet at a cliff in the Reventine Monastery area.", c: "unb", q: "Game Overdrive"}]},
-      {en: "An Evening Toast", de: "Ein Prost zum Abend", d: ["Prepare a special gift that softens her reason.", {v: "Recipe in the cauldron: 2 Water, 1 Sugar, 2 Fruit.", c: "unb", q: "Game Overdrive"}]},
-      {en: "Known Answers", de: "Die Antwort vor Augen", d: "Tell Elowen your true feelings. This mission has two objectives: \"Express your feelings to Elowen\", then \"Propose to Elowen\". The proposal is not a separate task (game data)."}
+      {en: "On Knowing", de: "", d: "Seek out Elowen and talk about her thoughts."},
+      {en: "New Questions", de: "", d: ["After the conversation about wisdom, a letter arrives. Read the letter.", {v: "Meet at a cliff in the Reventine Monastery area.", c: "unb", q: "Game Overdrive"}]},
+      {en: "An Evening Toast", de: "", d: ["Prepare a special gift that softens her reason.", {v: "Recipe in the cauldron: 2 Water, 1 Sugar, 2 Fruit.", c: "unb", q: "Game Overdrive"}]},
+      {en: "Known Answers", de: "", d: "Tell Elowen your true feelings. This mission has two objectives: \"Express your feelings to Elowen\", then \"Propose to Elowen\". The proposal is not a separate task (game data)."}
     ],
     goals: "\"Make fruit wine to drink with Elowen\" and \"Bring drinks to share with Elowen\"",
     extra: {v: "After the marriage, Elowen remains a vendor for Abyss Gear.", c: "unb", q: "Game Overdrive"},
@@ -92,10 +92,10 @@ const ROM_WITCHES = [
     orders: {v: "5 quests: introduction and 4 Sanctums.", c: "unb", q: "Game Overdrive"},
     series: "Beyond the Words", seriesDe: "Wahre Gefühle hinter den Worten", seriesFlag: {v: "Series name assigned to Bari", c: "unb", q: "Game Overdrive"},
     steps: [
-      {en: "The Heart Held Within", de: "Das behütete Herz", d: "Visit Bari and find out what is behind her curt remarks."},
-      {en: "Longing for the Ordinary", de: "Sehnsucht nach einem gewöhnlichen Leben", d: "The answer went over well, her letter has arrived. Read the letter."},
-      {en: "An Unpredictable Heart", de: "Ein unberechenbares Herz", d: ["Help the young man with the secret method that only you know from her.", {v: "This includes the Palmar Pill.", c: "unb", q: "Game Overdrive"}]},
-      {en: "Kind Words", de: "Freundliche Worte", d: "Confess to Bari what you carried in your heart for so long. This mission has two objectives: \"Reveal your feelings to Bari\", then \"Propose to Bari\". The proposal is not a separate task (game data)."}
+      {en: "The Heart Held Within", de: "", d: "Visit Bari and find out what is behind her curt remarks."},
+      {en: "Longing for the Ordinary", de: "", d: "The answer went over well, her letter has arrived. Read the letter."},
+      {en: "An Unpredictable Heart", de: "", d: ["Help the young man with the secret method that only you know from her.", {v: "This includes the Palmar Pill.", c: "unb", q: "Game Overdrive"}]},
+      {en: "Kind Words", de: "", d: "Confess to Bari what you carried in your heart for so long. This mission has two objectives: \"Reveal your feelings to Bari\", then \"Propose to Bari\". The proposal is not a separate task (game data)."}
     ],
     goals: "\"Make the Palmar Pill Bari told you about\", \"Deliver medicine to Bari\" and \"A Village Date with Bari\"",
     imgs: [
@@ -113,10 +113,10 @@ const ROM_WITCHES = [
     orders: {v: "5 quests: introduction and 4 Sanctums.", c: "unb", q: "Game Overdrive"},
     series: "Brave Steps", seriesDe: "Der erste mutige Schritt", seriesFlag: {v: "Series name assigned to Lyselia", c: "unb", q: "own ending from Game Overdrive"},
     steps: [
-      {en: "The Cave's Calling", de: "Der Ruf der Höhle", d: "Visit Lyselia in the cave and speak to her carefully."},
-      {en: "A World Beyond", de: "Jenseits der bekannten Welt", d: "Her letter has arrived. Read the letter."},
-      {en: "One Starry Night", de: "Sternennacht", d: "Hope that she will remember the night sky."},
-      {en: "Life Ahead of Us", de: "Die Welt, die vor uns liegt", d: "Together under the stars. This mission has two objectives: \"Confess your feelings to Lyselia\", then \"Propose to Lyselia\". The proposal is not a separate task (game data)."}
+      {en: "The Cave's Calling", de: "", d: "Visit Lyselia in the cave and speak to her carefully."},
+      {en: "A World Beyond", de: "", d: "Her letter has arrived. Read the letter."},
+      {en: "One Starry Night", de: "", d: "Hope that she will remember the night sky."},
+      {en: "Life Ahead of Us", de: "", d: "Together under the stars. This mission has two objectives: \"Confess your feelings to Lyselia\", then \"Propose to Lyselia\". The proposal is not a separate task (game data)."}
     ],
     imgs: [
       {f: "lyselia-reihe", alt: "Single large tree in a meadow in front of rocky cliffs and blue sky"},
@@ -133,10 +133,10 @@ const ROM_WITCHES = [
     orders: {v: "4 quests: introduction and 3 sanctums.", c: "unb", q: "Game Overdrive"},
     series: "Courage to Be Vulnerable", seriesDe: "Der Mut, Schwäche zu zeigen", seriesFlag: {v: "Series name assigned to Areciel", c: "unb", q: "Game Overdrive"},
     steps: [
-      {en: "Resilience in the Sandstorm", de: "Standhaftigkeit im Sandsturm", d: "Visit Areciel and ask why she never takes a break."},
-      {en: "The Undrawn Blade", de: "Das ungezogene Schwert", d: "Her letter has arrived. Read the letter."},
-      {en: "Power Yet Unleashed", de: "Noch nicht entfesselte Kraft", d: "Talk to her where she watches events from a distance."},
-      {en: "Someone to Lean On", de: "Ein Mensch zum Anlehnen", d: "Confess your feelings to her. This mission has two objectives: \"Express your feelings to Areciel\", then \"Propose to Areciel\". The proposal is not a separate task (game data)."}
+      {en: "Resilience in the Sandstorm", de: "", d: "Visit Areciel and ask why she never takes a break."},
+      {en: "The Undrawn Blade", de: "", d: "Her letter has arrived. Read the letter."},
+      {en: "Power Yet Unleashed", de: "", d: "Talk to her where she watches events from a distance."},
+      {en: "Someone to Lean On", de: "", d: "Confess your feelings to her. This mission has two objectives: \"Express your feelings to Areciel\", then \"Propose to Areciel\". The proposal is not a separate task (game data)."}
     ],
     goals: "„Return to Areciel“",
     imgs: [
@@ -402,7 +402,7 @@ function _romPath(){
 function _romGauges(){
   return '<div class="rom-gauges">'+ROM_GAUGES.map(g=>'<article class="rom-gauge cd-spot" data-s="'+cdEsc((g.t+' '+g.en+' '+g.d+' '+g.marks.map(m=>m.t).join(' ')).toLowerCase())+'">'
     +'<header class="rom-gauge-h"><b>'+cdEsc(g.t)+'</b><small>'+cdEsc(g.en)+'</small></header>'
-    +'<div class="rom-track" role="img" aria-label="'+cdEsc(g.t+': '+g.marks.map(m=>(m.near?'nahe ':'bei ')+m.at+' '+m.t).join(', '))+'"><span class="rom-track-fill"></span>'
+    +'<div class="rom-track" role="img" aria-label="'+cdEsc(g.t+': '+g.marks.map(m=>(m.near?'near ':'at ')+m.at+' '+m.t).join(', '))+'"><span class="rom-track-fill"></span>'
     +g.marks.map(m=>'<span class="rom-mark'+(m.at===100?' rom-mark--end':'')+'" style="--at:'+m.at+'%"><i aria-hidden="true"></i><b>'+(m.near?'~':'')+m.at+'</b><small>'+cdEsc(m.t)+'</small></span>').join('')+'</div>'
     +'<p class="rom-gauge-d">'+cdEsc(g.d)+'</p></article>').join('')+'</div>';
 }
@@ -411,58 +411,58 @@ function _romCell(c){
 }
 function _romMatrix(){
   const s=ROM_MATRIX.map(r=>r.t+' '+ROM_FIGS.map(f=>r[f.id].t+' '+(r[f.id].q||'')).join(' ')).join(' ').replace(/­/g,'')+' '+_romFlat(ROM_MATRIX_NOTE);
-  return '<div class="rom-mx-w cd-spot" data-s="'+cdEsc(s.toLowerCase())+'"><table class="rom-mx" role="table"><caption class="vh">Was jede spielbare Figur kann</caption>'
+  return '<div class="rom-mx-w cd-spot" data-s="'+cdEsc(s.toLowerCase())+'"><table class="rom-mx" role="table"><caption class="vh">What each playable character can do</caption>'
     +'<thead role="rowgroup"><tr role="row"><td role="cell"></td>'+ROM_FIGS.map(f=>'<th scope="col" role="columnheader" data-col="'+f.id+'"><span class="rom-fig"><img src="'+f.port+'" alt="" width="44" height="44" loading="lazy" decoding="async">'+f.name+'</span></th>').join('')+'</tr></thead>'
     +'<tbody role="rowgroup">'+ROM_MATRIX.map(r=>'<tr role="row"><th scope="row" role="rowheader">'+cdEsc(r.t)+'</th>'+ROM_FIGS.map(f=>'<td role="cell" data-col="'+f.id+'">'+_romCell(r[f.id])+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
     +'<p class="rom-mx-n">'+_romV(ROM_MATRIX_NOTE)+'</p></div>';
 }
 function _romSeriesLine(w){
-  return '<p class="rom-series"><span class="rom-series-k">Romanze-Reihe</span><b lang="en">'+cdEsc(w.series)+'</b> <span class="rom-de">'+cdEsc(w.seriesDe)+'</span>'+(w.seriesFlag?' '+_romV(w.seriesFlag):'')+'</p>';
+  return '<p class="rom-series"><span class="rom-series-k">Romance series</span><b lang="en">'+cdEsc(w.series)+'</b> <span class="rom-de">'+cdEsc(w.seriesDe)+'</span>'+(w.seriesFlag?' '+_romV(w.seriesFlag):'')+'</p>';
 }
 function _romWitchBody(w){
   const steps=w.steps.map(s=>({t:{h:'<span lang="en">'+cdEsc(s.en)+'</span> <span class="rom-de">'+cdEsc(s.de)+'</span>'},d:{h:_romV(s.d)}}));
   return '<div class="rom-wb"><div class="rom-wb-a">'
-    +cdFacts([['Fundort',w.where],['Einstieg',{h:_romV(w.entry)}],
-      ['Sanktums',{h:w.sanct.map(x=>'<span class="rom-tag" lang="en">'+cdEsc(x)+'</span>').join('')+(w.sanct.length<4?' <span class="rom-de">nur drei</span>':'')}],
-      ['Lage der Sanktums',{h:_romV(w.sanctLoc)}],
-      ['Fraktionsreihe',{h:'Gibt eine Hexen-Marke (Witch\'s Token) und nach dem Säubern ein Rezeptbuch. '+_romV(w.orders)}]],{wide:true,cls:'rom-facts'})
-    +'<div class="rom-req"><h5 class="rom-k">Voraussetzungen</h5><ul>'+ROM_WITCH_REQ.map(x=>'<li>'+cdIcon('check')+'<span>'+cdEsc(x)+'</span></li>').join('')+'</ul></div>'
+    +cdFacts([['Location',w.where],['Entry',{h:_romV(w.entry)}],
+      ['Sanctums',{h:w.sanct.map(x=>'<span class="rom-tag" lang="en">'+cdEsc(x)+'</span>').join('')+(w.sanct.length<4?' <span class="rom-de">only three</span>':'')}],
+      ['Location of the Sanctums',{h:_romV(w.sanctLoc)}],
+      ['Faction series',{h:'Gives a Witch\'s Token and, after clearing it, a recipe book. '+_romV(w.orders)}]],{wide:true,cls:'rom-facts'})
+    +'<div class="rom-req"><h5 class="rom-k">Requirements</h5><ul>'+ROM_WITCH_REQ.map(x=>'<li>'+cdIcon('check')+'<span>'+cdEsc(x)+'</span></li>').join('')+'</ul></div>'
     +'</div><div class="rom-wb-b">'+_romSeriesLine(w)
     +cdStepper(steps,'rom-steps')
-    +'<p class="rom-small">'+_romV(ROM_ORDER_NOTE)+(w.goals?' Zielnamen in den Spieldaten: '+cdEsc(w.goals)+'.':'')+'</p>'
+    +'<p class="rom-small">'+_romV(ROM_ORDER_NOTE)+(w.goals?' Target names in the game data: '+cdEsc(w.goals)+'.':'')+'</p>'
     +(w.extra?'<p class="rom-small">'+_romV(w.extra)+'</p>':'')
     +'</div></div>'
     +'<figure class="rom-gal"><div class="rom-gal-g">'+w.imgs.map(i=>'<img src="cd_assets/romanze/'+i.f+'-2x.webp" alt="'+cdEsc(i.alt)+'" width="1024" height="1024" loading="lazy" decoding="async">').join('')+'</div><figcaption>'+cdEsc(ROM_IMG_NOTE)+'</figcaption></figure>';
 }
 function _romWitchFold(w){
   const s=[w.name,w.title,w.titleEn,w.region,w.lead,w.where,_romFlat(w.entry),w.sanct.join(' '),_romPlain(w.sanctLoc),_romPlain(w.orders),w.series,w.seriesDe,
-    w.steps.map(x=>x.en+' '+x.de+' '+_romFlat(x.d)).join(' '),w.goals||'',_romPlain(w.extra),ROM_WITCH_REQ.join(' '),_romPlain(ROM_ORDER_NOTE),ROM_IMG_NOTE,'Hexen-Marke Witch\'s Token Rezeptbuch Fraktionsreihe romanze heirat hexe witch'].join(' ');
+    w.steps.map(x=>x.en+' '+x.de+' '+_romFlat(x.d)).join(' '),w.goals||'',_romPlain(w.extra),ROM_WITCH_REQ.join(' '),_romPlain(ROM_ORDER_NOTE),ROM_IMG_NOTE,'Witch\'s Token recipe book faction questline romance marriage witch'].join(' ');
   return cdFold({title:{h:cdEsc(w.name)+' <small class="rom-t-sub">'+cdEsc(w.title)+'</small>'},lead:w.lead,
-    icon:{src:w.port,alt:'Porträt von '+w.name,photo:true},tone:w.color,id:'rom-c-'+w.id,cls:'rom-cand',h:4,
-    chips:[{i:'pin',t:w.region},{v:String(w.sanct.length),t:'Sanktums',c:'gold'},{v:'4',t:'Quests, Antrag in der 4.'},{g:'♥',t:'Heirat als Kliff',c:'red'}],
+    icon:{src:w.port,alt:'Portrait of '+w.name,photo:true},tone:w.color,id:'rom-c-'+w.id,cls:'rom-cand',h:4,
+    chips:[{i:'pin',t:w.region},{v:String(w.sanct.length),t:'Sanctums',c:'gold'},{v:'4',t:'Quests, proposal in the 4th'},{g:'♥',t:'Marriage as Kliff',c:'red'}],
     scene:{keys:['rom-'+w.id],tone:w.color,glyph:'♥'},
     aside:'<span class="rom-off-chip" aria-hidden="true"></span>',
     attrs:{'data-fig':'kliff','data-go-id':w.id},s,body:()=>_romWitchBody(w)});
 }
 function _romNpcFold(){
-  const N=ROM_NPCS,s=[N.title,N.lead,N.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' '),N.gap,'kliff oongka damiane ladenbesitzer handwerker orks'].join(' ');
+  const N=ROM_NPCS,s=[N.title,N.lead,N.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' '),N.gap,'kliff oongka damiane shopkeeper craftsman orcs'].join(' ');
   return cdFold({title:N.title,lead:N.lead,icon:{h:'<i class="cd-g rom-heart">♥</i>'},tone:'var(--red)',id:'rom-c-npcs',cls:'rom-cand rom-cand--npc',h:4,
-    chips:[{t:'Kliff, Oongka, Damiane',c:'gold'},{t:'Keine eigene Reihe (Game8)'},{t:'Liste fehlt',c:'warn'}],
+    chips:[{t:'Kliff, Oongka, Damiane',c:'gold'},{t:'No questline of its own (Game8)'},{t:'List missing',c:'warn'}],
     scene:{keys:['reg-pailune'],tone:'red',glyph:'♥'},aside:'<span class="rom-off-chip" aria-hidden="true"></span>',
     attrs:{'data-fig':'kliff oongka damiane','data-go-id':'npcs'},s,
-    body:()=>_romRows(N.rows)+cdNote(N.gap,{kind:'warn',title:'Was fehlt'})});
+    body:()=>_romRows(N.rows)+cdNote(N.gap,{kind:'warn',title:'What is missing'})});
 }
 function _romOutFold(){
   const O=ROM_OUT,s=[O.title,O.lead,_romFlat(O.rows)].join(' ');
-  return cdFold({title:O.title,lead:O.lead,icon:{src:'cd_assets/npcs/witch-sylvia.webp',alt:'Porträt von Sylvia',photo:true},tone:'var(--slate)',id:'rom-c-aus',cls:'rom-cand rom-cand--out',h:4,s,
+  return cdFold({title:O.title,lead:O.lead,icon:{src:'cd_assets/npcs/witch-sylvia.webp',alt:'Portrait of Sylvia',photo:true},tone:'var(--slate)',id:'rom-c-aus',cls:'rom-cand rom-cand--out',h:4,s,
     attrs:{'data-go-id':'ausgeschlossen'},
     body:()=>'<ul class="rom-list">'+O.rows.map(r=>'<li>'+_romV(r)+'</li>').join('')+'</ul>'});
 }
 function _romCands(){
   const n=ROM_WITCHES.length+1,nOther=1;
-  const pills=cdPills([{v:'all',t:'Alle',n,on:true}].concat(ROM_FIGS.map(f=>({v:f.id,t:f.name,n:f.id==='kliff'?n:nOther}))),{name:'rom-fig',label:'Kandidaten nach spielbarer Figur filtern',cls:'rom-pills'});
+  const pills=cdPills([{v:'all',t:'All',n,on:true}].concat(ROM_FIGS.map(f=>({v:f.id,t:f.name,n:f.id==='kliff'?n:nOther}))),{name:'rom-fig',label:'Filter candidates by playable character',cls:'rom-pills'});
   return '<p class="rom-p">'+cdEsc(ROM_CAND_NOTE)+'</p>'
-    +'<div class="rom-filter"><span class="rom-filter-l">Ich spiele</span>'+pills+'<span class="rom-cnt" id="rom-cnt" role="status" aria-live="polite">'+n+' Kandidaten-Einträge</span></div>'
+    +'<div class="rom-filter"><span class="rom-filter-l">I play</span>'+pills+'<span class="rom-cnt" id="rom-cnt" role="status" aria-live="polite">'+n+' candidate entries</span></div>'
     +_romMatrix()
     +'<div class="cd-folds rom-cands" id="rom-cands">'+ROM_WITCHES.map(_romWitchFold).join('')+_romNpcFold()+_romOutFold()+'</div><p class="rom-small rom-cand-foot">'+cdEsc(ROM_CAND_FOOT)+'</p>';
 }
@@ -473,10 +473,10 @@ function _romPlan(){
   const V=ROM_VALUES,sV=[V.up,V.down].flat().map(x=>x.k+' '+x.v+' '+(x.d||'')+' '+(x.q||'')).join(' ')+' '+V.foot;
   const sP=ROM_PLAN.map(p=>p.t+' '+_romFlat(p.d)).join(' ')+' '+ROM_META.planNote;
   return '<div class="rom-plan">'
-    +'<article class="rom-card rom-plan-a cd-spot" data-s="'+cdEsc(sP.toLowerCase())+'"><header class="rom-card-h"><span class="rom-k">Empfehlung dieses Wikis</span><h4>Reihenfolge, die sich aus den Belegen ergibt</h4></header>'
+    +'<article class="rom-card rom-plan-a cd-spot" data-s="'+cdEsc(sP.toLowerCase())+'"><header class="rom-card-h"><span class="rom-k">Recommendation of this wiki</span><h4>Order that follows from the evidence</h4></header>'
     +cdStepper(ROM_PLAN.map(p=>({t:p.t,d:{h:_romV(p.d)}})),'rom-steps')+'<p class="rom-small">'+cdEsc(ROM_META.planNote)+'</p></article>'
-    +'<aside class="rom-card rom-plan-b cd-spot" data-s="'+cdEsc(sV.toLowerCase())+'"><header class="rom-card-h"><span class="rom-k">Vertrauen in Zahlen</span><h4>Was bekannt ist</h4></header>'
-    +'<h5 class="rom-k rom-k--ok">Bringt</h5>'+_romValueList(V.up)+'<h5 class="rom-k rom-k--warn">Kostet</h5>'+_romValueList(V.down,'rom-vals--down')+'<p class="rom-small">'+cdEsc(V.foot)+'</p></aside></div>'
+    +'<aside class="rom-card rom-plan-b cd-spot" data-s="'+cdEsc(sV.toLowerCase())+'"><header class="rom-card-h"><span class="rom-k">Confidence in the numbers</span><h4>What is known</h4></header>'
+    +'<h5 class="rom-k rom-k--ok">Brings</h5>'+_romValueList(V.up)+'<h5 class="rom-k rom-k--warn">Costs</h5>'+_romValueList(V.down,'rom-vals--down')+'<p class="rom-small">'+cdEsc(V.foot)+'</p></aside></div>'
     +'<div class="cd-folds rom-folds">'
     +cdFold({title:ROM_RULES.title,lead:ROM_RULES.lead,icon:{h:cdIcon('info')},tone:'gold',id:'rom-regeln',h:4,s:[ROM_RULES.title,ROM_RULES.lead,ROM_RULES.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_RULES.rows)})
     +cdFold({title:ROM_GIFTS.title,lead:ROM_GIFTS.lead,icon:{h:'<i class="cd-g">❖</i>'},tone:'gold',id:'rom-geschenke',h:4,s:[ROM_GIFTS.title,ROM_GIFTS.lead,ROM_GIFTS.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_GIFTS.rows)})
@@ -487,7 +487,7 @@ function _romWedding(){
   const sc=ROM_PERKS.map(p=>'<article class="rom-perk cd-spot" data-s="'+cdEsc((p.t+' '+_romFlat(p.d)).toLowerCase())+'"><span class="rom-perk-i" aria-hidden="true">'+(p.i?cdIcon(p.i):'<i class="cd-g">'+cdEsc(p.g)+'</i>')+'</span><div><h4>'+cdEsc(p.t)+'</h4><p>'+_romV(p.d)+'</p></div></article>').join('');
   return '<div class="rom-wed rom-card cd-spot" data-s="'+cdEsc(s.toLowerCase())+'"><figure class="rom-wed-f"><img src="'+W.img.f+'" alt="'+cdEsc(W.img.alt)+'" width="'+W.img.w+'" height="'+W.img.h+'" loading="lazy" decoding="async"><figcaption>'+cdEsc(W.cap)+'</figcaption></figure>'
     +'<dl class="rom-wed-l">'+W.rows.map(r=>'<div><dt>'+cdEsc(r.t)+'</dt><dd>'+_romV(r.d)+'</dd></div>').join('')+'</dl></div>'
-    +'<div class="rom-perks-w"><h4 class="rom-sub">Was du davon hast</h4><div class="rom-perks">'+sc+'</div></div>';
+    +'<div class="rom-perks-w"><h4 class="rom-sub">What you get from it</h4><div class="rom-perks">'+sc+'</div></div>';
 }
 function _romSocial(){
   const F=ROM_FEST,M=ROM_MULTI;
@@ -495,11 +495,11 @@ function _romSocial(){
   return '<div class="cd-folds rom-folds">'
     +cdFold({title:{h:cdEsc(F.title)+' <small class="rom-t-sub">'+cdEsc(F.de)+'</small>'},lead:F.lead,icon:{h:'<svg class="cd-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 20 9.7-16"/><path d="m20.5 20-9.7-16"/><path d="M2.5 20h19"/><path d="m9 20 3-5.5 3 5.5"/></svg>'},tone:'amber',id:'rom-fest',cls:'rom-cand--fest',h:4,
       chips:chips.concat([{h:'<i class="dlc-flag rom-flag">'+cdEsc(F.chipsQ)+'</i>'}]),scene:{keys:['camp'],tone:'amber',glyph:'♥'},
-      s:[F.title,F.de,F.lead,F.chips.map(c=>c.v+' '+c.t).join(' '),F.steps.map(x=>x.t+' '+_romFlat(x.d)).join(' '),F.gap,'festival preparations ross ehrengraumähnen honorary greymanes'].join(' '),
+      s:[F.title,F.de,F.lead,F.chips.map(c=>c.v+' '+c.t).join(' '),F.steps.map(x=>x.t+' '+_romFlat(x.d)).join(' '),F.gap,'festival preparations ross honorary greymanes'].join(' '),
       body:()=>'<div class="rom-fest-b">'+cdStepper(F.steps.map(x=>({t:x.t,d:{h:_romV(x.d)}})),'rom-steps')
-        +'<aside class="rom-req"><h5 class="rom-k">Was fehlt</h5><p class="rom-small">'+_romV({v:F.gap,c:'nb'})+'</p><p class="rom-small">'+cdGoLink('camp','','Zum Graumähnen-Camp')+'</p></aside></div>'})
+        +'<aside class="rom-req"><h5 class="rom-k">What is missing</h5><p class="rom-small">'+_romV({v:F.gap,c:'nb'})+'</p><p class="rom-small">'+cdGoLink('camp','','Go to Greymane Camp')+'</p></aside></div>'})
     +cdFold({title:M.title,lead:M.lead,icon:{h:'<i class="cd-g">♥</i>'},tone:'red',id:'rom-mehrere',h:4,
-      chips:[{t:'Parallel umwerben',c:'ok'},{t:'Eine Ehe, je Figur offen',c:'gold'},{t:'Eine Figur je Zielperson'}],
+      chips:[{t:'Court in parallel',c:'ok'},{t:'One marriage, open per character',c:'gold'},{t:'One character per target'}],
       s:[M.title,M.lead,M.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(M.rows)})
     +'</div>';
 }
@@ -507,18 +507,18 @@ function _romTraps(){
   /* Erst was wirklich kostet (rot vor gold), dann ruhig als Liste, was nur hakt */
   const ds=t=>' data-s="'+cdEsc((t.t+' '+_romFlat(t.d)).toLowerCase())+'"',kind=k=>ROM_TRAPS.filter(t=>t.kind===k);
   return '<div class="rom-traps">'+kind('miss').concat(kind('warn')).map(t=>'<div class="rom-trap rom-trap--'+t.kind+'"'+ds(t)+'>'+cdNote({h:_romV(t.d)},{kind:t.kind,title:t.t})+'</div>').join('')+'</div>'
-    +'<div class="rom-tips-w"><h4 class="rom-sub">Wenn etwas hakt</h4><ul class="rom-tips rom-card cd-spot">'+kind('info').map(t=>'<li class="rom-tip"'+ds(t)+'>'+cdIcon('info')+'<b>'+cdEsc(t.t)+'</b><span>'+_romV(t.d)+'</span></li>').join('')+'</ul></div>'
-    +'<div class="cd-folds rom-folds">'+cdFold({title:'Hotfixes zur Romanze',lead:ROM_FIX_NOTE,icon:{h:cdIcon('neutral')},tone:'ice',id:'rom-hotfixes',h:4,
-      chips:[{v:String(ROM_FIXES.length),t:'Versionen'},{t:'Stand '+ROM_META.stand,c:'ice'}],s:['Hotfixes bekannte Fehler',ROM_FIX_NOTE,ROM_FIXES.map(f=>f.ver+' '+f.d).join(' ')].join(' '),
+    +'<div class="rom-tips-w"><h4 class="rom-sub">If something goes wrong</h4><ul class="rom-tips rom-card cd-spot">'+kind('info').map(t=>'<li class="rom-tip"'+ds(t)+'>'+cdIcon('info')+'<b>'+cdEsc(t.t)+'</b><span>'+_romV(t.d)+'</span></li>').join('')+'</ul></div>'
+    +'<div class="cd-folds rom-folds">'+cdFold({title:'Romance hotfixes',lead:ROM_FIX_NOTE,icon:{h:cdIcon('neutral')},tone:'ice',id:'rom-hotfixes',h:4,
+      chips:[{v:String(ROM_FIXES.length),t:'Versions'},{t:'Stand '+ROM_META.stand,c:'ice'}],s:['hotfixes known bugs',ROM_FIX_NOTE,ROM_FIXES.map(f=>f.ver+' '+f.d).join(' ')].join(' '),
       body:()=>'<ol class="rom-fixes">'+ROM_FIXES.map(f=>'<li><b class="rom-fix-v">'+cdEsc(f.ver)+'</b><span class="rom-fix-date">'+cdEsc(f.date)+'</span><span class="rom-fix-d">'+cdEsc(f.d)+'</span></li>').join('')+'</ol>'})+'</div>';
 }
 function _romFaq(){
   return '<div class="cd-folds rom-faq">'+ROM_FAQ.map((f,i)=>cdFold({title:f.q,id:'rom-faq-'+i,s:f.q+' '+_romFlat(f.a),h:4,tone:'gold',body:()=>'<p>'+_romV(f.a)+'</p>'})).join('')+'</div>';
 }
 function _romEnd(){
-  return '<section class="rom-sec rom-gaps" id="rom-offen" data-s="'+cdEsc(('was noch nicht belegt ist '+ROM_GAPS.join(' ')).toLowerCase())+'"><h3 class="sub-t rom-h">Was noch nicht belegt ist</h3>'
+  return '<section class="rom-sec rom-gaps" id="rom-offen" data-s="'+cdEsc(('what is not yet confirmed '+ROM_GAPS.join(' ')).toLowerCase())+'"><h3 class="sub-t rom-h">What is not yet confirmed</h3>'
     +'<ul>'+ROM_GAPS.map(x=>'<li>'+cdEsc(x)+'</li>').join('')+'</ul></section>'
-    +cdSrc(ROM_SOURCES,'Quellen')+'<p class="cd-src">Geprüft am '+cdEsc(ROM_META.checked)+'. Spielstand der Notices: Patch '+cdEsc(ROM_META.stand)+'.</p>';
+    +cdSrc(ROM_SOURCES,'Sources')+'<p class="cd-src">Checked on '+cdEsc(ROM_META.checked)+'. Patch level of the notices: Patch '+cdEsc(ROM_META.stand)+'.</p>';
 }
 /* Filter: kein Neuaufbau, nur Zustände (Fokus und aufgeklappte Karten bleiben erhalten). */
 function _romFilter(f){
@@ -528,30 +528,30 @@ function _romFilter(f){
   box.querySelectorAll('.rom-cand[data-fig]').forEach(c=>{
     all++;const on=f==='all'||c.getAttribute('data-fig').split(' ').indexOf(f)>-1;
     c.classList.toggle('is-off',!on);if(on)n++;
-    const chip=c.querySelector('.rom-off-chip');if(chip){chip.textContent=on||!fig?'':'Als '+fig.name+': keine Heirat';chip.removeAttribute('aria-hidden');}
+    const chip=c.querySelector('.rom-off-chip');if(chip){chip.textContent=on||!fig?'':'As '+fig.name+': no marriage';chip.removeAttribute('aria-hidden');}
   });
   const cnt=document.getElementById('rom-cnt');
-  if(cnt)cnt.textContent=f==='all'?all+' Kandidaten-Einträge':ROM_FIG_HINT[f];
+  if(cnt)cnt.textContent=f==='all'?all+' candidate entries':ROM_FIG_HINT[f];
 }
 document.addEventListener('cd-pills',function(e){if(e.detail&&e.detail.name==='rom-fig')_romFilter(e.detail.value);});
 function renderRomanze(){
   const root=document.getElementById('rom-root');if(!root)return;
   if(root.firstChild){reapplySearch(root,null,0);return;}
   /* Kopf wie drHead, aber Szene nicht über die volle Breite (kleines Spielbild); w schiebt die Silhouetten in die Lücke vor den Kacheln */
-  drMount('romanze',cdHero({kicker:'Welt & Karte',title:'Romanze & Ehe',glyph:'♥',tone:'red',cls:'dr-hero rom-hero',
+  drMount('romanze',cdHero({kicker:'World & Map',title:'Romance & Marriage',glyph:'♥',tone:'red',cls:'dr-hero rom-hero',
       scene:{keys:['romanze','reg-pailune'],full:false,w:88},
-      sub:'Seit dem DLC „Charting the Unknown“ lassen sich NPCs umwerben und heiraten. Hier steht, wie das geht und was noch offen ist.',
-      stats:[[ROM_WITCHES.length,'Hexen namentlich belegt'],[ROM_FIGS.length,'spielbare Figuren'],[100,'erweiterte Stufe für den Antrag'],[17,'neue Wohnsitze']]})
-    +'<nav class="dr-jump" aria-label="Verwandte Seiten">'+[['npcs','Charaktere & NPCs'],['witches','Hexen & Fusion'],['camp','Graumähnen-Camp'],['dlc','Charting the Unknown'],['dlc-quests','DLC-Quests']].map(l=>cdGoLink(l[0],'',l[1],'dr-jl')).join('')+'</nav>');
+      sub:'Since the “Charting the Unknown” DLC, you can court and marry NPCs. This page explains how it works and what is still open.',
+      stats:[[ROM_WITCHES.length,'Witches confirmed by name'],[ROM_FIGS.length,'playable characters'],[100,'extended tier for the proposal'],[17,'new residences']]})
+    +'<nav class="dr-jump" aria-label="Related pages">'+[['npcs','Characters & NPCs'],['witches','Witches & Fusion'],['camp','Greymane Camp'],['dlc','Charting the Unknown'],['dlc-quests','DLC-Quests']].map(l=>cdGoLink(l[0],'',l[1],'dr-jl')).join('')+'</nav>');
   root.innerHTML=
-    cdNote({h:cdEsc(ROM_LEGEND)+' <span class="dlc-unb">Grau mit Vermerk '+_dlcFlag('unb')+'</span> nennt nur eine Quelle oder einen eigenen Schluss, <span class="dlc-nb">'+_dlcFlag('nb')+'</span> heißt gesucht, aber nichts gefunden. Nichts davon wurde im Spiel getestet.'},{kind:'info',title:'So liest du die Seite',cls:'rom-legend'})
-    +_romSec('rom-weg','Auf einen Blick','',_romPath()+_romGauges())
-    +_romSec('rom-kandidaten','Wer kommt infrage','',_romCands(),'rom-sec--cands')
-    +_romSec('rom-vertrauen','Vertrauen aufbauen','',_romPlan())
-    +_romSec('rom-heirat','Heirat und was sie bringt','',_romWedding())
-    +_romSec('rom-sozial','Camp-Fest und mehrere Romanzen','',_romSocial())
-    +_romSec('rom-fallen','Stolperfallen','',_romTraps())
-    +_romSec('rom-fragen','Häufige Fragen','',_romFaq())
+    cdNote({h:cdEsc(ROM_LEGEND)+' <span class="dlc-unb">Gray with note '+_dlcFlag('unb')+'</span> cites only one source or a conclusion of its own, <span class="dlc-nb">'+_dlcFlag('nb')+'</span> means searched, but nothing found. None of this has been tested in the game.'},{kind:'info',title:'How to read this page',cls:'rom-legend'})
+    +_romSec('rom-weg','At a glance','',_romPath()+_romGauges())
+    +_romSec('rom-kandidaten','Who qualifies','',_romCands(),'rom-sec--cands')
+    +_romSec('rom-vertrauen','Build trust','',_romPlan())
+    +_romSec('rom-heirat','Marriage and what it brings','',_romWedding())
+    +_romSec('rom-sozial','Camp festival and multiple romances','',_romSocial())
+    +_romSec('rom-fallen','Pitfalls','',_romTraps())
+    +_romSec('rom-fragen','Frequently asked questions','',_romFaq())
     +_romEnd();
   reapplySearch(root,null,0);
 }

@@ -26,23 +26,23 @@ function _wkBauen(root) {
   root.innerHTML =
     '<div class="wk">' +
       '<div class="wk-bar">' +
-        '<div class="cd-pills wk-tabs" role="group" aria-label="Kartenquelle">' +
-          '<button type="button" class="cd-pill" data-wk="eigen" aria-pressed="true">Eigene Karte</button>' +
-          '<button type="button" class="cd-pill" data-wk="mg" aria-pressed="false">MapGenie mit Markern</button>' +
+        '<div class="cd-pills wk-tabs" role="group" aria-label="Map source">' +
+          '<button type="button" class="cd-pill" data-wk="eigen" aria-pressed="true">Own map</button>' +
+          '<button type="button" class="cd-pill" data-wk="mg" aria-pressed="false">MapGenie with markers</button>' +
         '</div>' +
         '<div class="wk-such" role="search">' +
-          '<input type="search" id="wk-q" autocomplete="off" spellcheck="false" placeholder="Ort suchen, deutsch oder englisch" aria-label="Ort auf der Karte suchen" aria-controls="wk-liste">' +
-          '<ul class="wk-liste" id="wk-liste" role="listbox" aria-label="Gefundene Orte" hidden></ul>' +
+          '<input type="search" id="wk-q" autocomplete="off" spellcheck="false" placeholder="Search for a place, German or English" aria-label="Search for a place on the map" aria-controls="wk-liste">' +
+          '<ul class="wk-liste" id="wk-liste" role="listbox" aria-label="Places found" hidden></ul>' +
         '</div>' +
-        '<label class="wk-nam"><input type="checkbox" id="wk-namen" checked> Ortsnamen</label>' +
-        ('caches' in window ? '<button type="button" class="cd-pill wk-off" id="wk-off" title="Alle Kacheln (rund 6 MB) im Browser speichern, danach geht die Karte auch ohne Internet">📥 Offline speichern</button>' : '') +
+        '<label class="wk-nam"><input type="checkbox" id="wk-namen" checked> Place names</label>' +
+        ('caches' in window ? '<button type="button" class="cd-pill wk-off" id="wk-off" title="Save all tiles (about 6 MB) in the browser, after that the map also works without internet">📥 Save offline</button>' : '') +
       '</div>' +
       '<div class="wk-rahmen" id="wk-eigen">' +
-        '<div class="wk-karte" id="wk-karte" data-lenis-prevent role="application" aria-label="Weltkarte von Pywel, mit Maus oder Fingern verschieben und zoomen"></div>' +
-        '<button type="button" class="wk-voll" id="wk-voll" title="Vollbild" aria-label="Karte im Vollbild zeigen">⛶</button>' +
+        '<div class="wk-karte" id="wk-karte" data-lenis-prevent role="application" aria-label="Map of Pywel, pan and zoom with mouse or fingers"></div>' +
+        '<button type="button" class="wk-voll" id="wk-voll" title="Fullscreen" aria-label="Show map in fullscreen">⛶</button>' +
       '</div>' +
-      '<p class="wk-hin">Selbst erstellt aus den Spieldateien (Stand Patch ' + escHtml(WELTKARTE.patch) + '), ' + nOrte +
-        ' benannte Orte. Ortsnamen erscheinen ab mittlerer Zoomstufe. Spielwelt © Pearl Abyss.</p>' +
+      '<p class="wk-hin">Self-made from the game files (as of patch ' + escHtml(WELTKARTE.patch) + '), ' + nOrte +
+        ' named places. Place names appear from medium zoom level. Game world © Pearl Abyss.</p>' +
     '</div>';
 
   // MapGenie-iframe aus der Sektion in einen zweiten Reiter umziehen (lädt erst beim Umschalten)
@@ -71,7 +71,7 @@ function _wkBauen(root) {
   });
   new Kacheln('cd_assets/weltkarte/{z}/{x}/{y}.webp', {
     minZoom: 0, maxNativeZoom: Z, maxZoom: Z + 2, bounds: welt, noWrap: true, tileSize: WELTKARTE.kachel,
-    attribution: 'Karte: Crimson Desert Wiki aus Spieldaten · © Pearl Abyss',
+    attribution: 'Map: Crimson Desert Wiki from game data · © Pearl Abyss',
     // reine Meerkacheln gibt es nicht: transparentes Bild statt Fehlersymbol, der Hintergrund ist Meeresfarbe
     errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
   }).addTo(map);
@@ -111,7 +111,7 @@ function _wkBauen(root) {
     _wk.liste.innerHTML = t.length
       ? t.map((o, i) => '<li role="option" id="wk-o-' + i + '" data-ort="' + o[0] + '"><b>' + escHtml(o[3]) + '</b>' +
           (o[4] !== o[3] ? '<small>' + escHtml(o[4]) + '</small>' : '') + '</li>').join('')
-      : '<li class="wk-leer" aria-disabled="true">Kein Ort mit diesem Namen auf der Karte</li>';
+      : '<li class="wk-leer" aria-disabled="true">No place with this name on the map</li>';
     _wk.liste.hidden = false;
   };
   _wk.input.addEventListener('input', zeigeListe);
@@ -150,7 +150,7 @@ function _wkBauen(root) {
     for (const [z, t] of Object.entries(bits))
       for (let i = 0; i < t.n * t.n; i++)
         if (t.b[i >> 3] & (0x80 >> (i & 7))) alle.push(new URL('cd_assets/weltkarte/' + z + '/' + (i % t.n) + '/' + Math.floor(i / t.n) + '.webp', location.href).href);
-    caches.open(NAME).then(c => c.keys()).then(k => { if (k.length >= alle.length) { off.textContent = '✅ Offline gespeichert'; off.dataset.fertig = '1'; } }).catch(() => {});
+    caches.open(NAME).then(c => c.keys()).then(k => { if (k.length >= alle.length) { off.textContent = '✅ Saved offline'; off.dataset.fertig = '1'; } }).catch(() => {});
     off.addEventListener('click', async () => {
       if (off.disabled || off.dataset.fertig) return;
       off.disabled = true;
@@ -169,9 +169,9 @@ function _wkBauen(root) {
           }
         };
         await Promise.all(Array.from({ length: 6 }, arbeiter));
-        if (fehler) { off.textContent = '⚠️ ' + fehler + ' fehlen, nochmal tippen'; off.disabled = false; }
-        else { off.textContent = '✅ Offline gespeichert'; off.dataset.fertig = '1'; }
-      } catch (e) { off.textContent = '⚠️ Speichern nicht möglich'; off.disabled = false; }
+        if (fehler) { off.textContent = '⚠️ ' + fehler + ' missing, tap again'; off.disabled = false; }
+        else { off.textContent = '✅ Saved offline'; off.dataset.fertig = '1'; }
+      } catch (e) { off.textContent = '⚠️ Cannot save'; off.disabled = false; }
     });
   }
 }

@@ -22,7 +22,7 @@ import fs from "fs";
 import path from "path";
 import vm from "vm";
 import { fileURLToPath } from "url";
-import { ROOT, I18N, sha12, leseJson, datenDateien, dateiKurz, zeichenketten, quote, allePakete, tokens } from "./i18n-lib.mjs";
+import { ROOT, I18N, sha12, leseJson, datenDateien, dateiKurz, zeichenketten, quote, allePakete, tokens, parseDaten } from "./i18n-lib.mjs";
 
 export const DATA_EN = path.join(ROOT, "data-en");
 export const LEERE_KONSTANTEN = { "d00-de-namen.js": ["DE_NAMES"] };
@@ -47,6 +47,41 @@ export function leereKonstante(src, name, datei) {
   throw new Error(`i18n-apply: ${datei}: Konstante ${name} nicht als Objekt-/Array-Literal gefunden (LEERE_KONSTANTEN)`);
 }
 
+// DE_FELD (seit 03.12.2026, Phase 3): Viele Datensätze tragen neben dem englischen Spielnamen (name/en) einen deutschen
+// Zweitnamen im Feld de, den die Renderer als Titel oder Zusatz zeigen. Das Feld ist von der Übersetzung ausgeschlossen
+// (Schlüssel). In data-en/ wird es je Konstante umgestellt:
+//   "tausch" de := en (sonst name) desselben Objekts; Renderer, die de zeigen und en nur bei Abweichung, zeigen dann nur
+//            noch den englischen Namen (nichts erfunden, Wert stammt aus demselben Datensatz)
+//   "leer"   de := "" ; Renderer der Form de||name bzw. de?…:… fallen auf den englischen Namen zurück
+// Nur Konstanten, deren Code de nicht als Schlüssel oder Vergleichswert nutzt (geprüft 03.12.2026).
+export const DE_FELD = {
+  "d07-patches.js": { ENEMIES: "tausch" },
+  "d08-ruins-data.js": { RUINS_DATA: "leer" },
+  "d14-reit.js": { REIT_AUSRUESTUNG: "leer" },
+  "d12-dlc.js": { "*": "leer" },
+  "d13-romanze.js": { ROM_WITCHES: "leer" },
+  "d16-loesungen.js": { "*": "tausch" },
+};
+function deFeldErsatz(src, f) {
+  const regel = DE_FELD[f];
+  const r = new Map(); // Position s -> neuer Anzeigewert
+  if (!regel) return r;
+  const lauf = (node, modus) => {
+    if (!node) return;
+    if (node.t === "arr") { node.items.forEach((x) => lauf(x, modus)); return; }
+    if (node.t !== "obj") return;
+    const feld = (k) => { const e = node.entries.find((x) => x.k === k); return e && e.v.t === "str" ? e.v : null; };
+    const de = feld("de");
+    if (de && de.v) {
+      if (modus === "leer") r.set(de.s, "");
+      else { const en = feld("en") || feld("name"); if (en && en.v) r.set(de.s, en.v); }
+    }
+    for (const e of node.entries) lauf(e.v, modus);
+  };
+  for (const k of parseDaten(src)) { const m = regel[k.name] || regel["*"]; if (m) lauf(k.v, m); }
+  return r;
+}
+
 export function applyEn({ leise = false } = {}) {
   const status = leseJson(path.join(I18N, "STATUS.json"), { pakete: {} });
   const ueb = new Map(); // id -> {hash, en}
@@ -67,7 +102,9 @@ export function applyEn({ leise = false } = {}) {
     soll.add(f);
     const src = fs.readFileSync(path.join(ROOT, "data", f), "utf8");
     let out = "", pos = 0;
+    const deErs = deFeldErsatz(src, f);
     for (const s of zeichenketten(src, dateiKurz(f)).sort((a, b) => a.s - b.s)) {
+      if (deErs.has(s.s)) { out += src.slice(pos, s.s) + quote(deErs.get(s.s), s.q); pos = s.e; continue; }
       const u = ueb.get(s.id);
       if (!u) continue;
       if (sha12(s.de) !== u.hash) { nVeraltet++; continue; }

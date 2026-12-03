@@ -37,7 +37,7 @@ function load(){
     VENDOR.forEach(function(n){
       var s=document.createElement('script');s.src='vendor/'+n+'.min.js';s.async=false;
       s.onload=function(){if(!--left)res();};
-      s.onerror=function(){rej(new Error('Bewegung: '+s.src+' nicht geladen'));};
+      s.onerror=function(){rej(new Error('Movement: '+s.src+' not loaded'));};
       document.head.appendChild(s);
     });
   }).then(function(){gsap.registerPlugin(ScrollTrigger,SplitText);ScrollTrigger.config({ignoreMobileResize:true});});
@@ -307,15 +307,15 @@ function refreshNow(){
 function refreshSoon(ms){clearTimeout(refT);refT=setTimeout(refreshNow,ms==null?150:ms);}
 
 /* ---- Schalter (A2): Automatisch, An, Aus ---- */
-var LBL={auto:'Automatisch',on:'An',off:'Aus'},NEXT={auto:'on',on:'off',off:'auto'};
+var LBL={auto:'Automatic',on:'An',off:'Off'},NEXT={auto:'on',on:'off',off:'auto'};
 function syncBtn(){
   var b=$('motionBtn');if(!b)return;
   var p=pref(),eff=H.classList.contains('cd-motion'),
     f=force&&p!=='on',
-    t='Bewegung: '+LBL[p]+(f?(eff?' (per Adresse erzwungen)':' (per Adresse angefordert, Bibliotheken nicht geladen)'):p==='auto'?(eff?' (an)':' (aus, folgt der Systemeinstellung)'):p==='on'&&!eff?' (Bibliotheken nicht geladen)':'');
+    t='Movement: '+LBL[p]+(f?(eff?' (forced via URL)':' (requested via URL, libraries not loaded)'):p==='auto'?(eff?' (an)':' (off, follows the system setting)'):p==='on'&&!eff?' (libraries not loaded)':'');
   /* Zustand nur im Label (Dreifach-Schalter, kein aria-pressed) */
   b.dataset.state=p;b.title=t;b.removeAttribute('aria-pressed');
-  b.setAttribute('aria-label',t+'. Klicken wechselt zu: '+LBL[NEXT[p]]);
+  b.setAttribute('aria-label',t+'. Click to switch to: '+LBL[NEXT[p]]);
 }
 function setPref(p){
   if(!LBL[p])p='auto';
@@ -449,7 +449,7 @@ function collect(){
 }
 const list=cap=>'<div class="cdx-l"><i class="cdx-tbar"></i><ul>'+items.map((o,i)=>
   `<li${cap&&i>=CAP&&!more?' hidden':''}><button type="button" data-i="${i}"><span>${o.t.replace(/[&<]/g,c=>'&#'+c.charCodeAt()+';')}</span></button></li>`).join('')
-  +(cap&&items.length>CAP?`<li class="cdx-more"><button type="button" data-m="1" aria-expanded="${!!more}">${more?'Weniger':'+ '+(items.length-CAP)+' weitere'}</button></li>`:'')+'</ul></div>';
+  +(cap&&items.length>CAP?`<li class="cdx-more"><button type="button" data-m="1" aria-expanded="${!!more}">${more?'Less':'+ '+(items.length-CAP)+' more'}</button></li>`:'')+'</ul></div>';
 
 /* Liste direkt nach dem aktiven .leaf; weg bei Handy und eingeklappter Konsole */
 function put(){
@@ -546,7 +546,7 @@ function start(s){
 const bb=$('blattbar'),D=document;
 btn=D.createElement('button');btn.type='button';btn.id='cdxBtn';btn.className='bb-console cdx-bbtoc';btn.hidden=true;
 btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','cdxPop');
-btn.innerHTML='<span aria-hidden="true">&sect;</span><span class="cdx-t">Abschnitte</span><span class="cdx-n"></span>';
+btn.innerHTML='<span aria-hidden="true">&sect;</span><span class="cdx-t">Sections</span><span class="cdx-n"></span>';
 btn.onclick=()=>setPop(pop.hidden);
 pop=mk('cdx-pop','cdxPop');pop.hidden=true;pop.setAttribute('data-lenis-prevent','');
 bb.querySelector('.bb-spacer').after(btn,pop);

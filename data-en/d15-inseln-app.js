@@ -38,6 +38,7 @@ var _INS_ORT_BILD={'Samora':'isl-samora-village','Northern Coast of Samora':'isl
 /* Wissenseintraege mit diesen Titeln stehen im Steckbrief (wortgetreu) und nicht noch einmal unter "Wissen" */
 var _INS_SB_W=['Location','Getting there','Access'];
 var _insF='all',_insS='empf';
+(function(){var w=function(o){if(Array.isArray(o)){o.forEach(w);return;}if(!o||typeof o!=='object')return;if(typeof o.de==='string'){var en=typeof o.en==='string'&&o.en?o.en:(typeof o.item==='string'&&o.item?o.item:'');if(en)o.de=en;}for(var k in o)if(o[k]&&typeof o[k]==='object')w(o[k]);};if(typeof INSELN!=='undefined')w(INSELN);if(typeof INSELN_OHNE_INSEL!=='undefined')w(INSELN_OHNE_INSEL);})();
 
 function _insArr(x){return Array.isArray(x)?x:[];}
 function _insStr(x){return x==null?'':String(x);}
@@ -63,14 +64,14 @@ var _INS_UNB_CHIP={t:'unconfirmed',c:'warn',title:'Single source only, not confi
 /* Belegzeile ganz unten im aufgeklappten Teil */
 function _insBelegZ(b){
   b=_insStr(b).trim();if(!b)return '';
-  return '<p class="cd-src ins-bz"><span class="cd-src-l">Beleg</span><span class="ins-beleg">'+_insText(b)+'</span></p>';
+  return '<p class="cd-src ins-bz"><span class="cd-src-l">Reference</span><span class="ins-beleg">'+_insText(b)+'</span></p>';
 }
 /* Kurzname: "Insel Samora" -> "Samora"; "Insel der roten Hänge" und "Krähenklaueninsel" bleiben voll */
-function _insKurz(de){var s=_insStr(de).trim(),m=/^Insel\s+(.+)$/.exec(s);return m&&/^[A-ZÄÖÜ]/.test(m[1])?m[1]:s;}
+function _insKurz(de){var s=_insStr(de).trim(),m=/^(.+?)\s+(?:Island|Isle)$/.exec(s);return m&&/^[A-ZÄÖÜ]/.test(m[1])?m[1]:s;}
 function _insHref(slug){return '#sec=inseln'+(slug?'&amp;insel='+cdEsc(slug):'');}
 function _insLink(l,ctx){
   if(!l||!l.sec)return '';
-  return cdGoLink(l.sec,l.go||'',ctx==='quest'?'Zur Quest':(_INS_GO[l.sec]||'Im Wiki ansehen'),'ins-go');
+  return cdGoLink(l.sec,l.go||'',ctx==='quest'?'Go to quest':(_INS_GO[l.sec]||'View in wiki'),'ins-go');
 }
 function _insZahl(n){return n==null||!isFinite(n)?'':String(Math.round(n));}
 /* Kennzahl-Beschriftung mit Einzahl bei 1 ("1 Fundort", "2 Fundorte") */
@@ -231,7 +232,7 @@ function _insSkizze(liste,o){
   for(g=Math.ceil(x0w/2000);g<=Math.floor(x1w/2000);g++){var gxp=PX+(g*2000-xmin)*sc;gx+='<line x1="'+gxp.toFixed(1)+'" y1="2" x2="'+gxp.toFixed(1)+'" y2="'+(H-2)+'"/>';}
   for(g=Math.ceil(z0w/2000);g<=Math.floor(z1w/2000);g++){var gyp=PT+(zmax-g*2000)*sc;gx+='<line x1="2" y1="'+gyp.toFixed(1)+'" x2="'+(W-2)+'" y2="'+gyp.toFixed(1)+'"/>';}
   var h='<svg class="ins-skizze'+(mini?' ins-skizze--mini':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'
-      +(mini?'Lage von '+cdEsc(_insStr((pts.filter(function(x){return x.slug===hot;})[0]||{}).de))+' unter den Inseln mit Spielkoordinaten':'Lageskizze der Inseln aus Spielkoordinaten, Norden oben, keine Karte')+'" focusable="false">'
+      +(mini?'Location of '+cdEsc(_insStr((pts.filter(function(x){return x.slug===hot;})[0]||{}).de))+' among the islands with game coordinates':'Position sketch of the islands from game coordinates, north up, not a map')+'" focusable="false">'
     +'<defs><radialGradient id="'+gid+'" cx="55%" cy="45%" r="75%"><stop offset="0" class="ins-meer-0"/><stop offset="1" class="ins-meer-1"/></radialGradient></defs>'
     +'<rect class="ins-rahmen" x="1" y="1" width="'+(W-2)+'" height="'+(H-2)+'" rx="'+(mini?16:12)+'" fill="url(#'+gid+')"/>'
     +'<g class="ins-gitter">'+gx+'</g>';
@@ -257,14 +258,14 @@ function _insKarte(i,ix,bes){
   var dlc=_insDlcE(i),id=dlc?cdSlug(dlc.name):'',besucht=!!(dlc&&bes.has(id)),
     nf=_insArr(i.fundorte).length,nq=_insArr(i.quests).length,nh=_insArr(i.hoehlen).length,boss=_insBoss(i),
     meer=i.meer&&(i.meer.de||i.meer.en)?(i.meer.de||i.meer.en):'',chips=[],img=_insInselBild(i),lead=_insLead(i),f=[];
-  if(nf){chips.push({v:nf,t:nf===1?'Fundort':'Fundorte',c:'gold',i:'key'});f.push('beute');}
+  if(nf){chips.push({v:nf,t:nf===1?'Location':'Fundorte',c:'gold',i:'key'});f.push('beute');}
   if(nq)chips.push({v:nq,t:nq===1?'Quest':'Quests'});
-  if(nh){chips.push({v:nh,t:nh===1?'Höhle':'Höhlen'});f.push('hoehlen');}
+  if(nh){chips.push({v:nh,t:nh===1?'Cave':'Höhlen'});f.push('hoehlen');}
   if(boss.length){boss.forEach(function(b){chips.push({t:b.de||b.en,c:'red',g:'☠\uFE0E',title:'Boss'});});f.push('boss');}
-  if(meer){var mu=_insUnb(i.meer.beleg);chips.push({t:mu?meer+' (unbestätigt)':meer,c:mu?'warn':'ice',i:'pin',title:mu?'Meeresgebiet, unbestätigt':'Meeresgebiet'});}
+  if(meer){var mu=_insUnb(i.meer.beleg);chips.push({t:mu?meer+' (unbestätigt)':meer,c:mu?'warn':'ice',i:'pin',title:mu?'Sea area, unconfirmed':'Sea area'});}
   chips=chips.slice(0,4);
-  if(!chips.length)chips.push({t:'Noch keine Einzelheiten'});
-  if(besucht)chips.push({t:'Besucht',c:'ok',i:'check'});
+  if(!chips.length)chips.push({t:'No details yet'});
+  if(besucht)chips.push({t:'Visited',c:'ok',i:'check'});
   if(dlc&&!besucht)f.push('offen');
   return '<a class="ins-karte cd-spot cd-scened" href="'+_insHref(i.slug)+'" data-insel="'+cdEsc(i.slug)+'" data-s="'+cdEsc(_insVolltext(i))+'"'
     +' data-f="'+f.join(' ')+'" data-ord="'+ix+'" data-az="'+cdEsc(_insKurz(i.de).toLowerCase())+'">'
@@ -279,7 +280,7 @@ function _insKarte(i,ix,bes){
 function _insGruppe(key,titel,L,bes,off){
   if(!L.length)return '';
   return '<section class="ins-grp" data-grp="'+key+'"><h3 class="sub-t ins-band"><span class="ins-band-g" aria-hidden="true">'+(key==='dlc'?'◒':'⌂')+'</span>'
-    +'<span class="ins-band-t">'+cdEsc(titel)+'</span><span class="ins-band-n" aria-label="Anzahl">'+L.length+'</span></h3>'
+    +'<span class="ins-band-t">'+cdEsc(titel)+'</span><span class="ins-band-n" aria-label="Count">'+L.length+'</span></h3>'
     +'<div class="ins-grid">'+L.map(function(i,n){return _insKarte(i,off+n,bes);}).join('')+'</div></section>';
 }
 function _insOhneBody(O){
@@ -288,7 +289,7 @@ function _insOhneBody(O){
     meere=_insArr(O.meere).filter(function(x){return x&&(x.de||x.en);}),
     sonst=_insArr(O.sonst).filter(function(x){return x&&(x.de||x.en);});
   if(meere.length){
-    h+='<h4 class="ins-h">Meeresgebiete <span class="ins-h-n">'+meere.length+'</span></h4><ul class="ins-meere">'
+    h+='<h4 class="ins-h">Sea areas <span class="ins-h-n">'+meere.length+'</span></h4><ul class="ins-meere">'
       +meere.map(function(x){
         var s=[x.de,x.en,x.hinweis,x.beleg].filter(Boolean).join(' ').toLowerCase();
         return '<li data-s="'+cdEsc(s)+'"><span class="cd-chip cd-chip--ice"'+(x.en&&x.en!==x.de?' title="'+cdEsc(x.en)+'"':'')+'>'+cdIcon('pin')+'<span>'+cdEsc(name(x))+'</span></span>'
@@ -314,10 +315,10 @@ function _insOhne(O){
   ['hoehlen','meere','sonst'].forEach(function(k){_insArr(O[k]).forEach(function(x){if(x)s.push(x.de,x.en,x.hinweis,x.beleg);});});
   var chips=[];
   if(nh)chips.push({v:nh,t:'Höhlen'});
-  if(nm)chips.push({v:nm,t:'Meeresgebiete',c:'ice'});
+  if(nm)chips.push({v:nm,t:'Sea areas',c:'ice'});
   if(ns)chips.push({v:ns,t:'Orte'});
-  return '<div class="cd-folds ins-ohne-w">'+cdFold({title:'Ohne Inselbezug',lead:'Diese Namen stehen in den Spieldaten, ohne dass eine Insel dazu belegt ist. Sie werden deshalb keiner Insel zugeordnet.',
-    icon:'◌',tone:'slate',id:'ins-ohne',cls:'ins-ohne',chips:chips,s:'ohne inselbezug '+s.filter(Boolean).join(' '),
+  return '<div class="cd-folds ins-ohne-w">'+cdFold({title:'No island link',lead:'These names appear in the game data without a confirmed island. They are therefore not assigned to any island.',
+    icon:'◌',tone:'slate',id:'ins-ohne',cls:'ins-ohne',chips:chips,s:'no island link '+s.filter(Boolean).join(' '),
     body:function(){return _insOhneBody(O);}})+'</div>';
 }
 function _insKopfUeb(){
@@ -326,15 +327,15 @@ function _insKopfUeb(){
   [['fundorte','Fundorte'],['quests','Quests'],['hoehlen','Höhlen']].forEach(function(x){var n=sum(x[0]);if(n)stats.push([n,x[1]]);});
   var bes=_insBesucht(),done=O.dlc.filter(function(i){return bes.has(cdSlug(_insDlcE(i).name));}).length;
   var meta=typeof INSELN_META!=='undefined'&&INSELN_META&&INSELN_META.stand?INSELN_META.stand:'';
-  return drHead({kicker:'Welt & Karte',title:'Inseln',glyph:'◒',tone:'ice',scene:['isl-spagnola','isl-cloven-hoof','isl-samora'],
-    sub:'Alle '+L.length+' Inseln: '+O.dlc.length+' im Großen Ozean des DLC, '+O.haupt.length+' aus dem Hauptspiel. Mit Beute, Quests, Höhlen, Orten und Spieltexten'+(nWis?', darunter '+nWis+' Wissenseinträge':'')+'.',
-    stats:stats,links:[['dlc','Charting the Unknown'],['dlc-ausruestung','DLC-Ausrüstung'],['dlc-quests','DLC-Quests'],['map','Karte']],
-    after:(O.dlc.length?'<div class="ins-kz"><span class="ins-kz-l">DLC-Inseln besucht</span><span class="ins-kz-p">'+cdProg(done,O.dlc.length,done+' von '+O.dlc.length+' Inseln besucht')+'</span>'
-        +'<span class="ins-kz-h">Abhaken in der Ansicht jeder Insel, gleiche Liste wie auf der DLC-Seite.</span></div>':'')
-      +drInfo({title:'So liest du die Seite',lead:INS_SKIZZE_AN?'Belege, „unbestätigt“ und Lageskizze':'Belege und „unbestätigt“',id:'ins-info',
-        h:'<p>Jede Angabe nennt ihren Beleg im aufgeklappten Teil einer Karte. Angaben mit dem Vermerk „unbestätigt“ und einer farbigen Kante links sind nicht doppelt belegt.</p>'
-          +(INS_SKIZZE_AN?'<p>Die Lageskizze zeigt die Inseln nach ihren Spielkoordinaten, Norden oben. Sie ist keine Karte.</p>':'')
-          +(meta?'<p class="cd-src"><span class="cd-src-l">Datenstand</span>'+cdEsc(meta)+'</p>':'')})});
+  return drHead({kicker:'World & Map',title:'Inseln',glyph:'◒',tone:'ice',scene:['isl-spagnola','isl-cloven-hoof','isl-samora'],
+    sub:'All '+L.length+' Islands: '+O.dlc.length+' in the Great Ocean of the DLC, '+O.haupt.length+' from the base game. With loot, quests, caves, places and game texts'+(nWis?', including '+nWis+' knowledge entries':'')+'.',
+    stats:stats,links:[['dlc','Charting the Unknown'],['dlc-ausruestung','DLC equipment'],['dlc-quests','DLC-Quests'],['map','Map']],
+    after:(O.dlc.length?'<div class="ins-kz"><span class="ins-kz-l">DLC islands visited</span><span class="ins-kz-p">'+cdProg(done,O.dlc.length,done+' of '+O.dlc.length+' islands visited')+'</span>'
+        +'<span class="ins-kz-h">Tick off in each island\'s view, same list as on the DLC page.</span></div>':'')
+      +drInfo({title:'How to read this page',lead:INS_SKIZZE_AN?'Sources, “unconfirmed” and position sketch':'Sources and “unconfirmed”',id:'ins-info',
+        h:'<p>Each entry cites its source in the expanded part of a card. Entries marked “unconfirmed” and with a colored edge on the left are not backed by two sources.</p>'
+          +(INS_SKIZZE_AN?'<p>The position sketch shows the islands by their game coordinates, north up. It is not a map.</p>':'')
+          +(meta?'<p class="cd-src"><span class="cd-src-l">Data status</span>'+cdEsc(meta)+'</p>':'')})});
 }
 function _insUebersicht(unbekannt){
   var L=_insArr(INSELN).filter(Boolean),O=_insOrdnung(),bes=_insBesucht(),
@@ -343,28 +344,28 @@ function _insUebersicht(unbekannt){
     nb=n(function(i){return _insArr(i.fundorte).length>0;}),nbo=n(function(i){return _insBoss(i).length>0;}),
     nh=n(function(i){return _insArr(i.hoehlen).length>0;}),no=O.dlc.filter(function(i){return !bes.has(cdSlug(_insDlcE(i).name));}).length;
   var fp=[{v:'all',t:'All',n:L.length}];
-  if(nb)fp.push({v:'beute',t:'Mit Beute',n:nb});
-  if(nbo)fp.push({v:'boss',t:'Mit Boss',n:nbo});
-  if(nh)fp.push({v:'hoehlen',t:'Mit Höhlen',n:nh});
-  if(O.dlc.length)fp.push({v:'offen',t:'Noch nicht besucht',n:no});
+  if(nb)fp.push({v:'beute',t:'With loot',n:nb});
+  if(nbo)fp.push({v:'boss',t:'With boss',n:nbo});
+  if(nh)fp.push({v:'hoehlen',t:'With caves',n:nh});
+  if(O.dlc.length)fp.push({v:'offen',t:'Not visited yet',n:no});
   if(!fp.some(function(p){return p.v===_insF;}))_insF='all';
   fp.forEach(function(p){p.on=p.v===_insF;});
   var h='<div class="ins-ueb">'
-    +(unbekannt?cdNote('Diese Insel gibt es im Wiki nicht. Hier sind alle Inseln.',{kind:'warn'}):'')
-    +'<div class="ins-bar">'+cdPills(fp,{name:'ins-f',label:'Inseln filtern',cls:'ins-pf'})
-    +'<div class="ins-sort"><span class="ins-sort-l" aria-hidden="true">Sortierung</span>'+cdPills([{v:'empf',t:'Empfohlen',on:_insS==='empf'},{v:'az',t:'A bis Z',on:_insS==='az'}],{name:'ins-sort',label:'Sortierung',cls:'ins-ps'})+'</div></div>';
+    +(unbekannt?cdNote('This island is not in the wiki. Here are all islands.',{kind:'warn'}):'')
+    +'<div class="ins-bar">'+cdPills(fp,{name:'ins-f',label:'Filter islands',cls:'ins-pf'})
+    +'<div class="ins-sort"><span class="ins-sort-l" aria-hidden="true">Sort</span>'+cdPills([{v:'empf',t:'Recommended',on:_insS==='empf'},{v:'az',t:'A to Z',on:_insS==='az'}],{name:'ins-sort',label:'Sort',cls:'ins-ps'})+'</div></div>';
   if(INS_SKIZZE_AN&&mit.length){
     var weit=typeof matchMedia==='function'?matchMedia('(min-width:700px)').matches:true;
-    h+='<div class="cd-folds ins-lage-w">'+cdFold({title:'Lage der Inseln',lead:mit.length+' von '+L.length+' Inseln mit Spielkoordinaten. Norden oben, keine Karte.',
+    h+='<div class="cd-folds ins-lage-w">'+cdFold({title:'Location of the islands',lead:mit.length+' of '+L.length+' islands with game coordinates. North up, not a map.',
       icon:'◒',tone:'ice',id:'ins-lage',cls:'ins-lage',open:weit,
-      chips:[{v:mit.length,t:'mit Lage',c:'ice',i:'pin'}].concat(ohne.length?[{v:ohne.length,t:'ohne Spielkoordinaten'}]:[]),
+      chips:[{v:mit.length,t:'with location',c:'ice',i:'pin'}].concat(ohne.length?[{v:ohne.length,t:'without game coordinates'}]:[]),
       body:function(){
-        return '<figure class="ins-fig">'+_insSkizze(mit)+'<figcaption class="ins-cap">Ein Klick auf einen Punkt öffnet die Insel. Größere Punkte stehen für mehr Einträge.</figcaption></figure>'
-          +(ohne.length?'<p class="cd-src ins-ohne-lage"><span class="cd-src-l">Ohne Spielkoordinaten</span>'
+        return '<figure class="ins-fig">'+_insSkizze(mit)+'<figcaption class="ins-cap">Click a dot to open the island. Larger dots stand for more entries.</figcaption></figure>'
+          +(ohne.length?'<p class="cd-src ins-ohne-lage"><span class="cd-src-l">Without game coordinates</span>'
             +ohne.map(function(i){return '<a class="ins-ol" href="'+_insHref(i.slug)+'" data-insel="'+cdEsc(i.slug)+'">'+cdEsc(i.de)+'</a>';}).join(', ')+'</p>':'');
       }})+'</div>';
   }
-  h+=_insGruppe('dlc','Großer Ozean (DLC)',O.dlc,bes,0)+_insGruppe('haupt','Inseln aus dem Hauptspiel',O.haupt,bes,O.dlc.length);
+  h+=_insGruppe('dlc','Great Ocean (DLC)',O.dlc,bes,0)+_insGruppe('haupt','Islands from the base game',O.haupt,bes,O.dlc.length);
   if(typeof INSELN_OHNE_INSEL!=='undefined')h+=_insOhne(INSELN_OHNE_INSEL);
   return h+'</div>';
 }
@@ -390,7 +391,7 @@ function _insUebAnwenden(root){
 /* ---------- Detailansicht ---------- */
 function _insFold(o){
   /* englischer Name klein im aufgeklappten Teil (Kopf bleibt einzeilig) */
-  if(o.en&&o.en!==o.nm){var b=o.body,z='<p class="ins-en-z"><span class="cd-src-l">Englisch</span>'+cdEsc(o.en)+'</p>';o.body=typeof b==='function'?function(){return z+b();}:z+(b||'');}
+  if(o.en&&o.en!==o.nm){var b=o.body,z='<p class="ins-en-z"><span class="cd-src-l">English</span>'+cdEsc(o.en)+'</p>';o.body=typeof b==='function'?function(){return z+b();}:z+(b||'');}
   if(o.lead)o.lead=_insLeadRein(o.lead);
   return cdFold(Object.assign({h:5},o));
 }
@@ -402,9 +403,9 @@ function _insAbs(key,titel,n,body){
 function _insJ(a){return a.filter(function(x){return x!=null&&x!=='';}).join(' ');}
 function _insSteckbrief(i,dlc){
   var R=[],unb=function(b){return _insUnb(b)?' '+cdChip(_INS_UNB_CHIP):'';},s=[i.de,i.en];
-  R.push(['Gruppe',dlc?'Großer Ozean (DLC)':'Inseln aus dem Hauptspiel']);
+  R.push(['Group',dlc?'Great Ocean (DLC)':'Islands from the base game']);
   if(i.meer&&(i.meer.de||i.meer.en)){
-    R.push(['Meeresgebiet',{h:'<b>'+cdEsc(i.meer.de||i.meer.en)+'</b>'+(i.meer.de&&i.meer.en&&i.meer.en!==i.meer.de?' <span class="ins-t-en">'+cdEsc(i.meer.en)+'</span>':'')
+    R.push(['Sea area',{h:'<b>'+cdEsc(i.meer.de||i.meer.en)+'</b>'+(i.meer.de&&i.meer.en&&i.meer.en!==i.meer.de?' <span class="ins-t-en">'+cdEsc(i.meer.en)+'</span>':'')
       +unb(i.meer.beleg)+(i.meer.hinweis?'<span class="ins-sb-h">'+cdEsc(i.meer.hinweis)+'</span>':'')}]);
     s.push(i.meer.de,i.meer.en,i.meer.hinweis);
   }
@@ -413,12 +414,12 @@ function _insSteckbrief(i,dlc){
       R.push([t,{h:(_insAbsae(w.txt).length>1?_insParas(w.txt,'ins-sb-p'):_insText(w.txt))+unb(w.beleg)}]);s.push(t,w.txt);
     });
   });
-  if(_insHatLage(i)){R.push(['Spielkoordinaten','x '+_insZahl(i.lage.x)+', z '+_insZahl(i.lage.z)]);}
+  if(_insHatLage(i)){R.push(['Game coordinates','x '+_insZahl(i.lage.x)+', z '+_insZahl(i.lage.z)]);}
   var mini=INS_SKIZZE_AN&&_insHatLage(i)?_insSkizze(_insArr(INSELN),{mini:true,hot:i.slug}):'';
   /* nur "Gruppe" belegt: die steht schon im Kicker des Kopfs, ein Kasten mit einer Zeile waere reine Leerflaeche */
   if(R.length<2&&!mini)return '';
-  return '<section class="ins-sb cd-spot'+(mini?' has-mini':'')+'" data-s="'+cdEsc(_insJ(s).toLowerCase())+'"><div class="ins-sb-f"><h4 class="ins-h">Steckbrief</h4>'+cdFacts(R,{wide:true,cls:'ins-facts'})+'</div>'
-    +(mini?'<figure class="ins-sb-m">'+mini+'<figcaption class="ins-cap">Lage unter den Inseln mit Spielkoordinaten</figcaption></figure>':'')+'</section>';
+  return '<section class="ins-sb cd-spot'+(mini?' has-mini':'')+'" data-s="'+cdEsc(_insJ(s).toLowerCase())+'"><div class="ins-sb-f"><h4 class="ins-h">Bounty Notice</h4>'+cdFacts(R,{wide:true,cls:'ins-facts'})+'</div>'
+    +(mini?'<figure class="ins-sb-m">'+mini+'<figcaption class="ins-cap">Location among the islands with game coordinates</figcaption></figure>':'')+'</section>';
 }
 function _insFundorte(i){
   var L=_insArr(i.fundorte).filter(function(x){return x&&(x.de||x.item);});
@@ -441,7 +442,7 @@ function _insQuests(i){
     return _insFold({title:x.de||x.en,nm:x.de||x.en,en:x.en,lead:p[0]||'',icon:'⚑',tone:unb?'warn':'gold',cls:'ins-q'+(unb?' ins-unb':''),chips:unb?[_INS_UNB_CHIP]:[],
       s:_insJ([x.de,x.en,x.txt,x.beleg]),body:function(){return _insParas(x.txt)+(x.link?'<p class="ins-gol">'+_insLink(x.link,'quest')+'</p>':'')+_insBelegZ(x.beleg);}});
   }).join('')+'</div>';
-  if(ohne.length)h+=(mit.length?'<p class="ins-sub">Weitere Quests und Missionen der Insel <span class="ins-h-n">'+ohne.length+'</span></p>':'')
+  if(ohne.length)h+=(mit.length?'<p class="ins-sub">More quests and missions of the island <span class="ins-h-n">'+ohne.length+'</span></p>':'')
     +'<ul class="ins-ql">'+ohne.map(function(x){
       var unb=_insUnb(x.beleg);
       return '<li class="cd-spot'+(unb?' ins-unb':'')+'" data-s="'+cdEsc(_insJ([x.de,x.en,x.beleg]).toLowerCase())+'" title="'+cdEsc(_insStr(x.beleg))+'">'
@@ -454,7 +455,7 @@ function _insTiere(i){
   if(!L.length)return '';
   return '<div class="cd-folds ins-fg">'+L.map(function(x){
     var unb=_insUnb(x.beleg),src=_insTierBild(x),p=_insAbsae(x.txt),lead=p.filter(function(a){return /^Gesichtet:/.test(a);})[0]||p.filter(function(a){return !/^Größe:/.test(a);})[0]||'',
-      ch=[{t:_INS_TIER[x.art]||'Eintrag',c:_INS_TIER_C[x.art]}];
+      ch=[{t:_INS_TIER[x.art]||'Entry',c:_INS_TIER_C[x.art]}];
     if(unb)ch.push(_INS_UNB_CHIP);
     return _insFold({title:x.de||x.en,nm:x.de||x.en,en:x.en,lead:lead,icon:src?{src:src,alt:'',photo:true}:(x.art==='schiff'?'⚓\uFE0E':'☠\uFE0E'),chips:ch,
       tone:unb?'warn':(x.art==='boss'?'red':'ice'),cls:'ins-t'+(unb?' ins-unb':''),s:_insJ([x.de,x.en,_INS_TIER[x.art],x.txt,x.beleg]),attrs:{'data-go-id':x.en},
@@ -465,7 +466,7 @@ function _insOrte(i){
   var L=_insArr(i.orte).filter(function(x){return x&&(x.de||x.en);});
   if(!L.length)return '';
   return '<div class="cd-folds ins-fg ins-og">'+L.map(function(x){
-    var unb=_insUnb(x.beleg),art=_INS_ORT[x.art]||'Ort',key=_INS_ORT_BILD[x.en],ch=[{t:art,c:'ice'}];
+    var unb=_insUnb(x.beleg),art=_INS_ORT[x.art]||'Location',key=_INS_ORT_BILD[x.en],ch=[{t:art,c:'ice'}];
     if(unb)ch.push(_INS_UNB_CHIP);
     return _insFold({title:x.de||x.en,nm:x.de||x.en,en:x.en,lead:x.txt||'',icon:_INS_ORT_G[x.art]||'◇',chips:ch,tone:unb?'warn':'ice',cls:'ins-o'+(unb?' ins-unb':''),
       scene:{keys:(key?[key]:[]).concat(['isl-'+i.slug]),tone:'ice',w:58},s:_insJ([x.de,x.en,art,x.txt,x.beleg]),
@@ -476,18 +477,18 @@ function _insHoehlen(i){
   var L=_insArr(i.hoehlen).filter(Boolean);
   if(!L.length)return '';
   return '<div class="cd-folds ins-fg">'+L.map(function(x,n){
-    var unb=_insUnb(x.beleg),p=_insAbsae(x.txt),t=x.de||x.en||((x.unterwasser?'Unterwasserhöhle ':'Höhle ')+(n+1)),ch=[];
-    if(x.unterwasser)ch.push({t:'Unterwasser',c:'ice'});
+    var unb=_insUnb(x.beleg),p=_insAbsae(x.txt),t=x.de||x.en||((x.unterwasser?'Underwater cave ':'Cave ')+(n+1)),ch=[];
+    if(x.unterwasser)ch.push({t:'Underwater',c:'ice'});
     if(unb)ch.push(_INS_UNB_CHIP);
     return _insFold({title:t,nm:t,en:x.de?x.en:null,lead:p[1]||p[0]||'',icon:'∩',chips:ch,tone:unb?'warn':'slate',cls:'ins-h-f'+(unb?' ins-unb':''),
-      s:_insJ([t,x.en,x.unterwasser?'Unterwasser':'',x.txt,x.beleg]),body:function(){return _insParas(x.txt)+_insBelegZ(x.beleg);}});
+      s:_insJ([t,x.en,x.unterwasser?'Underwater':'',x.txt,x.beleg]),body:function(){return _insParas(x.txt)+_insBelegZ(x.beleg);}});
   }).join('')+'</div>';
 }
 function _insBewohner(i){
   var L=_insArr(i.bewohner).filter(function(x){return x&&(x.de||x.en);});
   if(!L.length)return '';
   return '<div class="cd-folds ins-fg">'+L.map(function(x){
-    var unb=_insUnb(x.beleg),art=_INS_BEW[x.art]||'Bewohner',ch=[{t:art}];
+    var unb=_insUnb(x.beleg),art=_INS_BEW[x.art]||'Residents',ch=[{t:art}];
     if(unb)ch.push(_INS_UNB_CHIP);
     return _insFold({title:x.de||x.en,nm:x.de||x.en,en:x.en,lead:x.txt||'',icon:_INS_BEW_G[x.art]||'♙',chips:ch,tone:unb?'warn':'violet',cls:'ins-b'+(unb?' ins-unb':''),
       s:_insJ([x.de,x.en,art,x.txt,x.beleg]),body:function(){return _insParas(x.txt)+_insBelegZ(x.beleg);}});
@@ -507,7 +508,7 @@ function _insWissen(i){
   if(!L.length)return '';
   return '<div class="cd-folds ins-fg">'+L.map(function(x){
     var unb=_insUnb(x.beleg),p=_insAbsae(x.txt);
-    return _insFold({title:x.titel||'Eintrag',lead:p[0]||'',icon:'¶',chips:unb?[_INS_UNB_CHIP]:[],tone:unb?'warn':'gold',cls:'ins-w'+(unb?' ins-unb':''),
+    return _insFold({title:x.titel||'Entry',lead:p[0]||'',icon:'¶',chips:unb?[_INS_UNB_CHIP]:[],tone:unb?'warn':'gold',cls:'ins-w'+(unb?' ins-unb':''),
       s:_insJ([x.titel,x.txt,x.beleg]),body:function(){return _insParas(x.txt)+_insBelegZ(x.beleg);}});
   }).join('')+'</div>';
 }
@@ -515,19 +516,19 @@ function _insWissen(i){
 function _insQuellen(i){
   var q=_insArr(i.quellen).map(_insStr).filter(function(s){return s.trim();}),B=[];
   function b(name,x){if(x&&_insStr(x.beleg).trim())B.push([name,x.beleg]);}
-  if(i.kurz)b('Kurzbeschreibung',i.kurz);
-  if(i.meer)b('Meeresgebiet',i.meer);
-  if(i.lage)b('Spielkoordinaten',i.lage);
-  [['fundorte','Fundort'],['quests','Quest'],['tiere',''],['orte','Ort'],['hoehlen','Höhle'],['bewohner',''],['items','Gegenstand'],['wissen','Wissen']].forEach(function(g){
+  if(i.kurz)b('Short description',i.kurz);
+  if(i.meer)b('Sea area',i.meer);
+  if(i.lage)b('Game coordinates',i.lage);
+  [['fundorte','Location'],['quests','Quest'],['tiere',''],['orte','Location'],['hoehlen','Cave'],['bewohner',''],['items','Item'],['wissen','Knowledge']].forEach(function(g){
     _insArr(i[g[0]]).forEach(function(x,n){if(!x)return;var nm=x.de||x.titel||x.item||x.en||(g[1]+' '+(n+1));b((g[1]&&nm.indexOf(g[1])<0?g[1]+': ':'')+nm,x);});
   });
   if(!q.length&&!B.length)return '';
   var all=q.concat(B.map(function(x){return x[0]+' '+x[1];}));
-  return '<div class="cd-folds ins-qw">'+_insFold({title:'Quellen und Belege',lead:(q.length?q.length+(q.length===1?' Quelle':' Quellen'):'')+(q.length&&B.length?', ':'')+(B.length?B.length+(B.length===1?' Beleg':' Belege')+' je Eintrag':''),
-    icon:{h:cdIcon('info')},tone:'slate',id:'ins-quellen',cls:'ins-qf',s:'quellen belege '+all.join(' '),
+  return '<div class="cd-folds ins-qw">'+_insFold({title:'Sources and evidence',lead:(q.length?q.length+(q.length===1?' source':' sources'):'')+(q.length&&B.length?', ':'')+(B.length?B.length+(B.length===1?' reference':' references')+' per entry':''),
+    icon:{h:cdIcon('info')},tone:'slate',id:'ins-quellen',cls:'ins-qf',s:'sources references '+all.join(' '),
     body:function(){
       return (q.length?'<ul class="ins-quellen">'+q.map(function(s){return '<li class="'+(_insUnb(s)?'ins-unb':'')+'"><span class="ins-beleg">'+_insText(s)+'</span></li>';}).join('')+'</ul>':'')
-        +(B.length?'<p class="ins-sub">Belege je Eintrag</p><ul class="ins-belege">'+B.map(function(x){
+        +(B.length?'<p class="ins-sub">Sources per entry</p><ul class="ins-belege">'+B.map(function(x){
           return '<li class="'+(_insUnb(x[1])?'ins-unb':'')+'"><b>'+cdEsc(x[0])+'</b><span class="ins-beleg">'+_insText(x[1])+'</span></li>';}).join('')+'</ul>':'');
     }})+'</div>';
 }
@@ -536,44 +537,44 @@ function _insNavKarte(x,rolle){
   var v=rolle==='v',pf='<span class="ins-nav-p" aria-hidden="true">'+cdIcon('go')+'</span>';
   return '<a class="ins-nav-a ins-nav-'+(v?'v':'n')+' cd-spot cd-scened" href="'+_insHref(x.slug)+'" data-insel="'+cdEsc(x.slug)+'">'
     +cdScene(_insSzenen(x),{tone:'ice',glyph:'◒',w:55})
-    +(v?pf:'')+'<span class="ins-nav-tx"><span class="ins-nav-l">'+(v?'Vorherige Insel':'Nächste Insel')+'</span><b>'+cdEsc(x.de)+'</b></span>'+(v?'':pf)+'</a>';
+    +(v?pf:'')+'<span class="ins-nav-tx"><span class="ins-nav-l">'+(v?'Previous island':'Next island')+'</span><b>'+cdEsc(x.de)+'</b></span>'+(v?'':pf)+'</a>';
 }
 function _insKopfDetail(i,pv,nx,dlc){
   var st=[];
-  [['fundorte','Fundorte'],['quests','Quests'],['hoehlen','Höhlen'],['orte','Orte'],['bewohner','Bewohner'],['wissen','Wissen']].forEach(function(x){
+  [['fundorte','Fundorte'],['quests','Quests'],['hoehlen','Höhlen'],['orte','Orte'],['bewohner','Residents'],['wissen','Knowledge']].forEach(function(x){
     var n=_insArr(i[x[0]]).length;if(n&&st.length<4)st.push([n,_insPl(n,x[1])]);
   });
   var sub=cdEsc(i.en&&i.en!==i.de?i.en:'')+(i.kurz&&i.kurz.txt?(i.en&&i.en!==i.de?'<br>':'')+'<span class="ins-hero-k">'+cdEsc(i.kurz.txt)+'</span>':'');
-  var hero=cdHero({kicker:'Insel · '+(dlc?'Großer Ozean (DLC)':'Hauptspiel'),title:i.de,sub:sub?{h:sub}:'',scene:{keys:_insSzenen(i)},glyph:'◒',tone:'ice',stats:st,h:3,cls:'dr-hero ins-hero'})
+  var hero=cdHero({kicker:'Island · '+(dlc?'Great Ocean (DLC)':'Base game'),title:i.de,sub:sub?{h:sub}:'',scene:{keys:_insSzenen(i)},glyph:'◒',tone:'ice',stats:st,h:3,cls:'dr-hero ins-hero'})
     .replace('class="cd-hero-t"','class="cd-hero-t ins-name" tabindex="-1"');
-  var nav='<nav class="dr-jump ins-jump" aria-label="Inseln">'
-    +'<a class="cd-go ins-zurueck" href="#sec=inseln" data-insel=""><span class="ins-pfeil" aria-hidden="true">←</span>Alle Inseln</a>'
+  var nav='<nav class="dr-jump ins-jump" aria-label="Islands">'
+    +'<a class="cd-go ins-zurueck" href="#sec=inseln" data-insel=""><span class="ins-pfeil" aria-hidden="true">←</span>All islands</a>'
     +(pv?'<a class="cd-go ins-vor" href="'+_insHref(pv.slug)+'" data-insel="'+cdEsc(pv.slug)+'"><span class="ins-pfeil" aria-hidden="true">‹</span>'+cdEsc(pv.de)+'</a>':'')
     +(nx?'<a class="cd-go ins-nach" href="'+_insHref(nx.slug)+'" data-insel="'+cdEsc(nx.slug)+'">'+cdEsc(nx.de)+'<span class="ins-pfeil" aria-hidden="true">›</span></a>':'')
     +'</nav>';
-  var ck=dlc?'<div class="cd-checks ins-besucht">'+cdCheck({key:_insBesKey(),id:cdSlug(dlc.name),title:'Besucht',sub:'Abgehakt auch auf der DLC-Seite',s:i.de})+'</div>':'';
+  var ck=dlc?'<div class="cd-checks ins-besucht">'+cdCheck({key:_insBesKey(),id:cdSlug(dlc.name),title:'Visited',sub:'Also ticked off on the DLC page',s:i.de})+'</div>':'';
   return hero+'<div class="ins-kopfleiste">'+nav+ck+'</div>';
 }
 function _insDetail(i,O){
   var pos=O.alle.indexOf(i),pv=pos>0?O.alle[pos-1]:null,nx=pos>-1&&pos<O.alle.length-1?O.alle[pos+1]:null,dlc=_insDlcE(i);
   var A=[
-    ['beute','Beute und Fundorte','Beute',_insArr(i.fundorte).length,_insFundorte(i)],
+    ['beute','Loot and locations','Loot',_insArr(i.fundorte).length,_insFundorte(i)],
     ['quests','Quests','Quests',_insArr(i.quests).length,_insQuests(i)],
-    ['gegner','Bosse, Gegner und Schiffe','Gegner & Schiffe',_insArr(i.tiere).length,_insTiere(i)],
+    ['gegner','Bosses, enemies and ships','Enemies & ships',_insArr(i.tiere).length,_insTiere(i)],
     ['orte','Orte','Orte',_insArr(i.orte).length,_insOrte(i)],
     ['hoehlen','Höhlen','Höhlen',_insArr(i.hoehlen).length,_insHoehlen(i)],
-    ['bewohner','Bewohner und Fraktionen','Bewohner',_insArr(i.bewohner).length,_insBewohner(i)],
-    ['items','Gegenstände mit Inselbezug','Gegenstände',_insArr(i.items).length,_insItems(i)],
-    ['wissen','Wissen','Wissen',null,_insWissen(i)]
+    ['bewohner','Residents and factions','Residents',_insArr(i.bewohner).length,_insBewohner(i)],
+    ['items','Items linked to the island','Items',_insArr(i.items).length,_insItems(i)],
+    ['wissen','Knowledge','Knowledge',null,_insWissen(i)]
   ].filter(function(a){return a[4];});
   A.forEach(function(a){if(a[3]==null)a[3]=_insArr(i.wissen).filter(function(x){return x&&(x.titel||x.txt)&&_INS_SB_W.indexOf(x.titel)<0;}).length;});
   var h='<article class="ins-detail" data-insel="'+cdEsc(i.slug)+'">'+_insSteckbrief(i,dlc);
-  if(A.length>=3)h+='<nav class="cd-pills ins-anker" aria-label="Abschnitte">'+A.map(function(a){
+  if(A.length>=3)h+='<nav class="cd-pills ins-anker" aria-label="Sections">'+A.map(function(a){
     return '<button type="button" class="cd-pill" data-ins-sprung="ins-a-'+a[0]+'"><span>'+cdEsc(a[2])+'</span><span class="cd-pill-n">'+a[3]+'</span></button>';}).join('')+'</nav>';
-  if(!A.length)h+=cdNote('Zu dieser Insel sind bisher keine Einzelheiten erfasst.',{kind:'info'});
+  if(!A.length)h+=cdNote('No details have been recorded for this island yet.',{kind:'info'});
   h+=A.map(function(a){return _insAbs(a[0],a[1],a[3],a[4]);}).join('');
   h+=_insQuellen(i);
-  if(pv||nx)h+='<nav class="ins-nav" aria-label="Weitere Inseln">'+_insNavKarte(pv,'v')+_insNavKarte(nx,'n')+'</nav>';
+  if(pv||nx)h+='<nav class="ins-nav" aria-label="More islands">'+_insNavKarte(pv,'v')+_insNavKarte(nx,'n')+'</nav>';
   return {kopf:_insKopfDetail(i,pv,nx,dlc),html:h+'</article>'};
 }
 
@@ -612,7 +613,7 @@ function _insBinden(root){
     if(!e.detail||e.detail.key!==_insBesKey())return;
     var p=document.querySelector('#dr-head-inseln .ins-kz-p');if(!p)return;
     var O=_insOrdnung(),bes=_insBesucht(),done=O.dlc.filter(function(i){return bes.has(cdSlug(_insDlcE(i).name));}).length;
-    p.innerHTML=cdProg(done,O.dlc.length,done+' von '+O.dlc.length+' Inseln besucht');
+    p.innerHTML=cdProg(done,O.dlc.length,done+' of '+O.dlc.length+' islands visited');
   });
   /* Punkt der Skizze und Inselkarte heben sich gegenseitig hervor (nur Klassen) */
   var cur='';

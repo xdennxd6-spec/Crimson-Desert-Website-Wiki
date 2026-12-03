@@ -31,7 +31,7 @@ function _loesDatum(d){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||'')); r
 /* Volltext für data-s (wird kleingeschrieben) */
 function loesText(e){
   if(!e)return '';
-  var t=['Lösung',e.de,e.en,e.kurz,e.abgrenzung].concat(_loesL(e.voraussetzung),_loesL(e.belohnung),_loesL(e.suchbegriffe));
+  var t=['Solution',e.de,e.en,e.kurz,e.abgrenzung].concat(_loesL(e.voraussetzung),_loesL(e.belohnung),_loesL(e.suchbegriffe));
   _loesL(e.schritte).forEach(function(s){ if(typeof s==='object'){t.push(s.t,s.d);} else t.push(s); });
   _loesL(e.hinweise).forEach(function(h){ t.push(typeof h==='object'?h.txt:h); });
   return t.filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
@@ -46,21 +46,21 @@ function loesHtml(e,h){
   if(!e||!e.slug)return '';
   h=Math.min(6,Math.max(3,+h||4));
   var id='loes-'+e.slug,steps=_loesL(e.schritte),unb=steps.filter(function(s){return s&&s.conf==='einzelquelle';}).length;
-  var lage=e.conf==='einzelquelle'?'eine Quelle, unbestätigt':'belegt (mindestens zwei übereinstimmende Quellen)';
-  if(e.conf!=='einzelquelle'&&unb)lage+='; '+unb+(unb===1?' Schritt':' Schritte')+' nur aus einer Quelle (grau markiert)';
+  var lage=e.conf==='einzelquelle'?'one source, unconfirmed':'confirmed (at least two matching sources)';
+  if(e.conf!=='einzelquelle'&&unb)lage+='; '+unb+(unb===1?' step':' steps')+' from one source only (marked gray)';
   var html='<section class="loes" id="'+id+'" data-go-id="'+id+'" aria-labelledby="'+id+'-h">'
-    +'<h'+h+' class="loes-h" id="'+id+'-h"><span class="loes-k">Lösung:</span> '+cdEsc(e.de)+'</h'+h+'>'
+    +'<h'+h+' class="loes-h" id="'+id+'-h"><span class="loes-k">Solution:</span> '+cdEsc(e.de)+'</h'+h+'>'
     +(e.en&&e.en!==e.de?'<p class="loes-en" lang="en">'+cdEsc(e.en)+'</p>':'')
     +(e.kurz?'<p class="loes-kurz">'+cdEsc(e.kurz)+'</p>':'')
-    +(e.abgrenzung?cdNote({h:cdEsc(e.abgrenzung)+(e.abgrenzungLink&&e.abgrenzungLink.sec?' '+cdGoLink(e.abgrenzungLink.sec,e.abgrenzungLink.go||'',e.abgrenzungLink.text||'Ansehen'):'')},{kind:'info',title:'Nicht verwechseln',cls:'loes-note loes-abgr'}):'')
-    +cdFacts([['Voraussetzung',_loesListe(e.voraussetzung)],['Belohnung',_loesListe(e.belohnung)],['Quellenlage',lage]],{cls:'loes-facts'});
+    +(e.abgrenzung?cdNote({h:cdEsc(e.abgrenzung)+(e.abgrenzungLink&&e.abgrenzungLink.sec?' '+cdGoLink(e.abgrenzungLink.sec,e.abgrenzungLink.go||'',e.abgrenzungLink.text||'View'):'')},{kind:'info',title:'Do not confuse',cls:'loes-note loes-abgr'}):'')
+    +cdFacts([['Requirement',_loesListe(e.voraussetzung)],['Reward',_loesListe(e.belohnung)],['Source status',lage]],{cls:'loes-facts'});
   if(steps.length){
     html+='<ol class="cd-stepper loes-steps">'+steps.map(function(s){
       if(typeof s!=='object')s={d:String(s)};
       var u=s.conf==='einzelquelle';
       return '<li'+(u?' class="loes-st-unb"':'')+'>'+(s.t?'<span class="cd-step-t">'+cdEsc(s.t)+'</span>':'')
         +(s.d?'<span class="cd-step-d">'+cdEsc(s.d)+'</span>':'')
-        +(u?'<span class="loes-unb">eine Quelle, unbestätigt</span>':'')+'</li>';
+        +(u?'<span class="loes-unb">one source, unconfirmed</span>':'')+'</li>';
     }).join('')+'</ol>';
   }
   _loesL(e.hinweise).forEach(function(n){
@@ -71,7 +71,7 @@ function loesHtml(e,h){
   var q=_loesL(e.quellen);
   if(q.length){
     var ds=q.map(function(x){return x&&x.datum;}).filter(Boolean),d=ds.length&&ds.every(function(x){return x===ds[0];})?ds[0]:'';
-    html+=cdSrc(q.map(function(x){return typeof x==='object'?{t:x.t||x.url,url:x.url}:x;}),d?'Quellen, nachgelesen am '+_loesDatum(d):'Quellen');
+    html+=cdSrc(q.map(function(x){return typeof x==='object'?{t:x.t||x.url,url:x.url}:x;}),d?'Sources, checked on '+_loesDatum(d):'Sources');
   }
   return html+'</section>';
 }
@@ -104,7 +104,7 @@ function _loesLink(e){
 /* Zeile oben im Karteninhalt: alle Lösungen dieser Karte (eigene und verlinkte), sortiert wie LOESUNGEN */
 function _loesTop(box,slugs){
   var es=slugs.map(function(s){return LOES_IDX[s];}).filter(Boolean);if(!es.length)return false;
-  var html='<span class="loes-top-k">'+cdIcon('key')+'Schritt-für-Schritt-Lösung:</span> '+es.map(_loesLink).join('<span class="loes-top-sep" aria-hidden="true"> · </span>');
+  var html='<span class="loes-top-k">'+cdIcon('key')+'Step-by-step solution:</span> '+es.map(_loesLink).join('<span class="loes-top-sep" aria-hidden="true"> · </span>');
   var p=box.querySelector(':scope>.loes-top');
   if(p){ if(p.getAttribute('data-loes')===slugs.join(' '))return false; p.innerHTML=html; p.setAttribute('data-loes',slugs.join(' ')); return true; }
   p=document.createElement('p');p.className='loes-top';p.setAttribute('data-loes',slugs.join(' '));p.innerHTML=html;
@@ -121,8 +121,8 @@ function _loesChip(el,e){
   if(!anker)return false;
   var chip=document.createElement('span');
   chip.className='tag loes-chip';
-  chip.setAttribute('title','Schritt-für-Schritt-Lösung im Detailteil dieser Karte');
-  chip.innerHTML=cdIcon('key')+'Lösung';
+  chip.setAttribute('title','Step-by-step solution in the details section of this card');
+  chip.innerHTML=cdIcon('key')+'Solution';
   if(nach)anker.parentNode.insertBefore(chip,anker.nextSibling); else anker.appendChild(chip);
   el.setAttribute('data-loes-chip',have.concat(e.slug).join(' '));
   return true;
@@ -148,7 +148,7 @@ function _loesExtra(e){
   }
   var n=_loesL(e.schritte).length;
   box.insertAdjacentHTML('beforeend',cdFold({id:'loes-karte-'+e.slug,title:e.de,lead:e.kurz||'',icon:'✎',tone:'gold',
-    chips:[{t:'Lösung',c:'gold',i:'key'}].concat(n?[{v:n,t:n===1?'Schritt':'Schritte'}]:[]),
+    chips:[{t:'Solution',c:'gold',i:'key'}].concat(n?[{v:n,t:n===1?'Step':'Steps'}]:[]),
     s:loesText(e),body:loesHtml(e,4),cls:'loes-fold',attrs:{'data-loes-s':e.slug}}));
   return true;
 }
@@ -174,7 +174,7 @@ function loesEinhaengen(){
           var nx=el.nextElementSibling;
           if(nx&&nx.classList.contains('loes-verweis')&&(' '+nx.getAttribute('data-loes')+' ').indexOf(' '+e.slug+' ')>-1)return;
           var p=document.createElement('p');p.className='loes-verweis';p.setAttribute('data-loes',e.slug);
-          p.innerHTML='<span class="loes-top-k">'+cdIcon('key')+'Schritt-für-Schritt-Lösung:</span> '+_loesLink(e);
+          p.innerHTML='<span class="loes-top-k">'+cdIcon('key')+'Step-by-step solution:</span> '+_loesLink(e);
           el.parentNode.insertBefore(p,el.nextSibling);n++;return;
         }
         if(!karten.has(el))karten.set(el,[]);karten.get(el).push({e:e,eigen:false});
@@ -206,7 +206,7 @@ function loesEinhaengen(){
         secs.forEach(function(s){try{_reapplyActiveSearch(s);}catch(err){}});
       }
     }
-  }catch(err){ if(window.console)console.error('Lösungen einhängen:',err); }
+  }catch(err){ if(window.console)console.error('Attach solutions:',err); }
   finally{ _loesBusy=false; }
   return n;
 }

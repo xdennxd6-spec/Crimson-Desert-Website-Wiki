@@ -1,0 +1,891 @@
+{
+ "paket": "041-app-02-core",
+ "eintraege": [
+  {
+   "hash": "2890209a09b7",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "So startest du eine Ausbaumission",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "So startest du eine Ausbaumission",
+   "en": "How to start an expansion mission"
+  },
+  {
+   "hash": "c771a1298575",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Camp auf der Karte inspizieren oder direkt zu Ross, Kameraden zuweisen, Zeit vergehen lassen.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Camp auf der Karte inspizieren oder direkt zu Ross, Kameraden zuweisen, Zeit vergehen lassen.",
+   "en": "Inspect the camp on the map or go directly to Ross, assign comrades, let time pass."
+  },
+  {
+   "hash": "58dff81fbcca",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Es kann immer nur <strong>eine</strong> Bau-/Construction-Mission gleichzeitig laufen.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Es kann immer nur <strong>eine</strong> Bau-/Construction-Mission gleichzeitig laufen.",
+   "en": "Only <strong>one</strong> build/Construction mission can run at a time."
+  },
+  {
+   "hash": "bf23f5ade35e",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Es kann immer nur eine Bau-/Construction-Mission gleichzeitig laufen.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Es kann immer nur eine Bau-/Construction-Mission gleichzeitig laufen.",
+   "en": "Only one build/Construction mission can run at a time."
+  },
+  {
+   "hash": "ce4f180cec85",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Die Ausbaumission erscheint nicht? Checkliste",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Die Ausbaumission erscheint nicht? Checkliste",
+   "en": "Expansion mission not showing up? Checklist"
+  },
+  {
+   "hash": "2d0267f63057",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Ist die Questreihe wirklich fertig?",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Ist die Questreihe wirklich fertig?",
+   "begriffe": {
+    "Questreihe": "questline"
+   },
+   "en": "Is the questline really finished?"
+  },
+  {
+   "hash": "ed8ca08f7cc7",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Journal → Fraktionsquests → <em>Gründe des Sonnenaufgangs</em>. Die Ausbau-Quest ist immer der letzte Eintrag der Reihe, das ist mit Abstand die häufigste Ursache.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Journal → Fraktionsquests → <em>Gründe des Sonnenaufgangs</em>. Die Ausbau-Quest ist immer der letzte Eintrag der Reihe, das ist mit Abstand die häufigste Ursache.",
+   "begriffe": {
+    "Gründe des Sonnenaufgangs": "Grounds of the Sunrise",
+    "Fraktionsquests": "Faction Quests"
+   },
+   "en": "Journal → Faction Quests → <em>Grounds of the Sunrise</em>. The expansion quest is always the last entry of the series, by far the most common cause."
+  },
+  {
+   "hash": "55e84135f9fb",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Entsandte zählen nicht. Bei Ross laufende Missionen per <b>„Cancel Mission\"</b> abbrechen. Kameraden und Ressourcen kommen zurück.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Entsandte zählen nicht. Bei Ross laufende Missionen per <b>„Cancel Mission\"</b> abbrechen. Kameraden und Ressourcen kommen zurück.",
+   "en": "Dispatched comrades do not count. Cancel running missions at Ross via <b>“Cancel Mission”</b>. Comrades and resources come back."
+  },
+  {
+   "hash": "af29759943de",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Ist ein Kamerad mit Builder-/Construction-Skill dabei?",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Ist ein Kamerad mit Builder-/Construction-Skill dabei?",
+   "en": "Is a comrade with Builder/Construction skill included?"
+  },
+  {
+   "hash": "18450c71e170",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Ohne ihn erscheint keine Bau-Mission.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Ohne ihn erscheint keine Bau-Mission.",
+   "en": "Without him, no build mission appears."
+  },
+  {
+   "hash": "01bf259fbdb5",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Läuft schon eine Construction-Mission?",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Läuft schon eine Construction-Mission?",
+   "en": "Is a Construction mission already running?"
+  },
+  {
+   "hash": "8cba3d0d5a24",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Es kann immer nur eine gleichzeitig laufen.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Es kann immer nur eine gleichzeitig laufen.",
+   "en": "Only one can run at a time."
+  },
+  {
+   "hash": "aa6eba9a7091",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Ist jemand verletzt?",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Ist jemand verletzt?",
+   "en": "Is anyone injured?"
+  },
+  {
+   "hash": "4102c4264eaf",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "„Severely injured\" blockiert bis zum Ende des Erholungs-Timers.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "„Severely injured\" blockiert bis zum Ende des Erholungs-Timers.",
+   "en": "“Severely injured” blocks until the recovery timer ends."
+  },
+  {
+   "hash": "5a297efdb744",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Als Damiane oder Oongka lassen sich Greymane-Quests nicht vorantreiben (offiziell bekannter Fehler, Stand 21.09.2026 offen).",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Als Damiane oder Oongka lassen sich Greymane-Quests nicht vorantreiben (offiziell bekannter Fehler, Stand 21.09.2026 offen).",
+   "en": "As Damiane or Oongka, Greymane quests cannot be progressed (officially known issue, still open as of 21.09.2026)."
+  },
+  {
+   "hash": "6fd177749186",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zum Durchgehen abhaken (wird nicht gespeichert).",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Zum Durchgehen abhaken (wird nicht gespeichert).",
+   "en": "Check off to work through (not saved)."
+  },
+  {
+   "hash": "9536e17b525c",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "troubleshooting ausbaumission fehlt erscheint nicht checkliste cancel mission ross builder skill questreihe",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "troubleshooting ausbaumission fehlt erscheint nicht checkliste cancel mission ross builder skill questreihe",
+   "en": "troubleshooting expansion mission missing does not appear checklist cancel mission ross builder skill questline"
+  },
+  {
+   "hash": "93adb20436e1",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Erträge vervielfachen",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Erträge vervielfachen",
+   "en": "Multiply yields"
+  },
+  {
+   "hash": "c8cf305e726c",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "So verkürzt du Stufe 4 und 5. Die vier Boni wirken unabhängig voneinander und sind stapelbar.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "So verkürzt du Stufe 4 und 5. Die vier Boni wirken unabhängig voneinander und sind stapelbar.",
+   "en": "How to shorten tiers 4 and 5. The four bonuses work independently of each other and stack."
+  },
+  {
+   "hash": "70cc4a66e817",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Verdoppelt <b>dauerhaft</b> alle Dispatch-Erträge, solange es im Inventar liegt (nicht nutz- oder ablegbar). Drop von <b>Dark Justiciar Mazzul</b> in Burnhand Quarry (Demeniss); Voraussetzung: Kapitel 8 plus die übrigen Demeniss-Fraktionsquests und die House-Byron-Reihe. Der stärkste Beschleuniger überhaupt.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Verdoppelt <b>dauerhaft</b> alle Dispatch-Erträge, solange es im Inventar liegt (nicht nutz- oder ablegbar). Drop von <b>Dark Justiciar Mazzul</b> in Burnhand Quarry (Demeniss); Voraussetzung: Kapitel 8 plus die übrigen Demeniss-Fraktionsquests und die House-Byron-Reihe. Der stärkste Beschleuniger überhaupt.",
+   "begriffe": {
+    "Kapitel": "Chapter",
+    "Fraktionsquests": "Faction Quests",
+    "Inventar": "Inventory",
+    "Demeniss": "Kingdom of Demeniss"
+   },
+   "en": "<b>Permanently</b> doubles all dispatch yields as long as it is in your inventory (cannot be used or dropped). Drop from <b>Dark Justiciar Mazzul</b> in Burnhand Quarry (Kingdom of Demeniss); requirement: Chapter 8 plus the remaining Kingdom of Demeniss faction quests and the House Byron series. The strongest accelerator by far."
+  },
+  {
+   "hash": "d638ce53de26",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Ein Spezialist mit passendem Gold-/Skilled-Skill als Missionsleiter.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Ein Spezialist mit passendem Gold-/Skilled-Skill als Missionsleiter.",
+   "en": "A specialist with a matching Gold/Skilled skill as mission leader."
+  },
+  {
+   "hash": "d6e79d7bef77",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Alle Missionsplätze besetzt.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Alle Missionsplätze besetzt.",
+   "en": "All mission slots filled."
+  },
+  {
+   "hash": "542400ceb8e5",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "bis +200 %",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "bis +200 %",
+   "en": "up to +200%"
+  },
+  {
+   "hash": "031a0546ba27",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Religious Conversion: +2 % pro Blessings-Level in der jeweiligen Region.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Religious Conversion: +2 % pro Blessings-Level in der jeweiligen Region.",
+   "en": "Religious Conversion: +2% per Blessings level in the respective region."
+  },
+  {
+   "hash": "c4fc31a5e24d",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "ertrag multiplikator bonus stapelbar gold spezialist volle plaetze plätze church conversion blessings golden beer mazzul burnhand quarry mecha worker grey-0",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "ertrag multiplikator bonus stapelbar gold spezialist volle plaetze plätze church conversion blessings golden beer mazzul burnhand quarry mecha worker grey-0",
+   "en": "yield multiplier bonus stackable gold specialist full slots church conversion blessings golden beer mazzul burnhand quarry mecha worker grey-0"
+  },
+  {
+   "hash": "5919d58e9445",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<b>Stapelbar:</b> Die vier Boni wirken unabhängig voneinander. <b>Kein Ruf-Gate:</b> Die Kirchen-Boni sind der einzige ruf-artige Modifikator. Ein Reputationssystem als <b>Bedingung</b> für den Ausbau existiert nicht.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<b>Stapelbar:</b> Die vier Boni wirken unabhängig voneinander. <b>Kein Ruf-Gate:</b> Die Kirchen-Boni sind der einzige ruf-artige Modifikator. Ein Reputationssystem als <b>Bedingung</b> für den Ausbau existiert nicht.",
+   "en": "<b>Stackable:</b> The four bonuses work independently of each other. <b>No reputation gate:</b> The church bonuses are the only reputation-like modifier. A reputation system as a <b>condition</b> for the expansion does not exist."
+  },
+  {
+   "hash": "2a78b61cfe70",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Woher die Camp-Ressourcen kommen",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Woher die Camp-Ressourcen kommen",
+   "en": "Where the camp resources come from"
+  },
+  {
+   "hash": "2133b36d4345",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Waffen, Rüstung, Kleidung",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Waffen, Rüstung, Kleidung",
+   "begriffe": {
+    "Rüstung": "Armor",
+    "Waffen": "Weapons"
+   },
+   "en": "Weapons, Armor, Clothing"
+  },
+  {
+   "hash": "9c96fee14854",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Der Flaschenhals der späten Stufen: kommt praktisch nur aus Crafting und Beute. Früh horten.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Der Flaschenhals der späten Stufen: kommt praktisch nur aus Crafting und Beute. Früh horten.",
+   "en": "The bottleneck of the late tiers: comes almost only from crafting and loot. Hoard early."
+  },
+  {
+   "hash": "975d6ee4e89d",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "armaments waffen ruestung rüstung kleidung camp ressource flaschenhals crafting beute spenden carl",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "armaments waffen ruestung rüstung kleidung camp ressource flaschenhals crafting beute spenden carl",
+   "en": "armaments weapons armor clothing camp resource bottleneck crafting loot donations carl"
+  },
+  {
+   "hash": "9ab21a6ca494",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Mining-Dispatches; als Top-Ziel gilt <b>Steinbruch Perwin</b>.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Mining-Dispatches; als Top-Ziel gilt <b>Steinbruch Perwin</b>.",
+   "begriffe": {
+    "Steinbruch Perwin": "Perwin Quarry"
+   },
+   "en": "Mining dispatches; <b>Perwin Quarry</b> counts as the top target."
+  },
+  {
+   "hash": "4665493e8514",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Gerichte und Zutaten",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Gerichte und Zutaten",
+   "begriffe": {
+    "Zutaten": "Ingredients"
+   },
+   "en": "Dishes and ingredients"
+  },
+  {
+   "hash": "13436218f128",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Harvesting-/Farming-Dispatches: <b>Svenholt Ranch</b> (Fleisch), <b>Calpheon Farmhouse</b> (Getreide). Günstigste Kategorie.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Harvesting-/Farming-Dispatches: <b>Svenholt Ranch</b> (Fleisch), <b>Calpheon Farmhouse</b> (Getreide). Günstigste Kategorie.",
+   "begriffe": {
+    "Getreide": "Grain",
+    "Fleisch": "Meat"
+   },
+   "en": "Harvesting/Farming dispatches: <b>Svenholt Ranch</b> (meat), <b>Calpheon Farmhouse</b> (grain). Cheapest category."
+  },
+  {
+   "hash": "db974b08d2d7",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "food nahrung provisions gerichte zutaten harvesting farming svenholt ranch calpheon farmhouse",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "food nahrung provisions gerichte zutaten harvesting farming svenholt ranch calpheon farmhouse",
+   "en": "food provisions dishes ingredients harvesting farming svenholt ranch calpheon farmhouse"
+  },
+  {
+   "hash": "02ed3e42bd45",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Camp-Geld, <b>nicht</b> dein persönliches Silber (eigene Anzeige oben rechts)",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Camp-Geld, <b>nicht</b> dein persönliches Silber (eigene Anzeige oben rechts)",
+   "begriffe": {
+    "Silber": "Silver"
+   },
+   "en": "Camp money, <b>not</b> your personal Silver (separate display top right)"
+  },
+  {
+   "hash": "4ef87c35f83e",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Defence-Dispatches (Top-Ziel <b>Arkosa</b>, ~11K Basisertrag); Kopfgeldjagd; Zinsen auf Goldbarren bei der Bank of Hernand; Wagenhandel. Einzahlen bei Carl über <em>Manage Provisions → Camp Provisions → Donate Funds</em>; Goldbarren sind laut älteren Guides (vor 2.01.00) die schnellste Spendenform.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Defence-Dispatches (Top-Ziel <b>Arkosa</b>, ~11K Basisertrag); Kopfgeldjagd; Zinsen auf Goldbarren bei der Bank of Hernand; Wagenhandel. Einzahlen bei Carl über <em>Manage Provisions → Camp Provisions → Donate Funds</em>; Goldbarren sind laut älteren Guides (vor 2.01.00) die schnellste Spendenform.",
+   "begriffe": {
+    "Goldbarren": "Gold Bar"
+   },
+   "en": "Defence dispatches (top target <b>Arkosa</b>, ~11K base yield); bounty hunting; interest on Gold Bars at the Bank of Hernand; wagon trade. Deposit at Carl via <em>Manage Provisions → Camp Provisions → Donate Funds</em>; per older guides (before 2.01.00), Gold Bars are the fastest way to donate."
+  },
+  {
+   "hash": "f83dd8bdae77",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "camp funds geld silver copper nicht persoenliches persönliches silber arkosa bank of hernand kopfgeld wagenhandel donate funds",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "camp funds geld silver copper nicht persoenliches persönliches silber arkosa bank of hernand kopfgeld wagenhandel donate funds",
+   "en": "camp funds money silver copper not personal personal silver arkosa bank of hernand bounty wagon trade donate funds"
+  },
+  {
+   "hash": "b291e33b502e",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<span class=\"r2b10-ver\">Seit 2.01.00</span> (04.09.2026) bringt das <b>Spenden von Silber</b> die <b>zehnfache Menge Camp-Mittel</b>; den früheren Kurs nennen die Notes nicht. Ob Goldbarren danach noch die schnellste Spendenform sind, ist offen; die Beschreibung der Camp-Mittel in questlog nennt nur Silberspenden und Entsendungen als Quellen (im Spiel prüfen).<br><span class=\"r2b10-ver\">Seit 1.16.00</span> ist der <b>Wagenhandel</b> deutlich stärker gewichtet: Königliche Handelsposten zahlen das Vierfache, der Gesamtgewinn wurde angehoben. Zugleich ist der Bankzins auf <b>±40 Goldbarren</b> je Ausschüttung gedeckelt.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<span class=\"r2b10-ver\">Seit 2.01.00</span> (04.09.2026) bringt das <b>Spenden von Silber</b> die <b>zehnfache Menge Camp-Mittel</b>; den früheren Kurs nennen die Notes nicht. Ob Goldbarren danach noch die schnellste Spendenform sind, ist offen; die Beschreibung der Camp-Mittel in questlog nennt nur Silberspenden und Entsendungen als Quellen (im Spiel prüfen).<br><span class=\"r2b10-ver\">Seit 1.16.00</span> ist der <b>Wagenhandel</b> deutlich stärker gewichtet: Königliche Handelsposten zahlen das Vierfache, der Gesamtgewinn wurde angehoben. Zugleich ist der Bankzins auf <b>±40 Goldbarren</b> je Ausschüttung gedeckelt.",
+   "begriffe": {
+    "Silber": "Silver",
+    "Handelsposten": "Trading Post",
+    "Camp-Mittel": "Camp Funds",
+    "Goldbarren": "Gold Bar"
+   },
+   "en": "<span class=\"r2b10-ver\">Since 2.01.00</span> (04.09.2026), <b>donating Silver</b> yields <b>ten times the amount of Camp Funds</b>; the notes do not state the earlier rate. Whether Gold Bars are still the fastest way to donate afterwards is open; the description of Camp Funds in questlog names only Silver donations and dispatches as sources (check in game).<br><span class=\"r2b10-ver\">Since 1.16.00</span>, <b>wagon trade</b> is weighted much more heavily: Royal Trading Posts pay four times as much, the overall profit was raised. At the same time, bank interest is capped at <b>±40 Gold Bars</b> per payout."
+  },
+  {
+   "hash": "a8636a6d654f",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Spezialmaterialien, die es beim normalen Sammeln nicht gibt",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Spezialmaterialien, die es beim normalen Sammeln nicht gibt",
+   "en": "Special materials not available through normal gathering"
+  },
+  {
+   "hash": "3afb60a64b8c",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "liefert <b>keine</b> Materialien",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "liefert <b>keine</b> Materialien",
+   "begriffe": {
+    "Materialien": "Materials"
+   },
+   "en": "provides <b>no</b> materials"
+  },
+  {
+   "hash": "6dbd96be8510",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "senkt die Gegnerdichte",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "senkt die Gegnerdichte",
+   "en": "reduces enemy density"
+  },
+  {
+   "hash": "113797b49d8f",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<em>Goldbarren-Investitionsmission</em>, neu seit 2.01.00, 04.09.2026; laut questlog in den Stufen konservativ, kühn und aggressiv mit je zwei Varianten und einem Ertrag von 3–5, 3–7 bzw. 2–9 Goldbarren; Einsatz und Laufzeit nennen weder die Notes noch questlog.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<em>Goldbarren-Investitionsmission</em>, neu seit 2.01.00, 04.09.2026; laut questlog in den Stufen konservativ, kühn und aggressiv mit je zwei Varianten und einem Ertrag von 3–5, 3–7 bzw. 2–9 Goldbarren; Einsatz und Laufzeit nennen weder die Notes noch questlog.",
+   "begriffe": {
+    "Goldbarren": "Gold Bar"
+   },
+   "en": "<em>Gold Bar Investment Mission</em>, new since 2.01.00, 04.09.2026; per questlog in the tiers conservative, bold and aggressive with two variants each and a yield of 3–5, 3–7 and 2–9 Gold Bars respectively; neither the notes nor questlog state the stake or duration."
+  },
+  {
+   "hash": "5369373a05f0",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Direktspende an die Vorratstruhe bei Carl Dispatch-Missionen Säubern feindlicher Strongholds die Beute landet automatisch im Camp-Lager Gespendete Items sind unwiederbringlich weg Nichts spenden was du noch für Crafting brauchst",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Direktspende an die Vorratstruhe bei Carl Dispatch-Missionen Säubern feindlicher Strongholds die Beute landet automatisch im Camp-Lager Gespendete Items sind unwiederbringlich weg Nichts spenden was du noch für Crafting brauchst",
+   "en": "Direct donation to the supply chest at Carl Dispatch missions Clearing hostile strongholds the loot lands automatically in camp storage Donated items are gone irretrievably Donate nothing you still need for crafting"
+  },
+  {
+   "hash": "6c479af5a605",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<h4>3 Wege ins Camp-Lager</h4>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<h4>3 Wege ins Camp-Lager</h4>",
+   "en": "<h4>3 ways into camp storage</h4>"
+  },
+  {
+   "hash": "bd2b4b8076e9",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<ol class=\"r2b10-ways\"><li>Direktspende an die Vorratstruhe bei Carl</li><li>Dispatch-Missionen</li><li>Säubern feindlicher Strongholds: die Beute landet automatisch im Camp-Lager.</li></ol>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<ol class=\"r2b10-ways\"><li>Direktspende an die Vorratstruhe bei Carl</li><li>Dispatch-Missionen</li><li>Säubern feindlicher Strongholds: die Beute landet automatisch im Camp-Lager.</li></ol>",
+   "en": "<ol class=\"r2b10-ways\"><li>Direct donation to the supply chest at Carl</li><li>Dispatch missions</li><li>Clearing hostile strongholds: the loot lands automatically in camp storage.</li></ol>"
+  },
+  {
+   "hash": "3b7e45a8fd37",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<h4>Missionstypen und was sie liefern</h4>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<h4>Missionstypen und was sie liefern</h4>",
+   "en": "<h4>Mission types and what they deliver</h4>"
+  },
+  {
+   "hash": "02bcab626553",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Gespendete Items sind <b>unwiederbringlich</b> weg. Nichts spenden, was du noch für Crafting brauchst.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Gespendete Items sind <b>unwiederbringlich</b> weg. Nichts spenden, was du noch für Crafting brauchst.",
+   "en": "Donated items are <b>irretrievably</b> gone. Do not donate anything you still need for crafting."
+  },
+  {
+   "hash": "b62b2c18d0ee",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Kameraden: die harte Kopfzahl",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Kameraden: die harte Kopfzahl",
+   "en": "Comrades: the hard headcount"
+  },
+  {
+   "hash": "08794f8754a8",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<b>37 benannte Graumähnen</b> sind rekrutierbar ",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<b>37 benannte Graumähnen</b> sind rekrutierbar ",
+   "begriffe": {
+    "Graumähnen": "Greymanes"
+   },
+   "en": "<b>37 named Greymanes</b> are recruitable "
+  },
+  {
+   "hash": "d2d29d777fc8",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": ". Fextralifes Artikel zum Greymane Camp nennt keine Gesamtzahl, und questlog führt keine Zählung der Kameraden. Späte Großmissionen binden 8–10 Personen gleichzeitig.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": ". Fextralifes Artikel zum Greymane Camp nennt keine Gesamtzahl, und questlog führt keine Zählung der Kameraden. Späte Großmissionen binden 8–10 Personen gleichzeitig.",
+   "en": ". Fextralife's article on Greymane Camp gives no total, and questlog keeps no count of the comrades. Late large missions tie up 8–10 people at the same time."
+  },
+  {
+   "hash": "c6d842d4ebe3",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Über die <b>„A Rumor in/at …\"-Quests</b> der Greymane-Reihen. Einige erscheinen im Journal als gewöhnliche Nebenquest und sind nicht als Greymane-Quest markiert.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Über die <b>„A Rumor in/at …\"-Quests</b> der Greymane-Reihen. Einige erscheinen im Journal als gewöhnliche Nebenquest und sind nicht als Greymane-Quest markiert.",
+   "begriffe": {
+    "Nebenquest": "side quest"
+   },
+   "en": "Via the <b>“A Rumor in/at …” quests</b> of the Greymane series. Some appear in the Journal as an ordinary side quest and are not marked as a Greymane quest."
+  },
+  {
+   "hash": "bcc795f13b68",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Hängen am Camp-Fortschritt: jeder Ausbau schaltet bessere Skills frei. Entsenden allein gibt <b>keine</b> Erfahrung.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Hängen am Camp-Fortschritt: jeder Ausbau schaltet bessere Skills frei. Entsenden allein gibt <b>keine</b> Erfahrung.",
+   "en": "Tied to camp progress: each expansion unlocks better skills. Dispatching alone gives <b>no</b> experience."
+  },
+  {
+   "hash": "16d4a0f50ef1",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<b>Contribution Workers</b> über das Schlüsselitem <em>Siegel der Hingabe</em> (Tristan the Flame Knight, Flame Knights Castle / West-Demeniss; ab Kapitel 8): 4 Contribution Tokens pro Arbeiter, die nach Missionsende zurückkommen.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<b>Contribution Workers</b> über das Schlüsselitem <em>Siegel der Hingabe</em> (Tristan the Flame Knight, Flame Knights Castle / West-Demeniss; ab Kapitel 8): 4 Contribution Tokens pro Arbeiter, die nach Missionsende zurückkommen.",
+   "begriffe": {
+    "Kapitel": "Chapter",
+    "Siegel der Hingabe": "Seal of Devotion",
+    "Demeniss": "Kingdom of Demeniss"
+   },
+   "en": "<b>Contribution Workers</b> via the key item <em>Seal of Devotion</em> (Tristan the Flame Knight, Flame Knights Castle / western Kingdom of Demeniss; from Chapter 8): 4 Contribution Tokens per worker, which come back after the mission ends."
+  },
+  {
+   "hash": "fec204fcd2d9",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<b>Grey-0 Mecha Workers</b> (ab Kapitel 10/11 über Marni\\'s Steel Armory + <em>Chaya-Forschung</em> in Dewhaven Keep) lassen sich ohne bekanntes Limit bauen, je ",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<b>Grey-0 Mecha Workers</b> (ab Kapitel 10/11 über Marni's Steel Armory + <em>Chaya-Forschung</em> in Dewhaven Keep) lassen sich ohne bekanntes Limit bauen, je ",
+   "begriffe": {
+    "Kapitel": "Chapter",
+    "Chaya-Forschung": "Chaya Research"
+   },
+   "en": "<b>Grey-0 Mecha Workers</b> (from Chapter 10/11 via Marni's Steel Armory + <em>Chaya Research</em> in Dewhaven Keep) can be built with no known limit, each "
+  },
+  {
+   "hash": "395bf5643b5e",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": " Sie haben immer Miner-Skill. Damit löst sich der Kameraden-Engpass endgültig.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": " Sie haben immer Miner-Skill. Damit löst sich der Kameraden-Engpass endgültig.",
+   "en": " They always have the Miner skill. This finally solves the comrade bottleneck."
+  },
+  {
+   "hash": "4f08d459ba43",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Ausfälle",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Ausfälle",
+   "en": "Casualties"
+  },
+  {
+   "hash": "775c85424435",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Kameraden können „severely injured\" werden und stehen bis zum Ablauf des Erholungs-Timers nicht für die Mindest-Kopfzahl zur Verfügung.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Kameraden können „severely injured\" werden und stehen bis zum Ablauf des Erholungs-Timers nicht für die Mindest-Kopfzahl zur Verfügung.",
+   "en": "Comrades can become “severely injured” and are not available for the minimum headcount until the recovery timer runs out."
+  },
+  {
+   "hash": "5a73496ebb90",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Pflicht-Skills Ohne sie startet die jeweilige Mission gar nicht",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Pflicht-Skills Ohne sie startet die jeweilige Mission gar nicht",
+   "en": "Required skills Without them the respective mission does not start at all"
+  },
+  {
+   "hash": "5d079d28ffe8",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Rein ertragssteigernd (optional) sind",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Rein ertragssteigernd (optional) sind",
+   "en": "Purely yield-boosting (optional) are"
+  }
+ ]
+}

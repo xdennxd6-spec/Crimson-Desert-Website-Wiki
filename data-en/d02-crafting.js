@@ -1558,8 +1558,8 @@ const ZUTAT_GRUPPEN={
 };
 function renderZutatGruppen(){const el=document.getElementById('craft-gruppen-body');if(!el||el.dataset.zg)return;el.dataset.zg='1';
  const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const t=n=>typeof deT==='function'?deT(n):n,nn=n=>typeof deN==='function'?deN(n):n;
- el.innerHTML='<p class="zg-intro">Steht im Rezept eine Gruppe, zählt jede Zutat aus ihrer Liste. Mitglieder laut den Rezeptseiten von th.gl, Gruppen laut questlog.</p>'+Object.keys(ZUTAT_GRUPPEN).map(function(k){const g=ZUTAT_GRUPPEN[k];const tk=t(k);
-  return '<div class="zg-g"><h4 class="zg-t">'+h(tk)+(tk!==k?' <span class="zg-en">('+h(k)+')</span>':'')+' <span class="zg-n">'+g.mitglieder.length+' Zutaten</span></h4><p class="zg-m">'+g.mitglieder.map(function(m){return h(nn(m))}).join(', ')+'</p>'+(g.hinweis?'<p class="zg-h">'+h(g.hinweis)+'</p>':'')+'<p class="zg-q">Quelle: '+h(g.quelle)+'</p></div>';}).join('');}
+ el.innerHTML='<p class="zg-intro">If a recipe lists a group, every ingredient from its list counts. Members per the th.gl recipe pages, groups per questlog.</p>'+Object.keys(ZUTAT_GRUPPEN).map(function(k){const g=ZUTAT_GRUPPEN[k];const tk=t(k);
+  return '<div class="zg-g"><h4 class="zg-t">'+h(tk)+(tk!==k?' <span class="zg-en">('+h(k)+')</span>':'')+' <span class="zg-n">'+g.mitglieder.length+' Ingredients</span></h4><p class="zg-m">'+g.mitglieder.map(function(m){return h(nn(m))}).join(', ')+'</p>'+(g.hinweis?'<p class="zg-h">'+h(g.hinweis)+'</p>':'')+'<p class="zg-q">Source: '+h(g.quelle)+'</p></div>';}).join('');}
 // SU Anfang: Sammelübersicht (P3b luecken-fuellen 08.11.2026). Je Art ein Eintrag statt Einzelzeilen; Zahlen, Beispiele und Quellen aus questlog-Spieldaten.
 // preis = Grundwert in Kupfer aus den Spieldaten (bei Händlern mit Kupferpreis gleich dem Kaufpreis, 253 von 254 Angeboten). verweis.karte = Name in COLLECTIBLES, verweis.sec = App-Bereich.
 const SAMMEL_BEREICHE=[{"k": "deko", "l": "Collectible decor"}, {"k": "bau", "l": "Furniture and structures"}, {"k": "handel", "l": "Trade goods"}, {"k": "rest", "l": "Trophies and one-of-a-kind items"}];
@@ -1584,18 +1584,18 @@ const SAMMEL_UEBERSICHT=[
   {"name": "Other", "de": "Einzelstücke", "bereich": "rest", "n": 3, "dlc": 0, "bsp": [["Antumbra Order Directive Box", "Kiste mit Befehlen des Antumbra-Kults"], ["Memory of Turbulence", "Erinnerung an turbulente Zeiten"], ["Tumbleweed", "Steppenläufer"]], "quelle": "Steppe Runner: collectible in the world. Memory of Turbulent Times: mission German \"Erhalte das Artefakt\" (crystal with memories of hidden places in Demeniss). Chest of Antumbra Cult Orders: mission against the rebel leader Fortain and random loot from Antumbra enemies.", "preis": [1, 5], "beleg": "questlog game data (retrieved 06.11.2026)"}
 ];
 function renderSammelUebersicht(){const el=document.getElementById('col-sammel-body');if(!el||el.dataset.su)return;el.dataset.su='1';
- const h=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const z=v=>Number(v).toLocaleString('de-DE');
- const geld=p=>p<100?z(p)+' Kupfer':z(Math.floor(p/100))+' Silber'+(p%100?' '+(p%100)+' Kupfer':'');
+ const h=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const z=v=>Number(v).toLocaleString('en-US');
+ const geld=p=>p<100?z(p)+' Copper':z(Math.floor(p/100))+' Silver'+(p%100?' '+(p%100)+' Copper':'');
  const card=e=>{const s=[e.de,e.name,(SAMMEL_BEREICHE.find(b=>b.k===e.bereich)||{}).l].concat(...e.bsp).join(' ').toLowerCase();
   const v=e.verweis?(e.verweis.karte?'<button type="button" class="ichip su-link" data-jump="'+h(e.verweis.karte)+'" onclick="colJump(this.dataset.jump)">'+h(e.verweis.text)+'</button>':'<button type="button" class="ichip su-link" onclick="showSec(\''+h(e.verweis.sec)+'\')">'+h(e.verweis.text)+'</button>'):'';
-  return '<article class="su-card" data-s="'+h(s)+'"><h5 class="su-t"><span class="su-de">'+h(e.de)+'</span> <span class="su-en">('+h(e.name)+')</span><span class="su-n">'+e.n+'</span></h5>'
-   +(e.dlc?'<p class="su-dlc">davon '+e.dlc+' aus dem DLC</p>':'')
-   +'<p><b>Beispiele</b> '+e.bsp.map(b=>h(b[1])+(b[1]!==b[0]?' <span class="su-en">('+h(b[0])+')</span>':'')).join(', ')+'</p>'
-   +'<p><b>Typische Quelle</b> '+h(e.quelle)+'</p>'
-   +(e.kauf?'<p><b>Kaufpreis</b> '+h(e.kauf)+'</p>':'')
-   +(e.preis?'<p><b>Grundwert</b> '+(e.preis[0]===e.preis[1]?geld(e.preis[0]):geld(e.preis[0])+' bis '+geld(e.preis[1]))+'</p>':'')
+  return '<article class="su-card" data-s="'+h(s)+'"><h5 class="su-t"><span class="su-de">'+h(e.name)+'</span><span class="su-n">'+e.n+'</span></h5>'
+   +(e.dlc?'<p class="su-dlc">of which '+e.dlc+' from the DLC</p>':'')
+   +'<p><b>Examples</b> '+e.bsp.map(b=>h(b[1])+(b[1]!==b[0]?' <span class="su-en">('+h(b[0])+')</span>':'')).join(', ')+'</p>'
+   +'<p><b>Typical source</b> '+h(e.quelle)+'</p>'
+   +(e.kauf?'<p><b>Purchase price</b> '+h(e.kauf)+'</p>':'')
+   +(e.preis?'<p><b>Base value</b> '+(e.preis[0]===e.preis[1]?geld(e.preis[0]):geld(e.preis[0])+' to '+geld(e.preis[1]))+'</p>':'')
    +(e.hinweis?'<p class="su-h">'+h(e.hinweis)+'</p>':'')+(v?'<p class="su-v">'+v+'</p>':'')+'</article>';};
  const ges=SAMMEL_UEBERSICHT.reduce((a,e)=>a+e.n,0);
- el.innerHTML='<p class="su-intro">'+z(ges)+' weitere Gegenstände aus den Spieldaten, nach Art zusammengefasst statt einzeln gelistet: Anzahl, Beispiele, typische Quelle und Grundwert. Der Grundwert steht in Kupfer; bei Händlern, die in Kupfer verkaufen, ist er der Kaufpreis. Quelle: '+h(SAMMEL_UEBERSICHT[0].beleg)+'.</p>'
-  +SAMMEL_BEREICHE.map(b=>{const L=SAMMEL_UEBERSICHT.filter(e=>e.bereich===b.k);if(!L.length)return'';return '<h4 class="su-b">'+h(b.l)+' <span class="su-bn">'+z(L.reduce((a,e)=>a+e.n,0))+' Gegenstände in '+L.length+' Arten</span></h4><div class="su-grid">'+L.map(card).join('')+'</div>';}).join('');}
+ el.innerHTML='<p class="su-intro">'+z(ges)+' more items from the game data, grouped by type instead of listed individually: count, examples, typical source and base value. The base value is given in Copper; for vendors that sell in Copper, it is the purchase price. Source: '+h(SAMMEL_UEBERSICHT[0].beleg)+'.</p>'
+  +SAMMEL_BEREICHE.map(b=>{const L=SAMMEL_UEBERSICHT.filter(e=>e.bereich===b.k);if(!L.length)return'';return '<h4 class="su-b">'+h(b.l)+' <span class="su-bn">'+z(L.reduce((a,e)=>a+e.n,0))+' items in '+L.length+' types</span></h4><div class="su-grid">'+L.map(card).join('')+'</div>';}).join('');}
 // SU Ende

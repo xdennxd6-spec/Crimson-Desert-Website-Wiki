@@ -1,0 +1,37 @@
+{
+ "paket": "051-app-02-core",
+ "eintraege": [
+  {
+   "hash": "b9f70b45f570",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<button type=\"button\" class=\"q5-reset\" onclick=\"if(confirm(\\'Reset all side quest checkmarks?\\')){saveSQ([]);renderSideQuests();renderQuestHero();}\">Haken zurücksetzen</button></div></div>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<button type=\"button\" class=\"q5-reset\" onclick=\"if(confirm('Reset all side quest checkmarks?')){saveSQ([]);renderSideQuests();renderQuestHero();}\">Haken zurücksetzen</button></div></div>",
+   "en": "<button type=\"button\" class=\"q5-reset\" onclick=\"if(confirm('Reset all side quest checkmarks?')){saveSQ([]);renderSideQuests();renderQuestHero();}\">Reset checkmarks</button></div></div>"
+  },
+  {
+   "hash": "7a21e72ad758",
+   "art": "seg",
+   "q": "`",
+   "vor": "}",
+   "roh": "</select></div>\n        <div class=\"sim-actions\">\n          <button class=\"sim-btn\" onclick=\"simSnapshot('A')\">→ In A</button>\n          <button class=\"sim-btn\" onclick=\"simSnapshot('B')\">→ In B</button>\n          <button class=\"sim-btn sim-btn-ghost\" onclick=\"_simSlots={A:null,B:null};simRenderCompare();_simToast('Comparison cleared');\">Vergleich leeren</button>\n        </div>\n      </div>\n      <div class=\"sim-output cd-spot\" data-lenis-prevent>\n        <div class=\"drb1-out-h\"><span class=\"sim-lbl\">Live-Werte</span><span class=\"drb1-out-s\">Waffe, Rüstung, Cores</span></div>\n        <div id=\"sim-readout\"></div>\n        <div id=\"sim-compare\"></div>\n      </div>\n    </div>",
+   "nach": "`",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "</select></div>\n        <div class=\"sim-actions\">\n          <button class=\"sim-btn\" onclick=\"simSnapshot('A')\">→ In A</button>\n          <button class=\"sim-btn\" onclick=\"simSnapshot('B')\">→ In B</button>\n          <button class=\"sim-btn sim-btn-ghost\" onclick=\"_simSlots={A:null,B:null};simRenderCompare();_simToast('Comparison cleared');\">Vergleich leeren</button>\n        </div>\n      </div>\n      <div class=\"sim-output cd-spot\" data-lenis-prevent>\n        <div class=\"drb1-out-h\"><span class=\"sim-lbl\">Live-Werte</span><span class=\"drb1-out-s\">Waffe, Rüstung, Cores</span></div>\n        <div id=\"sim-readout\"></div>\n        <div id=\"sim-compare\"></div>\n      </div>\n    </div>",
+   "begriffe": {
+    "Rüstung": "Armor",
+    "Waffe": "Armed Combat"
+   },
+   "en": "</select></div>\n        <div class=\"sim-actions\">\n          <button class=\"sim-btn\" onclick=\"simSnapshot('A')\">→ To A</button>\n          <button class=\"sim-btn\" onclick=\"simSnapshot('B')\">→ To B</button>\n          <button class=\"sim-btn sim-btn-ghost\" onclick=\"_simSlots={A:null,B:null};simRenderCompare();_simToast('Comparison cleared');\">Clear comparison</button>\n        </div>\n      </div>\n      <div class=\"sim-output cd-spot\" data-lenis-prevent>\n        <div class=\"drb1-out-h\"><span class=\"sim-lbl\">Live stats</span><span class=\"drb1-out-s\">Weapon, armor, cores</span></div>\n        <div id=\"sim-readout\"></div>\n        <div id=\"sim-compare\"></div>\n      </div>\n    </div>"
+  }
+ ]
+}

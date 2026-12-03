@@ -1,0 +1,988 @@
+{
+ "paket": "038-app-02-core",
+ "eintraege": [
+  {
+   "hash": "36f438c1e376",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zum Reittier",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Zum Reittier",
+   "en": "Go to mount"
+  },
+  {
+   "hash": "47146c13ff39",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zur Person",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Zur Person",
+   "en": "Go to character"
+  },
+  {
+   "hash": "44eb29d5c918",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zum Camp",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Zum Camp",
+   "en": "Go to camp"
+  },
+  {
+   "hash": "e01b02353dc3",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zum Kapitel",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Zum Kapitel",
+   "begriffe": {
+    "Kapitel": "Chapter"
+   },
+   "en": "Go to chapter"
+  },
+  {
+   "hash": "621dbd1348d1",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zur Liste",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Zur Liste",
+   "en": "Go to list"
+  },
+  {
+   "hash": "39dd0fa51ab6",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Schwäche: ",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Schwäche: ",
+   "en": "Weakness: "
+  },
+  {
+   "hash": "dfa7c31906e3",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zum Graumähnen-Camp",
+   "nach": "'",
+   "n": 2,
+   "dateien": [
+    "js/app-02-core.js",
+    "data-en/d13-romanze.js"
+   ],
+   "de": "Zum Graumähnen-Camp",
+   "begriffe": {
+    "Graumähnen-Camp": "Greymane Camp"
+   },
+   "en": "Go to Greymane Camp"
+  },
+  {
+   "hash": "b56e53e57e04",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Lage laut Sanctum-Info",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Lage laut Sanctum-Info",
+   "en": "Location per Sanctum info"
+  },
+  {
+   "hash": "1cc7a1c741a9",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Belohnung & Tipp",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Belohnung & Tipp",
+   "en": "Reward & Tip"
+  },
+  {
+   "hash": "fbbbf797d685",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Hake ab, was du erledigt hast. Der Pfeil an jedem Eintrag bringt dich zur passenden Seite im Wiki.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Hake ab, was du erledigt hast. Der Pfeil an jedem Eintrag bringt dich zur passenden Seite im Wiki.",
+   "begriffe": {
+    "Pfeil": "Arrow"
+   },
+   "en": "Check off what you have done. The arrow on each entry takes you to the matching page in the wiki."
+  },
+  {
+   "hash": "e2825944bee5",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": " Alles Verpassbare erledigt oder abgehakt. Gut gespielt!</p>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": " Alles Verpassbare erledigt oder abgehakt. Gut gespielt!</p>",
+   "en": " All missables done or checked off. Well played!</p>"
+  },
+  {
+   "hash": "681d163ce848",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Nicht verpassen",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Nicht verpassen",
+   "en": "Don't miss"
+  },
+  {
+   "hash": "256558fbb037",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Verpassbares, das du noch nicht abgehakt hast. Erledigtes verschwindet aus dieser Liste.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Verpassbares, das du noch nicht abgehakt hast. Erledigtes verschwindet aus dieser Liste.",
+   "en": "Missables you have not checked off yet. Completed items disappear from this list."
+  },
+  {
+   "hash": "9e025e2307c2",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Abgehakte Bosse gelten auch auf der Seite Bosse als besiegt. Sortiert nach Kapitelabschnitten.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Abgehakte Bosse gelten auch auf der Seite Bosse als besiegt. Sortiert nach Kapitelabschnitten.",
+   "en": "Bosses checked off here also count as defeated on the Bosses page. Sorted by chapter section."
+  },
+  {
+   "hash": "5cbd3a5c3174",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Jede Commission gibt +3 Inventarslots, alle ",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Jede Commission gibt +3 Inventarslots, alle ",
+   "en": "Each commission gives +3 inventory slots, all "
+  },
+  {
+   "hash": "04e59a9a29a0",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": ". Für das versteckte Ende nicht erforderlich.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": ". Für das versteckte Ende nicht erforderlich.",
+   "en": ". Not required for the hidden ending."
+  },
+  {
+   "hash": "84489bac5597",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Nach Hexe geordnet, mit Belohnung und Tipp aus der Sanctum-Info. Abhaken zählt auch in der True-Ending-Checkliste.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Nach Hexe geordnet, mit Belohnung und Tipp aus der Sanctum-Info. Abhaken zählt auch in der True-Ending-Checkliste.",
+   "en": "Sorted by witch, with reward and tip from the Sanctum info. Checking off also counts in the True Ending checklist."
+  },
+  {
+   "hash": "062da8a21873",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "mit Boss",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "mit Boss",
+   "en": "with boss"
+  },
+  {
+   "hash": "754689bd51d7",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": " Waffen nach Typ. Der Pfeil öffnet die Waffe mit Quelle und Werten.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": " Waffen nach Typ. Der Pfeil öffnet die Waffe mit Quelle und Werten.",
+   "begriffe": {
+    "Waffen": "Weapons",
+    "Waffe": "Armed Combat",
+    "Pfeil": "Arrow"
+   },
+   "en": " Weapons by type. The arrow opens the weapon with source and stats."
+  },
+  {
+   "hash": "b4b5b82568d9",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Einmalige Items, zeitkritische Quests und Story-Weichen, jeweils mit Tipp. Hake sie ab, sobald sie erledigt sind.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Einmalige Items, zeitkritische Quests und Story-Weichen, jeweils mit Tipp. Hake sie ab, sobald sie erledigt sind.",
+   "en": "One-time items, time-critical quests and story branch points, each with a tip. Check them off as soon as they are done."
+  },
+  {
+   "hash": "511ef4a5bba5",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Steht auf der Seite Quests (erster Reiter). Die Sanctums von hier zählen dort mit.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Steht auf der Seite Quests (erster Reiter). Die Sanctums von hier zählen dort mit.",
+   "en": "Found on the Quests page (first tab). The Sanctums from here count there too."
+  },
+  {
+   "hash": "3522f0dfcf33",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Abhaken direkt bei den Nebenquests auf der Seite Quests.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Abhaken direkt bei den Nebenquests auf der Seite Quests.",
+   "en": "Check off directly at the side quests on the Quests page."
+  },
+  {
+   "hash": "71688e208257",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Als JSON exportieren oder importieren. Gespeichert wird nur in diesem Browser.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Als JSON exportieren oder importieren. Gespeichert wird nur in diesem Browser.",
+   "en": "Export or import as JSON. Data is saved only in this browser."
+  },
+  {
+   "hash": "7872400c63f6",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "fortschritt sichern exportieren importieren export import json backup sicherung tastenkürzel shortcuts gesamt-fortschritt",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "fortschritt sichern exportieren importieren export import json backup sicherung tastenkürzel shortcuts gesamt-fortschritt",
+   "en": "progress save export import export import json backup keyboard shortcuts shortcuts overall-progress"
+  },
+  {
+   "hash": "86188dd05751",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Dein Fortschritt wird nur in diesem Browser gespeichert: Cache/Website-Daten leeren löscht ihn unwiderruflich. Tipp: regelmäßig exportieren. Nur die True-Ending-Checkliste lässt sich zusätzlich per Sync-Code (Menü, „🔑 Sync“) auf andere Geräte übertragen.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Dein Fortschritt wird nur in diesem Browser gespeichert: Cache/Website-Daten leeren löscht ihn unwiderruflich. Tipp: regelmäßig exportieren. Nur die True-Ending-Checkliste lässt sich zusätzlich per Sync-Code (Menü, „🔑 Sync“) auf andere Geräte übertragen.",
+   "en": "Your progress is saved only in this browser: clearing cache/site data deletes it irrevocably. Tip: export regularly. Only the True Ending checklist can additionally be transferred to other devices via sync code (menu, “🔑 Sync”)."
+  },
+  {
+   "hash": "676cc1f8fa0b",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Nur in diesem Browser",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Nur in diesem Browser",
+   "en": "Only in this browser"
+  },
+  {
+   "hash": "01992d27a4ad",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<p>Exportiere deinen kompletten Fortschritt (Bosse, True Ending, Graumähne, Waffen, Verpassbares, Kapitel, Favoriten, Notizen, Kommentare, eigene Builds) als JSON. Kann jederzeit wieder importiert werden.</p>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<p>Exportiere deinen kompletten Fortschritt (Bosse, True Ending, Graumähne, Waffen, Verpassbares, Kapitel, Favoriten, Notizen, Kommentare, eigene Builds) als JSON. Kann jederzeit wieder importiert werden.</p>",
+   "begriffe": {
+    "Kapitel": "Chapter",
+    "Graumähne": "Greymane",
+    "Waffen": "Weapons"
+   },
+   "en": "<p>Export your complete progress (bosses, True Ending, Greymane, weapons, missables, chapters, favorites, notes, comments, custom builds) as JSON. Can be imported again at any time.</p>"
+  },
+  {
+   "hash": "f94bd056165e",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<h4 class=\"r2b6-h4\">Tastenkürzel</h4>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<h4 class=\"r2b6-h4\">Tastenkürzel</h4>",
+   "en": "<h4 class=\"r2b6-h4\">Keyboard shortcuts</h4>"
+  },
+  {
+   "hash": "9b19f172cf6d",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Suche leeren / Menü schließen",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Suche leeren / Menü schließen",
+   "en": "Clear search / close menu"
+  },
+  {
+   "hash": "9525f0f7989c",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Zurück nach oben (ab 300 px Scroll)",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Zurück nach oben (ab 300 px Scroll)",
+   "en": "Back to top (after 300 px of scrolling)"
+  },
+  {
+   "hash": "653388782544",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "</b></span><span class=\"r2b6-cnt-st\">noch offen</span>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "</b></span><span class=\"r2b6-cnt-st\">noch offen</span>",
+   "en": "</b></span><span class=\"r2b6-cnt-st\">still open</span>"
+  },
+  {
+   "hash": "e2e3d1bcdd11",
+   "art": "seg",
+   "q": "`",
+   "vor": "}",
+   "roh": "<p>Noch keine Auswahl. Wähle links eine Waffe, Rüstungsteile oder Cores, die Werte erscheinen hier sofort.</p></div>",
+   "nach": "`",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<p>Noch keine Auswahl. Wähle links eine Waffe, Rüstungsteile oder Cores, die Werte erscheinen hier sofort.</p></div>",
+   "begriffe": {
+    "Waffe": "Armed Combat"
+   },
+   "en": "<p>No selection yet. Choose a weapon, armor pieces or cores on the left, the stats appear here instantly.</p></div>"
+  },
+  {
+   "hash": "eb674595f053",
+   "art": "seg",
+   "q": "`",
+   "vor": "}",
+   "roh": ">Waffensockel belegt: ",
+   "nach": "${",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": ">Waffensockel belegt: ",
+   "en": ">Weapon sockets used: "
+  },
+  {
+   "hash": "6d11bce500ca",
+   "art": "seg",
+   "q": "`",
+   "vor": "}",
+   "roh": " für Waffe, Handschuhe oder Schuhe",
+   "nach": "`",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": " für Waffe, Handschuhe oder Schuhe",
+   "begriffe": {
+    "Handschuhe": "Gloves",
+    "Schuhe": "Footwear",
+    "Waffe": "Armed Combat"
+   },
+   "en": " for weapon, gloves or footwear"
+  },
+  {
+   "hash": "73214f12506e",
+   "art": "seg",
+   "q": "`",
+   "vor": "`",
+   "roh": "<div class=\"sim-sub\">Rüstungs-Boni &amp; Resistenzen</div><div class=\"sim-bonuses\">",
+   "nach": "${",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<div class=\"sim-sub\">Rüstungs-Boni &amp; Resistenzen</div><div class=\"sim-bonuses\">",
+   "en": "<div class=\"sim-sub\">Armor bonuses &amp; resistances</div><div class=\"sim-bonuses\">"
+  },
+  {
+   "hash": "10bf168d978d",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Erst eine Waffe wählen",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Erst eine Waffe wählen",
+   "begriffe": {
+    "Waffe": "Armed Combat"
+   },
+   "en": "Choose a weapon first"
+  },
+  {
+   "hash": "b6f23da23836",
+   "art": "seg",
+   "q": "`",
+   "vor": "`",
+   "roh": "<div class=\"sim-sub\">Vergleich A vs B</div>\n    <table class=\"sim-cmp-tbl\"><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody>\n    <tr class=\"sim-cmp-name\"><td>Waffe</td><td>",
+   "nach": "${",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<div class=\"sim-sub\">Vergleich A vs B</div>\n    <table class=\"sim-cmp-tbl\"><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody>\n    <tr class=\"sim-cmp-name\"><td>Waffe</td><td>",
+   "begriffe": {
+    "Waffe": "Armed Combat"
+   },
+   "en": "<div class=\"sim-sub\">Comparison A vs B</div>\n    <table class=\"sim-cmp-tbl\"><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody>\n    <tr class=\"sim-cmp-name\"><td>Weapon</td><td>"
+  },
+  {
+   "hash": "e9e8ac1f1c0f",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<option value=\"\">— Waffe wählen —</option>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<option value=\"\">— Waffe wählen —</option>",
+   "begriffe": {
+    "Waffe": "Armed Combat"
+   },
+   "en": "<option value=\"\">— Choose weapon —</option>"
+  },
+  {
+   "hash": "dbd6066370d4",
+   "art": "seg",
+   "q": "`",
+   "vor": "`",
+   "roh": "<p class=\"drb1-sim-lead\">Waffe, Rüstung &amp; passive Cores wählen → live aggregierte Werte, zwei Loadouts (A/B) vergleichbar.</p>\n    ",
+   "nach": "${",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<p class=\"drb1-sim-lead\">Waffe, Rüstung &amp; passive Cores wählen → live aggregierte Werte, zwei Loadouts (A/B) vergleichbar.</p>\n    ",
+   "begriffe": {
+    "Rüstung": "Armor",
+    "Waffe": "Armed Combat"
+   },
+   "en": "<p class=\"drb1-sim-lead\">Choose weapon, armor &amp; passive Cores → live aggregated stats, two loadouts (A/B) can be compared.</p>\n    "
+  },
+  {
+   "hash": "ac57871839be",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Hinweis: ATK/DEF werden aus den Rüstungs-Effekttexten summiert (Rüstungswerte = Höchststufe Refinement +10); aktive Skill-Cores haben keine öffentlichen Schadenswerte (nur Buff-Effekte) und zählen hier nur Slots.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Hinweis: ATK/DEF werden aus den Rüstungs-Effekttexten summiert (Rüstungswerte = Höchststufe Refinement +10); aktive Skill-Cores haben keine öffentlichen Schadenswerte (nur Buff-Effekte) und zählen hier nur Slots.",
+   "begriffe": {
+    "Hinweis": "The Thread"
+   },
+   "en": "Note: ATK/DEF are summed from the armor effect texts (armor values = max level Refinement +10); active skill Cores have no public damage values (buff effects only) and count only as slots here."
+  },
+  {
+   "hash": "b807220af656",
+   "art": "seg",
+   "q": "`",
+   "vor": "}",
+   "roh": "\n    <div class=\"sim-grid\">\n      <div class=\"sim-editor cd-spot\">\n        <div class=\"drb1-sg\"><label class=\"sim-lbl\" for=\"sim-weapon\">Waffe</label>\n        <select class=\"fs sim-sel\" id=\"sim-weapon\" aria-label=\"Waffe für den Build-Simulator wählen\" onchange=\"simRecalc()\">",
+   "nach": "${",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "\n    <div class=\"sim-grid\">\n      <div class=\"sim-editor cd-spot\">\n        <div class=\"drb1-sg\"><label class=\"sim-lbl\" for=\"sim-weapon\">Waffe</label>\n        <select class=\"fs sim-sel\" id=\"sim-weapon\" aria-label=\"Waffe für den Build-Simulator wählen\" onchange=\"simRecalc()\">",
+   "begriffe": {
+    "Waffe": "Armed Combat"
+   },
+   "en": "\n    <div class=\"sim-grid\">\n      <div class=\"sim-editor cd-spot\">\n        <div class=\"drb1-sg\"><label class=\"sim-lbl\" for=\"sim-weapon\">Weapon</label>\n        <select class=\"fs sim-sel\" id=\"sim-weapon\" aria-label=\"Choose a weapon for the build simulator\" onchange=\"simRecalc()\">"
+  },
+  {
+   "hash": "9ca11ab020a9",
+   "art": "seg",
+   "q": "`",
+   "vor": "}",
+   "roh": "</select></div>\n        <div class=\"drb1-sg\"><span class=\"sim-lbl\" id=\"sim-armor-lbl\">Rüstung</span>\n        <div id=\"sim-armor-row\" class=\"sim-armor-row\" role=\"group\" aria-labelledby=\"sim-armor-lbl\">",
+   "nach": "${",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "</select></div>\n        <div class=\"drb1-sg\"><span class=\"sim-lbl\" id=\"sim-armor-lbl\">Rüstung</span>\n        <div id=\"sim-armor-row\" class=\"sim-armor-row\" role=\"group\" aria-labelledby=\"sim-armor-lbl\">",
+   "begriffe": {
+    "Rüstung": "Armor"
+   },
+   "en": "</select></div>\n        <div class=\"drb1-sg\"><span class=\"sim-lbl\" id=\"sim-armor-lbl\">Armor</span>\n        <div id=\"sim-armor-row\" class=\"sim-armor-row\" role=\"group\" aria-labelledby=\"sim-armor-lbl\">"
+  },
+  {
+   "hash": "a61c25b864ec",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Verfügbar ab",
+   "nach": "'",
+   "n": 3,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Verfügbar ab",
+   "en": "Available from"
+  },
+  {
+   "hash": "15ebe1eca282",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Key Cores, Skills und Tipp",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Key Cores, Skills und Tipp",
+   "en": "Key Cores, skills and tip"
+  },
+  {
+   "hash": "7ab57a5d2e94",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Empfohlene Loadouts für verschiedene Spielstile. Alle Builds basieren auf Items, die nach dem angegebenen Kapitel verfügbar sind.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Empfohlene Loadouts für verschiedene Spielstile. Alle Builds basieren auf Items, die nach dem angegebenen Kapitel verfügbar sind.",
+   "begriffe": {
+    "Kapitel": "Chapter"
+   },
+   "en": "Recommended loadouts for different playstyles. All builds are based on items that are available after the given chapter."
+  },
+  {
+   "hash": "9557c41e9ea9",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Build-Vorschläge",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Build-Vorschläge",
+   "en": "Build suggestions"
+  },
+  {
+   "hash": "6b5ddb155631",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Camp-Gründung",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Camp-Gründung",
+   "en": "Camp founding"
+  },
+  {
+   "hash": "1732d3c69208",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "kein Ausbau",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "kein Ausbau",
+   "en": "no expansion"
+  },
+  {
+   "hash": "10e5f38f7b48",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Hauptquests First Step to Rebuilding und A Fresh Start, nach dem Sieg über Kailok the Hornsplitter.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Hauptquests First Step to Rebuilding und A Fresh Start, nach dem Sieg über Kailok the Hornsplitter.",
+   "en": "Main quests First Step to Rebuilding and A Fresh Start, after the victory over Kailok the Hornsplitter."
+  },
+  {
+   "hash": "f66c1141f95f",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Lager-Slots",
+   "nach": "'",
+   "n": 7,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Lager-Slots",
+   "en": "Storage slots"
+  },
+  {
+   "hash": "4259b78efd60",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Kapitel 3",
+   "nach": "'",
+   "n": 2,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Kapitel 3",
+   "begriffe": {
+    "Kapitel": "Chapter"
+   },
+   "en": "Chapter 3"
+  },
+  {
+   "hash": "a5afbfb22427",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Auslöser",
+   "nach": "'",
+   "n": 6,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Auslöser",
+   "en": "Trigger"
+  },
+  {
+   "hash": "a7c39ed65793",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Hauptquests <b>Ein erster Schritt zum Wiederaufbau</b> → <b>Ein Neuanfang</b><br><span class=\"r2b10-dim\">Kapitel 3, Unterkapitel „Homestead\"</span>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Hauptquests <b>Ein erster Schritt zum Wiederaufbau</b> → <b>Ein Neuanfang</b><br><span class=\"r2b10-dim\">Kapitel 3, Unterkapitel „Homestead\"</span>",
+   "begriffe": {
+    "Kapitel": "Chapter",
+    "Ein erster Schritt zum Wiederaufbau": "First Step to Rebuilding",
+    "Ein Neuanfang": "A Fresh Start"
+   },
+   "en": "Main quests <b>First Step to Rebuilding</b> → <b>A Fresh Start</b><br><span class=\"r2b10-dim\">Chapter 3, subchapter “Homestead”</span>"
+  },
+  {
+   "hash": "fcb1068cb832",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Sieg über Kailok the Hornsplitter",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Sieg über Kailok the Hornsplitter",
+   "en": "Victory over Kailok the Hornsplitter"
+  },
+  {
+   "hash": "dc1bc544d19b",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Lager",
+   "nach": "'",
+   "n": 6,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Lager",
+   "en": "Storage"
+  },
+  {
+   "hash": "9045f09512f7",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Versorger: Spenden, Vorratstruhe, Item-Recovery, später Contribution-Shop",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Versorger: Spenden, Vorratstruhe, Item-Recovery, später Contribution-Shop",
+   "en": "Provisioner: donations, supply chest, Item Recovery, later Contribution Shop"
+  },
+  {
+   "hash": "fcedf27b71d6",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<p class=\"r2b10-p\">Privatlager 240 Slots (im schwarzen Zelt beim Bett, nutzbar ab Ende Kapitel 3). Erste Kameraden: Luke &amp; Ronald.</p>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<p class=\"r2b10-p\">Privatlager 240 Slots (im schwarzen Zelt beim Bett, nutzbar ab Ende Kapitel 3). Erste Kameraden: Luke &amp; Ronald.</p>",
+   "begriffe": {
+    "Kapitel": "Chapter",
+    "Zelt": "Tent"
+   },
+   "en": "<p class=\"r2b10-p\">Private storage 240 slots (in the black tent next to the bed, usable from the end of Chapter 3). First comrades: Luke &amp; Ronald.</p>"
+  },
+  {
+   "hash": "104f2da36304",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "startzustand starter camp kapitel 3 a fresh start first step to rebuilding carl ross 240 slots luke ronald start freischaltung carl camp provisioner ross dispatch coordinator marius yann duane andrew naira luke ronald privates lager 240 Start kein Ausbau Camp-Gründung Hauptquests First Step to Rebuilding A Fresh Start Kapitel 3 Unterkapitel Homestead Sieg über Kailok the Hornsplitter Versorger Spenden Vorratstruhe Item-Recovery später Contribution-Shop Entsende-Koordinator Privatlager 240 Slots im schwarzen Zelt beim Bett nutzbar ab Ende Kapitel 3 Erste Kameraden Luke Ronald",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "startzustand starter camp kapitel 3 a fresh start first step to rebuilding carl ross 240 slots luke ronald start freischaltung carl camp provisioner ross dispatch coordinator marius yann duane andrew naira luke ronald privates lager 240 Start kein Ausbau Camp-Gründung Hauptquests First Step to Rebuilding A Fresh Start Kapitel 3 Unterkapitel Homestead Sieg über Kailok the Hornsplitter Versorger Spenden Vorratstruhe Item-Recovery später Contribution-Shop Entsende-Koordinator Privatlager 240 Slots im schwarzen Zelt beim Bett nutzbar ab Ende Kapitel 3 Erste Kameraden Luke Ronald",
+   "begriffe": {
+    "Kapitel": "Chapter",
+    "Zelt": "Tent"
+   },
+   "en": "starting state starter camp chapter 3 a fresh start first step to rebuilding carl ross 240 slots luke ronald start unlock carl camp provisioner ross dispatch coordinator marius yann duane andrew naira luke ronald private storage 240 Start no expansion Camp founding Main quests First Step to Rebuilding A Fresh Start Chapter 3 Subchapter Homestead Victory over Kailok the Hornsplitter Provisioner Donations Supply chest Item Recovery later Contribution Shop Dispatch Coordinator Private storage 240 slots in the black tent next to the bed usable from the end of Chapter 3 First comrades Luke Ronald"
+  },
+  {
+   "hash": "95cfcedb4034",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Hauptquest Bustling Hill (Kap. 3, Pioneering), Mission Howling Hill Camp Expansion.",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Hauptquest Bustling Hill (Kap. 3, Pioneering), Mission Howling Hill Camp Expansion.",
+   "begriffe": {
+    "Kap.": "Ch.",
+    "Hauptquest": "main quest"
+   },
+   "en": "Main quest Bustling Hill (Ch. 3, Pioneering), mission Howling Hill Camp Expansion."
+  },
+  {
+   "hash": "fb489bbddfa7",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Hauptquest <b>Bustling Hill</b> (Kap. 3, <em>Pioneering</em>)",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Hauptquest <b>Bustling Hill</b> (Kap. 3, <em>Pioneering</em>)",
+   "begriffe": {
+    "Kap.": "Ch.",
+    "Hauptquest": "main quest"
+   },
+   "en": "Main quest <b>Bustling Hill</b> (Ch. 3, <em>Pioneering</em>)"
+  },
+  {
+   "hash": "3effb7ce26cd",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "<b>Camp am Heulenden Hügel - Erweiterung</b>",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "<b>Camp am Heulenden Hügel - Erweiterung</b>",
+   "begriffe": {
+    "Camp am Heulenden Hügel - Erweiterung": "Howling Hill Camp Expansion"
+   },
+   "en": "<b>Howling Hill Camp Expansion</b>"
+  },
+  {
+   "hash": "01ea26bba173",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Questbelohnung laut questlog: Cat Plate Helm (PowerPyx: keine).",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Questbelohnung laut questlog: Cat Plate Helm (PowerPyx: keine).",
+   "en": "Quest reward per questlog: Cat Plate Helm (PowerPyx: none)."
+  },
+  {
+   "hash": "584b023d5038",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "1 erster ausbau bustling hill pioneering hauptquest howling hill camp expansion 2 rekruten 100 food 250 camp funds 340 slots 17 18 stunden 1. Ausbau Hauptquest Bustling Hill Kap. 3 Pioneering Mission Howling Hill Camp Expansion 2 Kameraden Luke Ronald 100× Food 250× Camp Funds Laufzeit 17–18 Ingame-Stunden Quellen uneins Questbelohnung laut questlog Cat Plate Helm PowerPyx keine 340",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "1 erster ausbau bustling hill pioneering hauptquest howling hill camp expansion 2 rekruten 100 food 250 camp funds 340 slots 17 18 stunden 1. Ausbau Hauptquest Bustling Hill Kap. 3 Pioneering Mission Howling Hill Camp Expansion 2 Kameraden Luke Ronald 100× Food 250× Camp Funds Laufzeit 17–18 Ingame-Stunden Quellen uneins Questbelohnung laut questlog Cat Plate Helm PowerPyx keine 340",
+   "begriffe": {
+    "Kap.": "Ch.",
+    "Hauptquest": "main quest"
+   },
+   "en": "1 first expansion bustling hill pioneering main quest howling hill camp expansion 2 recruits 100 food 250 camp funds 340 slots 17 18 hours 1st Expansion Main quest Bustling Hill Ch. 3 Pioneering Mission Howling Hill Camp Expansion 2 Comrades Luke Ronald 100× Food 250× Camp Funds Duration 17–18 in-game hours Sources disagree Quest reward per questlog Cat Plate Helm PowerPyx none 340"
+  },
+  {
+   "hash": "3fc02fa8a207",
+   "art": "js",
+   "q": "'",
+   "vor": "'",
+   "roh": "Fraktionsquest Expanding the Camp, Ende der Reihe Embers of Return (7 Quests).",
+   "nach": "'",
+   "n": 1,
+   "dateien": [
+    "js/app-02-core.js"
+   ],
+   "de": "Fraktionsquest Expanding the Camp, Ende der Reihe Embers of Return (7 Quests).",
+   "begriffe": {
+    "Fraktionsquest": "faction quest"
+   },
+   "en": "Faction quest Expanding the Camp, end of the series Embers of Return (7 quests)."
+  }
+ ]
+}
