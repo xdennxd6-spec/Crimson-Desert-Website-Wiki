@@ -1,0 +1,433 @@
+{
+ "paket": "281-nebenquests",
+ "bereich": "nebenquests",
+ "art": "kurz",
+ "eintraege": [
+  {
+   "id": "d06:SIDE_QUESTS[q=Sigil of Solidarity (Mount-System-Übersicht)].special",
+   "de": "Legendäres System",
+   "hash": "3a2f291b4476",
+   "art": "kurz",
+   "en": "Legendary System"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Legendary Wolf].special",
+   "de": "Legendäre Mount-Quest",
+   "hash": "b01cd1bff58d",
+   "art": "kurz",
+   "en": "Legendary Mount Quest",
+   "dub": [
+    "d06:SIDE_QUESTS[q=White Bear].special",
+    "d06:SIDE_QUESTS[q=Snowwhite Deer].special",
+    "d06:SIDE_QUESTS[q=The Sport Hunter].special",
+    "d06:SIDE_QUESTS[q=Master of the Wetlands].special"
+   ]
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=White Bear].craft",
+   "de": "Kadaver häuten → 'White Bear Claws' → Elowen/Hexe → Craft Abyss Gear → Special Items → 'Amulett der Begleitung (Weißbär)' → benutzen.",
+   "hash": "7b21df4b3277",
+   "art": "kurz",
+   "en": "Skin the carcass → 'White Bear Claws' → Elowen/witch → Craft Abyss Gear → Special Items → 'Sigil of Solidarity (White Bear)' → use."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Snowwhite Deer].craft",
+   "de": "Häuten → 'Snowwhite Deer Antlers' → Hexe → Craft Abyss Gear → Special Items → 'Amulett der Begleitung (Weißer Hirsch)' → benutzen.",
+   "hash": "914fb1f7006e",
+   "art": "kurz",
+   "en": "Skin → 'Snowwhite Deer Antlers' → witch → Craft Abyss Gear → Special Items → 'Sigil of Solidarity (Snowwhite Deer)' → use."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=The Sport Hunter].craft",
+   "de": "Horn → Elowen (Hexenhaus, Witchwoods, Hernand) → Craft Abyss Gear → Special Items → 'Amulett der Begleitung' → benutzen.",
+   "hash": "692e69069f41",
+   "art": "kurz",
+   "en": "Horn → Elowen (Witch's House, Witchwoods, Hernand) → Craft Abyss Gear → Special Items → 'Sigil of Solidarity' → use."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Master of the Wetlands].craft",
+   "de": "Tusk als Questbelohnung erhalten → beliebige Hexe → Craft Abyss Gear → Special Items → 'Amulett der Begleitung (Steinhauer-Warzenschwein)' → benutzen.",
+   "hash": "ce9abea05f5b",
+   "art": "kurz",
+   "en": "Receive Tusk as quest reward → any witch → Craft Abyss Gear → Special Items → 'Sigil of Solidarity (Rock Tusk Warthog)' → use."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Invention of the Workshop].prereq",
+   "de": "Reihenfolge der Missionen laut questlog; sonst keine Voraussetzung bekannt",
+   "hash": "3ab0d6915f2e",
+   "art": "kurz",
+   "en": "Mission order per questlog; no other prerequisite known"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=The Bandits' Trap].prereq",
+   "de": "Position in der Questreihe nach 'Säufer im Schnapsfass'; harte Sperre nicht belegt",
+   "hash": "d5346f3c5962",
+   "art": "kurz",
+   "en": "Position in the questline after 'Drunkard in the Liquor Barrel'; hard lock not confirmed"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Goddess of Abundance].prereq",
+   "de": "Position in der Reihe 'A Favor for Hernand' nach 'Bells Ringing Again'; harte Sperre nicht belegt",
+   "hash": "c152a2a8e8f5",
+   "art": "kurz",
+   "en": "Position in the 'A Favor for Hernand' questline after 'Bells Ringing Again'; hard lock not confirmed"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Goddess of Abundance].reward",
+   "de": "Gelbbarsch x5, Silberbeutel x1, REN-X-Überwachungsprotokoll x2",
+   "hash": "397ea024da73",
+   "art": "kurz",
+   "en": "Yellow Bass x5, Modest Silver Pouch x1, REN-X Surveillance Record x2"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Path that Connects to House of Healing].prereq",
+   "de": "Position in der Reihe 'A Favor for Hernand' nach 'Göttin des Wohlstands'; harte Sperre nicht belegt",
+   "hash": "2d6d283fa921",
+   "art": "kurz",
+   "en": "Position in the 'A Favor for Hernand' questline after 'Goddess of Abundance'; hard lock not confirmed"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Path that Connects to House of Healing].tip",
+   "de": "Bauprojekt-Auftrag per Dispatch rund um das House of Healing (St. Halssius).",
+   "hash": "1297a16aef63",
+   "art": "kurz",
+   "en": "Construction project request via Dispatch around the House of Healing (St. Halssius)."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Wolf Protecting Hernand].tip",
+   "de": "Bauprojekt-Auftrag per Dispatch (Wolfsstatue als neues Wahrzeichen von Hernand).",
+   "hash": "4e109d614084",
+   "art": "kurz",
+   "en": "Construction project request via Dispatch (wolf statue as new landmark of Hernand)."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Contradiction].prereq",
+   "de": "Mission 'Investigation' (Reihe 'Die Last des Wissens')",
+   "hash": "54b91bb6b848",
+   "art": "kurz",
+   "en": "Mission 'Investigation' ('The Weight of Knowledge' questline)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Contradiction].reward",
+   "de": "Kinetische Kunst-Delfine x1 (questlog); game8 nennt Silber x30 — Widerspruch ungeklärt",
+   "hash": "1bdeadfb7caa",
+   "art": "kurz",
+   "en": "Kinetic Dolphin Family x1 (questlog); game8 lists Silver x30 — discrepancy unresolved"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Stolen Supplies].trigger",
+   "de": "Besorgt wirkenden Mann vor der Burg ansprechen — Auftakt der Reihe 'Ambitionen in den Ruinen'",
+   "hash": "5deabcf10383",
+   "art": "kurz",
+   "en": "Talk to the worried-looking man in front of the castle — start of the 'Ambition in the Ruins' questline"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Search for Leads].reward",
+   "de": "Versiegeltes Abyss-Artefakt x6 (je 1 pro Gespräch)",
+   "hash": "638a0f2ccfe7",
+   "art": "kurz",
+   "en": "Sealed Abyss Artifact x6 (1 per conversation)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Deduction and Revelation of the Culprit].trigger",
+   "de": "Mit dem Soldaten die gesammelten Hinweise ordnen, dann den Tatort stürmen und den Täter stellen",
+   "hash": "04bef98ca799",
+   "art": "kurz",
+   "en": "Sort the collected clues with the soldier, then storm the crime scene and apprehend the culprit"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Deduction and Revelation of the Culprit].reward",
+   "de": "Kinetischer Kunst-Delfin x1",
+   "hash": "3ade734f3355",
+   "art": "kurz",
+   "en": "Kinetic Dolphin x1"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Rhett's Request].trigger",
+   "de": "Gespräch mit Rhett (Schmied von Hernand) in Hernand",
+   "hash": "2d4cc60a566a",
+   "art": "kurz",
+   "en": "Talk to Rhett (Blacksmith of Hernand) in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Rhett's Request].prereq",
+   "de": "Erster benannter Auftrag der Kette 'Tales of the Hernandian Merchants'",
+   "hash": "f818d5387404",
+   "art": "kurz",
+   "en": "First named request of the 'Tales of the Hernandian Merchants' chain"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Renee's Request].prereq",
+   "de": "Ab erstem Hernand-Besuch verfügbar (Kap. 1-2), kein Ruf-Gate; in der Kette nach Anfrage von Rhett",
+   "hash": "a446b3037fd8",
+   "art": "kurz",
+   "en": "Available from the first Hernand visit (Ch. 1-2), no reputation gate; in the chain after Rhett's Request"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Turnali's Request].trigger",
+   "de": "Gespräch mit Turnali (Schmied) in Hernand",
+   "hash": "a2147dffef13",
+   "art": "kurz",
+   "en": "Talk to Turnali (Blacksmith) in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Annabella's Request].trigger",
+   "de": "Gespräch mit Annabella in Hernand",
+   "hash": "9a6706797dfa",
+   "art": "kurz",
+   "en": "Talk to Annabella in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Annabella's Request].reward",
+   "de": "Angelrute x1, Mittelgroße Tasche x1, Trockenfisch x1, Granatapfel-Samen x1",
+   "hash": "7eecc9f4515b",
+   "art": "kurz",
+   "en": "Fishing Rod x1, Medium Bag x1, Dried Fish x1, Pomegranate Seed x1"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Tina's Request].trigger",
+   "de": "Gespräch mit Tina (Schneiderei von Hernand)",
+   "hash": "bfd9eececcc4",
+   "art": "kurz",
+   "en": "Talk to Tina (tailor shop of Hernand)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Bran's Request].trigger",
+   "de": "Gespräch mit Bran (Händler aus Hernand)",
+   "hash": "98dbd36efa59",
+   "art": "kurz",
+   "en": "Talk to Bran (Vendor from Hernand)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Alden's Request].trigger",
+   "de": "Gespräch mit Alden (Provisioner/Laden) in Hernand",
+   "hash": "d5482857fcc6",
+   "art": "kurz",
+   "en": "Talk to Alden (Provisioner/shop) in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Alden's Request].reward",
+   "de": "Mittelgroße Tasche x1, Bauholz x3, Leffris Lederhandschuhe x1 (game8 nennt Bauholz x1)",
+   "hash": "19656f7e5a07",
+   "art": "kurz",
+   "en": "Medium Bag x1, Timber x3, Leffri's Leather Gloves x1 (game8 lists Timber x1)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Bruna's Request].trigger",
+   "de": "Gespräch mit Bruna (Sattlerei) in Hernand",
+   "hash": "826077979989",
+   "art": "kurz",
+   "en": "Talk to Bruna (saddlery) in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Bruna's Request].reward",
+   "de": "Mittelgroße Tasche x1, Eisenerz x3, Harkias-Lederhandschuhe x1 (game8 nennt Eisenerze x1)",
+   "hash": "25c8bb41bdd6",
+   "art": "kurz",
+   "en": "Medium Bag x1, Iron Ore x3, Harkias Leather Gloves x1 (game8 lists Iron Ores x1)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Grania's Request].trigger",
+   "de": "Gespräch mit Grana (Wirtin in Kharonso)",
+   "hash": "bd8ebd9a1fc6",
+   "art": "kurz",
+   "en": "Talk to Grana (innkeeper in Kharonso)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Ugmon's Request].trigger",
+   "de": "Gespräch mit Uggmon (Händler der Blattgold-Händlergilde)",
+   "hash": "f504820e0445",
+   "art": "kurz",
+   "en": "Talk to Uggmon (Vendor of the Goldleaf Merchant Guild)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Delkin's Request].trigger",
+   "de": "Gespräch mit Delkin (Händler aus Hernand)",
+   "hash": "686ed8ce410c",
+   "art": "kurz",
+   "en": "Talk to Delkin (Vendor from Hernand)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Dahlia's Request].trigger",
+   "de": "Gespräch mit Dahlia in Hernand",
+   "hash": "43088f4d0c38",
+   "art": "kurz",
+   "en": "Talk to Dahlia in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Dahlia's Request].reward",
+   "de": "Mittelgroße Tasche x1, Gerste x3",
+   "hash": "8113fc0a043c",
+   "art": "kurz",
+   "en": "Medium Bag x1, Barley x3"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Nork's Request].trigger",
+   "de": "Gespräch mit Nork (Ausrüstungshändler) in Hernand",
+   "hash": "0666a771c5fa",
+   "art": "kurz",
+   "en": "Talk to Nork (equipment Vendor) in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Berto's Request].trigger",
+   "de": "Gespräch mit Berto in Vellua Village",
+   "hash": "3ae1a0da0640",
+   "art": "kurz",
+   "en": "Talk to Berto in Vellua Village"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Berto's Request].reward",
+   "de": "Mittelgroße Tasche x1, Dreistreifen-Grunzer x1, Versiegeltes Abyss-Artefakt x1",
+   "hash": "6d1294f1802a",
+   "art": "kurz",
+   "en": "Medium Bag x1, Threeline Grunt x1, Sealed Abyss Artifact x1"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Serge's Request].trigger",
+   "de": "Gespräch mit Serge (Händler) in Hernand",
+   "hash": "3c8d8ef21a18",
+   "art": "kurz",
+   "en": "Talk to Serge (Vendor) in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Serge's Request].reward",
+   "de": "Mittelgroße Tasche x1, Wolle x1, Versiegeltes Abyss-Artefakt x1",
+   "hash": "11c1a1596abb",
+   "art": "kurz",
+   "en": "Medium Bag x1, Wool x1, Sealed Abyss Artifact x1"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Prox's Request].trigger",
+   "de": "Gespräch mit Prox in Hernand",
+   "hash": "3f5ba16fb61f",
+   "art": "kurz",
+   "en": "Talk to Prox in Hernand"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Breaking in the Grindstone].prereq",
+   "de": "Erster Auftrag der Kette 'Geschichten von Bewohnern Hernands' (danach 'Robustes Pferd')",
+   "hash": "f8ee6529d95c",
+   "art": "kurz",
+   "en": "First request of the 'Tales of the Hernandian Residents' chain (followed by 'Sturdy Horse')"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Breaking in the Grindstone].reward",
+   "de": "Mittelgroße Tasche x1, Eisenerz x2 (game8 nennt Eisenerze x1)",
+   "hash": "9360f26d2f35",
+   "art": "kurz",
+   "en": "Medium Bag x1, Iron Ore x2 (game8 lists Iron Ores x1)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Sturdy Horse].reward",
+   "de": "Mittelgroße Tasche x1, Karotte x3",
+   "hash": "d74ac6c9aacf",
+   "art": "kurz",
+   "en": "Medium Bag x1, Carrot x3"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Sturdy Horse].tip",
+   "de": "Schritte: ansprechen → wildes Pferd zähmen → Pferd verkaufen; Karotten als Teilbelohnung.",
+   "hash": "a52cf7f27b80",
+   "art": "kurz",
+   "en": "Steps: talk to NPC → tame wild horse → sell horse; carrots as partial reward."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=The Cause of the Stench].prereq",
+   "de": "Kette 'Geschichten von Bewohnern Hernands' nach 'Passionate Farmer' (danach 'A Missing Goat')",
+   "hash": "2413c5ccfc31",
+   "art": "kurz",
+   "en": "Chain 'Tales of the Hernandian Residents' after 'Passionate Farmer' (followed by 'A Missing Goat')"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=The Cause of the Stench].tip",
+   "de": "Aufräum-Auftrag auf einem Hof; Belohnung Mittelgroße Tasche + Stoff.",
+   "hash": "ba101fdb5e54",
+   "art": "kurz",
+   "en": "Cleanup request on a farm; reward Medium Bag + cloth."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Lunchbox of Love].prereq",
+   "de": "Kette 'Geschichten von Bewohnern Hernands' nach 'The Vanished Dye' (danach 'Plenty of Arrows')",
+   "hash": "0b89f74a1bd4",
+   "art": "kurz",
+   "en": "Chain 'Tales of the Hernandian Residents' after 'The Vanished Dye' (followed by 'Plenty of Arrows')"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Lunchbox of Love].reward",
+   "de": "Mittelgroße Tasche x1, Trockenfisch x2",
+   "hash": "fcf7938d855d",
+   "art": "kurz",
+   "en": "Medium Bag x1, Dried Fish x2"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Lunchbox of Love].tip",
+   "de": "Botengang: Proviant zum Ehemann bringen.",
+   "hash": "29016564345c",
+   "art": "kurz",
+   "en": "Errand: bring provisions to the husband."
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Material of Light].trigger",
+   "de": "Lauendell aus der Färberei von Calphade ansprechen (Reihe 'Geschichten der Calphadeaner')",
+   "hash": "73d0d11f2f05",
+   "art": "kurz",
+   "en": "Talk to Lauendell from the dye shop of Calphade ('Tales of the Calphadean Residents' questline)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=For a Stronger Shield].reward",
+   "de": "Zähes Fleisch x5, Mais x5",
+   "hash": "da88f3b2fb15",
+   "art": "kurz",
+   "en": "Tough Meat x5, Corn x5"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Homeward].trigger",
+   "de": "Serkis über die Abreise nach Pailune informieren (Mission 'Die Rückkehr nach Hause')",
+   "hash": "6d5c7890b92b",
+   "art": "kurz",
+   "en": "Inform Serkis about the departure to Pailune (mission 'The Return Home')"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Extinguishing the Last Flames].prereq",
+   "de": "Siehe Fraktionseintrag (Kapitel 2 abgeschlossen, Kailok, der Hornspalter besiegt)",
+   "hash": "2b0ebe9852ba",
+   "art": "kurz",
+   "en": "See faction entry (Chapter 2 completed, Kailok the Hornsplitter defeated)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=A Rumor Fueled by Greed].trigger",
+   "de": "Gerücht über ein wertvolles Dokument im Reventine-Kloster (Geschichten von Bewohnern Hernands)",
+   "hash": "75718f95f1b1",
+   "art": "kurz",
+   "en": "Rumor about a valuable document in Reventine Monastery (Tales of the Hernandian Residents)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Village of the Sick].trigger",
+   "de": "Heiler in Sonnenuntergangstal (Geschichten von Bewohnern Hernands)",
+   "hash": "c9b0da7fc924",
+   "art": "kurz",
+   "en": "Healer in Sunset Valley (Tales of the Hernandian Residents)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Steps of the Waves].trigger",
+   "de": "Gerettet bei einem Hügel nahe Vellua (Geschichten aus den Ecken von Hernand)",
+   "hash": "de469240669a",
+   "art": "kurz",
+   "en": "Rescued near a hill close to Vellua (Tales from the Corners of Hernand)"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=The Price of Coin].reward",
+   "de": "Steuerbescheid x1, Kupfer x5000, Mittelgroße Tasche x1, Glaskunsteinhorn x1",
+   "hash": "a7839a43343d",
+   "art": "kurz",
+   "en": "Tax Notice x1, Copper x5000, Medium Bag x1, Unicorn Glass Art x1"
+  },
+  {
+   "id": "d06:SIDE_QUESTS[q=Woman Who Lost Her Husband].trigger",
+   "de": "Frau spricht den Spieler an (Geschichten nach Hernand)",
+   "hash": "866491c25634",
+   "art": "kurz",
+   "en": "Woman approaches the player (Tales after Hernand)"
+  }
+ ]
+}

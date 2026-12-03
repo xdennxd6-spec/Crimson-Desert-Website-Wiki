@@ -1,0 +1,1695 @@
+{
+ "_hinweis": "Oberflächentexte der englischen Fassung, angewandt von scripts/gen-en.mjs (Format dort im Kopf). Schlüssel nach Bereich (rahmen, kommentare, waffen, itk, vergleich, fundort, start). vor/nach sind Anker im Quelltext von index.html und werden nicht übersetzt; js = Anführungszeichen des JS-Strings, in dem der Text steht. Texte, mit denen der Code rechnet (Filterwerte, Regexe, Vergleiche), gehören nicht hierher, sondern in CODE_PATCHES von gen-en.",
+ "rahmen.schliessen.aria": {
+  "de": "Schließen",
+  "en": "Close",
+  "ctx": "aria-label der Schließen-Knöpfe aller Fenster",
+  "vor": "aria-label=\"",
+  "nach": "\"",
+  "n": "*"
+ },
+ "rahmen.schliessen.title": {
+  "de": "Schließen",
+  "en": "Close",
+  "ctx": "title des Schließen-Knopfs im Sync-Fenster",
+  "vor": "title=\"",
+  "nach": "\"",
+  "n": "*"
+ },
+ "rahmen.schliessen.knopf": {
+  "de": "✕ Schließen",
+  "en": "✕ Close",
+  "ctx": "Knopftext in den Vergleichsfenstern",
+  "nach": "</button>",
+  "n": "*"
+ },
+ "rahmen.einstellungen.title": {
+  "de": "Einstellungen",
+  "en": "Settings",
+  "ctx": "Zahnrad im Hilfe-Fenster (title)",
+  "vor": "<summary title=\"",
+  "nach": "\" aria-label=\"Einstellungen\">"
+ },
+ "rahmen.einstellungen.aria": {
+  "de": "Einstellungen",
+  "en": "Settings",
+  "ctx": "Zahnrad im Hilfe-Fenster (aria-label)",
+  "vor": "\" aria-label=\"",
+  "nach": "\">&#9881;"
+ },
+ "rahmen.leiste.nav": {
+  "de": "Kategorien",
+  "en": "Categories",
+  "ctx": "aria-label der linken Leiste",
+  "vor": "<nav id=\"rail\" aria-label=\"",
+  "nach": "\">"
+ },
+ "rahmen.leiste.waehlen": {
+  "de": "Kategorie wählen",
+  "en": "Choose a category",
+  "ctx": "aria-label der Kategorie-Knöpfe",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "rahmen.leiste.suche.title": {
+  "de": "Im Wiki suchen (Strg K)",
+  "en": "Search the wiki (Ctrl K)",
+  "ctx": "Such-Knopf der Leiste (title)",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "rahmen.leiste.suche": {
+  "de": "Suche",
+  "en": "Search",
+  "ctx": "Such-Knopf der Leiste",
+  "vor": "<span>",
+  "nach": "</span></button>"
+ },
+ "rahmen.leiste.modus": {
+  "de": "Modus wechseln",
+  "en": "Switch mode",
+  "ctx": "Modus-Knopf der Leiste (title)",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "rahmen.leiste.tag.html": {
+  "de": "Tag",
+  "en": "Day",
+  "ctx": "Modus-Beschriftung (statisch)",
+  "vor": "<span id=\"railThemeLbl\">",
+  "nach": "</span>"
+ },
+ "rahmen.leiste.tag.js": {
+  "de": "Tag",
+  "en": "Day",
+  "ctx": "Modus-Beschriftung (_syncRailThemeLbl)",
+  "vor": "const map={dark:'",
+  "nach": "',sepia:'Nacht'",
+  "js": "'"
+ },
+ "rahmen.leiste.nacht.js": {
+  "de": "Nacht",
+  "en": "Night",
+  "ctx": "Modus-Beschriftung (_syncRailThemeLbl)",
+  "vor": "sepia:'",
+  "nach": "',amoled:'AMOLED'}",
+  "js": "'"
+ },
+ "rahmen.leiste.tag.fallback": {
+  "de": "Tag",
+  "en": "Day",
+  "ctx": "Modus-Beschriftung, Rückfall",
+  "vor": "el.textContent=map[t]||'",
+  "nach": "';",
+  "js": "'"
+ },
+ "rahmen.menue.nav": {
+  "de": "Seiten der Kategorie",
+  "en": "Pages in this category",
+  "ctx": "aria-label des Menüs",
+  "vor": "<nav id=\"sidebar\" aria-label=\"",
+  "nach": "\">"
+ },
+ "rahmen.menue.schliessen": {
+  "de": "Menü schließen",
+  "en": "Close menu",
+  "ctx": "Griff oben im Handy-Menü",
+  "vor": "<button class=\"sheet-grip\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "rahmen.menue.kategorie": {
+  "de": "Kategorie",
+  "en": "Category",
+  "ctx": "Platzhalter Kategoriename im Menükopf",
+  "vor": "<div class=\"ch-kick\" id=\"conKick\">",
+  "nach": "</div>"
+ },
+ "rahmen.menue.einklappen": {
+  "de": "Menü einklappen",
+  "en": "Collapse menu",
+  "ctx": "Einklapp-Knopf (title und aria-label)",
+  "vor": "\"",
+  "nach": "\"",
+  "n": 2
+ },
+ "rahmen.menue.suche.label": {
+  "de": "Suche",
+  "en": "Search",
+  "ctx": "Beschriftung des Suchfelds",
+  "vor": "<label for=\"si\">",
+  "nach": "</label>"
+ },
+ "rahmen.menue.suche.platzhalter": {
+  "de": "Bosse, Waffen, Quests, Orte...",
+  "en": "Bosses, weapons, quests, places...",
+  "ctx": "Platzhalter des Suchfelds",
+  "vor": "placeholder=\"",
+  "nach": "\""
+ },
+ "rahmen.menue.suche.kbd": {
+  "de": "Ctrl+K oder ⌘K zum Fokussieren",
+  "en": "Ctrl+K or ⌘K to focus",
+  "ctx": "Tastenhinweis am Suchfeld (title)",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "rahmen.menue.liste": {
+  "de": "Seitenauswahl",
+  "en": "Page selection",
+  "ctx": "aria-label der Seitenliste",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "rahmen.menue.zuletzt": {
+  "de": "Zuletzt",
+  "en": "Recent",
+  "ctx": "Überschrift zuletzt besuchter Einträge",
+  "vor": "<div id=\"sb-recent-hd\">",
+  "nach": "</div>"
+ },
+ "rahmen.menue.seite": {
+  "de": "Seite",
+  "en": "page",
+  "ctx": "Seitenzahl im Menükopf (Einzahl, mit Leerzeichen davor)",
+  "vor": "_navPageCount(n){ return n+(n===1?' ",
+  "nach": "':'",
+  "js": "'"
+ },
+ "rahmen.menue.seiten": {
+  "de": "Seiten",
+  "en": "pages",
+  "ctx": "Seitenzahl im Menükopf (Mehrzahl)",
+  "vor": "(n===1?' page':' ",
+  "nach": "'); }",
+  "js": "'"
+ },
+ "rahmen.farbschema.gruppe": {
+  "de": "Farbschema",
+  "en": "Color scheme",
+  "ctx": "aria-label der Farbschema-Gruppe",
+  "vor": "role=\"radiogroup\" aria-label=\"",
+  "nach": "\""
+ },
+ "rahmen.farbschema.tag.title": {
+  "de": "Farbschema Tag (Standard)",
+  "en": "Color scheme Day (default)",
+  "ctx": "Farbschema-Knopf",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "rahmen.farbschema.tag.aria": {
+  "de": "Farbschema: Tag (Standard)",
+  "en": "Color scheme: Day (default)",
+  "ctx": "Farbschema-Knopf",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "rahmen.farbschema.nacht.title": {
+  "de": "Farbschema Nacht (gedämpft)",
+  "en": "Color scheme Night (muted)",
+  "ctx": "Farbschema-Knopf",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "rahmen.farbschema.nacht.aria": {
+  "de": "Farbschema: Nacht",
+  "en": "Color scheme: Night",
+  "ctx": "Farbschema-Knopf",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "rahmen.farbschema.amoled.title": {
+  "de": "Farbschema AMOLED (tiefstes Schwarz)",
+  "en": "Color scheme AMOLED (deepest black)",
+  "ctx": "Farbschema-Knopf",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "rahmen.farbschema.amoled.aria": {
+  "de": "Farbschema: AMOLED",
+  "en": "Color scheme: AMOLED",
+  "ctx": "Farbschema-Knopf",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "rahmen.hilfe.title": {
+  "de": "Tastenkürzel (?)",
+  "en": "Keyboard shortcuts (?)",
+  "ctx": "Hilfe-Knopf (title)",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "rahmen.hilfe.aria": {
+  "de": "Tastenkürzel-Hilfe",
+  "en": "Keyboard shortcuts help",
+  "ctx": "Hilfe-Knopf (aria-label)",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "rahmen.sync.platzhalter": {
+  "de": "Code hier einfügen",
+  "en": "Paste code here",
+  "ctx": "Sync-Fenster, Eingabefeld",
+  "vor": "placeholder=\"",
+  "nach": "\""
+ },
+ "rahmen.toc.kopf": {
+  "de": "Auf dieser Seite",
+  "en": "On this page",
+  "ctx": "Abschnittsliste im Menü (Überschrift)",
+  "vor": "<div class=\"cdx-toc-h\" aria-hidden=\"true\">",
+  "nach": "</div>",
+  "js": "'"
+ },
+ "rahmen.toc.aria": {
+  "de": "Abschnitte dieser Seite",
+  "en": "Sections on this page",
+  "ctx": "Abschnittsliste im Menü (aria-label, zwei Stellen)",
+  "vor": "setAttribute('aria-label','",
+  "n": 2,
+  "js": "'"
+ },
+ "rahmen.suche.highlight": {
+  "de": "(Highlight nur erste 80)",
+  "en": "(only the first 80 highlighted)",
+  "ctx": "Zusatz zur Trefferzahl",
+  "vor": "?' ",
+  "nach": "':''",
+  "js": "'"
+ },
+ "rahmen.suche.direkt": {
+  "de": "Direkt öffnen",
+  "en": "Open directly",
+  "ctx": "Sprungtreffer unter dem Suchfeld (Überschrift)",
+  "vor": "<div class=\"nj-hd\" id=\"njHd\">",
+  "nach": "</div>",
+  "js": "'"
+ },
+ "rahmen.suche.kategorie": {
+  "de": "Kategorie",
+  "en": "Category",
+  "ctx": "Sprungtreffer: Art",
+  "vor": "(h.kind==='res'?'",
+  "nach": "':'Seite')",
+  "js": "'"
+ },
+ "rahmen.suche.seite": {
+  "de": "Seite",
+  "en": "Page",
+  "ctx": "Sprungtreffer: Art",
+  "vor": "?'Category':'",
+  "nach": "')+':</span>",
+  "js": "'"
+ },
+ "rahmen.suche.oeffnen": {
+  "de": "öffnen &rarr;",
+  "en": "open &rarr;",
+  "ctx": "Sprungtreffer: Pfeil",
+  "vor": "<span class=\"nj-go\" aria-hidden=\"true\">",
+  "nach": "</span>",
+  "js": "'"
+ },
+ "rahmen.verwandt": {
+  "de": "Verwandte Seiten",
+  "en": "Related pages",
+  "ctx": "aria-label der Wegweiser im Seitenkopf (drHead)",
+  "vor": "<nav class=\"dr-jump\" aria-label=\"",
+  "nach": "\">",
+  "js": "'"
+ },
+ "kommentare.kopf": {
+  "de": "💬 Feedback &amp; Kommentare",
+  "en": "💬 Feedback &amp; comments",
+  "ctx": "Kommentar-Bereich am Seitenende",
+  "nach": "</h3>"
+ },
+ "kommentare.leer": {
+  "de": "Noch keine Kommentare. Schreib den ersten!",
+  "en": "No comments yet. Be the first!",
+  "ctx": "Kommentar-Bereich ohne Einträge",
+  "vor": "<div class=\"cmt-empty\">",
+  "nach": "</div>",
+  "js": "'"
+ },
+ "kommentare.platzhalter": {
+  "de": "Tipp, Korrektur oder Feedback...",
+  "en": "Tip, correction or feedback...",
+  "ctx": "Kommentarfeld",
+  "vor": "placeholder=\"",
+  "nach": "\""
+ },
+ "kommentare.senden": {
+  "de": "Absenden",
+  "en": "Send",
+  "ctx": "Kommentar abschicken",
+  "vor": ">",
+  "nach": "</button>"
+ },
+ "waffen.h2": {
+  "de": "Waffen <span class=\"sec-t-en\">Weapons</span>",
+  "en": "Weapons",
+  "ctx": "Seitenüberschrift (der englische Zusatz entfällt)",
+  "vor": "<span class=\"sec-sym\">†</span> ",
+  "nach": "</h2>"
+ },
+ "waffen.hinweis": {
+  "de": "Patch 1.13.00: Die meisten Waffen und Sekundärwaffen sind jetzt färbbar (siehe Seite Färbemittel).",
+  "en": "Patch 1.13.00: Most weapons and secondary weapons can now be dyed (see the Dyes page).",
+  "ctx": "Hinweis oben auf der Waffenseite",
+  "vor": "<div>",
+  "nach": "</div>"
+ },
+ "waffen.filter.aria": {
+  "de": "Waffen nach Typ filtern",
+  "en": "Filter weapons by type",
+  "ctx": "Typ-Auswahl (aria-label)",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "waffen.filter.pillen": {
+  "de": "Waffen nach Typ filtern",
+  "en": "Filter weapons by type",
+  "ctx": "Typ-Pillen (label)",
+  "vor": "drSelPillsMount('wf-type',{label:'",
+  "nach": "',",
+  "js": "'"
+ },
+ "waffen.filter.alle": {
+  "de": "Alle Typen",
+  "en": "All types",
+  "ctx": "Typ-Auswahl, erste Option",
+  "vor": "renderWeapons()\"><option value=\"\">",
+  "nach": "</option>"
+ },
+ "waffen.filter.keule": {
+  "de": "Keule / Axt / Hammer",
+  "en": "Mace / Axe / Hammer",
+  "ctx": "Typ-Auswahl, Anzeige für den Filterwert Blunt/Axe",
+  "vor": "<option value=\"Blunt/Axe\">",
+  "nach": "</option>"
+ },
+ "waffen.vergleich.title": {
+  "de": "Zwei Waffen vergleichen",
+  "en": "Compare two weapons",
+  "ctx": "Vergleichen-Knopf (title)",
+  "vor": "title=\"",
+  "nach": "\""
+ },
+ "waffen.vergleich.aria": {
+  "de": "Waffen vergleichen",
+  "en": "Compare weapons",
+  "ctx": "Vergleichen-Knopf (aria-label)",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "waffen.vergleich.knopf": {
+  "de": "⚔️ Vergleichen",
+  "en": "⚔️ Compare",
+  "ctx": "Vergleichen-Knopf",
+  "vor": "aria-label=\"Compare weapons\">",
+  "nach": "</button>"
+ },
+ "waffen.kopf.kicker": {
+  "de": "Ausrüstung",
+  "en": "Equipment",
+  "ctx": "Seitenkopf: Kategorie",
+  "vor": "drHead({kicker:'",
+  "nach": "',title:'Waffen',glyph:'†'",
+  "js": "'"
+ },
+ "waffen.kopf.titel": {
+  "de": "Waffen",
+  "en": "Weapons",
+  "ctx": "Seitenkopf: Titel",
+  "vor": "drHead({kicker:'Equipment',title:'",
+  "nach": "',glyph:'†'",
+  "js": "'"
+ },
+ "waffen.kopf.sub": {
+  "de": "Alle Waffen mit Werten, Fundort und Verfeinerung.",
+  "en": "All weapons with stats, location and Refinement.",
+  "ctx": "Seitenkopf: Untertitel",
+  "vor": "sub:'",
+  "nach": "',",
+  "js": "'"
+ },
+ "waffen.kopf.stat.waffen": {
+  "de": "Waffen",
+  "en": "Weapons",
+  "ctx": "Seitenkopf: Kennzahl",
+  "vor": "stats:[[WEAPONS.length,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "waffen.kopf.stat.typen": {
+  "de": "Typen",
+  "en": "Types",
+  "ctx": "Seitenkopf: Kennzahl",
+  "vor": "[Object.keys(_drA3Cnt).length,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "waffen.kopf.stat.quelle": {
+  "de": "mit Quelle",
+  "en": "with source",
+  "ctx": "Seitenkopf: Kennzahl",
+  "vor": "length,'",
+  "nach": "']],",
+  "js": "'"
+ },
+ "waffen.kopf.link.ruestungen": {
+  "de": "Rüstungen",
+  "en": "Armor",
+  "ctx": "Seitenkopf: Wegweiser",
+  "vor": "links:[['armor','",
+  "nach": "'],['items','Waffen-Upgrade",
+  "js": "'"
+ },
+ "waffen.kopf.link.upgrade": {
+  "de": "Waffen-Upgrade & Refinement",
+  "en": "Weapon upgrades & Refinement",
+  "ctx": "Seitenkopf: Wegweiser",
+  "vor": "['items','",
+  "nach": "','wt-upgrade']",
+  "js": "'"
+ },
+ "waffen.kopf.link.faerbemittel": {
+  "de": "Färbemittel",
+  "en": "Dyes",
+  "ctx": "Seitenkopf: Wegweiser",
+  "vor": "'wt-upgrade'],['dyes','",
+  "nach": "']",
+  "js": "'"
+ },
+ "waffen.kopf.link.dlc": {
+  "de": "DLC · Ausrüstung",
+  "en": "DLC · Equipment",
+  "ctx": "Seitenkopf: Wegweiser",
+  "vor": "['dyes','Dyes'],['dlc-ausruestung','",
+  "nach": "']",
+  "js": "'"
+ },
+ "waffen.karte.sammelimport.title": {
+  "de": "Sammelimport — Quelle nicht recherchiert",
+  "en": "Bulk import — source not researched",
+  "ctx": "Waffenkarte ohne Quelle (title)",
+  "vor": "title=\"",
+  "nach": "\">",
+  "n": "*"
+ },
+ "waffen.karte.sammelimport": {
+  "de": "Sammelimport",
+  "en": "Bulk import",
+  "ctx": "Waffenkarte ohne Quelle (Anzeige; der Vergleich im Code bleibt deutsch)",
+  "vor": "source not researched\">",
+  "nach": "</span>'",
+  "js": "'",
+  "n": "*"
+ },
+ "waffen.karte.icon": {
+  "de": "Waffe-Icon",
+  "en": "Weapon icon",
+  "ctx": "Alt-Text ohne Waffennamen",
+  "vor": "(w.name||'",
+  "nach": "')",
+  "js": "'"
+ },
+ "waffen.karte.quelle-notiz": {
+  "de": "Quelle / Notiz",
+  "en": "Source / Note",
+  "ctx": "Aufklapper der Karten (Waffen, Rüstungen, DLC)",
+  "vor": "')\">",
+  "nach": "</summary>",
+  "n": "*"
+ },
+ "waffen.karte.quelle": {
+  "de": "Quelle",
+  "en": "Source",
+  "ctx": "Zeilenbeschriftung im Aufklapper",
+  "vor": "<span class=\"cl\">",
+  "nach": "</span>",
+  "n": "*"
+ },
+ "waffen.karte.notiz": {
+  "de": "Notiz",
+  "en": "Note",
+  "ctx": "Zeilenbeschriftung im Aufklapper",
+  "vor": "<span class=\"cl\">",
+  "nach": "</span>",
+  "n": "*"
+ },
+ "waffen.karte.fundort-typ": {
+  "de": "Waffe — ",
+  "en": "Weapon — ",
+  "ctx": "Kopfzeile im Fundort-Fenster (danach der Waffentyp)",
+  "vor": "','",
+  "nach": "${w.type}')"
+ },
+ "waffen.karte.fundort-ansehen": {
+  "de": "⌖ Fundort ansehen",
+  "en": "⌖ View location",
+  "ctx": "Fundort-Knopf mit Kartenausschnitt",
+  "vor": "_beIstTeil(name))?'",
+  "nach": "':'",
+  "js": "'"
+ },
+ "waffen.karte.auf-karte": {
+  "de": "📍 Auf Karte",
+  "en": "📍 On map",
+  "ctx": "Fundort-Knopf ohne Kartenausschnitt",
+  "vor": "':'",
+  "nach": "'; }",
+  "js": "'"
+ },
+ "waffen.karte.dlc.title": {
+  "de": "Neu mit dem DLC „",
+  "en": "New with the DLC “",
+  "ctx": "DLC-Kennzeichen (title, danach der DLC-Name)",
+  "vor": "cdEsc(deT('",
+  "nach": "'+e.dlc+'“'))",
+  "js": "'"
+ },
+ "waffen.pager.zurueck": {
+  "de": "‹ Zurück",
+  "en": "‹ Back",
+  "ctx": "Blättern",
+  "vor": "onclick=\"changeWepPage(-1)\">",
+  "nach": "</button>"
+ },
+ "waffen.pager.weiter": {
+  "de": "Weiter ›",
+  "en": "Next ›",
+  "ctx": "Blättern",
+  "vor": "onclick=\"changeWepPage(1)\">",
+  "nach": "</button>"
+ },
+ "waffen.pager.info": {
+  "de": " von ${total} Waffen · Seite ",
+  "en": " of ${total} weapons · page ",
+  "ctx": "Blättern: 1–40 von 517 Waffen · Seite 1/13",
+  "vor": "${shownEnd}",
+  "nach": "${_wepPage+1}",
+  "js": "`"
+ },
+ "itk.lbl.angriff": {
+  "de": "Angriff",
+  "en": "Attack",
+  "ctx": "Itemkarte: Anzeige für den Wert atk/attack",
+  "vor": "angriff)$/i,'",
+  "nach": "','atk']",
+  "js": "'"
+ },
+ "itk.lbl.verteidigung": {
+  "de": "Verteidigung",
+  "en": "Defense",
+  "ctx": "Itemkarte: Anzeige für def/defense",
+  "vor": "verteidigung)$/i,'",
+  "nach": "','def']",
+  "js": "'"
+ },
+ "itk.lbl.angriffstempo": {
+  "de": "Angriffstempo",
+  "en": "Attack Speed",
+  "ctx": "Itemkarte: Anzeige für atk spd",
+  "vor": "attack speed)$/i,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "itk.lbl.bewegung": {
+  "de": "Bewegungstempo",
+  "en": "Move Speed",
+  "ctx": "Itemkarte: Anzeige für move speed",
+  "vor": "move speed$/i,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "itk.lbl.kritrate": {
+  "de": "Krit.-Rate",
+  "en": "Critical Rate",
+  "ctx": "Itemkarte: Anzeige für crit rate",
+  "vor": "rate$/i,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "itk.lbl.krit": {
+  "de": "Krit.",
+  "en": "Crit.",
+  "ctx": "Itemkarte: Anzeige für crit",
+  "vor": "[/^crit$/i,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "itk.lbl.ausdauer": {
+  "de": "Ausdauer-Regen",
+  "en": "Stamina Regen",
+  "ctx": "Itemkarte: Anzeige für stamina-regen",
+  "vor": "regen$/i,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "itk.lbl.blitz": {
+  "de": "Blitz-Resistenz",
+  "en": "Lightning Resistance",
+  "ctx": "Itemkarte: Anzeige für lightning resist",
+  "vor": "(ance)?$/i,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "itk.mat.platte": {
+  "de": "Platte",
+  "en": "Plate",
+  "ctx": "Itemkarte: Material",
+  "vor": "plate:'",
+  "nach": "'",
+  "js": "'"
+ },
+ "itk.mat.leder": {
+  "de": "Leder",
+  "en": "Leather",
+  "ctx": "Itemkarte: Material",
+  "vor": "leather:'",
+  "nach": "'",
+  "js": "'"
+ },
+ "itk.mat.stoff": {
+  "de": "Stoff",
+  "en": "Cloth",
+  "ctx": "Itemkarte: Material",
+  "vor": "cloth:'",
+  "nach": "'",
+  "js": "'"
+ },
+ "itk.mat.kette": {
+  "de": "Kettenhemd",
+  "en": "Chainmail",
+  "ctx": "Itemkarte: Material",
+  "vor": "chainmail:'",
+  "nach": "'",
+  "js": "'"
+ },
+ "itk.lvl": {
+  "de": "Wert bei voller Verfeinerung (+10)",
+  "en": "Value at full Refinement (+10)",
+  "ctx": "Itemkarte: Hinweis am +10-Zeichen",
+  "vor": "<span class=\"itk-lvl\" title=\"",
+  "nach": "\">"
+ },
+ "itk.up": {
+  "de": "durch Verfeinerung",
+  "en": "from Refinement",
+  "ctx": "Itemkarte: Zuwachs (+22 durch Verfeinerung)",
+  "vor": "${mn.ref.v10-mn.ref.v0} ",
+  "nach": "</span>`",
+  "js": "`"
+ },
+ "itk.unique": {
+  "de": "Einzigartiger Effekt",
+  "en": "Unique Effect",
+  "ctx": "Itemkarte: Zwischenüberschrift",
+  "vor": "<div class=\"itk-sub\">",
+  "nach": "${u.n?",
+  "js": "`"
+ },
+ "itk.ref.aria": {
+  "de": "Verfeinerungsstufe",
+  "en": "Refinement level",
+  "ctx": "Itemkarte: Gruppe +0/+10 (aria-label)",
+  "vor": "<div class=\"itk-ref\" role=\"group\" aria-label=\"",
+  "nach": "\">",
+  "js": "'"
+ },
+ "itk.ref.label": {
+  "de": "Verfeinerungsstufe",
+  "en": "Refinement level",
+  "ctx": "Itemkarte: sichtbare Beschriftung über der Gruppe +0/+10",
+  "vor": "<span class=\"itk-fl\" aria-hidden=\"true\">",
+  "nach": "</span><div class=\"itk-ref\"",
+  "js": "'"
+ },
+ "itk.sockel.aria": {
+  "de": "Abyss-Sockel",
+  "en": "Abyss Gear sockets",
+  "ctx": "Itemkarte: Sockelbild (aria-label, davor die Anzahl)",
+  "vor": "aria-label=\"${n} ",
+  "nach": "\">",
+  "js": "`"
+ },
+ "itk.sockel.keine": {
+  "de": "keine",
+  "en": "none",
+  "ctx": "Itemkarte: keine Sockel",
+  "vor": "repeat(n)}</span>`:'",
+  "nach": "';}",
+  "js": "'"
+ },
+ "itk.waffe.verteidigung": {
+  "de": "Verteidigung",
+  "en": "Defense",
+  "ctx": "Itemkarte Waffe: Hauptwert Schild",
+  "vor": "w.def!=null?'",
+  "nach": "':'Angriff',v",
+  "js": "'"
+ },
+ "itk.waffe.angriff": {
+  "de": "Angriff",
+  "en": "Attack",
+  "ctx": "Itemkarte Waffe: Hauptwert",
+  "vor": "w.def!=null?'Defense':'",
+  "nach": "',v,ref",
+  "js": "'"
+ },
+ "itk.waffe.krit": {
+  "de": "Krit.",
+  "en": "Crit.",
+  "ctx": "Itemkarte Waffe: Zeile",
+  "vor": "{l:'",
+  "nach": "',h:crit}",
+  "js": "'"
+ },
+ "itk.waffe.sockel": {
+  "de": "Abyss-Sockel",
+  "en": "Abyss Gear sockets",
+  "ctx": "Itemkarte Waffe: Zeile",
+  "vor": "{l:'",
+  "nach": "',h:slots}",
+  "js": "'"
+ },
+ "itk.waffe.cores": {
+  "de": "Eingebaute Cores",
+  "en": "Built-in cores",
+  "ctx": "Itemkarte Waffe: Zwischenüberschrift",
+  "vor": "{l:'",
+  "nach": "',t:bi}",
+  "js": "'"
+ },
+ "itk.waffe.nicht-erfasst": {
+  "de": "nicht erfasst",
+  "en": "not recorded",
+  "ctx": "Itemkarte Waffe: Wert fehlt (ITK-Block _wepItk: Hauptwert, Krit., Sockel; Kartenvorderseite _wepCardHtml: Crit, Slots)",
+  "vor": "\">",
+  "nach": "</span>",
+  "n": 5,
+  "js": "'"
+ },
+ "itk.waffe.nicht-recherchiert": {
+  "de": "Wert noch nicht recherchiert",
+  "en": "Value not researched yet",
+  "ctx": "Itemkarte Waffe: Hinweis (title) bei Krit. und Sockel, in _wepItk und auf der Kartenvorderseite",
+  "vor": "title=\"",
+  "nach": "\"",
+  "n": 4,
+  "js": "'"
+ },
+ "itk.waffe.kein-crit.title": {
+  "de": "Diese Waffe führt laut questlog.gg und gaming.tools kein Critical-Rate-Feld (Stand 07.09.2026)",
+  "en": "Per questlog.gg and gaming.tools this weapon has no Critical Rate field (as of 07.09.2026)",
+  "ctx": "Itemkarte Waffe: Hinweis (title), in _wepItk und auf der Kartenvorderseite",
+  "vor": "title=\"",
+  "nach": "\"",
+  "js": "'",
+  "n": 2
+ },
+ "itk.waffe.kein-crit": {
+  "de": "kein Crit-Stat",
+  "en": "no crit stat",
+  "ctx": "Itemkarte Waffe: kein Crit-Feld",
+  "vor": "(as of 07.09.2026)\">",
+  "nach": "</span>",
+  "js": "'"
+ },
+ "itk.waffe.wert-nur": {
+  "de": "Wert nur laut ",
+  "en": "Value only per ",
+  "ctx": "Itemkarte Waffe: Hinweis bei unbestätigtem Wert (danach die Quelle), in _wepItk und auf der Kartenvorderseite",
+  "vor": "cdEsc('",
+  "nach": "'+w.val_q)",
+  "js": "'",
+  "n": 2
+ },
+ "itk.unbestaetigt": {
+  "de": "unbestätigt",
+  "en": "unconfirmed",
+  "ctx": "Kennzeichen unbestätigter Werte (Waffen: _wepItk und Kartenvorderseite; Rüstungen: Effektzeile und ITK)",
+  "vor": "\">",
+  "nach": "</i>",
+  "n": 4,
+  "js": "'"
+ },
+ "vergleich.titel": {
+  "de": "⚔️ Waffen-Vergleich",
+  "en": "⚔️ Weapon comparison",
+  "ctx": "Vergleichsfenster: Titel",
+  "vor": "<div class=\"cmp-title\" id=\"ic-title\">",
+  "nach": "</div>"
+ },
+ "vergleich.a": {
+  "de": "Waffe A",
+  "en": "Weapon A",
+  "ctx": "Vergleichsfenster: Auswahl links (aria-label)",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "vergleich.b": {
+  "de": "Waffe B",
+  "en": "Weapon B",
+  "ctx": "Vergleichsfenster: Auswahl rechts (aria-label)",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "vergleich.a.option": {
+  "de": "— Waffe A wählen —",
+  "en": "— Choose weapon A —",
+  "ctx": "Vergleichsfenster: leere Auswahl",
+  "vor": "<option value=\"\">",
+  "nach": "</option>",
+  "js": "'"
+ },
+ "vergleich.b.option": {
+  "de": "— Waffe B wählen —",
+  "en": "— Choose weapon B —",
+  "ctx": "Vergleichsfenster: leere Auswahl",
+  "vor": "<option value=\"\">",
+  "nach": "</option>",
+  "js": "'"
+ },
+ "vergleich.leer": {
+  "de": "Waffe auswählen…",
+  "en": "Select a weapon…",
+  "ctx": "Vergleichsfenster: Spalte ohne Auswahl",
+  "vor": "font-size:12px\">",
+  "nach": "</div>",
+  "js": "'"
+ },
+ "vergleich.quelle": {
+  "de": "Quelle",
+  "en": "Source",
+  "ctx": "Vergleichsfenster: Zeile",
+  "vor": "<span class=\"cmp-row-lbl\">",
+  "nach": "</span>",
+  "js": "`"
+ },
+ "vergleich.notizen": {
+  "de": "Notizen",
+  "en": "Notes",
+  "ctx": "Vergleichsfenster: Zeile",
+  "vor": "<span class=\"cmp-row-lbl\">",
+  "nach": "</span>",
+  "js": "`"
+ },
+ "vergleich.kein-crit": {
+  "de": "kein Crit-Stat (questlog.gg / gaming.tools führen kein Feld)",
+  "en": "no crit stat (questlog.gg / gaming.tools list no field)",
+  "ctx": "Vergleichsfenster: Hinweis (title)",
+  "vor": "title=\"",
+  "nach": "\"",
+  "js": "'"
+ },
+ "vergleich.sammelimport": {
+  "de": "Sammelimport",
+  "en": "Bulk import",
+  "ctx": "Vergleichsfenster: Waffe ohne Quelle",
+  "vor": "<span style=\"color:var(--dim)\">",
+  "nach": "</span>'}",
+  "js": "'"
+ },
+ "fundort.aria": {
+  "de": "Fundort-Details",
+  "en": "Location details",
+  "ctx": "Fundort-Fenster (aria-label)",
+  "vor": "aria-label=\"",
+  "nach": "\""
+ },
+ "fundort.mapgenie": {
+  "de": "MapGenie-Suche eingeben",
+  "en": "Enter this in the MapGenie search",
+  "ctx": "Fundort-Fenster: Suchbegriff",
+  "vor": "<div class=\"loc-modal-search-lbl\">",
+  "nach": "</div>"
+ },
+ "fundort.kopieren": {
+  "de": "Kopieren",
+  "en": "Copy",
+  "ctx": "Fundort-Fenster: Knopf",
+  "vor": "onclick=\"copyLocSearch(false)\">",
+  "nach": "</button>"
+ },
+ "fundort.zur-karte": {
+  "de": "📍 Zur interaktiven Karte →",
+  "en": "📍 Go to the interactive map →",
+  "ctx": "Fundort-Fenster: Knopf",
+  "vor": "onclick=\"goToMap()\">",
+  "nach": "</button>"
+ },
+ "fundort.kopiert": {
+  "de": "✓ Kopiert",
+  "en": "✓ Copied",
+  "ctx": "Rückmeldung nach dem Kopieren",
+  "vor": "btn.textContent='",
+  "nach": "';",
+  "js": "'"
+ },
+ "fundort.typ": {
+  "de": "Fundort",
+  "en": "Location",
+  "ctx": "Fundort-Fenster: Kopfzeile ohne Typ",
+  "vor": "textContent=deT(type)||'",
+  "nach": "';",
+  "js": "'"
+ },
+ "fundort.wo": {
+  "de": "⌖ Wo liegt das",
+  "en": "⌖ Where to find it",
+  "ctx": "Fundort-Fenster mit Kartenausschnitt: Überschrift",
+  "vor": "<div class=\"lm-fo-hd\">",
+  "nach": "${d.reg?",
+  "js": "`"
+ },
+ "fundort.ausschnitt": {
+  "de": "Kartenausschnitt: ",
+  "en": "Map excerpt: ",
+  "ctx": "Fundort-Fenster: Bildnachweis (davor die Quelle)",
+  "vor": "<figcaption class=\"lm-fo-cred\">",
+  "nach": "${d.qUrl?",
+  "js": "`"
+ },
+ "fundort.spielgrafik": {
+  "de": " · Spielgrafik © Pearl Abyss",
+  "en": " · Game graphic © Pearl Abyss",
+  "ctx": "Fundort-Fenster: Bildnachweis",
+  "vor": ":escHtml(deN(d.q))}",
+  "nach": "</figcaption>",
+  "js": "`"
+ },
+ "fundort.alt": {
+  "de": "Karte mit markiertem Fundort von ",
+  "en": "Map with the marked location of ",
+  "ctx": "Fundort-Fenster: Alt-Text (danach der Name)",
+  "vor": "alt=\"",
+  "nach": "${escHtml(deT(name))}",
+  "js": "`"
+ },
+ "start.h2": {
+  "de": "Crimson Desert Wiki: Was suchst du?",
+  "en": "Crimson Desert Wiki: What are you looking for?",
+  "ctx": "Überschrift der Startseite",
+  "vor": "<span class=\"sec-sym\" aria-hidden=\"true\">&#9638;</span> ",
+  "nach": "</h2>"
+ },
+ "start.kicker": {
+  "de": "Wiki-Atlas für Pywel",
+  "en": "Wiki atlas of Pywel",
+  "ctx": "Startseite: Kopf (statisch, Renderer und Bossbereich)",
+  "n": "*"
+ },
+ "start.titel": {
+  "de": "Alle Seiten, sortiert nach dem, was du im Spiel gerade brauchst",
+  "en": "Every page, sorted by what you need in the game right now",
+  "ctx": "Startseite: Kopf (statisch und Renderer)",
+  "n": 2
+ },
+ "start.sub": {
+  "de": "Tippe auf eine Kachel oder suche direkt nach einem Boss, einer Waffe oder einem Ort.",
+  "en": "Tap a tile or search directly for a boss, a weapon or a place.",
+  "ctx": "Startseite: Kopf (statisch und Renderer)",
+  "n": 2
+ },
+ "start.dt.seiten": {
+  "de": "Seiten",
+  "en": "Pages",
+  "ctx": "Startseite: Kennzahl (statisch)",
+  "vor": "<dt>",
+  "nach": "</dt>"
+ },
+ "start.dt.kategorien": {
+  "de": "Kategorien",
+  "en": "Categories",
+  "ctx": "Startseite: Kennzahl (statisch)",
+  "vor": "<dt>",
+  "nach": "</dt>"
+ },
+ "start.dt.bosse": {
+  "de": "Bosse",
+  "en": "Bosses",
+  "ctx": "Startseite: Kennzahl (statisch)",
+  "vor": "<dt>",
+  "nach": "</dt>"
+ },
+ "start.dt.waffen": {
+  "de": "Waffen",
+  "en": "Weapons",
+  "ctx": "Startseite: Kennzahl (statisch)",
+  "vor": "<dt>",
+  "nach": "</dt>"
+ },
+ "start.stat.seiten": {
+  "de": "Seiten",
+  "en": "Pages",
+  "ctx": "Startseite: Kennzahl (Renderer)",
+  "vor": "[[pages.length,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "start.stat.kategorien": {
+  "de": "Kategorien",
+  "en": "Categories",
+  "ctx": "Startseite: Kennzahl (Renderer)",
+  "vor": "[cats.length,'",
+  "nach": "']",
+  "js": "'"
+ },
+ "start.stat.bosse": {
+  "de": "Bosse",
+  "en": "Bosses",
+  "ctx": "Startseite: Kennzahl (Renderer)",
+  "vor": "[num('bosses'),'",
+  "nach": "']",
+  "js": "'"
+ },
+ "start.stat.waffen": {
+  "de": "Waffen",
+  "en": "Weapons",
+  "ctx": "Startseite: Kennzahl (Renderer)",
+  "vor": "[num('weapons'),'",
+  "nach": "']",
+  "js": "'"
+ },
+ "start.suche": {
+  "de": "Suchen: Bosse, Waffen, Quests, Orte …",
+  "en": "Search: bosses, weapons, quests, places …",
+  "ctx": "Startseite: Suchknopf",
+  "vor": "<span class=\"so-search-t\">",
+  "nach": "</span>",
+  "js": "'"
+ },
+ "start.suche.kbd": {
+  "de": "Strg K",
+  "en": "Ctrl K",
+  "ctx": "Startseite: Tastenhinweis",
+  "vor": "<span class=\"so-search-k\" aria-hidden=\"true\">",
+  "nach": "</span>",
+  "js": "'"
+ },
+ "start.beliebt": {
+  "de": "Häufig gesucht",
+  "en": "Popular searches",
+  "ctx": "Startseite: Schnellzugriff",
+  "vor": "id=\"soPopL\">",
+  "nach": "</span>",
+  "js": "'"
+ },
+ "start.beliebt.hauptquests": {
+  "de": "Hauptquests",
+  "en": "Main Quests",
+  "ctx": "Startseite: Schnellzugriff-Chip",
+  "vor": "tab:'mq',label:'",
+  "nach": "'}",
+  "js": "'"
+ },
+ "start.dlc.kicker": {
+  "de": "Neu · erster DLC seit 29.10.2026",
+  "en": "New · first DLC since 29.10.2026",
+  "ctx": "Startseite: DLC-Hinweis",
+  "vor": "<span class=\"r2b11-dlc-k\">",
+  "nach": "</span>",
+  "js": "'"
+ },
+ "start.dlc.text": {
+  "de": "Jede Kategorie hat jetzt eine eigene DLC-Seite „Charting the Unknown“ als letzten Eintrag in der linken Leiste. Direkt hinein:",
+  "en": "Every category now has its own DLC page “Charting the Unknown” as the last entry in the left sidebar. Jump straight in:",
+  "ctx": "Startseite: DLC-Hinweis",
+  "vor": "<p class=\"r2b11-dlc-s\">",
+  "nach": "</p>",
+  "js": "'"
+ },
+ "start.pillen.alle": {
+  "de": "Alle",
+  "en": "All",
+  "ctx": "Startseite: Kategorie-Filter",
+  "vor": "{v:'all',t:'",
+  "nach": "',n:pages.length",
+  "js": "'"
+ },
+ "start.pillen.label": {
+  "de": "Kategorien filtern",
+  "en": "Filter categories",
+  "ctx": "Startseite: Kategorie-Filter (label)",
+  "vor": "label:'",
+  "nach": "',cls:'r2b11-pills'",
+  "js": "'"
+ },
+ "start.kat.start": {
+  "de": "Einsteiger-Tipps, Neuigkeiten und deine Merkliste",
+  "en": "Beginner tips, news and your saved list",
+  "ctx": "Startseite: Beschreibung der Kategorie Start",
+  "vor": "r.id==='start'?'",
+  "nach": "':r.tag",
+  "js": "'"
+ },
+ "start.kachel.oeffnen": {
+  "de": "Seite öffnen",
+  "en": "Open page",
+  "ctx": "Startseite: große Kachel",
+  "vor": "<span class=\"r2b11-cta\">",
+  "nach": "'+cdIcon",
+  "js": "'"
+ },
+ "rahmen.intro.titel": {
+  "de": "👋 Neu hier? Das Wichtigste in Kürze",
+  "en": "👋 New here? The essentials in brief",
+  "ctx": "Einsteiger-Kasten beim ersten Besuch",
+  "vor": "font-size:15px\">",
+  "nach": "</strong>",
+  "js": "'"
+ },
+ "rahmen.intro.ok": {
+  "de": "Verstanden ✕",
+  "en": "Got it ✕",
+  "ctx": "Einsteiger-Kasten: Knopf",
+  "vor": "cursor:pointer\">",
+  "nach": "</button>",
+  "js": "'"
+ },
+ "rahmen.intro.1": {
+  "de": "<b>Fortschritt abhaken:</b> Bosse, Waffen &amp; Checklisten lassen sich anklicken — alles wird lokal gespeichert.",
+  "en": "<b>Track progress:</b> bosses, weapons &amp; checklists can be ticked off — everything is saved locally.",
+  "ctx": "Einsteiger-Kasten: Punkt 1",
+  "vor": "<li>",
+  "nach": "</li>",
+  "js": "'"
+ },
+ "rahmen.intro.2": {
+  "de": "<b>Merkliste:</b> Das ☆ an Karten sammelt deine wichtigsten Einträge in der Merkliste.",
+  "en": "<b>Saved list:</b> the ☆ on cards collects your most important entries in your saved list.",
+  "ctx": "Einsteiger-Kasten: Punkt 2",
+  "vor": "<li>",
+  "nach": "</li>",
+  "js": "'"
+ },
+ "rahmen.intro.3": {
+  "de": "<b>Suche:</b> <kbd>Strg</kbd>+<kbd>K</kbd> oder <kbd>/</kbd> durchsucht alle Seiten gleichzeitig.",
+  "en": "<b>Search:</b> <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd> searches every page at once.",
+  "ctx": "Einsteiger-Kasten: Punkt 3",
+  "vor": "<li>",
+  "nach": "</li>",
+  "js": "'"
+ },
+ "rahmen.intro.4": {
+  "de": "<b>Sync:</b> Mit „🔑 Sync“ (unten im Menü) überträgst du deine True-Ending-Checkliste per Sync-Code auf andere Geräte, ohne Konto. Alles andere bleibt in diesem Browser.",
+  "en": "<b>Sync:</b> with “🔑 Sync” (at the bottom of the menu) you transfer your True Ending checklist to other devices with a sync code, no account needed. Everything else stays in this browser.",
+  "ctx": "Einsteiger-Kasten: Punkt 4",
+  "vor": "<li>",
+  "nach": "</li>",
+  "js": "'"
+ },
+ "rahmen.menue.ausklappen": {
+  "de": "Menü ausklappen",
+  "en": "Expand menu",
+  "ctx": "Knopf zum Ausklappen des Menüs (title und aria-label)",
+  "vor": "\"",
+  "nach": "\"",
+  "n": 2
+ },
+ "hilfe.titel": {
+  "de": "⌨️ Tastenkürzel",
+  "en": "⌨️ Keyboard shortcuts",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<h2 id=\"help-title\">",
+  "nach": "</h2>"
+ },
+ "hilfe.lead": {
+  "de": "Navigation und Aktionen ohne Maus.",
+  "en": "Navigation and actions without a mouse.",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<p>",
+  "nach": "</p>"
+ },
+ "hilfe.suchfeld": {
+  "de": "Suchfeld öffnen",
+  "en": "Open the search field",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.oder": {
+  "de": "oder",
+  "en": "or",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"kbd\">/</span> ",
+  "nach": " <span class=\"kbd\">Strg K</span>"
+ },
+ "hilfe.strgk": {
+  "de": "Strg K",
+  "en": "Ctrl K",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"kbd\">",
+  "nach": "</span>"
+ },
+ "hilfe.esc": {
+  "de": "Suche, Menü oder Fenster schließen",
+  "en": "Close search, menu or window",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.hilfe": {
+  "de": "Diese Hilfe öffnen",
+  "en": "Open this help",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.zufall": {
+  "de": "Zufälligen Boss würfeln",
+  "en": "Roll a random boss",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.farbschema": {
+  "de": "Farbschema wechseln",
+  "en": "Switch color scheme",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.abschnitte": {
+  "de": "Abschnitte der Seite anspringen: Liste „Auf dieser Seite“ unter der aktiven Seite im Menü, am Handy der Knopf „Abschnitte“ oben",
+  "en": "Jump to sections of the page: the “On this page” list below the active page in the menu, on phones the “Sections” button at the top",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.seite-oeffnen": {
+  "de": "Seite öffnen (erst g, dann Buchstabe)",
+  "en": "Open a page (press g, then a letter)",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "margin:18px 0 6px\">",
+  "nach": "</div>"
+ },
+ "hilfe.start": {
+  "de": "Übersicht (Start)",
+  "en": "Overview (Start)",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.kampf": {
+  "de": "Bosse / Fähigkeiten / Builds / Entwaffnen",
+  "en": "Bosses / Skills / Builds / Disarm",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.ausruestung": {
+  "de": "Waffen / Rüstungen / Accessoires / Abyss-Ausrüstung / Hexen &amp; Fusion",
+  "en": "Weapons / Armor / Accessories / Abyss Gear / Witches &amp; Fusion",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.quests": {
+  "de": "Quests / Kapitel-Guide / Checklisten / Trophäen",
+  "en": "Quests / Chapter Guide / Checklists / Trophies",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.welt": {
+  "de": "Karte / Orte &amp; Glocken / Reittiere / Haustiere / Geheimnisse",
+  "en": "Map / Locations &amp; Bells / Mounts / Pets / Secrets",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.sammeln": {
+  "de": "Herstellen &amp; Farmen / Materialien &amp; Items",
+  "en": "Crafting &amp; Farming / Materials &amp; Items",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.start2": {
+  "de": "Patch-Notes / Roadmap / Merkliste",
+  "en": "Patch Notes / Roadmap / Saved",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "<span class=\"help-desc\">",
+  "nach": "</span>"
+ },
+ "hilfe.tipp": {
+  "de": "Tipp: Die Adresse in der Browserzeile enthält Seite und Suchbegriff, zum Teilen einfach kopieren, z.B.",
+  "en": "Tip: the address in the browser bar contains the page and the search term, just copy it to share, e.g.",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "padding-top:11px\">",
+  "nach": " <code"
+ },
+ "hilfe.animation": {
+  "de": "Animationen ausschalten",
+  "en": "Turn off animations",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "onchange=\"if(window.cdMotion)cdMotion.setPref(this.checked?'off':'auto')\"> ",
+  "nach": " <span>"
+ },
+ "hilfe.animation2": {
+  "de": "(weiches Scrollen, Einblenden)",
+  "en": "(smooth scrolling, fade-ins)",
+  "ctx": "Hilfe-Fenster (Knopf ? im Menü)",
+  "vor": "Turn off animations <span>",
+  "nach": "</span>"
+ },
+ "sync.titel": {
+  "de": "Sync-Code",
+  "en": "Sync code",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "<h2 id=\"sync-title\">",
+  "nach": "</h2>"
+ },
+ "sync.lead1": {
+  "de": "Übertrage deine",
+  "en": "Transfer your",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "<p>",
+  "nach": " <b>True-Ending-Checkliste</b>"
+ },
+ "sync.lead2": {
+  "de": "True-Ending-Checkliste",
+  "en": "True Ending checklist",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "Transfer your <b>",
+  "nach": "</b>"
+ },
+ "sync.lead3": {
+  "de": "ohne Konto auf andere Geräte. Alles andere (Bosse, Waffen, Favoriten, Notizen) bleibt in diesem Browser und lässt sich über „Fortschritt exportieren“ sichern. Die abgehakten Einträge liegen unverschlüsselt auf dem Server, der Code nur als Hash.",
+  "en": "to other devices without an account. Everything else (bosses, weapons, favorites, notes) stays in this browser and can be backed up via “Export progress”. The ticked entries are stored unencrypted on the server, the code only as a hash.",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "True Ending checklist</b> ",
+  "nach": "</p>"
+ },
+ "sync.erstellen": {
+  "de": "Neuen Sync-Code erstellen",
+  "en": "Create a new sync code",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-create\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "sync.eingeben": {
+  "de": "Vorhandenen Code eingeben",
+  "en": "Enter an existing code",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "<label for=\"sy-input\">",
+  "nach": "</label>"
+ },
+ "sync.verwenden": {
+  "de": "Code verwenden",
+  "en": "Use code",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-enter\" type=\"submit\">",
+  "nach": "</button>"
+ },
+ "sync.kopieren": {
+  "de": "Code kopieren",
+  "en": "Copy code",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-copy\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "sync.warn1": {
+  "de": "Der Code ist dein Schlüssel.",
+  "en": "The code is your key.",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "<div class=\"sy-warn\"><b>",
+  "nach": "</b>"
+ },
+ "sync.warn2": {
+  "de": "Wer ihn kennt, kann deinen Stand lesen und überschreiben. Auf dem Server liegt nur ein Hash davon, ein verlorener Code lässt sich nicht wiederherstellen. Bewahre ihn sicher auf, zum Beispiel in einem Passwortmanager.",
+  "en": "Anyone who knows it can read and overwrite your progress. The server only stores a hash of it, a lost code cannot be recovered. Keep it safe, for example in a password manager.",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "The code is your key.</b> ",
+  "nach": "</div>"
+ },
+ "sync.anderes": {
+  "de": "Auf einem anderen Gerät: Menü, „🔑 Sync“, „Vorhandenen Code eingeben“.",
+  "en": "On another device: menu, “🔑 Sync”, “Enter an existing code”.",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "<p>",
+  "nach": "</p>"
+ },
+ "sync.fertig": {
+  "de": "Fertig",
+  "en": "Done",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-done\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "sync.beenden-link": {
+  "de": "Sync auf diesem Gerät beenden …",
+  "en": "End sync on this device …",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-end-open\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "sync.beenden-frage": {
+  "de": "Sync auf diesem Gerät beenden? Dein Fortschritt bleibt in diesem Browser erhalten, nur die Verbindung wird gelöst. Um später wieder zu verbinden, brauchst du den Code.",
+  "en": "End sync on this device? Your progress stays in this browser, only the connection is removed. To reconnect later, you need the code.",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "<p>",
+  "nach": "</p>"
+ },
+ "sync.beenden-server": {
+  "de": "Optional löschst du zusätzlich den Stand auf dem Server. Andere Geräte mit diesem Code legen ihn beim nächsten Speichern neu an.",
+  "en": "Optionally you can also delete the progress on the server. Other devices with this code will recreate it the next time they save.",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "<p>",
+  "nach": "</p>"
+ },
+ "sync.nur-hier": {
+  "de": "Nur auf diesem Gerät beenden",
+  "en": "End on this device only",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-end-local\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "sync.server-loeschen": {
+  "de": "Beenden und Serverdaten löschen",
+  "en": "End and delete server data",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-end-server\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "sync.abbrechen": {
+  "de": "Abbrechen",
+  "en": "Cancel",
+  "ctx": "Sync-Fenster (Knopf Sync im Menü)",
+  "vor": "id=\"sy-end-cancel\" type=\"button\">",
+  "nach": "</button>"
+ },
+ "rahmen.kopf.menue.aria": {
+  "de": "Menü öffnen",
+  "en": "Open menu",
+  "ctx": "Kopfzeile: Menü-Knopf (aria-label)",
+  "vor": "id=\"bbConsole\" type=\"button\" aria-label=\"",
+  "nach": "\">"
+ },
+ "rahmen.kopf.menue": {
+  "de": "Menü",
+  "en": "Menu",
+  "ctx": "Kopfzeile: Menü-Knopf",
+  "vor": "&#9776; ",
+  "nach": "</button>"
+ },
+ "rahmen.kopf.brotkrume": {
+  "de": "Du bist hier",
+  "en": "You are here",
+  "ctx": "Kopfzeile: Brotkrume (aria-label)",
+  "vor": "<nav class=\"bb-crumb\" aria-label=\"",
+  "nach": "\">"
+ },
+ "rahmen.kopf.start.title": {
+  "de": "Zur Übersicht aller Seiten",
+  "en": "To the overview of all pages",
+  "ctx": "Kopfzeile: Start-Knopf (title)",
+  "vor": "title=\"",
+  "nach": "\">Start</button>"
+ },
+ "rahmen.kopf.res": {
+  "de": "Kampf",
+  "en": "Combat",
+  "ctx": "Kopfzeile: Platzhalter Kategorie (wird beim Start ersetzt)",
+  "vor": "<span class=\"cur-res\" id=\"bbRes\">",
+  "nach": "</span>"
+ },
+ "rahmen.kopf.leaf": {
+  "de": "Bosse",
+  "en": "Bosses",
+  "ctx": "Kopfzeile: Platzhalter Seite (wird beim Start ersetzt)",
+  "vor": "<span class=\"cur-leaf\" id=\"bbLeaf\" aria-current=\"page\">",
+  "nach": "</span>"
+ },
+ "besch.art.welt": {
+  "de": "Fund in der Welt",
+  "en": "Found in the world",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "{welt:'",
+  "nach": "',",
+  "js": "'"
+ },
+ "besch.art.haendler": {
+  "de": "Händler",
+  "en": "Vendor",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "haendler:'",
+  "nach": "',",
+  "js": "'"
+ },
+ "besch.art.boss": {
+  "de": "Bossbeute",
+  "en": "Boss loot",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "boss:'",
+  "nach": "',quest:",
+  "js": "'"
+ },
+ "besch.art.quest": {
+  "de": "Questbelohnung",
+  "en": "Quest reward",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "quest:'",
+  "nach": "',rezept:",
+  "js": "'"
+ },
+ "besch.art.rezept": {
+  "de": "Herstellung",
+  "en": "Crafting",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "rezept:'",
+  "nach": "',dlc:",
+  "js": "'"
+ },
+ "besch.art.dlc": {
+  "de": "DLC-Inhalt",
+  "en": "DLC content",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "dlc:'",
+  "nach": "',sonst:",
+  "js": "'"
+ },
+ "besch.art.sonst": {
+  "de": "Weiterer Weg",
+  "en": "Other way",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "sonst:'",
+  "nach": "'};",
+  "js": "'"
+ },
+ "besch.hin.region": {
+  "de": "ungefähre Region, kein genauer Punkt",
+  "en": "approximate region, no exact point",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "o.marker==='region'?'",
+  "nach": "':",
+  "js": "'"
+ },
+ "besch.hin.ort": {
+  "de": "Marker am benannten Ort, die genaue Stelle ist nicht erfasst",
+  "en": "marker at the named place, the exact spot is not recorded",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "o.marker==='ort'?'",
+  "nach": "':''",
+  "js": "'"
+ },
+ "besch.bild.alt": {
+  "de": "Karte: ",
+  "en": "Map: ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "decoding=\"async\" alt=\"",
+  "nach": "${escHtml(deT(o.name))}",
+  "js": "`"
+ },
+ "besch.bild.ausschnitt": {
+  "de": "Kartenausschnitt: ",
+  "en": "Map excerpt: ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "${q?'",
+  "nach": "'+q+' · ':''}",
+  "js": "'"
+ },
+ "besch.bild.spielgrafik": {
+  "de": "Spielgrafik © Pearl Abyss",
+  "en": "Game graphic © Pearl Abyss",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "'+q+' · ':''}",
+  "nach": "${hin?",
+  "js": "`"
+ },
+ "besch.kosten": {
+  "de": "Kosten: ",
+  "en": "Cost: ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<div class=\"lm-be-kosten\">",
+  "nach": "${escHtml(",
+  "js": "`"
+ },
+ "besch.kurz.leer": {
+  "de": "Nicht erfasst: Für dieses Teil ist noch kein Beschaffungsweg belegt.",
+  "en": "Not recorded: no way to obtain this item is confirmed yet.",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "return '",
+  "nach": "';",
+  "js": "'"
+ },
+ "besch.kurz.wege": {
+  "de": " Wege. ",
+  "en": " ways. ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "d.wege.length+'",
+  "nach": "':''",
+  "js": "'"
+ },
+ "besch.ab": {
+  "de": "Ab wann",
+  "en": "Available from",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "lm-be-ab\"><b>",
+  "nach": "</b>",
+  "js": "`"
+ },
+ "besch.ab.kapitel": {
+  "de": "Kapitel ",
+  "en": "Chapter ",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<span class=\"lm-be-kap\">",
+  "nach": "${escHtml(String(d.ab.kapitel))}",
+  "js": "`"
+ },
+ "besch.vor": {
+  "de": "Voraussetzungen",
+  "en": "Requirements",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "lm-be-vor\"><b>",
+  "nach": "</b>",
+  "js": "`"
+ },
+ "besch.warn": {
+  "de": "Achtung",
+  "en": "Caution",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "lm-be-warn\"><b>",
+  "nach": "</b>",
+  "js": "`"
+ },
+ "besch.belege": {
+  "de": "Belege (",
+  "en": "Sources (",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<summary>",
+  "nach": "${d.quellen.length})</summary>",
+  "js": "`"
+ },
+ "besch.kopf": {
+  "de": "⌖ So bekommst du es",
+  "en": "⌖ How to get it",
+  "ctx": "Beschaffungsfenster (beRender/_beWeg/_beBild/_beKurz, seit 06.11.2026)",
+  "vor": "<div class=\"lm-fo-hd\">",
+  "nach": "</div>${d.wege.map(",
+  "js": "`"
+ }
+}

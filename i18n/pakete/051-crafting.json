@@ -1,0 +1,585 @@
+{
+ "paket": "051-crafting",
+ "bereich": "crafting",
+ "art": "kurz",
+ "eintraege": [
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Fish (Fish Fillet)].effect",
+   "de": "+200 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "5e110ddeefba",
+   "art": "kurz",
+   "en": "+200 HP, Fire Res Lv 2 (30s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Battered Fish (Fish)].effect",
+    "d02:CRAFTING[name=Filling Battered Grains].effect",
+    "d02:CRAFTING[name=Filling Battered Vegetables].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Fish (Fish Fillet)].conflict",
+   "de": "abw. Fextralife: Feuerresistenz Lv 4 (1 min)",
+   "hash": "8da8cc6d6406",
+   "art": "kurz",
+   "en": "differs per Fextralife: Fire Resistance Lv 4 (1 min)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Battered Fish (Fish)].conflict",
+    "d02:CRAFTING[name=Hearty Battered Fish (Fish Fillet)].conflict",
+    "d02:CRAFTING[name=Hearty Battered Fish (Fish)].conflict",
+    "d02:CRAFTING[name=Satisfying Battered Fish (Fish Fillet)].conflict",
+    "d02:CRAFTING[name=Satisfying Battered Fish (Fish)].conflict"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Battered Fish (Fish Fillet)].effect",
+   "de": "+340 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "e0816fe4ce89",
+   "art": "kurz",
+   "en": "+340 HP, Fire Res Lv 2 (30s)",
+   "dub": [
+    "d02:CRAFTING[name=Hearty Battered Fish (Fish)].effect",
+    "d02:CRAFTING[name=Hearty Battered Grains].effect",
+    "d02:CRAFTING[name=Hearty Battered Vegetables].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Battered Fish (Fish Fillet)].effect",
+   "de": "+260 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "444e8739b2cf",
+   "art": "kurz",
+   "en": "+260 HP, Fire Res Lv 2 (30s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Battered Fish (Fish)].effect",
+    "d02:CRAFTING[name=Satisfying Battered Grains].effect",
+    "d02:CRAFTING[name=Satisfying Battered Vegetables].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Grains].ingr",
+   "de": "1 Lentils + 1x Egg",
+   "hash": "11cb6f951ead",
+   "art": "kurz",
+   "en": "1 Lentils + 1x Egg"
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Grains].note",
+   "de": "Zutaten, HP und Geist laut VGC.",
+   "hash": "50b1f04554a1",
+   "art": "kurz",
+   "en": "Ingredients, HP and Spirit per VGC.",
+   "dub": [
+    "d02:CRAFTING[name=Battered Vegetables].note",
+    "d02:CRAFTING[name=Fruit Punch].note",
+    "d02:CRAFTING[name=Vegetable Porridge].note"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Grains].source",
+   "de": "Rezept: Gegrilltes Getreide mit Ei (Drop: Riedteufel-Anhänger, Chance bis ca. 1 %) · questlog",
+   "hash": "651bc6396c4f",
+   "art": "kurz",
+   "en": "Recipe: Grilled Grain with Egg (Drop: Reed Devil Minion, chance up to approx. 1%) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Battered Grains].source",
+    "d02:CRAFTING[name=Hearty Battered Grains].source",
+    "d02:CRAFTING[name=Satisfying Battered Grains].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Grains].conflict",
+   "de": "abw. game8: +140 HP (Lagerfeuer-Variante)",
+   "hash": "0650200dc560",
+   "art": "kurz",
+   "en": "differs per game8: +140 HP (Bonfire variant)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Battered Grains].conflict",
+   "de": "abw. game8: +280 HP, nur Health, KEINE Feuer-Res; Station = Lagerfeuer",
+   "hash": "63f589a36c90",
+   "art": "kurz",
+   "en": "differs per game8: +280 HP, Health only, NO Fire Res; station = Bonfire"
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Battered Grains].conflict",
+   "de": "abw. game8: +200 HP, nur Health, KEINE Feuer-Res; Station = Lagerfeuer",
+   "hash": "45156e397b64",
+   "art": "kurz",
+   "en": "differs per game8: +200 HP, Health only, NO Fire Res; station = Bonfire"
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Harvest Roll].spirit",
+   "de": "Spirit +62 (Basis), ~+92 (Hearty)",
+   "hash": "4d99ed040c71",
+   "art": "kurz",
+   "en": "Spirit +62 (base), ~+92 (Hearty)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Harvest Roll].effect",
+   "de": "+780 HP, Feuer-Res Lv 6 (90s)",
+   "hash": "2044ca02a8be",
+   "art": "kurz",
+   "en": "+780 HP, Fire Res Lv 6 (90s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Harvest Roll].spirit",
+   "de": "Spirit (Spirit-Komponente wie Basis-Roll, exakter Wert unbekannt)",
+   "hash": "6620742afa3a",
+   "art": "kurz",
+   "en": "Spirit (Spirit component like base roll, exact value unknown)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Battered Harvest Roll].effect",
+   "de": "+1000 HP, Feuer-Res Lv 6 (90s)",
+   "hash": "da1c66f5171e",
+   "art": "kurz",
+   "en": "+1000 HP, Fire Res Lv 6 (90s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Battered Harvest Roll].note",
+   "de": "HP und Geist laut method.gg; Feuer-Res-Stufe und Dauer aus den Geschwister-Stufen.",
+   "hash": "a734fba9a8d4",
+   "art": "kurz",
+   "en": "HP and Spirit per method.gg; Fire Res level and duration from the sibling tiers."
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Battered Harvest Roll].effect",
+   "de": "+880 HP, Feuer-Res Lv 6 (90s)",
+   "hash": "5a277b0e7783",
+   "art": "kurz",
+   "en": "+880 HP, Fire Res Lv 6 (90s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Battered Harvest Roll].spirit",
+   "de": "Spirit (zwischen Basis +62 und Hearty +92, exakter Wert unbekannt)",
+   "hash": "4d700fa3f78f",
+   "art": "kurz",
+   "en": "Spirit (between base +62 and Hearty +92, exact value unknown)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Meat].effect",
+   "de": "+140 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "460d2bb22aaf",
+   "art": "kurz",
+   "en": "+140 HP, Fire Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Meat].source",
+   "de": "Rezept: Gegrilltes Fleisch mit Ei (Fundort bei questlog nicht erfasst) · questlog",
+   "hash": "7d4c7e0b51a9",
+   "art": "kurz",
+   "en": "Recipe: Grilled Meat with Egg (location not recorded at questlog) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Battered Meat].source",
+    "d02:CRAFTING[name=Hearty Battered Meat].source",
+    "d02:CRAFTING[name=Satisfying Battered Meat].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Meat].effect",
+   "de": "+240 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "a86cedfce160",
+   "art": "kurz",
+   "en": "+240 HP, Fire Res Lv 2 (30s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Braised Fish (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Satisfying Fish Skewers (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Battered Meat].effect",
+   "de": "+380 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "819503de3360",
+   "art": "kurz",
+   "en": "+380 HP, Fire Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Battered Meat].effect",
+   "de": "+300 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "db2697121b02",
+   "art": "kurz",
+   "en": "+300 HP, Fire Res Lv 2 (30s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Meat and Fish (Fish Fillet)].effect",
+   "de": "+300 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "4a10722a4fbc",
+   "art": "kurz",
+   "en": "+300 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Battered Meat and Fish (Fish)].effect",
+    "d02:CRAFTING[name=Chewy Rice Cakes].effect",
+    "d02:CRAFTING[name=Vegetable Rice Cake].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Meat and Fish (Fish Fillet)].effect",
+   "de": "+380 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "b9c7d5ad675b",
+   "art": "kurz",
+   "en": "+380 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Battered Meat and Fish (Fish)].effect",
+    "d02:CRAFTING[name=Filling Chewy Rice Cakes].effect",
+    "d02:CRAFTING[name=Filling Vegetable Rice Cake].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Battered Meat and Fish (Fish Fillet)].effect",
+   "de": "Feuer-Res Lv 4 (60s); HP-Wert nicht erfasst",
+   "hash": "bfbb55a6c05b",
+   "art": "kurz",
+   "en": "Fire Res Lv 4 (60s); HP value not recorded",
+   "dub": [
+    "d02:CRAFTING[name=Hearty Battered Meat and Fish (Fish)].effect",
+    "d02:CRAFTING[name=Hearty Battered Seafood (Seafood)].effect",
+    "d02:CRAFTING[name=Hearty Battered Seafood (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Hearty Braised Meat and Fish (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Hearty Braised Meat and Fish (Fish)].effect",
+    "d02:CRAFTING[name=Hearty Chewy Rice Cakes].effect",
+    "d02:CRAFTING[name=Hearty Harvest Roll].effect",
+    "d02:CRAFTING[name=Hearty Marinated Meat].effect",
+    "d02:CRAFTING[name=Hearty Meat and Fish Skewers (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Hearty Meat and Fish Skewers (Fish)].effect",
+    "d02:CRAFTING[name=Hearty Pan-Fried Marinated Meat].effect",
+    "d02:CRAFTING[name=Hearty Vegetable Rice Cake].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Battered Meat and Fish (Fish Fillet)].effect",
+   "de": "+480 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "c6ead386b068",
+   "art": "kurz",
+   "en": "+480 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Battered Meat and Fish (Fish)].effect",
+    "d02:CRAFTING[name=Satisfying Chewy Rice Cakes].effect",
+    "d02:CRAFTING[name=Satisfying Vegetable Rice Cake].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Seafood (Seafood)].effect",
+   "de": "+320 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "429457b126e7",
+   "art": "kurz",
+   "en": "+320 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Battered Seafood (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Meat and Fish Skewers (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Meat and Fish Skewers (Fish)].effect",
+    "d02:CRAFTING[name=Pan-Fried Marinated Meat].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Seafood (Seafood)].effect",
+   "de": "+400 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "e229823d5fcc",
+   "art": "kurz",
+   "en": "+400 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Battered Seafood (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Filling Meat and Fish Skewers (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Filling Meat and Fish Skewers (Fish)].effect",
+    "d02:CRAFTING[name=Filling Pan-Fried Marinated Meat].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Battered Seafood (Seafood)].spirit",
+   "de": "Spirit (Basis +24; höhere Stufe mehr, exakter Wert unbekannt)",
+   "hash": "3ea549ebe0eb",
+   "art": "kurz",
+   "en": "Spirit (base +24; higher tier more, exact value unknown)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Battered Seafood (Seafood)].spirit",
+    "d02:CRAFTING[name=Filling Pan-Fried Marinated Meat].spirit",
+    "d02:CRAFTING[name=Satisfying Pan-Fried Marinated Meat].spirit",
+    "d02:CRAFTING[name=Filling Seafood Stew (Seafood)].spirit",
+    "d02:CRAFTING[name=Filling Seafood Stew (Fish Fillet)].spirit",
+    "d02:CRAFTING[name=Satisfying Seafood Stew (Seafood)].spirit",
+    "d02:CRAFTING[name=Satisfying Seafood Stew (Fish Fillet)].spirit"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Battered Seafood (Seafood)].effect",
+   "de": "+500 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "7571bb39741b",
+   "art": "kurz",
+   "en": "+500 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Battered Seafood (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Satisfying Meat and Fish Skewers (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Satisfying Meat and Fish Skewers (Fish)].effect",
+    "d02:CRAFTING[name=Satisfying Pan-Fried Marinated Meat].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Battered Vegetables].source",
+   "de": "Rezept: Gegrilltes Gemüse mit Ei (Händler: Anne (102 Kupfer)) · questlog",
+   "hash": "79813eaf3919",
+   "art": "kurz",
+   "en": "Recipe: Grilled Vegetables with Egg (Vendor: Anne (102 Copper)) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Battered Vegetables].source",
+    "d02:CRAFTING[name=Hearty Battered Vegetables].source",
+    "d02:CRAFTING[name=Satisfying Battered Vegetables].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Bird Soup].effect",
+   "de": "+460 HP, Eis-Res Lv 6 (90s)",
+   "hash": "f45de71011f3",
+   "art": "kurz",
+   "en": "+460 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Fish Stew].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Bird Soup].spirit",
+   "de": "Spirit +38 (Basis), ignoriert Stamina-Verbrauch (4 s)",
+   "hash": "dd1238bcb689",
+   "art": "kurz",
+   "en": "Spirit +38 (base), ignores Stamina consumption (4 s)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Bird Soup].source",
+   "de": "Rezept: Vogelfleischsuppe (Händler: Ava (1700 Kupfer)) · questlog",
+   "hash": "b7336242aac3",
+   "art": "kurz",
+   "en": "Recipe: Bird Meat Soup (Vendor: Ava (1700 Copper)) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Bird Soup].source",
+    "d02:CRAFTING[name=Hearty Bird Soup].source",
+    "d02:CRAFTING[name=Satisfying Bird Soup].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Bird Soup].effect",
+   "de": "+560 HP, Eis-Res Lv 6 (90s)",
+   "hash": "ba3f33c3a1e3",
+   "art": "kurz",
+   "en": "+560 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Fish Stew].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Bird Soup].effect",
+   "de": "Eis-Res Lv 6 (90s); HP-Wert nicht erfasst",
+   "hash": "c159fac6bd8a",
+   "art": "kurz",
+   "en": "Ice Res Lv 6 (90s); HP value not recorded",
+   "dub": [
+    "d02:CRAFTING[name=Hearty Boiled Meat].effect",
+    "d02:CRAFTING[name=Hearty Fish Stew].effect",
+    "d02:CRAFTING[name=Hearty Harvest Soup (Seafood)].effect",
+    "d02:CRAFTING[name=Hearty Harvest Soup (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Hearty Meat Stew].effect",
+    "d02:CRAFTING[name=Hearty Meatball Soup (Seafood)].effect",
+    "d02:CRAFTING[name=Hearty Meatball Soup (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Hearty Mixed Stew (Seafood)].effect",
+    "d02:CRAFTING[name=Hearty Mixed Stew (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Hearty Seafood Stew (Seafood)].effect",
+    "d02:CRAFTING[name=Hearty Seafood Stew (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Hearty Steamed Fish].effect",
+    "d02:CRAFTING[name=Hearty Steamed Seafood (Seafood)].effect",
+    "d02:CRAFTING[name=Hearty Steamed Seafood (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Bird Soup].effect",
+   "de": "+680 HP, Eis-Res Lv 6 (90s)",
+   "hash": "15557bcebd3d",
+   "art": "kurz",
+   "en": "+680 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Fish Stew].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Boiled Meat].effect",
+   "de": "+480 HP, Eis-Res Lv 6 (90s)",
+   "hash": "fc318414cf11",
+   "art": "kurz",
+   "en": "+480 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Meat Stew].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Boiled Meat].conflict",
+   "de": "abw. The Game Haus / VGC: Eis-Res Lv 6 (60s); abw. consolepulse: Basisstufe 420 Health, Geist +40 (statt +480 HP)",
+   "hash": "c7956b76e3c5",
+   "art": "kurz",
+   "en": "differs per The Game Haus / VGC: Ice Res Lv 6 (60s); differs per consolepulse: base tier 420 Health, Spirit +40 (instead of +480 HP)"
+  },
+  {
+   "id": "d02:CRAFTING[name=Boiled Meat].source",
+   "de": "Rezept: Gedämpftes Fleisch (Händler: Vivian (565 Kupfer)) · questlog",
+   "hash": "5142cccff37f",
+   "art": "kurz",
+   "en": "Recipe: Steamed Meat (Vendor: Vivian (565 Copper)) · questlog",
+   "dub": [
+    "d02:CRAFTING[name=Filling Boiled Meat].source",
+    "d02:CRAFTING[name=Hearty Boiled Meat].source",
+    "d02:CRAFTING[name=Satisfying Boiled Meat].source"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Boiled Meat].effect",
+   "de": "+580 HP, Eis-Res Lv 6 (90s)",
+   "hash": "ef62ded227b2",
+   "art": "kurz",
+   "en": "+580 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Meat Stew].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Boiled Meat].effect",
+   "de": "+700 HP, Eis-Res Lv 6 (90s)",
+   "hash": "9326945eba63",
+   "art": "kurz",
+   "en": "+700 HP, Ice Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Meat Stew].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Braised Fish (Fish Fillet)].effect",
+   "de": "+180 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "ea4fa9edcb0b",
+   "art": "kurz",
+   "en": "+180 HP, Fire Res Lv 2 (30s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Fish Skewers (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Braised Fish (Fish Fillet)].effect",
+   "de": "+320 HP, Feuer-Res Lv 2 (30s)",
+   "hash": "99941f20e7b2",
+   "art": "kurz",
+   "en": "+320 HP, Fire Res Lv 2 (30s)",
+   "dub": [
+    "d02:CRAFTING[name=Hearty Fish Skewers (Fish Fillet)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Braised Fish and Vegetables (Fish Fillet)].effect",
+   "de": "+280 HP, Feuer-Res Lv 6 (90s)",
+   "hash": "cc1db3fc06da",
+   "art": "kurz",
+   "en": "+280 HP, Fire Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Braised Fish and Vegetables (Fish)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Braised Fish and Vegetables (Fish Fillet)].effect",
+   "de": "+360 HP, Feuer-Res Lv 6 (90s)",
+   "hash": "a2f92b1c551e",
+   "art": "kurz",
+   "en": "+360 HP, Fire Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Filling Braised Fish and Vegetables (Fish)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Braised Fish and Vegetables (Fish Fillet)].effect",
+   "de": "+460 HP, Feuer-Res Lv 6 (90s)",
+   "hash": "2a4ae63a7298",
+   "art": "kurz",
+   "en": "+460 HP, Fire Res Lv 6 (90s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Braised Fish and Vegetables (Fish)].effect",
+    "d02:CRAFTING[name=Grilled Meat Steak (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Grilled Meat Steak (Fish)].effect",
+    "d02:CRAFTING[name=Mixed Skewers (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Mixed Skewers (Fish)].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Braised Meat and Fish (Fish Fillet)].effect",
+   "de": "+340 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "d26d41d4f78c",
+   "art": "kurz",
+   "en": "+340 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Braised Meat and Fish (Fish)].effect",
+    "d02:CRAFTING[name=Satisfying Fruit Punch].effect",
+    "d02:CRAFTING[name=Marinated Meat].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Satisfying Braised Meat and Fish (Fish Fillet)].effect",
+   "de": "+520 HP, Feuer-Res Lv 4 (60s)",
+   "hash": "821c4b9d62bf",
+   "art": "kurz",
+   "en": "+520 HP, Fire Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Satisfying Braised Meat and Fish (Fish)].effect",
+    "d02:CRAFTING[name=Filling Harvest Roll].effect",
+    "d02:CRAFTING[name=Satisfying Marinated Meat].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Braised Ribs].ingr",
+   "de": "4 Meat + 2 Onion (oder Flax/Cucumber/Turnip/Beet) + 2 Berry + 3 Water",
+   "hash": "66f2a3d26042",
+   "art": "kurz",
+   "en": "4 Meat + 2 Onion (or Flax/Cucumber/Turnip/Beet) + 2 Berry + 3 Water"
+  },
+  {
+   "id": "d02:CRAFTING[name=Braised Ribs].effect",
+   "de": "+320 HP, Eis-Res Lv 4 (60s)",
+   "hash": "774844be1feb",
+   "art": "kurz",
+   "en": "+320 HP, Ice Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Meat and Fish Porridge (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Meat and Fish Porridge (Fish)].effect",
+    "d02:CRAFTING[name=Meat and Vegetable Porridge].effect",
+    "d02:CRAFTING[name=Seafood Soup (Seafood)].effect",
+    "d02:CRAFTING[name=Seafood Soup (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Steamed Eggs].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Braised Ribs].ingr",
+   "de": "8 Meat + 4 Onion (oder Flax/Cucumber/Turnip/Beet) + 4 Berry + 3 Water",
+   "hash": "7dbc133d1225",
+   "art": "kurz",
+   "en": "8 Meat + 4 Onion (or Flax/Cucumber/Turnip/Beet) + 4 Berry + 3 Water"
+  },
+  {
+   "id": "d02:CRAFTING[name=Filling Braised Ribs].effect",
+   "de": "+400 HP, Eis-Res Lv 4 (60s)",
+   "hash": "732477ddeb58",
+   "art": "kurz",
+   "en": "+400 HP, Ice Res Lv 4 (60s)",
+   "dub": [
+    "d02:CRAFTING[name=Fishball Soup (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Fishball Soup (Fish)].effect",
+    "d02:CRAFTING[name=Filling Meat and Fish Porridge (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Filling Meat and Fish Porridge (Fish)].effect",
+    "d02:CRAFTING[name=Filling Meat and Vegetable Porridge].effect",
+    "d02:CRAFTING[name=Filling Seafood Soup (Seafood)].effect",
+    "d02:CRAFTING[name=Filling Seafood Soup (Fish Fillet)].effect",
+    "d02:CRAFTING[name=Filling Steamed Eggs].effect"
+   ]
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Braised Ribs].ingr",
+   "de": "24 Meat + 12 Onion (oder Flax/Cucumber/Turnip/Beet) + 12 Berry + 3 Water",
+   "hash": "f287b2318795",
+   "art": "kurz",
+   "en": "24 Meat + 12 Onion (or Flax/Cucumber/Turnip/Beet) + 12 Berry + 3 Water"
+  },
+  {
+   "id": "d02:CRAFTING[name=Hearty Braised Ribs].effect",
+   "de": "+560 HP, Eis-Res Lv 4 (60s)",
+   "hash": "6dc8a85fa3f8",
+   "art": "kurz",
+   "en": "+560 HP, Ice Res Lv 4 (60s)"
+  }
+ ]
+}

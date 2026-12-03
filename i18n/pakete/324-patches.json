@@ -1,0 +1,98 @@
+{
+ "paket": "324-patches",
+ "bereich": "patches",
+ "art": "lang",
+ "eintraege": [
+  {
+   "id": "d07:PATCHES[23].features[2].items[1]",
+   "de": "Der Spieler konnte <b>nicht durch Fenster klettern</b>, obwohl kein Hindernis vorhanden war — behoben. <span style='color:var(--gdim)'>Einordnung: Keine Ortsangabe, keine betroffenen Fenstertypen oder Gebäude, keine Ursache.</span>",
+   "hash": "6b618ae4e977",
+   "art": "lang",
+   "en": "The player was <b>unable to climb through windows</b> even though there was no obstacle — fixed. <span style='color:var(--gdim)'>Assessment: No location, no affected window types or buildings, no cause.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[3].items[0]",
+   "de": "Auf der <b>Karte</b> lassen sich jetzt Gebiete, die durch das <b>Läuten der Glocke</b> aufgedeckt wurden, optisch von selbst erkundeten Gebieten unterscheiden. <span style='color:var(--gdim)'>Einordnung: WIE die Unterscheidung aussieht, beschreiben die Notes nicht — keine Farbe, kein Nebel-Effekt, keine Helligkeitsstufe. Eine in Fachpresse-Meldungen kursierende Beschreibung mit dunklerem und hellerem Nebel steht in keiner der beiden Sprachfassungen und ist damit unbelegt. Die deutsche Fassung spricht präzisierend von der Weltkarte.</span>",
+   "hash": "1e7a929b7683",
+   "art": "lang",
+   "en": "On the <b>map</b>, areas revealed by <b>ringing the bell</b> can now be visually distinguished from areas explored on your own. <span style='color:var(--gdim)'>Assessment: The notes do not describe HOW the distinction looks — no color, no fog effect, no brightness level. A description with darker and lighter fog circulating in trade press reports appears in neither language version and is therefore not confirmed. The German version specifies the world map.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[4].items[0]",
+   "de": "<b>Innenraum-Lichteffekte</b> waren in bestimmten Situationen instabil — behoben. <span style='color:var(--gdim)'>Einordnung: Was <em>unstable</em> bedeutet (Flackern, Aussetzer, Farbsprung), sagen die Notes nicht; auch keine Ortsangabe und keine Hardware-Abhängigkeit.</span>",
+   "hash": "032dc2eed7a5",
+   "art": "lang",
+   "en": "<b>Indoor lighting effects</b> were unstable in certain situations — fixed. <span style='color:var(--gdim)'>Assessment: The notes do not say what <em>unstable</em> means (flickering, dropouts, color jumps); no location and no hardware dependency either.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[4].items[1]",
+   "de": "Die <b>Kamera</b> ruckelte oder zitterte bei Steuerung unter <b>niedrigen FPS</b> — behoben. <span style='color:var(--gdim)'>Einordnung: Es wird keine FPS-Schwelle genannt. Behoben wurde das Kamera-Zittern, nicht die niedrige Framerate selbst.</span>",
+   "hash": "43065dff3198",
+   "art": "lang",
+   "en": "The <b>camera</b> stuttered or shook when controlled at <b>low FPS</b> — fixed. <span style='color:var(--gdim)'>Assessment: No FPS threshold is given. What was fixed is the camera shake, not the low frame rate itself.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[4].items[2]",
+   "de": "Auf bestimmten <b>leistungsschwächeren Grafikkarten</b>, darunter die <b>GTX 1060</b>, wurde das Rendering bei aktiviertem <b>FSR Frame Generation</b> oder <b>XeSS Frame Generation</b> fehlerhaft dargestellt — behoben. <span style='color:var(--gdim)'>Einordnung: Die GTX 1060 ist die einzige namentlich genannte Karte, die übrigen bleiben offen — die Notes behaupten also nicht, alle betroffenen Karten aufzuzählen. DLSS Frame Generation wird ausdrücklich nicht erwähnt. Was <em>corrupted</em> konkret hieß, steht nicht da. Zum Vergleich: die Known-Issues-Liste führte für die GTX 1060 bisher den weißen Bildschirm bei FSR Upscaling zusammen mit Frame Generation.</span>",
+   "hash": "a5067fd52213",
+   "art": "lang",
+   "en": "On certain <b>lower-end graphics cards</b>, including the <b>GTX 1060</b>, rendering was displayed incorrectly with <b>FSR Frame Generation</b> or <b>XeSS Frame Generation</b> enabled — fixed. <span style='color:var(--gdim)'>Assessment: The GTX 1060 is the only card named, the others remain open — so the notes do not claim to list all affected cards. DLSS Frame Generation is explicitly not mentioned. What <em>corrupted</em> meant specifically is not stated. For comparison: the Known Issues list previously listed the white screen with FSR Upscaling combined with Frame Generation for the GTX 1060.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[5].items[0]",
+   "de": "Diverse Lokalisierungsfehler behoben und die Lokalisierungsqualität in allen Sprachen verbessert. <span style='color:var(--gdim)'>Einordnung: Wortgleicher Sammelposten wie in 1.17.00. Keine Sprache, kein konkreter Textfehler, kein Umfang wird genannt — es ist nicht prüfbar, ob Deutsch überhaupt betroffen war.</span>",
+   "hash": "819aed226991",
+   "art": "lang",
+   "en": "Various localization errors fixed and localization quality improved in all languages. <span style='color:var(--gdim)'>Assessment: Identical catch-all entry as in 1.17.00. No language, no specific text error, no scope is named — it cannot be verified whether German was affected at all.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[6].items[0]",
+   "de": "Beim <b>Wiederbeleben an einem Wiederbelebungspunkt</b> kehrte das Spiel gelegentlich zum <b>Titelbildschirm</b> zurück — behoben. <span style='color:var(--gdim)'>Einordnung: Ob es ein Absturz oder ein kontrollierter Rückwurf war, ob Fortschritt verloren ging und welche Plattformen betroffen waren, sagen die Notes nicht. Die deutsche Fassung sagt abweichend <em>Kontrollpunkt</em>.</span>",
+   "hash": "547cbf58a0e0",
+   "art": "lang",
+   "en": "When <b>reviving at a revival point</b>, the game occasionally returned to the <b>title screen</b> — fixed. <span style='color:var(--gdim)'>Assessment: The notes do not say whether it was a crash or a controlled kick back, whether progress was lost, or which platforms were affected. The German version differs and says <em>Kontrollpunkt</em> (checkpoint).</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[6].items[1]",
+   "de": "Die <b>Sprachausgabe eines Hilfe-Pop-ups</b> wurde beim Vorspulen einer Zwischensequenz ebenfalls beschleunigt abgespielt — behoben. <span style='color:var(--gdim)'>Einordnung: Um welches Hilfe-Pop-up es geht, steht nicht da.</span>",
+   "hash": "4c0fe2e05ac9",
+   "art": "lang",
+   "en": "The <b>voice-over of a help pop-up</b> was also played back sped up when fast-forwarding a cutscene — fixed. <span style='color:var(--gdim)'>Assessment: It is not stated which help pop-up is meant.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[6].items[2]",
+   "de": "<b>Arbeiter</b> funktionierten nach dem Laden eines Spielstands nicht richtig — behoben. <span style='color:var(--gdim)'>Einordnung: Was <em>workers</em> genau meint (Camp-/Lagerarbeiter) und worin die Fehlfunktion bestand, sagen die Notes nicht. Die deutsche Fassung engt auf Bewegung ein (<em>bewegten sich nicht ordnungsgemäß</em>). Ob Produktion ausfiel oder Verluste erstattet werden, bleibt offen.</span>",
+   "hash": "599978bb024d",
+   "art": "lang",
+   "en": "<b>Workers</b> did not function properly after loading a save — fixed. <span style='color:var(--gdim)'>Assessment: The notes do not say what <em>workers</em> exactly means (camp workers) or what the malfunction consisted of. The German version narrows it to movement (<em>did not move properly</em>). Whether production failed or losses are compensated remains open.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[6].items[3]",
+   "de": "Gewöhnliche <b>NPCs</b> waren in <b>abgeriegelten Gebieten</b> platziert — behoben. <span style='color:var(--gdim)'>Einordnung: Keine Ortsangabe. Die deutsche Fassung übersetzt <em>blockaded</em> als <em>besetzte Regionen</em>, was etwas anderes nahelegt (militärisch besetzt statt abgesperrt) — welche Lesart korrekt ist, lässt sich aus den Notes nicht entscheiden.</span>",
+   "hash": "df23965a31b4",
+   "art": "lang",
+   "en": "Ordinary <b>NPCs</b> were placed in <b>blockaded areas</b> — fixed. <span style='color:var(--gdim)'>Assessment: No location. The German version translates <em>blockaded</em> as <em>besetzte Regionen</em> (occupied regions), which suggests something different (militarily occupied instead of sealed off) — which reading is correct cannot be decided from the notes.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[6].items[4]",
+   "de": "Die <b>Animation eines reitenden Charakters</b> sah fehlerhaft aus — behoben. <span style='color:var(--gdim)'>Einordnung: Weder Reittier noch Charakter noch Art der Fehldarstellung werden genannt.</span>",
+   "hash": "69a0aae029a1",
+   "art": "lang",
+   "en": "The <b>animation of a mounted character</b> looked broken — fixed. <span style='color:var(--gdim)'>Assessment: Neither mount nor character nor the type of display error is named.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[6].items[6]",
+   "de": "Der <b>Zeitraffer-Effekt</b> wurde nach Nutzung des <b>Fokusmodus</b> nicht angewendet — behoben. <span style='color:var(--gdim)'>Einordnung: Was der Effekt im Spiel bewirkt, erklären die Notes nicht; die deutsche Fassung beschreibt ihn als Effekt für den beschleunigten Zeitablauf. Ob visueller Effekt oder Spielmechanik, bleibt offen.</span>",
+   "hash": "fc04e6b1e77c",
+   "art": "lang",
+   "en": "The <b>time-lapse effect</b> was not applied after using <b>Focus Mode</b> — fixed. <span style='color:var(--gdim)'>Assessment: The notes do not explain what the effect does in the game; the German version describes it as an effect for accelerated passage of time. Whether it is a visual effect or a game mechanic remains open.</span>"
+  },
+  {
+   "id": "d07:PATCHES[23].features[6].items[7]",
+   "de": "Bestimmte <b>Ausrüstung</b> schien durch den Charakter zu <b>clippen</b> — behoben. <span style='color:var(--gdim)'>Einordnung: Kein Rüstungsteil, kein Charakter und kein Modell werden benannt.</span>",
+   "hash": "279f1ba22639",
+   "art": "lang",
+   "en": "Certain <b>equipment</b> appeared to <b>clip</b> through the character — fixed. <span style='color:var(--gdim)'>Assessment: No armor piece, no character and no model are named.</span>"
+  }
+ ]
+}

@@ -1,0 +1,448 @@
+{
+ "paket": "110-mounts",
+ "bereich": "mounts",
+ "art": "kurz",
+ "eintraege": [
+  {
+   "id": "d02:MOUNTS[name=Herspia].unlock",
+   "de": "Mission 'Neue Reise' (Quest 'Unbekannter Ort', Prolog/Kap. 1); weitere Herspias wild zähmbar, von NPCs stehlbar oder in manchen Ställen kaufbar",
+   "hash": "2a93a3ac98b3",
+   "art": "kurz",
+   "en": "Mission 'New Journey' (Quest 'The Great Unknown', Prologue/Ch. 1); more Herspias can be tamed in the wild, stolen from NPCs or bought at some stables"
+  },
+  {
+   "id": "d02:MOUNTS[name=Royler].unlock",
+   "de": "Wild-Tame — Schneewiesen-Schutzhütte / Silberwolfberg (Pailune, Kaltklima)",
+   "hash": "0aa89a5f999d",
+   "art": "kurz",
+   "en": "Wild-Tame — Snowgrass Hearth / Silver Wolf Mountain (Pailune, cold climate)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Royler].notes",
+   "de": "Sehr seltener Spawn, schwieriges Taming. Bestes Erkundungspferd.",
+   "hash": "9661fe42acb3",
+   "art": "kurz",
+   "en": "Very rare spawn, difficult taming. Best exploration horse."
+  },
+  {
+   "id": "d02:MOUNTS[name=Rokade].unlock",
+   "de": "Wild-Tame — Stahlgebirge (südliches Hernand / Graces Reich, See westlich der Spitze der Einsicht, Normalklima; Ausdauer-Fähigkeit Stufe 6 empfohlen)",
+   "hash": "234f283e9b1e",
+   "art": "kurz",
+   "en": "Wild-Tame — Steel Mountains (southern Hernand / Grace Estate, lake west of the Spire of Insight, normal climate; Stamina skill level 6 recommended)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Rokade].stats",
+   "de": "Stufe 1: 600 HP / 240 Sta / 15 Atk / 65 Def · Stufe 5: 840 HP / 315 Sta / 26 Atk / 85 Def — Bester HP-Tank, War Horse",
+   "hash": "7bd771f62741",
+   "art": "kurz",
+   "en": "Level 1: 600 HP / 240 Sta / 15 Atk / 65 Def · Level 5: 840 HP / 315 Sta / 26 Atk / 85 Def — Best HP tank, War Horse"
+  },
+  {
+   "id": "d02:MOUNTS[name=Camora].unlock",
+   "de": "Wild-Tame — Rotbaumwald (Tashkalp / Crimson Desert; heiße Region mit Hitze-Debuff, der beim Taming Ausdauer draint — Feuer-/Hitzeresistenz empfohlen)",
+   "hash": "22c324fe5114",
+   "art": "kurz",
+   "en": "Wild-Tame — Redtree Forest (Tashkalp / Crimson Desert; hot region with heat debuff that drains Stamina during taming — fire/heat resistance recommended)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Camora].stats",
+   "de": "Stufe 1: 450 HP / 240 Sta / 27 Atk / 100 Def · Stufe 5: 690 HP / 315 Sta / 33 Atk / 120 Def — Höchste Atk/Def",
+   "hash": "91f0d01e98d8",
+   "art": "kurz",
+   "en": "Level 1: 450 HP / 240 Sta / 27 Atk / 100 Def · Level 5: 690 HP / 315 Sta / 33 Atk / 120 Def — Highest Atk/Def"
+  },
+  {
+   "id": "d02:MOUNTS[name=Elantrima].unlock",
+   "de": "Standardrasse (nicht quest-gebunden): Wild-Tame, im Stall (Silber) kaufbar oder von NPCs stehlbar — u.a. nördlich von Calphade / in Pailune",
+   "hash": "a55b8fe83b44",
+   "art": "kurz",
+   "en": "Standard breed (not quest-bound): Wild-Tame, bought at the stable (Silver) or stolen from NPCs — among others north of Calphade / in Pailune"
+  },
+  {
+   "id": "d02:MOUNTS[name=Elantrima].notes",
+   "de": "Über Herspia: +Lateral Movement",
+   "hash": "87bc5e156ae3",
+   "art": "kurz",
+   "en": "Via Herspia: +Lateral Movement"
+  },
+  {
+   "id": "d02:MOUNTS[name=Numont].unlock",
+   "de": "Standardrasse (nicht quest-gebunden): Wild-Tame, im Stall (Silber) kaufbar oder von NPCs stehlbar — u.a. Stall in Tommaso",
+   "hash": "cd532341ac93",
+   "art": "kurz",
+   "en": "Standard breed (not quest-bound): Wild-Tame, bought at the stable (Silver) or stolen from NPCs — among others stable in Tommaso"
+  },
+  {
+   "id": "d02:MOUNTS[name=Priden].unlock",
+   "de": "Standardrasse (nicht quest-gebunden): Wild-Tame, im Stall (Silber) kaufbar oder von NPCs stehlbar — Stall südlich der Delesyia-Stadt",
+   "hash": "de6934c707a9",
+   "art": "kurz",
+   "en": "Standard breed (not quest-bound): Wild-Tame, bought at the stable (Silver) or stolen from NPCs — stable south of the City of Delesyia"
+  },
+  {
+   "id": "d02:MOUNTS[name=Priden].notes",
+   "de": "Über Herspia: +Springen",
+   "hash": "aaaf16e66d03",
+   "art": "kurz",
+   "en": "Via Herspia: +High Jump"
+  },
+  {
+   "id": "d02:MOUNTS[name=Hernandian Warhorse].unlock",
+   "de": "Story / NPC-Pferd",
+   "hash": "fa02bf53b79f",
+   "art": "kurz",
+   "en": "Story / NPC horse",
+   "dub": [
+    "d02:MOUNTS[name=Calphadean Scout's Horse].unlock",
+    "d02:MOUNTS[name=Demenissian War Horse].unlock",
+    "d02:MOUNTS[name=Delesyian Warhorse].unlock",
+    "d02:MOUNTS[name=Wells's Military Horse].unlock"
+   ]
+  },
+  {
+   "id": "d02:MOUNTS[name=Hernandian Warhorse].stats",
+   "de": "7 Skills: Dash, Drift, Back Kick, Sprint, Swimming III, Quick Start, Double Jump",
+   "hash": "910d60a115a3",
+   "art": "kurz",
+   "en": "7 skills: Dash, Drift, Back Kick, Sprint, Swimming III, Quick Start, Double Jump",
+   "dub": [
+    "d02:MOUNTS[name=Demenissian War Horse].stats",
+    "d02:MOUNTS[name=Delesyian Warhorse].stats",
+    "d02:MOUNTS[name=Wells's Military Horse].stats"
+   ]
+  },
+  {
+   "id": "d02:MOUNTS[name=Calphadean Scout's Horse].stats",
+   "de": "8 Skills: Dash, Drift, Back Kick, Sprint, Swimming III, Quick Start, Double Jump, High Jump",
+   "hash": "59acf6569d20",
+   "art": "kurz",
+   "en": "8 skills: Dash, Drift, Back Kick, Sprint, Swimming III, Quick Start, Double Jump, High Jump"
+  },
+  {
+   "id": "d02:MOUNTS[name=Marni's Mechahorse].unlock",
+   "de": "Stehlen: an den Stallungen unmittelbar südlich von der Burg Delesyia; eine Maske ist nötig",
+   "hash": "c28ea95b707e",
+   "art": "kurz",
+   "en": "Steal: at the stables directly south of Delesyia Castle; a mask is required"
+  },
+  {
+   "id": "d02:MOUNTS[name=Marni's Mechahorse].stats",
+   "de": "400 HP / 20 Atk / 50 Evade, 2 Sitze, kein Levelaufstieg, keine Pferde-Skills (questlog mount/2508); laut game8 NICHT als dauerhafter Mount registrierbar",
+   "hash": "601406513129",
+   "art": "kurz",
+   "en": "400 HP / 20 Atk / 50 Evade, 2 seats, no level-up, no horse skills (questlog mount/2508); per game8 NOT registerable as a permanent mount"
+  },
+  {
+   "id": "d02:MOUNTS[name=Hernandian Soldier's Horse].unlock",
+   "de": "Beschaffungsweg in den Quellen nicht erfasst (Fextralife: Mount Type 'Temporary', nur unter bestimmten Umständen reitbar)",
+   "hash": "5c1c7ca12e0e",
+   "art": "kurz",
+   "en": "Acquisition method not recorded in the sources (Fextralife: Mount Type 'Temporary', rideable only under certain circumstances)",
+   "dub": [
+    "d02:MOUNTS[name=Race Horse].unlock"
+   ]
+  },
+  {
+   "id": "d02:MOUNTS[name=Blackstar].unlock",
+   "de": "Automatisch in Kap. 11 (Story-Quest; Goldener Stern besiegen, Pickup im Nest der Tapferkeit)",
+   "hash": "11ab0cbe2371",
+   "art": "kurz",
+   "en": "Automatic in Ch. 11 (story quest; defeat Golden Star, pickup in the Nest of Valor)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Silver Fang].stats",
+   "de": "450 HP / 100 Sta / 100 Atk / 45 Def — kämpft dismounted aktiv weiter (HP 450: game8, Fextralife und questlog mount/1003918; Gamerant nennt abweichend 430)",
+   "hash": "ccb1a22be494",
+   "art": "kurz",
+   "en": "450 HP / 100 Sta / 100 Atk / 45 Def — keeps fighting actively while dismounted (HP 450: game8, Fextralife and questlog mount/1003918; Gamerant gives 430 instead)"
+  },
+  {
+   "id": "d02:MOUNTS[name=White Bear].unlock",
+   "de": "White Bear Kill (Fünf-Finger-Berg, NW Pailune nahe Silberwolfberg) → Herstellung",
+   "hash": "1861154641a9",
+   "art": "kurz",
+   "en": "White Bear Kill (Five-Finger Mountain, NW Pailune near Silver Wolf Mountain) → Crafting"
+  },
+  {
+   "id": "d02:MOUNTS[name=Snowwhite Deer].unlock",
+   "de": "Snowwhite Deer Kill (Pailune, Silberwolfberg — westlich Sanktum des Trosts, beim 'A' von Pailune) → Herstellung",
+   "hash": "13278b6d96c9",
+   "art": "kurz",
+   "en": "Snowwhite Deer Kill (Pailune, Silver Wolf Mountain — west of Sanctum of Solace, at the 'A' of Pailune) → Crafting"
+  },
+  {
+   "id": "d02:MOUNTS[name=Icicle Edge Alpine Ibex].unlock",
+   "de": "Boss Moren the Mistwood Huntmaster (Irrwald, Quest 'Der Sportjäger', Langblatt-Stamm-Fraktion)",
+   "hash": "5bb588bec7b7",
+   "art": "kurz",
+   "en": "Boss Moren the Mistwood Huntmaster (Wayward Woods, Quest 'The Sport Hunter', Longleaf Tribe faction)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Black Bear].unlock",
+   "de": "Wildes Taming — Bären kommen in vielen Regionen vor; ergiebigster Fleck sind laut Fextralife die offenen Felder nordwestlich des Sanktums der Reue",
+   "hash": "3c8659ca27a3",
+   "art": "kurz",
+   "en": "Wild taming — Bears occur in many regions; most productive spot per Fextralife is the open fields northwest of the Sanctum of Penitence"
+  },
+  {
+   "id": "d02:MOUNTS[name=Black Bear].stats",
+   "de": "1500 HP / 200 Sta / 180 Atk / 35 Def (Stufe 1, kein Levelaufstieg) — gleicher Statblock wie Grizzly Bear, Clawed Bear und White Bear",
+   "hash": "95cbe917674c",
+   "art": "kurz",
+   "en": "1500 HP / 200 Sta / 180 Atk / 35 Def (Level 1, no level-up) — same stat block as Grizzly Bear, Clawed Bear and White Bear"
+  },
+  {
+   "id": "d02:MOUNTS[name=Black Bear].notes",
+   "de": "Nach Taming dauerhaft als Mount rufbar Quelle: Fextralife (Schwarzbär).",
+   "hash": "ddd2f09d183e",
+   "art": "kurz",
+   "en": "Can be summoned permanently as a mount after taming. Source: Fextralife (Black Bear)."
+  },
+  {
+   "id": "d02:MOUNTS[name=Brown Bear].unlock",
+   "de": "Wildes Taming — ein Brown Bear spawnt nahe dem Grünfeldhochland Abyss Nexus in der Region Hernand (game8)",
+   "hash": "3f6eefdb7cd9",
+   "art": "kurz",
+   "en": "Wild taming — a Brown Bear spawns near the Greenfield Highlands Abyss Nexus in the Hernand region (game8)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Brown Bear].stats",
+   "de": "1000 HP / 200 Sta / 120 Atk / 30 Def (Stufe 1, kein Levelaufstieg) — deutlich schwächer als Black/Grizzly/Clawed/White Bear",
+   "hash": "c3815e6c0f40",
+   "art": "kurz",
+   "en": "1000 HP / 200 Sta / 120 Atk / 30 Def (Level 1, no level-up) — significantly weaker than Black/Grizzly/Clawed/White Bear"
+  },
+  {
+   "id": "d02:MOUNTS[name=Clawed Bear].stats",
+   "de": "1500 HP / 200 Sta / 180 Atk / 35 Def (Stufe 1; questlog mount/1003911 bestätigt HP 1500 / Atk 180 / Evade 35)",
+   "hash": "16eab07e051b",
+   "art": "kurz",
+   "en": "1500 HP / 200 Sta / 180 Atk / 35 Def (Level 1; questlog mount/1003911 confirms HP 1500 / Atk 180 / Evade 35)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Grizzly Bear].unlock",
+   "de": "Wildes Taming — kommt in ganz Pywel vor, ausgenommen die Crimson-Desert-Region. Quelle: Fextralife + questlog-API",
+   "hash": "f5b43f29c7fc",
+   "art": "kurz",
+   "en": "Wild taming — occurs throughout Pywel, except the Crimson Desert region. Source: Fextralife + questlog API"
+  },
+  {
+   "id": "d02:MOUNTS[name=Grizzly Bear].stats",
+   "de": "1500 HP / 200 Sta / 180 Atk / 35 Def (Fextralife; questlog bestätigt HP 1500 / Atk 180 / Def 35) — kein Level-Aufstieg",
+   "hash": "875f07164785",
+   "art": "kurz",
+   "en": "1500 HP / 200 Sta / 180 Atk / 35 Def (Fextralife; questlog confirms HP 1500 / Atk 180 / Def 35) — no level-up"
+  },
+  {
+   "id": "d02:MOUNTS[name=Boar].unlock",
+   "de": "Stehlen von Savage-Fangs-Soldaten, die Rock Tusk Warthogs reiten (Crimson Desert); danach mit rohem Fleisch zähmen und als Special Mount registrieren",
+   "hash": "738b37363331",
+   "art": "kurz",
+   "en": "Steal from Savage Fangs soldiers riding Rock Tusk Warthogs (Crimson Desert); then tame with raw meat and register as Special Mount"
+  },
+  {
+   "id": "d02:MOUNTS[name=Sandwalk Camel].stats",
+   "de": "400 HP / 300 Sta / 25 Atk / 50 Def, permanent",
+   "hash": "9fc0bf9fea7b",
+   "art": "kurz",
+   "en": "400 HP / 300 Sta / 25 Atk / 50 Def, permanent",
+   "dub": [
+    "d02:MOUNTS[name=Giant Green Iguana].stats",
+    "d02:MOUNTS[name=Giant Red Iguana].stats"
+   ]
+  },
+  {
+   "id": "d02:MOUNTS[name=Cow].unlock",
+   "de": "Finden & reiten — Kuh-/Stierweiden auf Farmen und in Siedlungen (kann als Diebstahl zählen); auch wilde Stiere sind reitbar (game8)",
+   "hash": "06ed57826ed6",
+   "art": "kurz",
+   "en": "Find & ride — cow/bull pastures on farms and in settlements (may count as theft); wild bulls are also rideable (game8)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Cow].stats",
+   "de": "Nur temporär (Fleeting Companion) — nicht registrierbar",
+   "hash": "77b4cc8c76cf",
+   "art": "kurz",
+   "en": "Temporary only (Fleeting Companion) — not registerable",
+   "dub": [
+    "d02:MOUNTS[name=Elephant].stats"
+   ]
+  },
+  {
+   "id": "d02:MOUNTS[name=Elephant].unlock",
+   "de": "Finden & reiten — Tierpark von Demeniss (S von Demeniss City); einfach hinlaufen und aufsteigen",
+   "hash": "d561b5381dba",
+   "art": "kurz",
+   "en": "Find & ride — Demeniss Wildlife Park (S of Demeniss City); just walk up and mount"
+  },
+  {
+   "id": "d02:MOUNTS[name=Greywolf].stats",
+   "de": "250 HP / 200 Sta / 70 Atk / 20 Def (Stufe 1, kein Levelaufstieg) — gleicher Statblock wie Swift Wolf und Large White Wolf",
+   "hash": "482dca2754b8",
+   "art": "kurz",
+   "en": "250 HP / 200 Sta / 70 Atk / 20 Def (Level 1, no level-up) — same stat block as Swift Wolf and Large White Wolf"
+  },
+  {
+   "id": "d02:MOUNTS[name=Swift Wolf].stats",
+   "de": "250 HP / 200 Sta / 70 Atk / 20 Def (Fextralife; gaming.tools bestätigt dieselben Werte) — kein Level-Aufstieg",
+   "hash": "75b91292412b",
+   "art": "kurz",
+   "en": "250 HP / 200 Sta / 70 Atk / 20 Def (Fextralife; gaming.tools confirms the same values) — no level-up"
+  },
+  {
+   "id": "d02:MOUNTS[name=Large White Wolf].unlock",
+   "de": "Wildes Taming — Rudeltier im Bergland des westlichen Pywel. Quelle: Fextralife + questlog-API + gaming.tools",
+   "hash": "31a72195b466",
+   "art": "kurz",
+   "en": "Wild taming — pack animal in the highlands of western Pywel. Source: Fextralife + questlog API + gaming.tools"
+  },
+  {
+   "id": "d02:MOUNTS[name=Large White Wolf].stats",
+   "de": "250 HP / 200 Sta / 70 Atk / 20 Def (Fextralife; questlog und gaming.tools bestätigen HP 250 / Atk 70 / Def 20) — kein Level-Aufstieg",
+   "hash": "3341470b4558",
+   "art": "kurz",
+   "en": "250 HP / 200 Sta / 70 Atk / 20 Def (Fextralife; questlog and gaming.tools confirm HP 250 / Atk 70 / Def 20) — no level-up"
+  },
+  {
+   "id": "d02:MOUNTS[name=Giant Green Iguana].unlock",
+   "de": "In der Tommaso-Stadt (Crimson Desert) stehlen: Maske aufsetzen, dann zügig das Gebiet verlassen, sonst wirst du als Krimineller markiert",
+   "hash": "9daec86e2b79",
+   "art": "kurz",
+   "en": "Steal in the City of Tommaso (Crimson Desert): put on a mask, then leave the area quickly, otherwise you will be marked as a criminal"
+  },
+  {
+   "id": "d02:MOUNTS[name=Giant Red Iguana].unlock",
+   "de": "Goldschuppenbanditen im Crimson Desert abnehmen: ist der Bandit vom Tier gestoßen, wird der Leguan feindlich und muss mit Kraftfaust betäubt werden",
+   "hash": "599ed5b3e258",
+   "art": "kurz",
+   "en": "Take from Goldenscale bandits in the Crimson Desert: if the bandit is knocked off the animal, the Iguana turns hostile and must be stunned with Force Palm"
+  },
+  {
+   "id": "d02:MOUNTS[name=Kuku Bird Hatchling].unlock",
+   "de": "Beritten von Blendpfeil-Soldaten im Stahlgebirge (SO Spitze der Einsicht) — nur temporär",
+   "hash": "82dccc2df4a6",
+   "art": "kurz",
+   "en": "Ridden by Blinding Arrow soldiers in the Steel Mountains (SE of Spire of Insight) — temporary only"
+  },
+  {
+   "id": "d02:MOUNTS[name=Kuku Bird Hatchling].stats",
+   "de": "Temporär reitbar (nicht registrierbar)",
+   "hash": "d16b4fe410e5",
+   "art": "kurz",
+   "en": "Temporarily rideable (not registerable)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Lion].stats",
+   "de": "450 HP / 200 Sta / 100 Atk / 45 Def (Stufe 1, kein Levelaufstieg) — gleicher Statblock wie Tiger",
+   "hash": "d3a678842d8b",
+   "art": "kurz",
+   "en": "450 HP / 200 Sta / 100 Atk / 45 Def (Level 1, no level-up) — same stat block as Tiger"
+  },
+  {
+   "id": "d02:MOUNTS[name=Tiger].stats",
+   "de": "450 HP / 200 Sta / 100 Atk / 45 Def (Stufe 1, kein Levelaufstieg) — gleicher Statblock wie Lion",
+   "hash": "956302b523dc",
+   "art": "kurz",
+   "en": "450 HP / 200 Sta / 100 Atk / 45 Def (Level 1, no level-up) — same stat block as Lion"
+  },
+  {
+   "id": "d02:MOUNTS[name=Red-Feathered Raptor].stats",
+   "de": "400 HP / 300 Sta / 25 Atk / 50 Def (Stufe 1, kein Levelaufstieg)",
+   "hash": "9f4abaaac580",
+   "art": "kurz",
+   "en": "400 HP / 300 Sta / 25 Atk / 50 Def (Level 1, no level-up)",
+   "dub": [
+    "d02:MOUNTS[name=Rosehorn Deer].stats"
+   ]
+  },
+  {
+   "id": "d02:MOUNTS[name=Cloudcart].stats",
+   "de": "Leben 300 (questlog mount/1002041, Fextralife); Ausweichen 20 nur laut gaming.tools, questlog nennt 0; vertikale Reichweite, langsam",
+   "hash": "fd6fb7b2385c",
+   "art": "kurz",
+   "en": "Health 300 (questlog mount/1002041, Fextralife); Evade 20 only per gaming.tools, questlog gives 0; vertical range, slow"
+  },
+  {
+   "id": "d02:MOUNTS[name=A.T.A.G.].stats",
+   "de": "Angriff 35, Verteidigung 100, Genauigkeit 100, Leben 2.500, Ausdauer 360",
+   "hash": "17435a2b8f81",
+   "art": "kurz",
+   "en": "Attack 35, Defense 100, Accuracy 100, Health 2,500, Stamina 360"
+  },
+  {
+   "id": "d02:MOUNTS[name=High-Mobility A.T.A.G.].stats",
+   "de": "Angriff 50, Verteidigung 100, Genauigkeit 100, Leben 500, Ausdauer 300",
+   "hash": "d9a17b2d91ef",
+   "art": "kurz",
+   "en": "Attack 50, Defense 100, Accuracy 100, Health 500, Stamina 300"
+  },
+  {
+   "id": "d02:MOUNTS[name=Train].unlock",
+   "de": "Delesyia Region — Schienennetz",
+   "hash": "6266cf7d641b",
+   "art": "kurz",
+   "en": "Delesyia Region — rail network"
+  },
+  {
+   "id": "d02:MOUNTS[name=Train].stats",
+   "de": "Schnell auf Schienen, keine Kontrolle",
+   "hash": "d77065779431",
+   "art": "kurz",
+   "en": "Fast on rails, no control"
+  },
+  {
+   "id": "d02:MOUNTS[name=Shark].stats",
+   "de": "Werte nicht belegt. Sehr schnell unter Wasser (Sportskeeda)",
+   "hash": "30ecd090b369",
+   "art": "kurz",
+   "en": "Stats not confirmed. Very fast underwater (Sportskeeda)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Orca].unlock",
+   "de": "Seltener als Haie, in denselben Gebieten des Großen Ozeans; zähmen wie den Hai mit Kraftfaust (Game8, Mobalytics)",
+   "hash": "b84e04a40356",
+   "art": "kurz",
+   "en": "Rarer than Sharks, in the same areas of the Great Ocean; tame like the Shark with Force Palm (Game8, Mobalytics)"
+  },
+  {
+   "id": "d02:MOUNTS[name=Orca].stats",
+   "de": "Werte nicht belegt",
+   "hash": "9f7666f31889",
+   "art": "kurz",
+   "en": "Stats not confirmed",
+   "dub": [
+    "d02:MOUNTS[name=Electric Ray].stats",
+    "d02:MOUNTS[name=Pink Manta Ray].stats",
+    "d02:MOUNTS[name=Spotted Seal].stats",
+    "d02:MOUNTS[name=Hammerhead Shark].stats",
+    "d02:MOUNTS[name=Eagle Ray].stats",
+    "d02:MOUNTS[name=Golden Shark].stats",
+    "d12:DLC_GEAR_EXTRA[name=Pirate Eyepatch].stats.v",
+    "d12:DLC_GEAR_EXTRA[name=Parrot Pirate Hat].stats.v",
+    "d12:DLC_GEAR_EXTRA[name=Feline und Canine Charter's Diving Helm und Suit].stats.v"
+   ]
+  },
+  {
+   "id": "d02:MOUNTS[name=Orca].notes",
+   "de": "Laut Spieldaten-Beschreibung (th.gl) greift der Schwertwal Menschen nie als Erster an.",
+   "hash": "5f3c77657529",
+   "art": "kurz",
+   "en": "Per the game data description (th.gl), the Orca never attacks humans first."
+  },
+  {
+   "id": "d02:MOUNTS[name=Sea Turtle].unlock",
+   "de": "Als Reittier belegt (Game8, Mobalytics, Output Lag); Fundort und Zähmmethode nicht belegt",
+   "hash": "0cefb51b94c2",
+   "art": "kurz",
+   "en": "Confirmed as a mount (Game8, Mobalytics, Output Lag); location and taming method not confirmed"
+  },
+  {
+   "id": "d02:MOUNTS[name=Sun Fish].notes",
+   "de": "In den Spieldaten heißt das Tier 'Sunfish'. Game8 führt die Zähmmethode noch als offen.",
+   "hash": "0304901c17f1",
+   "art": "kurz",
+   "en": "In the game data the animal is called 'Sunfish'. Game8 still lists the taming method as open."
+  }
+ ]
+}

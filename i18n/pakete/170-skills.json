@@ -1,0 +1,446 @@
+{
+ "paket": "170-skills",
+ "bereich": "skills",
+ "art": "kurz",
+ "eintraege": [
+  {
+   "id": "d03:KLIFF_HEALTH[name=Winch].effect",
+   "de": "Macht des Axioms halten und loslassen → Gegner heranziehen und zu Boden schlagen (laut Fextralife 10 Geist)",
+   "hash": "a3aff6fffa79",
+   "art": "kurz",
+   "en": "Hold and release Axiom Force → pull enemies in and slam them to the ground (per Fextralife 10 Spirit)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Flight (Crow's Wing)].prereq",
+   "de": "Kap. 1, Quest Traces, Mission Woman in White (White Crow verleiht den Flug; automatisch)",
+   "hash": "265410c7442c",
+   "art": "kurz",
+   "en": "Ch. 1, quest Traces, mission Woman in White (White Crow grants flight; automatic)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Flight (Crow's Wing)].cost",
+   "de": "0 (Lv 1) · 1 AA/Lv (mindestens bis Lv 3: Swift Flight Lv 2, Enhance Flight Lv 3)",
+   "hash": "c4dc3adbc2c2",
+   "art": "kurz",
+   "en": "0 (Lv 1) · 1 AA/Lv (at least up to Lv 3: Swift Flight Lv 2, Enhance Flight Lv 3)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Flight (Crow's Wing)].effect",
+   "de": "Im Sprung gleiten",
+   "hash": "9767af8302d4",
+   "art": "kurz",
+   "en": "Glide in mid-jump"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Enhance Flight].prereq",
+   "de": "Flight (Crow's Wing) Lv 3 (seit Patch 2.00.00)",
+   "hash": "d3212089495f",
+   "art": "kurz",
+   "en": "Flight (Crow's Wing) Lv 3 (since Patch 2.00.00)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Enhance Flight].effect",
+   "de": "Während Flug R2 drücken, um in den Sturzflug überzugehen (DE: Flug verbessern). [Patch 2.00.00]",
+   "hash": "37b9327d0c34",
+   "art": "kurz",
+   "en": "Press R2 during Flight to go into a dive (DE: Enhance Flight). [Patch 2.00.00]"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Swift Flight].effect",
+   "de": "X im Flug → Luftwiderstand verringern, schneller fliegen (laut Fextralife 50 Ausdauer/s)",
+   "hash": "16cce074e917",
+   "art": "kurz",
+   "en": "X in flight → reduce air resistance, fly faster (per Fextralife 50 Stamina/s)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Aerial Roll].prereq",
+   "de": "Flight Lv 1 + Watch & Learn: Crowcaller Boss Kap. 5",
+   "hash": "22188ddc32bd",
+   "art": "kurz",
+   "en": "Flight Lv 1 + Watch & Learn: Crowcaller Boss Ch. 5"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Aerial Roll].effect",
+   "de": "Im Glide: High-Speed-Dash",
+   "hash": "57872c6ba023",
+   "art": "kurz",
+   "en": "In Glide: high-speed dash"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Flame Strike].cost",
+   "de": "0 (durch Abyss-Rätsel freigeschaltet)",
+   "hash": "461d9fe88e8e",
+   "art": "kurz",
+   "en": "0 (unlocked through Abyss puzzles)",
+   "dub": [
+    "d03:KLIFF_HEALTH[name=Frost Mantle].cost",
+    "d03:KLIFF_HEALTH[name=Lightning Surge].cost",
+    "d03:KLIFF_HEALTH[name=Storm Veil].cost",
+    "d03:DAMIANE_SKILLS[name=Flame Rush].cost",
+    "d03:DAMIANE_SKILLS[name=Frost Mantle].cost",
+    "d03:DAMIANE_SKILLS[name=Lightning Strike].cost",
+    "d03:DAMIANE_SKILLS[name=Storm Pillar].cost",
+    "d03:OONGKA_SKILLS[name=Storm Howl].cost",
+    "d03:OONGKA_SKILLS[name=Flame Quake].cost",
+    "d03:OONGKA_SKILLS[name=Frost Mantle].cost",
+    "d03:OONGKA_SKILLS[name=Lightning Pulse].cost"
+   ]
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Flame Strike].effect",
+   "de": "Flammenumhüllter Strike (R2+△, laut Fextralife 10 Geist)",
+   "hash": "5f56e980be82",
+   "art": "kurz",
+   "en": "Flame-wreathed Strike (R2+△, per Fextralife 10 Spirit)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Frost Mantle].effect",
+   "de": "Frost-Barriere um Kliff (R2+☐, laut Fextralife 10 Geist); ein Zeitfenster gegen Eis-Bosse ist nicht belegt",
+   "hash": "db0f02ed622e",
+   "art": "kurz",
+   "en": "Frost barrier around Kliff (R2+☐, per Fextralife 10 Spirit); a time window against ice bosses is not confirmed"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Lightning Surge].effect",
+   "de": "Elektrizitätsfeld (R2+〇, laut Fextralife 10 Geist); Goldener Stern ist gegen Blitz anfällig, ein konkreter Schadensmultiplikator ist nicht belegt",
+   "hash": "f68c702f4320",
+   "art": "kurz",
+   "en": "Electricity field (R2+〇, per Fextralife 10 Spirit); Golden Star is vulnerable to lightning, a specific damage multiplier is not confirmed"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Storm Veil].effect",
+   "de": "Rauchwolke (R2+X, laut Fextralife 10 Geist)",
+   "hash": "4d73184ec324",
+   "art": "kurz",
+   "en": "Smoke cloud (R2+X, per Fextralife 10 Spirit)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Imbue Element].cost",
+   "de": "1 AA/Lv bis Lv 4",
+   "hash": "8db9004395e5",
+   "art": "kurz",
+   "en": "1 AA/Lv up to Lv 4"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Imbue Element].effect",
+   "de": "Elementar-Imbue auf alle Fähigkeiten",
+   "hash": "28f966f95ab5",
+   "art": "kurz",
+   "en": "Elemental imbue on all skills"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Elemental Turning Slash].effect",
+   "de": "L2+R2 während Drehhieb → Element hinzufügen (laut Fextralife 20 Geist)",
+   "hash": "142e407bc3e2",
+   "art": "kurz",
+   "en": "L2+R2 during Turning Slash → add element (per Fextralife 20 Spirit)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Elemental Charged Shot].effect",
+   "de": "Präzisionsschuss mit einem Element aufladen (laut Fextralife 30 Geist)",
+   "hash": "1a442508acfa",
+   "art": "kurz",
+   "en": "Charge Charged Shot with an element (per Fextralife 30 Spirit)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Elemental Force Palm].effect",
+   "de": "L2+R2 während Kraftfaust → Element hinzufügen (laut Fextralife 20 Geist)",
+   "hash": "123cc6d0ff8b",
+   "art": "kurz",
+   "en": "L2+R2 during Force Palm → add element (per Fextralife 20 Spirit)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Elemental Meteor Kick].effect",
+   "de": "L2+R2 während Meteortritt → Element hinzufügen (laut Fextralife 20 Geist)",
+   "hash": "9289067e3184",
+   "art": "kurz",
+   "en": "L2+R2 during Meteor Kick → add element (per Fextralife 20 Spirit)"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Mystical Storage].effect",
+   "de": "Objekt in Kuku-Eisentopf versiegeln",
+   "hash": "678542d0a600",
+   "art": "kurz",
+   "en": "Seal object in Kuku Pot"
+  },
+  {
+   "id": "d03:KLIFF_HEALTH[name=Falling Palm].effect",
+   "de": "Terminaler Fall → Ground-Slam = höchster Single-Hit-Damage des Spiels",
+   "hash": "161458869831",
+   "art": "kurz",
+   "en": "Terminal fall → Ground-Slam = highest single-hit damage in the game"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Quick Swap].effect",
+   "de": "L1+L2 sofortiger Waffen-Wechsel (DEFAULT - kein Waffe Lv 5 nötig)",
+   "hash": "2e7520f317f5",
+   "art": "kurz",
+   "en": "L1+L2 instant weapon swap (DEFAULT - no Armed Combat Lv 5 needed)"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Armed Combat].effect",
+   "de": "Basis-Waffenangriff (R1) - Gateway für Charge + Licht des Gerichts",
+   "hash": "3d2fd9a47d69",
+   "art": "kurz",
+   "en": "Basic weapon attack (R1) - gateway for Charge + Evasive Smite"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Charge].effect",
+   "de": "Beim Blocken 2x X → vorwärts stürmen + Smash",
+   "hash": "acc03b600819",
+   "art": "kurz",
+   "en": "While blocking, 2x X → charge forward + Smash"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Evasive Smite].effect",
+   "de": "R1+〇 → Schlag während Rückwärts-Schnelles Ausweichen",
+   "hash": "1e0ca4650d53",
+   "art": "kurz",
+   "en": "R1+〇 → strike during backward dodge"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Sword Flurry].effect",
+   "de": "R1+X weicht Angriff aus + schnelle Konter-Schläge",
+   "hash": "1e299466d8ac",
+   "art": "kurz",
+   "en": "R1+X dodges attack + quick counter strikes"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Sword Flurry Proficiency].prereq",
+   "de": "Sword Flurry Lv 2 oder Watch & Learn",
+   "hash": "d19eb69c3c97",
+   "art": "kurz",
+   "en": "Sword Flurry Lv 2 or Watch & Learn"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Sword Flurry Proficiency].effect",
+   "de": "R1+X halten → ausweichen und mehrmals in schneller Folge zuschlagen",
+   "hash": "434ab5fa690b",
+   "art": "kurz",
+   "en": "Hold R1+X → dodge and strike multiple times in quick succession"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Piercing Light].effect",
+   "de": "R1+△ Vorwärts-Lunge, schneidet Gegner im Weg nieder",
+   "hash": "e3fd49e0579f",
+   "art": "kurz",
+   "en": "R1+△ forward lunge, cuts down enemies in the way"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Uppercut].effect",
+   "de": "R1 nach geladenem Durchbohrendes Licht → aufsteigender Slash",
+   "hash": "6cf5f3d54573",
+   "art": "kurz",
+   "en": "R1 after charged Piercing Light → rising slash"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Skewer].effect",
+   "de": "Nach geladenem Durchbohrendes Licht bewegen → mit aufgespießtem Gegner sprinten",
+   "hash": "d3287b306bc7",
+   "art": "kurz",
+   "en": "Move after charged Piercing Light → sprint with impaled enemy"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Piercing Light Rend Armor].effect",
+   "de": "Lunge-Angriffe ignorieren Super Armor",
+   "hash": "02a38805ad4b",
+   "art": "kurz",
+   "en": "Lunge attacks ignore Super Armor"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Smiting Strike].effect",
+   "de": "R1+R2 Drehung + Speer-Smash zu Boden. Seit Patch 1.13.00 schaltet dies die Speer-Waffenmeisterschaft (Können) frei.",
+   "hash": "da95be1fa37f",
+   "art": "kurz",
+   "en": "R1+R2 spin + spear smash to the ground. Since Patch 1.13.00 this unlocks spear weapon mastery (Proficiency)."
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Smiting Strike Proficiency].effect",
+   "de": "R1+R2 während eines anderen Fähigkeiten → schnell in Schwert des Urteils übergehen",
+   "hash": "f57431ae2cef",
+   "art": "kurz",
+   "en": "R1+R2 during another skill → quickly transition into Smiting Strike"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Smiting Strike Expertise].effect",
+   "de": "R1+R2 halten → zusätzliche Angriffe vor Schwert des Urteils (laut questlog; Fextralife: zwei zusätzliche Schläge nach Schwert des Urteils)",
+   "hash": "2da87fe8301c",
+   "art": "kurz",
+   "en": "Hold R1+R2 → additional attacks before Smiting Strike (per questlog; Fextralife: two additional strikes after Smiting Strike)"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Smiting Strike Rend Armor].effect",
+   "de": "Schwert des Urteils ignoriert Super Armor",
+   "hash": "a879d3755ad4",
+   "art": "kurz",
+   "en": "Smiting Strike ignores Super Armor"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Smiting Bolt].effect",
+   "de": "R2 ruft einen Lichtspeer vom Himmel herab",
+   "hash": "cbc023f87a09",
+   "art": "kurz",
+   "en": "R2 calls down a spear of light from the sky"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Smiting Bolt Proficiency].effect",
+   "de": "R2 → wiederholt Lichtspeere herabrufen",
+   "hash": "b5bfc11db089",
+   "art": "kurz",
+   "en": "R2 → repeatedly call down spears of light"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Smiting Bolt Sure Hit].effect",
+   "de": "Himmels-Speer kann nicht mehr verfehlen",
+   "hash": "e9b453ffbec6",
+   "art": "kurz",
+   "en": "Smiting Bolt can no longer miss"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Marksmanship].effect",
+   "de": "L2 Basis-Fernkampf mit Schusswaffe",
+   "hash": "19a760ddac74",
+   "art": "kurz",
+   "en": "L2 basic ranged attack with firearm"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Charged Shot].effect",
+   "de": "R2 beim Zielen → aufgeladener, mächtiger Schuss",
+   "hash": "50758ac6d5ca",
+   "art": "kurz",
+   "en": "R2 while aiming → charged, powerful shot"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Evasive Shot].effect",
+   "de": "〇 2× beim Zielen → seitlich ausweichen + schießen",
+   "hash": "19edc960f37d",
+   "art": "kurz",
+   "en": "〇 2× while aiming → dodge sideways + shoot"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Evasive Shot Expertise].effect",
+   "de": "Feuert während Ausweichschuss automatisch zwei Schüsse kurz nacheinander",
+   "hash": "55ad7a9fea5e",
+   "art": "kurz",
+   "en": "Automatically fires two shots in quick succession during Evasive Shot"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Quick Reload].cost",
+   "de": "0 (Watch & Learn) oder Abyss Artifacts (Anzahl nicht erfasst)",
+   "hash": "2e2c68b48b93",
+   "art": "kurz",
+   "en": "0 (Watch & Learn) or Abyss Artifacts (amount not recorded)"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Quick Reload].effect",
+   "de": "Schnellladung von Schusswaffen",
+   "hash": "75931413ab7c",
+   "art": "kurz",
+   "en": "Quick reload of firearms"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Focused Shot].effect",
+   "de": "Beim Zielen L3+R3 fokussieren, dann R1 → bis zu 4 Schüsse; jede weitere Stufe erhöht die Maximalzahl um zwei",
+   "hash": "16574efabef4",
+   "art": "kurz",
+   "en": "While aiming, L3+R3 to focus, then R1 → up to 4 shots; each further level increases the maximum by two"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Focused Evasive Shot].effect",
+   "de": "☐ beim Zielen oder L2 beim Rollen → direkt in den Focused-Shot-Modus",
+   "hash": "3e14040dffd0",
+   "art": "kurz",
+   "en": "☐ while aiming or L2 while rolling → straight into Focused Shot mode"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Focused Charged Shot].effect",
+   "de": "R2 im Fokus-Schuss oder L3+R3 während Präzisionsschuss → schnelle Schusssalve",
+   "hash": "300e1fe7c0df",
+   "art": "kurz",
+   "en": "R2 in Focused Shot or L3+R3 during Charged Shot → rapid volley of shots"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Grappling].effect",
+   "de": "△+〇 oder X+☐ → Grapple. Gateway für Ergreifen/Wurf/Bodyslam",
+   "hash": "c6454279ac99",
+   "art": "kurz",
+   "en": "△+〇 or X+☐ → Grapple. Gateway for Restrain/Throw/Bodyslam"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Restrain].effect",
+   "de": "△+〇 während Durchbohrendes Licht → Gegner als Geisel nehmen",
+   "hash": "58d6ccfa1a24",
+   "art": "kurz",
+   "en": "△+〇 during Piercing Light → take enemy hostage"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Throw].effect",
+   "de": "△+〇 → Gegner über das Schlachtfeld werfen",
+   "hash": "6c15ba7d0487",
+   "art": "kurz",
+   "en": "△+〇 → throw enemy across the battlefield",
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Throw].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Lariat].effect",
+   "de": "X+☐ → Gegner mit Wucht zu Boden schlagen",
+   "hash": "b7f0a8f04d59",
+   "art": "kurz",
+   "en": "X+☐ → slam enemy to the ground with force",
+   "dub": [
+    "d03:OONGKA_SKILLS[name=Lariat].effect"
+   ]
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Screwdriver].effect",
+   "de": "X+☐ während Scissor/Tornado-Kick → greifen, drehen, smashen",
+   "hash": "41395cdbc982",
+   "art": "kurz",
+   "en": "X+☐ during Scissor/Tornado Kick → grab, spin, smash"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Back Hang].effect",
+   "de": "In der Luft annähern → an ein bestimmtes Ziel klammern",
+   "hash": "1b0812109b19",
+   "art": "kurz",
+   "en": "Approach in the air → cling to a specific target"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Aerial Grapple].effect",
+   "de": "X+☐ nach Aufwärtsschlag → Luftgegner zu Boden smashen",
+   "hash": "95a8e2929058",
+   "art": "kurz",
+   "en": "X+☐ after Uppercut → smash airborne enemy to the ground"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Unarmed Combat].prereq",
+   "de": "Default (Patch 1.07)",
+   "hash": "7fa4074d710b",
+   "art": "kurz",
+   "en": "Default (Patch 1.07)"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Unarmed Combat].effect",
+   "de": "Eigener Fäuste-Combat-Mode (Skill-Menü → Fäuste); weitere Stufen erhöhen den waffenlosen Schaden. Gateway für Kicks + Takedowns",
+   "hash": "4024ceba18d2",
+   "art": "kurz",
+   "en": "Separate Fists Combat Mode (Skill menu → Fists); further levels increase unarmed damage. Gateway for Kicks + Takedowns"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Leg Sweep].effect",
+   "de": "△ nach Roll → Beinfeger (tiefer Kick)",
+   "hash": "1c2b6e06ea88",
+   "art": "kurz",
+   "en": "△ after roll → leg sweep (low kick)"
+  },
+  {
+   "id": "d03:DAMIANE_SKILLS[name=Scissor Takedown].effect",
+   "de": "△ im Ducken → Beine um Gegner schlingen",
+   "hash": "5a7b6a84ce3b",
+   "art": "kurz",
+   "en": "△ while crouching → wrap legs around enemy"
+  }
+ ]
+}
