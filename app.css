@@ -3779,7 +3779,8 @@ html.cd-motion :is(.so-cat-n,.sec-stat-val){font-variant-numeric:tabular-nums}
 /* Aufklapp-Lag (03.12.2026): Offene Karten bleiben content-visibility:auto. Der frühere Wechsel auf visible beim Öffnen
    schaltete die Eingrenzung um und kostete je Klick ca. 6,5 statt 1,1 ms Stil+Layout (volle CPU, /hauptquests, 118k Elemente),
    bei 4x CPU-Drossel 25 bis 30 ms mehr im Klick-Bild. Optisch gleich: .cd-fold hat schon overflow:hidden und position:relative.
-   Gilt ebenso für .q5-sqw, .r2b12-blk, #sec-builds .drb1-grid, NPC-Karten (.r2b2-npc) und Skills (.r2b9-sk). Messung: _run_2026-12-03-kartenlag im Arbeitsordner. */
+   Gilt ebenso für .q5-sqw, .r2b12-blk, #sec-builds .drb1-grid, NPC-Karten (.r2b2-npc) und Skills (.r2b9-sk). Messung: _run_2026-12-03-kartenlag im Arbeitsordner.
+   (04.12.: Kommentar ergänzt, damit der Prüfwert neu ist; Cloudflare hatte den vorigen vor dem Deploy mit der alten Datei gefüllt.) */
 .cd-folds>.cd-fold{content-visibility:auto;contain-intrinsic-size:auto 76px}
 /* R2 Integration (Wunsch B12): Faltkarten in Einblend-Blöcken (.cd-folds>[data-cd-reveal]) ebenso, niedrige Spezifität: eigene Werte der Seite gewinnen */
 :where(.cd-folds>[data-cd-reveal])>.cd-fold{content-visibility:auto;contain-intrinsic-size:auto 76px}
