@@ -1,6 +1,6 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v76';
+const CACHE_VERSION = 'cd-guide-v77';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 // Bildvorrat seit 01.12.2026 mit festem Namen: ein Sprung von CACHE_VERSION löscht die Bilder der Besucher nicht mehr.
 // Bilder tragen Dateinamen/URLs ohne Versionsbezug und werden per Stale-while-Revalidate ohnehin aufgefrischt.
@@ -12,24 +12,24 @@ const CORE_ASSETS = [
   './site.webmanifest',
   './app.css',
   './consent.js?v=2',
-  './data/d00-de-namen.js?v=b3637aa10d',
-  './data/d01-weapons.js?v=81fe52a807',
+  './data/d00-de-namen.js?v=cf2ddf2192',
+  './data/d01-weapons.js?v=3e5dc494f4',
   './data/d02-crafting.js?v=9483ecaf9c',
   './data/d03-main-quests.js?v=a2b4261956',
   './data/d04-armor-imgs.js?v=90390e8038',
   './data/d05-fac-data.js?v=459575b673',
-  './data/d06-items.js?v=6606b32255',
+  './data/d06-items.js?v=b223424e81',
   './data/d07-patches.js?v=38b1ae1e28',
   './data/d08-ruins-data.js?v=1584c23442',
   './data/d09-scenes.js?v=09b7712c8d',
   './data/d10-enemy-drops.js?v=68d552c789',
   './data/d11-fac-quest-imgs.js?v=13947fead7',
-  './data/d12-dlc.js?v=4e6bf7b3bd',
+  './data/d12-dlc.js?v=a1519c20b9',
   './data/d13-romanze.js?v=1beb4059c6',
-  './data/d14-beschaffung.js?v=cfab8a9b0f',
+  './data/d14-beschaffung.js?v=7a40fdc78a',
   './data/d14-reit.js?v=ebe0ae09b3',
-  './data/d15-inseln.js?v=598e98a789',
-  './data/d15-inseln-app.js?v=7e8bd04f7b',
+  './data/d15-inseln.js?v=ec10d08e0d',
+  './data/d15-inseln-app.js?v=800936f0e7',
   './data/d16-loesungen.js?v=d47194fd4e',
   './data/d16-loesungen-app.js?v=fef338ee99',
   './data/d17-weltkarte.js?v=9e4a742ffb',
@@ -38,7 +38,7 @@ const CORE_ASSETS = [
   // 11/2026 (Performance-Paket): die ausgelagerten App-Blöcke aus js/app-*.js —
   // gleiche Behandlung wie data/*.js (network-first, ?v=-Prüfwert), sonst fehlen sie offline.
   './js/app-01-fundament.js?v=3d44d0d874',
-  './js/app-02-core.js?v=bac375ed85',
+  './js/app-02-core.js?v=0ea65f319e',
   './js/app-03-sync.js?v=65b3ea6cb2',
   './js/app-04-ruinen.js?v=0a812ea75d',
   './js/app-05-motion-kern.js?v=834da11c34',
