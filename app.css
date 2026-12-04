@@ -3776,11 +3776,13 @@ html.cd-motion :is(.so-cat-n,.sec-stat-val){font-variant-numeric:tabular-nums}
 .cd-prog.is-done{color:var(--cd-ok)}.cd-prog.is-done .cd-prog-bar>i{background:var(--cd-ok)}
 /* Liste von Faltkarten: einheitlicher Abstand */
 .cd-folds{display:grid;gap:10px}
+/* Aufklapp-Lag (03.12.2026): Offene Karten bleiben content-visibility:auto. Der frühere Wechsel auf visible beim Öffnen
+   schaltete die Eingrenzung um und kostete je Klick ca. 6,5 statt 1,1 ms Stil+Layout (volle CPU, /hauptquests, 118k Elemente),
+   bei 4x CPU-Drossel 25 bis 30 ms mehr im Klick-Bild. Optisch gleich: .cd-fold hat schon overflow:hidden und position:relative.
+   Gilt ebenso für .q5-sqw, .r2b12-blk, #sec-builds .drb1-grid, NPC-Karten (.r2b2-npc) und Skills (.r2b9-sk). Messung: _run_2026-12-03-kartenlag im Arbeitsordner. */
 .cd-folds>.cd-fold{content-visibility:auto;contain-intrinsic-size:auto 76px}
-.cd-folds>.cd-fold[open]{content-visibility:visible}
 /* R2 Integration (Wunsch B12): Faltkarten in Einblend-Blöcken (.cd-folds>[data-cd-reveal]) ebenso, niedrige Spezifität: eigene Werte der Seite gewinnen */
 :where(.cd-folds>[data-cd-reveal])>.cd-fold{content-visibility:auto;contain-intrinsic-size:auto 76px}
-:where(.cd-folds>[data-cd-reveal])>.cd-fold[open]{content-visibility:visible}
 @media (max-width:600px){
   .cd-fold>summary{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ico main arr" "ico aside aside";padding:12px 12px 12px 16px;gap:6px 12px}
   .cd-fold-ico{width:40px;height:40px;font-size:19px;align-self:start}
@@ -4306,7 +4308,6 @@ a.r2b1-in--go:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 /* Porträt-Faltkarte */
 .r2b2-npc{background:linear-gradient(180deg,var(--panel-2),color-mix(in srgb,var(--panel-2) 70%,var(--card)))}
 #npcs-root .r2b2-grid>.r2b2-npc{content-visibility:auto;contain-intrinsic-size:auto 152px}
-#npcs-root .r2b2-grid>.r2b2-npc[open]{content-visibility:visible}
 .r2b2-npc>summary{min-height:152px;padding:16px 14px 16px 20px;align-content:center}
 .r2b2-npc .cd-fold-main{gap:4px}
 .r2b2-npc .cd-fold-t{max-width:64%;font-size:18px;letter-spacing:.015em}
@@ -5016,7 +5017,6 @@ html.cd-motion .q5-shot:hover .q5-shot-i img{transform:scale(1.06)}
    im Kopf (oben ausgerichtet: Rand 1 px + Polster 12 px; rechts: Rand + Polster 14 px + Pfeil 34 px + Spalt). */
 .q5-sqw{position:relative;min-width:0}
 .q5-sqw>.cd-fold{content-visibility:auto;contain-intrinsic-size:auto 104px}
-.q5-sqw>.cd-fold[open]{content-visibility:visible;contain-intrinsic-size:none}
 .q5-sqw>.cd-fold>summary{align-items:start}
 .q5-sqw>.cd-fold>summary .cd-fold-ico,.q5-sqw>.cd-fold>summary .cd-fold-arr{align-self:start}
 .q5-sqw>.cd-fold>summary .cd-fold-arr{margin-top:3px}
@@ -5758,7 +5758,7 @@ html.cd-motion .r2b9-brnav-b:hover{transform:translateY(-2px)}
 #sec-skills .r2b9-sk .cd-fold-arr .cd-i{width:14px;height:14px}
 #sec-skills .r2b9-sk .cd-fold-body{gap:10px;padding:10px 12px 12px;font-size:13px}
 #sec-skills .r2b9-sk .cd-facts dd{font-size:13px}
-#sec-skills .r2b9-sk[open]{content-visibility:visible;border-color:color-mix(in srgb,var(--br) 55%,var(--line))}
+#sec-skills .r2b9-sk[open]{border-color:color-mix(in srgb,var(--br) 55%,var(--line))}
 .r2b9-flags{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:1px}
 .r2b9-flag{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;font:700 11px/1.35 var(--f-mono);letter-spacing:.02em;white-space:nowrap}
 .r2b9-flag .cd-i{width:12px;height:12px}
@@ -6633,7 +6633,6 @@ html.cd-motion .r2b12-pulse{animation:r2b12Pulse 2.2s ease-out infinite}
 .r2b12-pt[open]>summary .cd-fold-lead{display:none}
 .r2b12-blk{display:grid;gap:10px;min-width:0}
 .r2b12-blk>.cd-fold{content-visibility:auto;contain-intrinsic-size:auto 96px}
-.r2b12-blk>.cd-fold[open]{content-visibility:visible}
 .r2b12-blk:not(:has(>.cd-fold:not(.hide):not(.r2b12-off))){display:none}
 .r2b12-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 0 4px;font-size:12px;color:var(--dim)}
 .r2b12-leg>span:first-child{margin-right:2px}
@@ -7624,7 +7623,6 @@ select.dr-sel-hidden{display:none!important}
 #sec-builds .drb1-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 @media (max-width:900px){#sec-builds .drb1-grid{grid-template-columns:minmax(0,1fr)}}
 #sec-builds .drb1-grid>.cd-fold{content-visibility:auto;contain-intrinsic-size:auto 108px}
-#sec-builds .drb1-grid>.cd-fold[open]{content-visibility:visible}
 #sec-builds .drb1-rc>summary{min-height:84px;padding-block:12px}
 #sec-builds .drb1-rc .cd-fold-lead{font-size:13px}
 #sec-builds .drb1-lk{margin-right:4px;font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
