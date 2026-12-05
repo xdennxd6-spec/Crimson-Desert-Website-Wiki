@@ -7033,6 +7033,12 @@ a.rail-btn{text-decoration:none}
 .sb-en span{font-family:var(--f-mono);font-weight:700;font-size:12px;color:var(--brass-hi)}
 .sb-en small{font-size:12px;opacity:.7}
 .sb-en:hover,.sb-en:focus-visible{border-color:var(--brass-hi)}
+/* UNTERSTUETZEN: freiwilliger Ko-fi-Link in der Sidebar-Fusszeile, reiner Link ohne Fremdskript */
+.sb-support{display:flex;align-items:center;gap:8px;min-height:40px;margin:0 0 8px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-size:13px;letter-spacing:.02em;transition:border-color .15s,background .15s}
+.sb-support__ico{font-size:15px;line-height:1}
+.sb-support__txt{flex:1;font-weight:600}
+.sb-support small{font-size:11px;opacity:.7;font-family:var(--f-mono)}
+.sb-support:hover,.sb-support:focus-visible{border-color:var(--brass-hi);background:color-mix(in srgb,var(--brass-hi) 10%,transparent)}
 @media(max-width:860px){
   .rail-btn.cd-en-link{display:none}
   .sb-en{display:flex}
