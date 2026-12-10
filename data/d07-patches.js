@@ -3,6 +3,70 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.07.00",date:"10.12.2026",size:"Regulärer Patch für alle Plattformen, veröffentlicht am 10.12.2026 um 04:55 UTC laut Notice, also 05:55 MEZ (boardNo 167; Steam 05:02 UTC). Ohne Titelzusatz „Hotfix für alle Plattformen“. Rund 60 Punkte: wichtige NPCs als Hochzeitsgäste, Burgbau in 7 Ingame-Tagen, bis zu 100 Ehrengraumähnen, neue Wege-Werkzeuge und viele Korrekturen im Wohn-System und im Modus „Freies Bauen“, neue Bezugsquellen für Möbel, eine geänderte Besitzbedingung für die Burg der Flammenritter sowie Absturz- und Quest-Fixes. Keine Downloadgröße, keine Build-Nummer.",features:[
+    {cat:"Neue Inhalte und Verbesserungen",items:[
+      "Bei einer <b>Hochzeit</b> erscheinen jetzt wichtige NPCs als Gäste.",
+      "Wege lassen sich im <b>Wohn-System</b> auf mehr Arten platzieren und abreißen.",
+      "Im Modus <b>„Freies Bauen“</b> lässt sich die horizontale Position von Türen und Fenstern genauer anpassen.",
+      "Der <b>Burgbau</b> dauert jetzt 7 Ingame-Tage.",
+      "Der Einrichtungsladen der <b>Burg Drachensturz</b> (<em>Drakesfall Castle</em>) verkauft jetzt die Möbel, die bisher in der Burg der Flammenritter verkauft wurden.",
+      "Auf dem Ozean erhaltene <b>unverpackte Handelsware</b> lässt sich jetzt auf dem <b>Schwarzmarkt</b> (<em>Trade Goods Black Market</em>) verkaufen.",
+      "<b>Wagenwerkstätten</b> (<em>Wainwright</em>), die bisher nichts verkauft haben, führen jetzt Waren.",
+      "Neue Möglichkeit, <b>Wissen über Dornenranken-Monster</b> (<em>Thornvine</em>) zu erlangen.",
+      "Weltkarte: Der Fokus auf einem Quest-Symbol bleibt beim Ändern des Kartenmaßstabs erhalten. Beim Öffnen der Karte aus dem Abenteuertagebuch ist das Symbol auch bei Maßstäben sichtbar, die es sonst ausblenden.",
+      "Beim Einlagern ins <b>Sammelgegenstände-Lager</b> bleibt der Fokus auf dem Inventar.",
+      "NPCs bewegen sich auf Rampen und Hängen natürlicher.",
+      "Design und Inszenierung der <b>Todesmeldung</b> wurden überarbeitet.",
+      "Die Höchstzahl anheuerbarer <b>Ehrengraumähnen</b> (<em>Honorary Greymanes</em>) steigt von 30 auf <b>100</b>.",
+      "Abgeschlossene <b>Kopfgeldausschreibungen</b> zeigen über „Untersuchen“ oder „Details“ eine Abschlussmarkierung.",
+      "<b>Seltene Schiffe</b> tragen auf der Karte einen gelben Rahmen.",
+      "Das Weltkarten-Symbol des <b>Südlichen Steinbruchs</b> ist jetzt ein Steinbruch-Symbol.",
+      "Als Wohn-Möbel registrierte Gegenstände zeigen im Inventar und in Tooltips kein Haussymbol mehr."
+    ]},
+    {cat:"Möbel, Burg der Flammenritter und Händler",items:[
+      "Möbel, die bisher im <b>Gemischtwarenladen</b> (<em>Provisioner's Shop</em>) verkauft wurden, gibt es jetzt bei den Möbelhändlern.",
+      "Neue Bezugsquellen für bisher nicht erhältliche Möbel: <b>Garderobe von Scheitheim</b> (<em>Timberham Wardrobe</em>) bei Vincent im Möbelladen des Scheitheim-Sägewerks; <b>Tisch mit dünnen Beinen</b> und <b>Grober Holztisch</b> (<em>Slim-Legged Table, Rustic Wood Table</em>) bei Eirik im Beighen-Möbelladen (deutsche Fassung: „Erik“); <b>Ein sitzender Löwe</b> (<em>The Sitting Lion</em>) bei Barnaby im Möbelladen des Salzstraßen-Handelspostens.",
+      "<b>Pailunes Kelch der Schwüre</b> (<em>Pailunese Chalice of Oaths</em>) lässt sich mit dem passenden Wissen im Wohn-System platzieren.",
+      "Neue Besitzbedingung für die <b>Burg der Flammenritter</b>: statt Quest „Aus der Asche“ (<em>From the Ashes</em>) jetzt Quest <b>„Erinnerung jenseits der Asche“</b> (<em>A Memory Beyond Ashes</em>). Ein bereits laufender Burgbau kann dadurch abgebrochen werden.",
+      "Behoben: Der <b>Kanonenschmied</b> verließ die Burg der Flammenritter, sobald dort das Wohn-System verfügbar war, seine Waren waren dann nicht mehr erhältlich. Solange er in der Burg ist, verkauft er <b>Stahl-Handkanone</b> (<em>Steel Blaster</em>) und <b>Bismutkanone</b> (<em>Bismuth Two-Handed Cannon</em>); ist das Wohn-System verfügbar, gibt es beide im Ausrüstungsladen der Graumähnen oder im Camp-Ausrüstungsladen, die sich in der Burg platzieren lassen."
+    ]},
+    {cat:"Wohn-System und Freies Bauen: Fehlerbehebungen",items:[
+      "Behoben: Zäune erschienen im Wohn-System nur in der Kategorie „Alle“, nicht in ihrer eigenen Kategorie (englisch <em>fences</em>, deutsche Fassung „Wände“).",
+      "Behoben: Einige Aufstellgegenstände wie Unterstände folgten beim Verschieben nicht richtig dem Cursor.",
+      "Behoben: Nach Ändern der Raumgröße und Neustreichen des Bodens wichen die angezeigten Kosten teils von den tatsächlich bezahlten ab.",
+      "Behoben: Türen ließen sich nicht richtig öffnen, wenn direkt daneben ein Teppich lag.",
+      "Behoben: „Wege füllen“ setzte im normalen Wohn-System teils unnatürliche Wege auf Felder, die sich mit dem Haus überschneiden.",
+      "Behoben (Freies Bauen): Hinweis „Registrierung erforderlich“ beim Wählen von Boden oder Decke; Wege trotz ausreichender Camp-Mittel nicht platzierbar; verschwindende Wege oder falsche Vorschau; Größenänderung per Maus nicht in der Vorschau; gültige Positionen beim fortlaufenden Platzieren rot markiert.",
+      "Behoben: In einigen Regionen wie der <b>Insel Estra</b> blieben im Modus „Freies Bauen“ platzierte Gegenstände nicht fixiert."
+    ]},
+    {cat:"Quests und Spielwelt: Fehlerbehebungen",items:[
+      "Behoben: Nach dem Sieg über <b>Gwen Kraber</b> und der Befreiung der <b>Wurzelfestung</b> (<em>Roothold</em>) erschien keine Beute.",
+      "Behoben: Die Untermission „Baue ein kleines Segelschiff“ der Mission <b>„Der Ruf jenseits des Horizonts“</b> (<em>A Call from Beyond the Horizon</em>) ließ sich teils nicht abschließen.",
+      "Behoben: Die Quest <b>„Legendärer Jäger“</b> ging nach dem Sieg über Gareth und dem Erhalt von „Spur des legendären Jägers“ nicht weiter, auch nicht nach Erhöhen des Vertrauens zu Gareth.",
+      "Behoben: Die <b>Würfel-Herausforderung</b> erschien nicht, wenn die Gedankenspiele-Herausforderung schon abgeschlossen war.",
+      "Behoben: Bei <b>Vertrauen 100</b> zu einem NPC gab es keine Belohnung.",
+      "Behoben: Haustiere an der Spielerunterkunft in der Region <b>Pailune</b> verschwanden beim Auf- oder Absteigen vor der Unterkunft.",
+      "Behoben: <b>Wollschweine</b> (<em>Mangalica</em>) fraßen kein Futter. Außerdem gibt das Schlachten von Wollschweinen mehr Gegenstände.",
+      "Behoben: Handelsrouten auf der Weltkarte stimmten nicht mit den tatsächlichen Routen überein; im Kartenfilter blieben nach „Alle einklappen“ einige Listen ausgeklappt.",
+      "Behoben: Die Wiederbelebung konnte an Orten mit Gegnern in der Nähe erfolgen.",
+      "Behoben: Der <b>Waffenwurf</b> funktionierte nicht richtig mit dem <b>Lumen-Schwert</b> in der linken Hand.",
+      "Behoben: [Oongka] Oongkas <b>Kuku-Raketenrucksack</b> schwankte beim Reiten auf Schwarzstern, Pferden und anderen Reittieren unnatürlich."
+    ]},
+    {cat:"Technik, Steuerung und UI",items:[
+      "Behoben: [PS5] Absturz auf dem Charakter-Ladebildschirm beim Spielstart.",
+      "Behoben: [XBOX Series S] Absturz durch Speicherprobleme beim Laden.",
+      "Behoben: Spielstände mit weit fortgeschrittenem Verlauf konnten beim Laden einfrieren oder Bewegung und Interaktionen stören.",
+      "Behoben: UI-Flackern bei der Interaktion mit NPCs über L1/LB/Strg; Waffe ließ sich auf einem Unterwasser-Reittier ziehen; fehlende Hervorhebung im Foto-Modus.",
+      "Teilweise behoben: Im Sammelgegenstände-Lager erschienen auch Gegenstände, die dort nicht gelagert werden können.",
+      "Behoben: Symbole nicht erlernter Fähigkeiten sahen unnatürlich aus; Eisenketten schwangen teils ungewöhnlich schnell.",
+      "Lokalisierungsfehler in allen Sprachen behoben."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX und Epic Games Store: <em>Patch jetzt verfügbar</em>. Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 10.12.2026). Keine Downloadgröße, keine Build-Nummer.",
+      "Bekannte Probleme: Die offizielle Liste (boardNo 68) wurde am 10.12.2026 um 05:20 UTC aktualisiert, 25 Minuten nach dem Patch. Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
+      "Quelle: offizielle Patch-Notizen Version 2.07.00, Pearl Abyss, 10.12.2026 04:55 UTC (boardNo 167), deutsche und englische Fassung gegengeprüft."
+    ]}
+  ]},
   {ver:"2.06.01",date:"30.11.2026",size:"Hotfix für alle Plattformen, veröffentlicht am 30.11.2026 um 12:55 UTC laut Notice, also 13:55 MEZ (boardNo 164; Steam 12:57 UTC). 5 Fehlerbehebungen, kein neuer Inhalt: Grafik (Gelbstich im Schatten, unscharfe Pupillen, unscharfes Interaktions-UI), Klettern ohne DLC und die Treibenden Kisten aus Piratenschiffen. Keine Downloadgröße, keine Build-Nummer.",features:[
     {cat:"Fehlerbehebungen",items:[
       "Behoben: Im <b>Schatten</b> traten gelbe Farbtöne zu stark hervor (<em>noticeable yellow tint in shaded areas</em>).",

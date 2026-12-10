@@ -3,6 +3,70 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.07.00",date:"10.12.2026",size:"Regular patch for all platforms, released on 10.12.2026 at 04:55 UTC per the notice, i.e. 05:55 CET (boardNo 167; Steam 05:02 UTC). Without the title suffix “All Platforms Hotfix”. Around 60 items: important NPCs as wedding guests, castle construction in 7 in-game days, up to 100 Honorary Greymanes, new path tools and many fixes in the housing system and in “Free Building” mode, new sources for furniture, a changed ownership condition for Flame Knights Castle as well as crash and quest fixes. No download size, no build number.",features:[
+    {cat:"Neue Inhalte und Verbesserungen",items:[
+      "Important NPCs now attend a <b>wedding</b> as guests.",
+      "Paths can be placed and demolished in more ways in the <b>housing system</b>.",
+      "In <b>“Free Building”</b> mode, the horizontal position of doors and windows can now be adjusted more precisely.",
+      "<b>Castle construction</b> now takes 7 in-game days.",
+      "The furnishing shop of <b>Drakesfall Castle</b> (<em>Drakesfall Castle</em>) now sells the furniture that was previously sold at Flame Knights Castle.",
+      "<b>Unpacked trade goods</b> obtained on the ocean can now be sold at the <b>Black Market</b> (<em>Trade Goods Black Market</em>).",
+      "<b>Wainwrights</b> (<em>Wainwright</em>) that previously sold nothing now carry goods.",
+      "New way to obtain <b>knowledge about Thornvine monsters</b> (<em>Thornvine</em>).",
+      "World map: The focus on a quest icon is kept when changing the map scale. When the map is opened from the Adventure Journal, the icon is also visible at scales that would otherwise hide it.",
+      "When storing items in the <b>Collectibles Storage</b>, the focus now stays on the inventory.",
+      "NPCs now move more naturally on ramps and slopes.",
+      "The design and presentation of the <b>death notification</b> have been reworked.",
+      "The maximum number of <b>Honorary Greymanes</b> (<em>Honorary Greymanes</em>) that can be recruited rises from 30 to <b>100</b>.",
+      "Completed <b>bounty notices</b> now show a completion mark via “Examine” or “Details”.",
+      "<b>Rare ships</b> now have a yellow frame on the map.",
+      "The world map icon of the <b>Southern Quarry</b> is now a quarry icon.",
+      "Items registered as housing furniture no longer show a house icon in the inventory and in tooltips."
+    ]},
+    {cat:"Möbel, Burg der Flammenritter und Händler",items:[
+      "Furniture previously sold at the <b>Provisioner's Shop</b> (<em>Provisioner's Shop</em>) is now sold by furniture merchants.",
+      "New sources for previously unobtainable furniture: <b>Timberham Wardrobe</b> (<em>Timberham Wardrobe</em>) from Vincent at the Timberham Sawmill furniture shop; <b>Slim-Legged Table</b> and <b>Rustic Wood Table</b> (<em>Slim-Legged Table, Rustic Wood Table</em>) from Eirik at the Beighen Furniture shop (German version: “Erik”); <b>The Sitting Lion</b> (<em>The Sitting Lion</em>) from Barnaby at the Salt Road Trading Post furniture shop.",
+      "<b>Pailunese Chalice of Oaths</b> (<em>Pailunese Chalice of Oaths</em>) can be placed in the housing system with the matching knowledge.",
+      "New ownership condition for <b>Flame Knights Castle</b>: instead of the quest “From the Ashes” (<em>From the Ashes</em>), it is now the quest <b>“A Memory Beyond Ashes”</b> (<em>A Memory Beyond Ashes</em>). A castle construction already in progress may be cancelled as a result.",
+      "Fixed: The <b>Cannon Blacksmith</b> left Flame Knights Castle as soon as the housing system became available there, and his wares were then no longer obtainable. While he is at the castle, he sells the <b>Steel Blaster</b> (<em>Steel Blaster</em>) and the <b>Bismuth Two-Handed Cannon</b> (<em>Bismuth Two-Handed Cannon</em>); once the housing system is available, both can be bought at the Greymanes Equipment Shop or the Camp Equipment Shop, which can be placed in the castle."
+    ]},
+    {cat:"Wohn-System und Freies Bauen: Fehlerbehebungen",items:[
+      "Fixed: Fences only appeared in the “All” category of the housing system, not in their own category (English <em>fences</em>, the German version says “walls”).",
+      "Fixed: Some placeable items such as shelters did not follow the cursor properly when moved.",
+      "Fixed: After changing the room size and repainting the floor, the displayed cost sometimes differed from the amount actually paid.",
+      "Fixed: Doors could not be opened properly when a rug was placed right next to them.",
+      "Fixed: “Fill Paths” in the regular housing system sometimes placed unnatural paths on tiles overlapping the house.",
+      "Fixed (Free Building): “Registration required” notice when selecting a floor or ceiling; paths could not be placed despite sufficient Camp Funds; disappearing paths or an incorrect preview; resizing with the mouse not shown in the preview; valid positions marked red during continuous placement.",
+      "Fixed: In some regions such as <b>Estra Island</b>, items placed in “Free Building” mode did not stay fixed in place."
+    ]},
+    {cat:"Quests und Spielwelt: Fehlerbehebungen",items:[
+      "Fixed: No loot appeared after defeating <b>Gwen Kraber</b> and liberating <b>Roothold</b> (<em>Roothold</em>).",
+      "Fixed: The sub-mission “Build a Small Sailing Ship” of the mission <b>“A Call from Beyond the Horizon”</b> (<em>A Call from Beyond the Horizon</em>) sometimes could not be completed.",
+      "Fixed: The quest <b>“Legendary Hunter”</b> did not progress after defeating Gareth and obtaining “Trace of the Legendary Hunter”, not even after raising trust with Gareth.",
+      "Fixed: The <b>dice challenge</b> did not appear if the mind games challenge had already been completed.",
+      "Fixed: Reaching <b>Trust 100</b> with an NPC gave no reward.",
+      "Fixed: Pets at the player residence in the <b>Pailune</b> region disappeared when mounting or dismounting in front of the residence.",
+      "Fixed: <b>Mangalica</b> pigs (<em>Mangalica</em>) did not eat feed. In addition, butchering Mangalica pigs now yields more items.",
+      "Fixed: Trade routes on the world map did not match the actual routes; in the map filter, some lists stayed expanded after “Collapse All”.",
+      "Fixed: Revival could take place at locations with enemies nearby.",
+      "Fixed: <b>Weapon Throw</b> did not work properly with the <b>Lumen Sword</b> in the left hand.",
+      "Fixed: [Oongka] Oongka's <b>Kuku Rocket Pack</b> swayed unnaturally when riding Blackstar, horses and other mounts."
+    ]},
+    {cat:"Technik, Steuerung und UI",items:[
+      "Fixed: [PS5] Crash on the character loading screen when starting the game.",
+      "Fixed: [XBOX Series S] Crash caused by memory issues while loading.",
+      "Fixed: Save files with far-advanced progress could freeze while loading or interfere with movement and interactions.",
+      "Fixed: UI flickering when interacting with NPCs via L1/LB/Ctrl; a weapon could be drawn while on an underwater mount; missing highlighting in Photo Mode.",
+      "Partially fixed: The Collectibles Storage also showed items that cannot be stored there.",
+      "Fixed: Icons of unlearned skills looked unnatural; iron chains sometimes swung unusually fast.",
+      "Fixed localization errors in all languages."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 10.12.2026). No download size, no build number.",
+      "Known issues: The official list (boardNo 68) was updated on 10.12.2026 at 05:20 UTC, 25 minutes after the patch. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
+      "Source: official patch notes version 2.07.00, Pearl Abyss, 10.12.2026 04:55 UTC (boardNo 167), German and English versions cross-checked."
+    ]}
+  ]},
   {ver:"2.06.01",date:"30.11.2026",size:"Hotfix for all platforms, released on 30.11.2026 at 12:55 UTC per the notice, i.e. 13:55 CET (boardNo 164; Steam 12:57 UTC). 5 bug fixes, no new content: graphics (yellow tint in shadows, blurry pupils, blurry interaction UI), climbing without the DLC and the Drifting Boxes from pirate ships. No download size, no build number.",features:[
     {cat:"Fehlerbehebungen",items:[
       "Fixed: Yellow tones stood out too strongly in <b>shadows</b> (<em>noticeable yellow tint in shaded areas</em>).",

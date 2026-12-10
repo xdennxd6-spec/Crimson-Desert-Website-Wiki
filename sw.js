@@ -1,6 +1,6 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v77';
+const CACHE_VERSION = 'cd-guide-v78';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 // Bildvorrat seit 01.12.2026 mit festem Namen: ein Sprung von CACHE_VERSION löscht die Bilder der Besucher nicht mehr.
 // Bilder tragen Dateinamen/URLs ohne Versionsbezug und werden per Stale-while-Revalidate ohnehin aufgefrischt.
@@ -19,7 +19,7 @@ const CORE_ASSETS = [
   './data/d04-armor-imgs.js?v=90390e8038',
   './data/d05-fac-data.js?v=459575b673',
   './data/d06-items.js?v=b223424e81',
-  './data/d07-patches.js?v=38b1ae1e28',
+  './data/d07-patches.js?v=a3391f9f14',
   './data/d08-ruins-data.js?v=1584c23442',
   './data/d09-scenes.js?v=09b7712c8d',
   './data/d10-enemy-drops.js?v=68d552c789',
