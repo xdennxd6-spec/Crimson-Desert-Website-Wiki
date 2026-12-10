@@ -256,7 +256,7 @@ const ROM_WEDDING = {
     {t: "Andere NPCs", d: ["Für einige gelten zusätzliche Voraussetzungen.", {v: "Bei normalen NPCs genügt die Leiste.", c: "unb", q: "Game8"}]},
     {t: "Ablehnung", d: "Anträge können abgelehnt werden."},
     {t: "Wohnsitz vorher?", d: [{v: "Ungeklärt: Game8 verlangt ihn, OutputLag nennt das unbestätigt, die Notice spricht nur von der Zuweisung nach der Heirat. Kliff hat ohnehin ein Heim.", c: "nb"}]},
-    {t: "Die Szene", d: ["Eigene Szene mit Blumenbogen, Gästen und Geistlichem.", {v: "Die Spielfigur trägt ein festes Outfit, ohne Wahl.", c: "unb", q: "OutputLag"}, "„Wedding Attire“ und drei weitere Hochzeitsgegenstände sind laut Spieltext kaputte, nicht ausrüstbare Rüstung."]}
+    {t: "Die Szene", d: ["Eigene Szene mit Blumenbogen, Gästen und Geistlichem. Seit Patch 2.07.00 kommen auch wichtige NPCs als Hochzeitsgäste.",{v: "Die Spielfigur trägt ein festes Outfit, ohne Wahl.", c: "unb", q: "OutputLag"}, "„Wedding Attire“ und drei weitere Hochzeitsgegenstände sind laut Spieltext kaputte, nicht ausrüstbare Rüstung."]}
   ]
 };
 // F 5.1 bis 5.12
@@ -282,7 +282,7 @@ const ROM_FEST = {
     {t: "Voraussetzung", d: ["Die Camp-Reihe am Heulenden Hügel; die Vorschau der Notice spricht von einer bestimmten Ausbaustufe.", {v: "Genauer: die beiden „Camperweiterung“-Quests.", c: "unb", q: "games.gg"}]},
     {t: "Entsendung", d: ["„Festival Preparations“ bei Ross im Camp, am Heulenden Hügel oder in Pailune.", {v: "Im Pailune-Camp vorher die Bauaufträge „Teich“ und „Insect Holders“ erledigen.", c: "unb", q: "Game8"}]},
     {t: "Fest", d: [{v: "Beginnt nach der Entsendung und dauert 1 Tag 8 Stunden (32 Spielstunden).", c: "unb", q: "Game8"}, {v: "Die angezeigten Wartezeiten gelten auch beim Fest.", c: "unb", q: "games.gg"}, "Seit 2.04.03 werden die Abstände der Kundenbesuche bei Festen nachts nicht mehr länger."]},
-    {t: "Ehrengraumähnen", d: ["Bestimmte Besucher lassen sich als Ehrengraumähnen (Honorary Greymanes) anheuern und wie Graumähnen entsenden; einige Funktionen fehlen ihnen.", {v: "Ladenbesitzer behalten den Laden.", c: "unb", q: "Game8"}]}
+    {t: "Ehrengraumähnen", d: ["Bestimmte Besucher lassen sich als Ehrengraumähnen (Honorary Greymanes) anheuern und wie Graumähnen entsenden; einige Funktionen fehlen ihnen.", {v: "Ladenbesitzer behalten den Laden.", c: "unb", q: "Game8"}, "Seit Patch 2.07.00 lassen sich bis zu 100 Ehrengraumähnen anheuern (vorher 30)."]}
   ],
   gap: "Vertrauensschwelle, Faktor und benötigte Ausbaustufe sind nicht veröffentlicht."
 };

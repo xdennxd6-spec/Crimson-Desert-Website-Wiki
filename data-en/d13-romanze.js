@@ -256,7 +256,7 @@ const ROM_WEDDING = {
     {t: "Other NPCs", d: ["Some have additional requirements.", {v: "For normal NPCs, the bar is enough.", c: "unb", q: "Game8"}]},
     {t: "Rejection", d: "Proposals can be rejected."},
     {t: "Residence beforehand?", d: [{v: "Unresolved: Game8 requires it, OutputLag calls that unconfirmed, the notice only mentions the assignment after the marriage. Kliff has a home anyway.", c: "nb"}]},
-    {t: "The scene", d: ["Dedicated scene with flower arch, guests and priest.", {v: "The player character wears a fixed outfit, no choice.", c: "unb", q: "OutputLag"}, "\"Wedding Attire\" and three other wedding items are broken, non-equippable armor according to the game text."]}
+    {t: "The scene", d: ["Dedicated scene with flower arch, guests and priest. Since patch 2.07.00, important NPCs also attend as wedding guests.",{v: "The player character wears a fixed outfit, no choice.", c: "unb", q: "OutputLag"}, "\"Wedding Attire\" and three other wedding items are broken, non-equippable armor according to the game text."]}
   ]
 };
 // F 5.1 bis 5.12
@@ -282,7 +282,7 @@ const ROM_FEST = {
     {t: "Requirement", d: ["The camp line at Howling Hill; the notice's preview mentions a certain upgrade stage.", {v: "More precisely: the two \"Camp Expansion\" quests.", c: "unb", q: "games.gg"}]},
     {t: "Dispatch", d: ["\"Festival Preparations\" from Ross at the camp, at Howling Hill or in Pailune.", {v: "In Pailune Camp, first complete the construction jobs \"Pond\" and \"Insect Holders\".", c: "unb", q: "Game8"}]},
     {t: "Festival", d: [{v: "Starts after the dispatch and lasts 1 day 8 hours (32 game hours).", c: "unb", q: "Game8"}, {v: "The displayed wait times also apply during the festival.", c: "unb", q: "games.gg"}, "Since 2.04.03, the intervals between customer visits no longer get longer at night during festivals."]},
-    {t: "Honorary Greymanes", d: ["Certain visitors can be hired as Honorary Greymanes and dispatched like Greymanes; some functions are missing for them.", {v: "Shop owners keep their shop.", c: "unb", q: "Game8"}]}
+    {t: "Honorary Greymanes", d: ["Certain visitors can be hired as Honorary Greymanes and dispatched like Greymanes; some functions are missing for them.", {v: "Shop owners keep their shop.", c: "unb", q: "Game8"}, "Since patch 2.07.00, up to 100 Honorary Greymanes can be recruited (previously 30)."]}
   ],
   gap: "Trust threshold, factor and required upgrade tier are not published."
 };
