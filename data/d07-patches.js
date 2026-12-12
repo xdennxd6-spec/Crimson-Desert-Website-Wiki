@@ -3,6 +3,17 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.07.01",date:"11.12.2026",size:"Hotfix für alle Plattformen, veröffentlicht am 11.12.2026 um 08:40 UTC laut Notice, also 09:40 MEZ (boardNo 168; Steam 08:43 UTC). 2 Fehlerbehebungen, kein neuer Inhalt: gelegentliche Abstürze und unnatürlicher Klang der Schrotflinte. Keine Downloadgröße, keine Build-Nummer.",features:[
+    {cat:"Fehlerbehebungen",items:[
+      "Behoben: Das Spiel stürzte gelegentlich ab.",
+      "Behoben: Die Soundeffekte der <b>Schrotflinte</b> (<em>shotgun</em>) klangen unnatürlich."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation und Epic Games Store: <em>Patch jetzt verfügbar</em>. XBOX und Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 11.12.2026). Keine Downloadgröße, keine Build-Nummer.",
+      "Bekannte Probleme: Die offizielle Liste (boardNo 68) trägt weiterhin den Stand 10.12.2026, 05:20 UTC (geprüft 11.12.2026); keiner der hier behobenen Fehler stand darauf. Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
+      "Quelle: offizielle Patch-Notizen Version 2.07.01, Pearl Abyss, 11.12.2026 08:40 UTC (boardNo 168), deutsche und englische Fassung gegengeprüft."
+    ]}
+  ]},
   {ver:"2.07.00",date:"10.12.2026",size:"Regulärer Patch für alle Plattformen, veröffentlicht am 10.12.2026 um 04:55 UTC laut Notice, also 05:55 MEZ (boardNo 167; Steam 05:02 UTC). Ohne Titelzusatz „Hotfix für alle Plattformen“. Rund 60 Punkte: wichtige NPCs als Hochzeitsgäste, Burgbau in 7 Ingame-Tagen, bis zu 100 Ehrengraumähnen, neue Wege-Werkzeuge und viele Korrekturen im Wohn-System und im Modus „Freies Bauen“, neue Bezugsquellen für Möbel, eine geänderte Besitzbedingung für die Burg der Flammenritter sowie Absturz- und Quest-Fixes. Keine Downloadgröße, keine Build-Nummer.",features:[
     {cat:"Neue Inhalte und Verbesserungen",items:[
       "Bei einer <b>Hochzeit</b> erscheinen jetzt wichtige NPCs als Gäste.",

@@ -3,6 +3,17 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.07.01",date:"11.12.2026",size:"Hotfix for all platforms, released on 11.12.2026 at 08:40 UTC per the notice, i.e. 09:40 CET (boardNo 168; Steam 08:43 UTC). 2 bug fixes, no new content: occasional crashes and the unnatural sound of the shotgun. No download size, no build number.",features:[
+    {cat:"Fehlerbehebungen",items:[
+      "Fixed: The game occasionally crashed.",
+      "Fixed: The sound effects of the <b>shotgun</b> (<em>shotgun</em>) sounded unnatural."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation and Epic Games Store: <em>patch available now</em>. XBOX and Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 11.12.2026). No download size, no build number.",
+      "Known issues: The official list (boardNo 68) still shows the state of 10.12.2026, 05:20 UTC (checked 11.12.2026); none of the bugs fixed here were on it. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
+      "Source: official patch notes version 2.07.01, Pearl Abyss, 11.12.2026 08:40 UTC (boardNo 168), German and English versions cross-checked."
+    ]}
+  ]},
   {ver:"2.07.00",date:"10.12.2026",size:"Regular patch for all platforms, released on 10.12.2026 at 04:55 UTC per the notice, i.e. 05:55 CET (boardNo 167; Steam 05:02 UTC). Without the title suffix “All Platforms Hotfix”. Around 60 items: important NPCs as wedding guests, castle construction in 7 in-game days, up to 100 Honorary Greymanes, new path tools and many fixes in the housing system and in “Free Building” mode, new sources for furniture, a changed ownership condition for Flame Knights Castle as well as crash and quest fixes. No download size, no build number.",features:[
     {cat:"Neue Inhalte und Verbesserungen",items:[
       "Important NPCs now attend a <b>wedding</b> as guests.",
