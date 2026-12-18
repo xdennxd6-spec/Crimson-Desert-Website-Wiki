@@ -3,13 +3,47 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.07.03",date:"17.12.2026",size:"Hotfix for all platforms, released on 17.12.2026 at 11:40 UTC per the notice, i.e. 12:40 CET (boardNo 173), just under 12 hours after 2.07.02. 1 bug fix, no new content: a crash when moving the new Winter Festival Trees in the housing system. No download size, no build number.",features:[
+    {cat:"Fehlerbehebungen",items:[
+      "Fixed: In the <b>housing system</b>, the game occasionally crashed when moving the <b>Cozy Winter Festival Tree</b> (<em>Cozy Winter Festival Tree</em>) and the <b>Dazzling Winter Festival Tree</b> (<em>Dazzling Winter Festival Tree</em>). Both trees were only added with 2.07.02."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation and Epic Games Store: <em>patch available now</em>. XBOX and Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 18.12.2026). No download size, no build number.",
+      "Known issues: The official list (boardNo 68, as of 17.12.2026 06:40 UTC, checked 18.12.2026) still lists the Winter Festival Tree crash as open, although 2.07.03 fixes it. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
+      "Source: official patch notes version 2.07.03, Pearl Abyss, 17.12.2026 11:40 UTC (boardNo 173), German and English versions cross-checked."
+    ]}
+  ]},
+  {ver:"2.07.02",date:"17.12.2026",size:"Hotfix for all platforms, released on 17.12.2026 at 00:00 UTC per the notice, i.e. 01:00 CET (boardNo 172; Steam 06:04 UTC). Despite the hotfix title it brings new features: Royal Trading every 3 days instead of 7 with new unlock conditions, Uriel, Grano and Varke easier to recruit, additional skills for Honorary Greymanes, 5 new back alley shops, Winter Festival decorations and 4 bug fixes. No download size, no build number.",features:[
+    {cat:"Königlicher Handel",items:[
+      "New unlock conditions for <b>Royal Trading</b> (<em>Royal Trading</em>), each permanent once met: <b>Varnia</b> after visiting the region for the first time, <b>Hernand</b> after the quest “The End of Greed” (<em>The End of Greed</em>), <b>Demeniss</b> after the quest “Bloodstained Throne” (<em>Bloodstained Throne</em>), <b>Delesyia</b> after the quest “Foreboding Shadow” (<em>Foreboding Shadow</em>).",
+      "Royal Trading now opens every <b>3 days instead of 7</b>.",
+      "A notification now appears when Royal Trading opens.",
+      "Fixed: Royal Trading ended immediately if a quest was completed while it was open."
+    ]},
+    {cat:"Graumähnen, Hinterhofläden und Möbel",items:[
+      "<b>Uriel</b>, <b>Grano</b> and <b>Varke</b>, who were previously hard to recruit, now appear near the places where their quests end: Uriel in <b>Senia</b> after “Missing Relic” (<em>Missing Relic</em>), Grano at the <b>Redfox Trading Post</b> (<em>Redfox Trading Post</em>) after “Broken Silence” (<em>Broken Silence</em>), Varke at <b>Torchlight Cabin</b> (<em>Torchlight Cabin</em>) after “Legendary Animals” (<em>Legendary Animals</em>).",
+      "<b>Honorary Greymanes</b> (<em>Honorary Greymanes</em>) have gained additional skills such as logging and crafting.",
+      "<b>Back alley shops</b> (<em>back alley shops</em>) carry new items and now also buy <b>unpackaged trade goods</b>. In addition, there are 5 new back alley shops; the notice does not name their locations.",
+      "Some furniture shops now sell the <b>Cozy Winter Festival Tree</b> (<em>Cozy Winter Festival Tree</em>), the <b>Dazzling Winter Festival Tree</b> (<em>Dazzling Winter Festival Tree</em>) and <b>Gift Boxes</b> (<em>Gift Boxes</em>) for the housing system. The notice does not say which shops. A crash when moving the two trees was fixed with 2.07.03."
+    ]},
+    {cat:"Weitere Fehlerbehebungen",items:[
+      "Fixed: After taking part in the <b>Darkhooves Grand Prix</b> (<em>Darkhooves Grand Prix</em>), other horse races could no longer be won.",
+      "Fixed: “Store selected items” (<em>Store selected items</em>) could not be used in private storage.",
+      "Fixed: Bows, guns, ship cannons and similar weapons played no sound effects."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 18.12.2026; on 17.12. XBOX was still in preparation). No download size, no build number.",
+      "Known issues: The official list (boardNo 68) was updated on 17.12.2026 at 06:40 UTC. New on it: possible crashes when moving the two Winter Festival Trees (fixed with 2.07.03) and reef and shop icons that appear too small aboard a ship (DLC). Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
+      "Source: official patch notes version 2.07.02, Pearl Abyss, 17.12.2026 00:00 UTC (boardNo 172), German and English versions cross-checked."
+    ]}
+  ]},
   {ver:"2.07.01",date:"11.12.2026",size:"Hotfix for all platforms, released on 11.12.2026 at 08:40 UTC per the notice, i.e. 09:40 CET (boardNo 168; Steam 08:43 UTC). 2 bug fixes, no new content: occasional crashes and the unnatural sound of the shotgun. No download size, no build number.",features:[
     {cat:"Fehlerbehebungen",items:[
       "Fixed: The game occasionally crashed.",
       "Fixed: The sound effects of the <b>shotgun</b> (<em>shotgun</em>) sounded unnatural."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation and Epic Games Store: <em>patch available now</em>. XBOX and Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 11.12.2026). No download size, no build number.",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 18.12.2026; on 11.12. XBOX was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) still shows the state of 10.12.2026, 05:20 UTC (checked 11.12.2026); none of the bugs fixed here were on it. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
       "Source: official patch notes version 2.07.01, Pearl Abyss, 11.12.2026 08:40 UTC (boardNo 168), German and English versions cross-checked."
     ]}

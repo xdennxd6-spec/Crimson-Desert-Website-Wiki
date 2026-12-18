@@ -1,6 +1,6 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v79';
+const CACHE_VERSION = 'cd-guide-v80';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 // Bildvorrat seit 01.12.2026 mit festem Namen: ein Sprung von CACHE_VERSION löscht die Bilder der Besucher nicht mehr.
 // Bilder tragen Dateinamen/URLs ohne Versionsbezug und werden per Stale-while-Revalidate ohnehin aufgefrischt.
@@ -17,15 +17,15 @@ const CORE_ASSETS = [
   './data/d02-crafting.js?v=9483ecaf9c',
   './data/d03-main-quests.js?v=a2b4261956',
   './data/d04-armor-imgs.js?v=90390e8038',
-  './data/d05-fac-data.js?v=459575b673',
+  './data/d05-fac-data.js?v=e4afd12c13',
   './data/d06-items.js?v=b223424e81',
-  './data/d07-patches.js?v=c40502bc5c',
+  './data/d07-patches.js?v=0b3786c63e',
   './data/d08-ruins-data.js?v=1584c23442',
   './data/d09-scenes.js?v=09b7712c8d',
   './data/d10-enemy-drops.js?v=68d552c789',
   './data/d11-fac-quest-imgs.js?v=13947fead7',
-  './data/d12-dlc.js?v=896792ebba',
-  './data/d13-romanze.js?v=0e7483446e',
+  './data/d12-dlc.js?v=02098299db',
+  './data/d13-romanze.js?v=f365bef558',
   './data/d14-beschaffung.js?v=7a40fdc78a',
   './data/d14-reit.js?v=ebe0ae09b3',
   './data/d15-inseln.js?v=ec10d08e0d',

@@ -3,13 +3,47 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
+  {ver:"2.07.03",date:"17.12.2026",size:"Hotfix für alle Plattformen, veröffentlicht am 17.12.2026 um 11:40 UTC laut Notice, also 12:40 MEZ (boardNo 173), knapp 12 Stunden nach 2.07.02. 1 Fehlerbehebung, kein neuer Inhalt: Absturz beim Umplatzieren der neuen Winterfestbäume im Wohn-System. Keine Downloadgröße, keine Build-Nummer.",features:[
+    {cat:"Fehlerbehebungen",items:[
+      "Behoben: Im <b>Wohn-System</b> stürzte das Spiel beim Umplatzieren des <b>Kleinen Winterfestbaums</b> (<em>Cozy Winter Festival Tree</em>) und des <b>Prächtigen Winterfestbaums</b> (<em>Dazzling Winter Festival Tree</em>) gelegentlich ab. Beide Bäume kamen erst mit 2.07.02 ins Spiel."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation und Epic Games Store: <em>Patch jetzt verfügbar</em>. XBOX und Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 18.12.2026). Keine Downloadgröße, keine Build-Nummer.",
+      "Bekannte Probleme: Die offizielle Liste (boardNo 68, Stand 17.12.2026 06:40 UTC, geprüft 18.12.2026) führt den Absturz bei den Winterfestbäumen noch als offen, obwohl 2.07.03 ihn behebt. Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
+      "Quelle: offizielle Patch-Notizen Version 2.07.03, Pearl Abyss, 17.12.2026 11:40 UTC (boardNo 173), deutsche und englische Fassung gegengeprüft."
+    ]}
+  ]},
+  {ver:"2.07.02",date:"17.12.2026",size:"Hotfix für alle Plattformen, veröffentlicht am 17.12.2026 um 00:00 UTC laut Notice, also 01:00 MEZ (boardNo 172; Steam 06:04 UTC). Trotz Hotfix-Titel mit Neuerungen: Königlicher Handel alle 3 statt 7 Tage und mit neuen Freischaltbedingungen, Uriel, Grano und Varke leichter zu rekrutieren, zusätzliche Fähigkeiten für Ehrengraumähnen, 5 neue Hinterhofläden, Winterfest-Dekoration und 4 Fehlerbehebungen. Keine Downloadgröße, keine Build-Nummer.",features:[
+    {cat:"Königlicher Handel",items:[
+      "Neue Bedingungen für die Freischaltung des <b>Königlichen Handels</b> (<em>Royal Trading</em>), danach jeweils dauerhaft: <b>Varnia</b> nach dem ersten Besuch der Region, <b>Hernand</b> nach der Quest „Das Ende der Gier“ (<em>The End of Greed</em>), <b>Demeniss</b> nach der Quest „Blutbefleckter Thron“ (<em>Bloodstained Throne</em>), <b>Delesyia</b> nach der Quest „Unheilvolle Schatten“ (<em>Foreboding Shadow</em>).",
+      "Der Königliche Handel öffnet jetzt alle <b>3 statt 7 Tage</b>.",
+      "Öffnet der Königliche Handel, erscheint jetzt eine Benachrichtigung.",
+      "Behoben: Der Königliche Handel endete sofort, wenn währenddessen eine Quest abgeschlossen wurde."
+    ]},
+    {cat:"Graumähnen, Hinterhofläden und Möbel",items:[
+      "Die bisher schwer zu rekrutierenden <b>Uriel</b>, <b>Grano</b> und <b>Varke</b> erscheinen jetzt in der Nähe der Orte, an denen ihre Quests enden: Uriel in <b>Senia</b> nach „Verschwundenes Relikt“ (<em>Missing Relic</em>), Grano am <b>Handelsposten der Rotfüchse</b> (<em>Redfox Trading Post</em>) nach „Gebrochenes Schweigen“ (<em>Broken Silence</em>), Varke bei der <b>Fackelschein-Hütte</b> (<em>Torchlight Cabin</em>) nach „Legendäre Tiere“ (<em>Legendary Animals</em>).",
+      "<b>Ehrengraumähnen</b> (<em>Honorary Greymanes</em>) haben zusätzliche Fähigkeiten wie Holzfällen und Herstellung erhalten.",
+      "<b>Hinterhofläden</b> (<em>back alley shops</em>) führen neue Waren und kaufen jetzt auch <b>unverpackte Handelsware</b> an. Dazu kommen 5 neue Hinterhofläden, ihre Standorte nennt die Notice nicht.",
+      "Einige Möbelläden verkaufen für das Wohn-System den <b>Kleinen Winterfestbaum</b> (<em>Cozy Winter Festival Tree</em>), den <b>Prächtigen Winterfestbaum</b> (<em>Dazzling Winter Festival Tree</em>) und die <b>Geschenkkiste</b> (<em>Gift Boxes</em>). Welche Läden das sind, nennt die Notice nicht. Ein Absturz beim Umplatzieren der beiden Bäume wurde mit 2.07.03 behoben."
+    ]},
+    {cat:"Weitere Fehlerbehebungen",items:[
+      "Behoben: Nach der Teilnahme am <b>Großen Dunkelhuf-Preis</b> (<em>Darkhooves Grand Prix</em>) ließen sich andere Pferderennen nicht mehr gewinnen.",
+      "Behoben: „Ausgewähltes hineinlegen“ (<em>Store selected items</em>) war im privaten Lager nicht nutzbar.",
+      "Behoben: Bei Bögen, Schusswaffen, Schiffskanonen und ähnlichen Waffen wurden keine Soundeffekte abgespielt."
+    ]},
+    {cat:"Plattformen und Quelle",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX und Epic Games Store: <em>Patch jetzt verfügbar</em>. Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 18.12.2026; am 17.12. war XBOX noch in Vorbereitung). Keine Downloadgröße, keine Build-Nummer.",
+      "Bekannte Probleme: Die offizielle Liste (boardNo 68) wurde am 17.12.2026 um 06:40 UTC aktualisiert. Neu darauf: mögliche Abstürze beim Umplatzieren der beiden Winterfestbäume (mit 2.07.03 behoben) sowie zu kleine Riff- und Laden-Symbole an Bord eines Schiffs (DLC). Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
+      "Quelle: offizielle Patch-Notizen Version 2.07.02, Pearl Abyss, 17.12.2026 00:00 UTC (boardNo 172), deutsche und englische Fassung gegengeprüft."
+    ]}
+  ]},
   {ver:"2.07.01",date:"11.12.2026",size:"Hotfix für alle Plattformen, veröffentlicht am 11.12.2026 um 08:40 UTC laut Notice, also 09:40 MEZ (boardNo 168; Steam 08:43 UTC). 2 Fehlerbehebungen, kein neuer Inhalt: gelegentliche Abstürze und unnatürlicher Klang der Schrotflinte. Keine Downloadgröße, keine Build-Nummer.",features:[
     {cat:"Fehlerbehebungen",items:[
       "Behoben: Das Spiel stürzte gelegentlich ab.",
       "Behoben: Die Soundeffekte der <b>Schrotflinte</b> (<em>shotgun</em>) klangen unnatürlich."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation und Epic Games Store: <em>Patch jetzt verfügbar</em>. XBOX und Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 11.12.2026). Keine Downloadgröße, keine Build-Nummer.",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX und Epic Games Store: <em>Patch jetzt verfügbar</em>. Mac App Store: <em>wird derzeit vorbereitet</em> (Stand der Notice beim Abruf am 18.12.2026; am 11.12. war XBOX noch in Vorbereitung). Keine Downloadgröße, keine Build-Nummer.",
       "Bekannte Probleme: Die offizielle Liste (boardNo 68) trägt weiterhin den Stand 10.12.2026, 05:20 UTC (geprüft 11.12.2026); keiner der hier behobenen Fehler stand darauf. Die vollständige Liste führt Pearl Abyss in der Notice „Crimson Desert Known Issues“ (boardNo 68).",
       "Quelle: offizielle Patch-Notizen Version 2.07.01, Pearl Abyss, 11.12.2026 08:40 UTC (boardNo 168), deutsche und englische Fassung gegengeprüft."
     ]}

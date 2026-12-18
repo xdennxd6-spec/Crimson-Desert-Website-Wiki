@@ -282,7 +282,7 @@ const ROM_FEST = {
     {t: "Requirement", d: ["The camp line at Howling Hill; the notice's preview mentions a certain upgrade stage.", {v: "More precisely: the two \"Camp Expansion\" quests.", c: "unb", q: "games.gg"}]},
     {t: "Dispatch", d: ["\"Festival Preparations\" from Ross at the camp, at Howling Hill or in Pailune.", {v: "In Pailune Camp, first complete the construction jobs \"Pond\" and \"Insect Holders\".", c: "unb", q: "Game8"}]},
     {t: "Festival", d: [{v: "Starts after the dispatch and lasts 1 day 8 hours (32 game hours).", c: "unb", q: "Game8"}, {v: "The displayed wait times also apply during the festival.", c: "unb", q: "games.gg"}, "Since 2.04.03, the intervals between customer visits no longer get longer at night during festivals."]},
-    {t: "Honorary Greymanes", d: ["Certain visitors can be hired as Honorary Greymanes and dispatched like Greymanes; some functions are missing for them.", {v: "Shop owners keep their shop.", c: "unb", q: "Game8"}, "Since patch 2.07.00, up to 100 Honorary Greymanes can be recruited (previously 30)."]}
+    {t: "Honorary Greymanes", d: ["Certain visitors can be hired as Honorary Greymanes and dispatched like Greymanes; some functions are missing for them.", {v: "Shop owners keep their shop.", c: "unb", q: "Game8"}, "Since patch 2.07.00, up to 100 Honorary Greymanes can be recruited (previously 30). Since hotfix 2.07.02 they have additional skills such as logging and crafting (patch notes 2.07.02; what these skills do exactly is not confirmed yet)."]}
   ],
   gap: "Trust threshold, factor and required upgrade tier are not published."
 };
