@@ -45,7 +45,7 @@
      ohne Blockieren durch, alle Skripte werden parallel geholt und dann – exakt wie zuvor – in Dokumentreihenfolge
      ausgeführt (data/*.js zuerst, App-Blöcke danach, das Sync-Modul zuletzt). Ausführung, Reihenfolge und
      Darstellung sind unverändert; nur die Downloads laufen parallel statt hintereinander. -->
-<link rel="stylesheet" href="app.css?v=0ccc8c0bd0">
+<link rel="stylesheet" href="app.css?v=66bbba95a0">
 <script src="consent.js?v=2"></script>
 <style id="seo-more-css">
 .seo-more{--bg:#0a0b12;--panel:rgba(20,22,38,.55);--panel-2:rgba(15,17,28,.62);--rail-bg:rgba(22,24,40,.5);
@@ -683,6 +683,9 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
       box.id='cd-migrate-hint';
       box.setAttribute('role','region');
       box.setAttribute('aria-label','Hinweis zur neuen Adresse');
+      // data-nosnippet (20.12.2026): Google zeigte diesen Kasten als Textauszug der Unterseiten. Das Attribut muss
+      // schon beim Einfügen am Element stehen (Google wertet nachträglich gesetzte nicht verlässlich aus).
+      box.setAttribute('data-nosnippet','');
       box.innerHTML='<span>Neue Adresse: <b>crimson-desert-wiki.com</b>. Hattest du unter crimson-desert-wiki.netlify.app Fortschritt, Favoriten oder Builds gespeichert?</span>'
         +'<button type="button" class="primaer" data-akt="ja">Jetzt übernehmen</button>'
         +'<button type="button" data-akt="nein">Nein, danke</button>';
@@ -728,6 +731,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
     var intro=document.createElement('div');
     intro.id='cd-intro';
     intro.setAttribute('role','note');
+    intro.setAttribute('data-nosnippet','');
     intro.style.cssText='margin:14px 26px 4px;padding:14px 16px;border:1px solid var(--iron-gall);border-left:3px solid var(--survey-red);background:var(--vellum-hi);border-radius:10px;box-shadow:3px 3px 0 var(--paper-shadow);font-size:12.5px;line-height:1.55';
     intro.innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'
       +'<strong style="font-family:var(--f-display);color:var(--iron-gall);font-size:15px">👋 Neu hier? Das Wichtigste in Kürze</strong>'
@@ -2189,7 +2193,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <script src="data/d16-loesungen-app.js?v=fef338ee99" defer fetchpriority="low"></script>
 <!-- LOES Ende -->
 <script src="data/d18-synthese-blaupausen.js?v=19ad86c9f6" defer fetchpriority="low"></script>
-<script src="js/app-01-fundament.js?v=3d44d0d874" defer></script>
+<script src="js/app-01-fundament.js?v=62065b00eb" defer></script>
 <script src="js/app-02-core.js?v=0ea65f319e" defer></script>
 
 

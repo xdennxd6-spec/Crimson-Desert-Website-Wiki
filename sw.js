@@ -37,7 +37,7 @@ const CORE_ASSETS = [
   './data/d18-synthese-blaupausen.js?v=19ad86c9f6',
   // 11/2026 (Performance-Paket): die ausgelagerten App-Blöcke aus js/app-*.js —
   // gleiche Behandlung wie data/*.js (network-first, ?v=-Prüfwert), sonst fehlen sie offline.
-  './js/app-01-fundament.js?v=3d44d0d874',
+  './js/app-01-fundament.js?v=62065b00eb',
   './js/app-02-core.js?v=0ea65f319e',
   './js/app-03-sync.js?v=65b3ea6cb2',
   './js/app-04-ruinen.js?v=0a812ea75d',

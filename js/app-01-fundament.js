@@ -206,6 +206,23 @@ function cdFoldFill(d){
 document.addEventListener('toggle',function(e){var d=e.target;if(d.open&&d.classList&&d.classList.contains('cd-fold'))cdFoldFill(d);},true);
 /* eigener Klick auf den Kopf: Such-Öffnung wird zur Nutzer-Öffnung (bleibt beim Leeren der Suche offen) */
 document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('.cd-fold>summary');if(s)s.parentElement.removeAttribute('data-srch-open');},true);
+/* Aufklapp-Ruckeln (20.12.2026): Klick-Öffnen in zwei Stufen, CSS dazu in app.css (data-cd-anim).
+   prep = Inhalt sofort einsetzen, Höhe bleibt 0, bis das schwere erste Bild durch ist (zwei rAF); auf = Höhe fährt auf;
+   zu = Karte bleibt im Zweispalten-Raster breit, bis sie zu ist. Ohne Motion oder ohne Klick ändert sich nichts. */
+document.addEventListener('click',function(e){
+  var s=e.target.closest&&e.target.closest('.cd-fold>summary');if(!s||!document.documentElement.classList.contains('cd-motion'))return;
+  /* nur wenn der Klick die Karte wirklich umschaltet: nicht bei gesperrten Spoiler-Karten (preventDefault) und nicht bei Knöpfen/Links im Kopf */
+  if(e.defaultPrevented||e.target.closest('button,a,input,label,select,textarea'))return;
+  var d=s.parentElement,ende=function(ms){d._cdAnimT=setTimeout(function(){d.removeAttribute('data-cd-anim');},ms);};
+  clearTimeout(d._cdAnimT);
+  if(d.open){d.setAttribute('data-cd-anim','zu');ende(320);return;}
+  cdFoldFill(d);d.setAttribute('data-cd-anim','prep');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    if(d.getAttribute('data-cd-anim')!=='prep')return;
+    if(!d.open){d.removeAttribute('data-cd-anim');return;}
+    d.setAttribute('data-cd-anim','auf');ende(340);
+  });});
+});   /* Bubble-Phase: läuft nach allen anderen Klick-Listenern, aber vor dem Umschalten durch den Browser */
 
 /* ---- Suche: Faltkarte öffnen, wenn der Treffer nicht schon im Kopf steht (needles: gefaltete Suchbegriffe) ----
    Aufgerufen aus _openForSearch (Suchablauf); Öffnungen tragen data-srch-open und schließen beim Leeren wieder. */

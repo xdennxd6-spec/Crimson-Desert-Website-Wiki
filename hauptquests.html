@@ -45,7 +45,7 @@
      ohne Blockieren durch, alle Skripte werden parallel geholt und dann – exakt wie zuvor – in Dokumentreihenfolge
      ausgeführt (data/*.js zuerst, App-Blöcke danach, das Sync-Modul zuletzt). Ausführung, Reihenfolge und
      Darstellung sind unverändert; nur die Downloads laufen parallel statt hintereinander. -->
-<link rel="stylesheet" href="app.css?v=0ccc8c0bd0">
+<link rel="stylesheet" href="app.css?v=66bbba95a0">
 <script src="consent.js?v=2"></script>
 <style id="seo-more-css">
 .seo-more{--bg:#0a0b12;--panel:rgba(20,22,38,.55);--panel-2:rgba(15,17,28,.62);--rail-bg:rgba(22,24,40,.5);
@@ -683,6 +683,9 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
       box.id='cd-migrate-hint';
       box.setAttribute('role','region');
       box.setAttribute('aria-label','Hinweis zur neuen Adresse');
+      // data-nosnippet (20.12.2026): Google zeigte diesen Kasten als Textauszug der Unterseiten. Das Attribut muss
+      // schon beim Einfügen am Element stehen (Google wertet nachträglich gesetzte nicht verlässlich aus).
+      box.setAttribute('data-nosnippet','');
       box.innerHTML='<span>Neue Adresse: <b>crimson-desert-wiki.com</b>. Hattest du unter crimson-desert-wiki.netlify.app Fortschritt, Favoriten oder Builds gespeichert?</span>'
         +'<button type="button" class="primaer" data-akt="ja">Jetzt übernehmen</button>'
         +'<button type="button" data-akt="nein">Nein, danke</button>';
@@ -728,6 +731,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
     var intro=document.createElement('div');
     intro.id='cd-intro';
     intro.setAttribute('role','note');
+    intro.setAttribute('data-nosnippet','');
     intro.style.cssText='margin:14px 26px 4px;padding:14px 16px;border:1px solid var(--iron-gall);border-left:3px solid var(--survey-red);background:var(--vellum-hi);border-radius:10px;box-shadow:3px 3px 0 var(--paper-shadow);font-size:12.5px;line-height:1.55';
     intro.innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'
       +'<strong style="font-family:var(--f-display);color:var(--iron-gall);font-size:15px">👋 Neu hier? Das Wichtigste in Kürze</strong>'
@@ -1343,7 +1347,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <h2 class="seo-more-h1">Alle 179 Hauptquests in Crimson Desert</h2>
 <p class="lead">Diese Übersicht listet alle <strong>179 Hauptquests</strong> von Crimson Desert in Spielreihenfolge, aufgeteilt auf <strong>14 Kapitel</strong>, jeweils mit Auslöser, Voraussetzung, Belohnung und dem Bosskampf des Kapitels.</p>
 <p class="intro">Die Hauptgeschichte von Crimson Desert ist in 14 Kapitel gegliedert und umfasst 179 einzelne Hauptquests. Diese Übersicht führt sie in Spielreihenfolge auf und nennt für jede Quest ihren Auslöser, die nötigen Voraussetzungen und die Belohnung. So lässt sich nachvollziehen, wie eine Quest startet, was vorher erledigt sein muss und was am Ende dabei herauskommt. Zu 11 Kapiteln gehört ein eigener Bosskampf; er steht jeweils in der Kopfzeile des Kapitels, zusammen mit den Figuren und Funktionen, die das Kapitel freischaltet. Drei Inhalte der Hauptgeschichte sind als verpassbar markiert; nach heutiger Quellenlage schließt sich die Gelegenheit dafür aber nur zeitweise, Einzelheiten nennt der Tipp der jeweiligen Quest. Bei 13 Quests ist die Quellenlage dünn; sie tragen einen sichtbaren Hinweis, statt eine Sicherheit vorzutäuschen, die es nicht gibt. Die Liste eignet sich zum Planen eines Durchgangs ebenso wie zum Nachschlagen, wenn eine Quest hakt oder eine Voraussetzung unklar bleibt.</p>
-<p class="kontext">Den schnellen Überblick pro Kapitel mit Region, Bossen und Verpassbarem bietet der <a href="/kapitel-guide">Kapitel-Guide</a>. Neben der Story lohnen sich die <a href="/side-quests">Nebenquests</a> und die <a href="/fraktionen">Fraktionsquests</a>, die Bosskämpfe der Story erklärt die <a href="/bosse">Boss-Liste</a>.</p>
+<p class="kontext">Den schnellen Überblick pro Kapitel mit Region, Bossen und Verpassbarem bietet der <a href="/kapitel-guide">Kapitel-Guide</a>. Neben der Story lohnen sich die <a href="/side-quests">Nebenquests</a> und die <a href="/fraktionen">Fraktionsquests</a>, die Bosskämpfe der Story erklärt die <a href="/bosse">Boss-Liste</a>. Was nach dem Epilog im Archiv des Axioms wartet, erklärt der Abschnitt zum <a href="/geheimnisse">Hidden Ending (Run 108)</a>.</p>
 
 <p class="note">In der App hakst du jedes Kapitel ab, siehst deinen Story-Fortschritt und springst direkt zu den zugehörigen Bossen und Nebenquests.</p>
 <p class="warn"><strong>3 verpassbare Hauptquest-Inhalte:</strong> <a href="#mq-2-for-honor">Für die Ehre</a> <span class="muted">(Kapitel 2: Goldene Gier)</span>, <a href="#mq-4-on-the-right-path">Auf dem richtigen Pfad</a> <span class="muted">(Kapitel 4: Der Preis des Wissens)</span>, <a href="#mq-7-time-to-face-justice-auch-time-of-reckoning-de-zeit-der-gerechtigkeit-ins-auge-zu-blicken-quest-twisted-fate">Zeit, der Gerechtigkeit ins Auge zu blicken (auch: Zeit, der Gerechtigkeit ins Auge zu blicken, DE „Zeit, der Gerechtigkeit ins Auge zu blicken“; Quest „Verdrehtes Schicksal“)</a> <span class="muted">(Kapitel 7: Homecoming)</span>. Laut den Quellen gehen sie nicht dauerhaft verloren, sondern sind nur zeitweise verpasst oder gesperrt; Einzelheiten stehen im Tipp der jeweiligen Quest.</p>
@@ -3247,7 +3251,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <script src="data/d16-loesungen-app.js?v=fef338ee99" defer fetchpriority="low"></script>
 <!-- LOES Ende -->
 <script src="data/d18-synthese-blaupausen.js?v=19ad86c9f6" defer fetchpriority="low"></script>
-<script src="js/app-01-fundament.js?v=3d44d0d874" defer></script>
+<script src="js/app-01-fundament.js?v=62065b00eb" defer></script>
 <script src="js/app-02-core.js?v=0ea65f319e" defer></script>
 
 

@@ -208,7 +208,7 @@ export function build(ctx) {
   // ── Memory Fragments ──
   const frZeilen = d.frReg.map((r) => tr(`geh-fragment-${slug(r.name)}`,
     [`<b>${esc(deN(r.name))}</b>`, String(r.cap), esc(r.note)]));
-  const fragmente = `<h2>📜 Memory Fragments (${d.frReg.length} Regionen)</h2>
+  const fragmente = `<h2 data-anker="Memory Fragments">📜 Erinnerungsfragmente (Memory Fragments, ${d.frReg.length} Gebiete)</h2>
 <p class="geh-text">Memory Fragments sind keine Pickup-Items, sondern ortsgebundene Knowledge-Events: Du entdeckst sie mit der Laterne und spielst sie mit der Visione ab. Die interaktive Karte von crimsondesert.th.gl verzeichnet ${z.fragmente} Memory Fragments (Stand 07.04.2026). Patch 2.00.00 hat laut offiziellen Notes weitere Erinnerungsfragmente hinzugefügt (ohne Anzahl); eine belegte aktuelle Gesamtzahl gibt es nicht. Andere Zählweisen kommen auf 214 (Fortschrittsanzeige im Knowledge-Menü) und 327 (consolepulse, Einzelquelle); diese Zahlen stammen aus unterschiedlichen Zählweisen und Zeitpunkten und werden hier nicht gegeneinander entschieden.</p>
 ${tabelle(["Region", "Fragmente (Schätzung)", "Beispielorte"], frZeilen)}
 <p class="note">Die Verteilung auf die Regionen ist eine Schätzung auf Basis der Skill-Daten und Community-Karten.</p>
@@ -227,21 +227,28 @@ ${tabelle(["Region", "Fragmente (Schätzung)", "Beispielorte"], frZeilen)}
     return tr(`geh-cresset-${slug(r.name)}`,
       [`<b>${esc(deN(r.name))}</b>`, cap ? String(cap.cap) : "–", esc(r.info)]);
   });
-  const cressets = `<h2>🔥 Abyss Cressets (${d.crReg.length} Regionen)</h2>
-<p class="geh-text"><b>${z.cressets}</b> verborgene Abyss-Brazier in Klippen, Höhlen, Felsspitzen und hinter Treibsand-Feldern, verteilt über alle ${z.cressetregionen} Regionen. Die Zählung je Region folgt der game8-Liste der Secret Places.</p>
-<h3 class="geh-h">Belohnung pro Cresset</h3>
+  // Deutsche Spielnamen aus der Namensliste (data/d00-de-namen.js); der englische Name bleibt als
+  // Zweitnennung stehen, weil /skills die Fähigkeiten deutsch führt und viele Guides sie englisch nennen.
+  const zweiNamen = (en, zusatz) => {
+    const de = deN(en);
+    const klammer = [en, zusatz].filter(Boolean).join(", ");
+    return de && de !== en ? `${esc(de)} (${esc(klammer)})` : esc(klammer);
+  };
+  const cressets = `<h2 data-anker="Abyss Cressets">🔥 Abyss-Grenzsteine (Abyss Cressets, ${d.crReg.length} Regionen)</h2>
+<p class="geh-text"><b>${z.cressets}</b> verborgene Abyss-Grenzsteine (englisch Abyss Cressets) in Klippen, Höhlen, Felsspitzen und hinter Treibsand-Feldern, verteilt über alle ${z.cressetregionen} Regionen. Im Spiel zählen sie als Herausforderungen der „Geheimen Orte“ (Secret Places). Auf der Karte steht an solchen Stellen „Mysteriöse Energie“ (Mysterious Energy); laut game8 kann sich dahinter ein Abyss-Grenzstein oder ein Abyss-Nexus verbergen. Die Abyss-Grenzstein-Rätsel der <a href="/ruinen">Uralten Ruinen</a> sind eine eigene Sammlung. Die Zählung je Region folgt der game8-Liste der Secret Places.</p>
+<h3 class="geh-h">Belohnung pro Grenzstein</h3>
 <ul class="geh-list">
-<li><b>1 Abyss Artifact</b> pro entdecktem Cresset, die Lernwährung für Fähigkeiten (seit 2.00.00 erhalten die anderen Charaktere beim Einsatz gleich viele Abyss-Verknüpfungen)</li>
-<li><b>Fast-Travel-Point</b> an jeder Location</li>
-<li>Trophäe <b>„Pilgrim of Wonders“</b> bei allen ${z.cressets} (alle Secret-Places-Herausforderungen, jede wird durch das Finden eines Abyss Cresset abgeschlossen)</li>
+<li><b>1 Abyss-Artefakt</b> (Abyss Artifact) pro entdecktem Grenzstein, die Lernwährung für Fähigkeiten (seit 2.00.00 erhalten die anderen Charaktere beim Einsatz gleich viele Abyss-Verknüpfungen)</li>
+<li><b>Schnellreisepunkt</b> an jedem Fundort</li>
+<li>Trophäe <b>„Pilgrim of Wonders“</b> bei allen ${z.cressets} (alle Herausforderungen der Geheimen Orte, jede wird durch das Finden eines Abyss-Grenzsteins abgeschlossen)</li>
 </ul>
 <h3 class="geh-h">Verteilung nach Region</h3>
-${tabelle(["Region", "Cressets", "Details"], crZeilen)}
-<h3 class="geh-h">Skills für schwer erreichbare Cressets</h3>
+${tabelle(["Region", "Grenzsteine", "Details"], crZeilen)}
+<h3 class="geh-h">Fähigkeiten für schwer erreichbare Grenzsteine</h3>
 <ul class="geh-list">
-<li>Aerial Force Palm: Vertikal-Boost</li>
-<li>Flight (Crow's Wing): Gleiten, Horizontal-Reach</li>
-<li>Aerial Force Palm mehrfach in der Luft einsetzen (laut PowerPyx dreimal; nach kurzem Stillstand erneut, nicht sofort hintereinander): höchste Peaks</li>
+<li>${zweiNamen("Aerial Force Palm")}: Vertikal-Boost</li>
+<li>${zweiNamen("Flight", "Crow's Wing")}: Gleiten, Horizontal-Reach</li>
+<li>${esc(deN("Aerial Force Palm"))} mehrfach in der Luft einsetzen (laut PowerPyx dreimal; nach kurzem Stillstand erneut, nicht sofort hintereinander): höchste Peaks</li>
 </ul>
 <p class="note">Workaround vor dem Skill-Unlock: Precision Jumping, siehe Abschnitt „Versteckte Mechaniken“.</p>`;
 
@@ -249,10 +256,10 @@ ${tabelle(["Region", "Cressets", "Details"], crZeilen)}
 <p class="note">Pop-Culture-Anspielungen. Quellen laut App: dropreference.com, allthings.how, thegameswiki.com, giga.de (Drachensturz-Schlucht), questlog.gg (Salvatore, Gold Bar).</p>
 <div class="grid">${d.eier.map((e) => karteMitIcon("ei", e, ctx, { ref: true, reward: true })).join("\n")}</div>`;
 
-  const orte = `<h2>📍 Hidden Locations (${d.orte.length})</h2>
+  const orte = `<h2 data-anker="Hidden Locations">📍 Versteckte Orte (${d.orte.length} Hidden Locations)</h2>
 <div class="grid">${d.orte.map((e) => karteMitIcon("ort", e, ctx, { ref: true, reward: true })).join("\n")}</div>`;
 
-  const waffen = `<h2>⚔️ Hidden Weapons (${d.waffen.length})</h2>
+  const waffen = `<h2 data-anker="Hidden Weapons">⚔️ Versteckte Waffen (${d.waffen.length} Hidden Weapons)</h2>
 <p class="geh-text">Drei leicht zu übersehende Waffen. Hollow Visage und Survivor's Solitude liegen in Truhen in Höhlen hinter Wasserfällen; die Vessel of Dark Pursuit trägt der Boss Antumbra's Sword im Sanctum of Absolution.</p>
 <div class="grid">${d.waffen.map((w) => waffenKarte(w, ctx, d)).join("\n")}</div>
 <p class="strat"><b>Wasserfall-Caves allgemein:</b> 43 Waterside Caves im Spiel, alle hinter Wasserfällen. Eintritt: auf eine Stein-Plattform stellen und mit einem Stab-Attack durch den Wasservorhang. Jede enthält eine Treasure Chest.</p>`;
@@ -279,7 +286,7 @@ ${tabelle(["Tool", "Eingabe", "Wirkung"], toolZeilen)}
 
   const body = `
 <a class="cta" href="${DEEPLINK}">Geheimnisse &amp; Lore in der App öffnen &rarr;</a>
-<p class="note">Die App enthält zusätzlich eine Story-Timeline mit maximalen Spoilern sowie Tracker für Memory Fragments und Abyss Cressets, die deinen Fortschritt speichern.</p>
+<p class="note">Die App enthält zusätzlich eine Story-Timeline mit maximalen Spoilern sowie Tracker für Erinnerungsfragmente und Abyss-Grenzsteine, die deinen Fortschritt speichern.</p>
 <p class="note">Die Trophäe „Pilgrim of Wonders“ und weitere Sammelziele stehen unter <a href="/trophaeen">Trophäen &amp; Errungenschaften</a>, Rätsel und Strongboxes auf der Seite <a href="/raetsel">Rätsel</a>, die Rätsel der Abyss-Grenzsteine unter <a href="/ruinen">Uralte Ruinen</a>.</p>
 ${ending}
 ${fragmente}
@@ -307,10 +314,13 @@ ${prio}`;
 
   return {
     slugName: SLUG,
-    title: `Crimson Desert Secrets: ${z.cressets} Cressets, Easter Eggs & Lore`,
-    desc: `Geheimnisse in Crimson Desert: ${z.cressets} Abyss Cressets, ${z.fragmente} Memory Fragments laut Karte, ${z.easteregg} Easter Eggs, ${z.geheimwaffen} Hidden Weapons und das Hidden Ending (Run 108). Deutsch.`,
-    h1: `Secrets & Lore in Crimson Desert: Cressets, Easter Eggs & Hidden Ending`,
-    lead: `Alles Versteckte auf einer Seite: <strong>${z.cressets} Abyss Cressets</strong> in ${z.cressetregionen} Regionen, <strong>${z.fragmente} Memory Fragments</strong> laut Karte in ${z.fragmentregionen} Gebieten, ${z.easteregg} Easter Eggs, ${z.orte} Hidden Locations, ${z.geheimwaffen} Hidden Weapons, ${z.mechaniken} versteckte Mechaniken, ${z.tools} Such-Tools und die Lore zum Hidden Ending (Run 108).`,
+    // Titel, h1 und Lead seit 20.12.2026 deutsch (vorher als einzige der 33 Seiten englisch,
+    // das Wort "Geheimnisse" kam im ganzen Block nicht vor). Die englischen Spielbegriffe
+    // bleiben als Zweitnennung stehen, weil viele nach ihnen suchen.
+    title: `Crimson Desert Geheimnisse: ${z.cressets} Cressets, Easter Eggs & Lore`,
+    desc: `Geheimnisse in Crimson Desert: ${z.cressets} Abyss-Grenzsteine (Cressets), ${z.fragmente} Erinnerungsfragmente laut Karte, ${z.easteregg} Easter Eggs, ${z.geheimwaffen} Hidden Weapons und das Hidden Ending (Run 108).`,
+    h1: `Geheimnisse & Lore in Crimson Desert: Abyss-Grenzsteine, Easter Eggs & Hidden Ending`,
+    lead: `Alle Geheimnisse auf einer Seite: <strong>${z.cressets} Abyss-Grenzsteine</strong> (Abyss Cressets) in ${z.cressetregionen} Regionen, <strong>${z.fragmente} Erinnerungsfragmente</strong> (Memory Fragments) laut Karte in ${z.fragmentregionen} Gebieten, ${z.easteregg} Easter Eggs, ${z.orte} versteckte Orte, ${z.geheimwaffen} versteckte Waffen, ${z.mechaniken} versteckte Mechaniken, ${z.tools} Such-Tools und die Lore zum Hidden Ending (Run 108).`,
     ogImage: null,
     crumb: "Geheimnisse & Lore",
     bodyHtml: body,

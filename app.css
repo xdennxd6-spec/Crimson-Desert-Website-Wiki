@@ -3797,7 +3797,16 @@ html.cd-motion :is(.so-cat-n,.sec-stat-val){font-variant-numeric:tabular-nums}
   html.cd-motion .cd-fold::details-content{block-size:0;overflow-y:clip;transition:block-size .3s cubic-bezier(.22,.8,.3,1),content-visibility .3s allow-discrete;transition-duration:.3s!important}
   html.cd-motion .cd-fold[open]::details-content{block-size:auto}
   html.cd-motion .cd-fold[data-srch-open]::details-content,html.cd-b4-still .cd-fold::details-content{transition:none}
+  /* Aufklapp-Ruckeln (20.12.2026): Öffnen per Klick läuft in zwei Stufen (JS in app-01-fundament setzt data-cd-anim).
+     "prep": Karte ist offen, Höhe bleibt 0, bis das schwere erste Bild (Inhalt einsetzen, stylen, layouten) fertig ist.
+     "auf": erst dann fährt die Höhe auf, höchstens 110vh weit; der Rest großer Karten (bis 6.700 px) springt danach
+     unterhalb des Fensters nach. Vorher legte die Karte in den ersten 2 Bildern über 1.000 px zurück und stand dann 30 bis 50 ms.
+     Messung: _run_2026-12-20-animation im Arbeitsordner. Öffnen ohne Klick (Suche, Sprungziele) bleibt wie bisher. */
+  html.cd-motion .cd-fold[data-cd-anim=prep][open]::details-content{block-size:0;transition:none}
+  html.cd-motion .cd-fold[data-cd-anim=auf][open]::details-content{transition:none;animation:cdFoldOpen .3s cubic-bezier(.22,.8,.3,1);animation-duration:.3s!important}
+  @keyframes cdFoldOpen{from{block-size:0}to{block-size:calc-size(auto,min(size,110vh))}}
 }
+html.cd-motion .cd-fold[data-cd-anim=prep][data-cd-anim][open]:not([data-srch-open])>.cd-fold-body{animation:none}
 html.cd-motion .cd-fold-arr{transition:transform .3s cubic-bezier(.22,.8,.3,1),color .18s,border-color .18s;transition-duration:.3s!important}
 html.cd-motion .cd-fold[open]:not([data-srch-open])>.cd-fold-body{animation:cdFoldIn .32s ease-out both;animation-duration:.32s!important}
 @keyframes cdFoldIn{from{opacity:0;transform:translateY(-6px)}}
@@ -4860,6 +4869,9 @@ html.cd-motion .r2b4-shot:hover img{transform:scale(1.06)}
 .q5-folds>.cd-fold{contain-intrinsic-size:auto 104px}
 @media (min-width:1240px){.q5-grid2{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;align-items:stretch}.q5-grid2>.cd-fold:not([open])>summary{height:100%}.q5-grid2>.cd-fold[open]{grid-column:1/-1}.q5-grid2>.cd-fold:not([open]) .cd-prog-bar{width:34px}.q5-grid2>.cd-fold>summary{gap:6px 12px}}
 .q5-folds>.cd-fold[open]{contain-intrinsic-size:none}
+/* Zuklappen im Zweispalten-Raster (20.12.2026): bis die Höhe unten ist, bleibt die Karte breit und der Kopf normal hoch
+   (data-cd-anim=zu, 320 ms). Sonst sprang sie sofort auf halbe Breite, der Inhalt brach neu um und der Kopf dehnte sich über die ganze Karte. */
+@media (min-width:1240px){.q5-grid2>.cd-fold[data-cd-anim=zu],.q5-grid2>.q5-sqw:has(>.cd-fold[data-cd-anim=zu]){grid-column:1/-1}.q5-grid2>.cd-fold[data-cd-anim=zu]>summary,.q5-grid2>.q5-sqw>.cd-fold[data-cd-anim=zu]:not([open]),.q5-grid2>.q5-sqw>.cd-fold[data-cd-anim=zu]:not([open])>summary{height:auto}}
 .q5-regc .q5-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .q5-kick{display:block;margin-bottom:2px;font:600 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--cd-acc) 70%,var(--dim))}
 .cd-fold.q5-chap .cd-fold-ico,.cd-fold.q5-te .cd-fold-ico{width:52px;height:52px;border-color:color-mix(in srgb,var(--cd-acc) 45%,transparent);
