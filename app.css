@@ -3951,7 +3951,7 @@ html.cd-still .cd-flash{outline:2px solid var(--gold);outline-offset:3px}
   background:linear-gradient(180deg,var(--cardh),var(--card));font:700 12px/1 var(--f-mono);color:var(--ink-hi);vertical-align:1px;white-space:nowrap}
 .cd-chip>span{min-width:0}
 @media (max-width:600px){.cd-fold--noico>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main arr" "aside aside"}}
-@media print{.cd-fold:not([open])>.cd-fold-body{display:block}.cd-fold::details-content{content-visibility:visible!important;block-size:auto!important}}
+@media print{html.cd-motion .cd-fold[open]>.cd-fold-body{animation:none!important}.cd-fold:not([open])>.cd-fold-body{display:block}.cd-fold::details-content{content-visibility:visible!important;block-size:auto!important}}
 /* ==== /R2 FUNDAMENT ==== */
 
 /* ---- Bereich Bauer 1 (nur B1 schreibt hier) ---- */
@@ -7166,6 +7166,12 @@ a.rail-btn{text-decoration:none}
   .dlc-tbl td:first-child::before{display:none}
   .dlc-tbl td:empty{display:none}
 }
+/* Themenkarten (WIKI_THEMEN, 24.12.2026): Wörter in schmalen Spalten ganz lassen, lange Spaltenköpfe umbrechen. Die eine
+   Rasterspalte der DLC-Faltkarte wuchs mit einer breiten Tabelle über den Kartenrand, die letzten Spalten waren abgeschnitten. */
+.dlc-fold>.cd-fold-body{grid-template-columns:minmax(0,1fr)}
+.th-tbl th{white-space:normal}
+@media (max-width:640px){.th-tbl td{grid-template-columns:minmax(78px,37%) minmax(0,1fr)}}
+@media (min-width:641px){.th-tbl td{overflow-wrap:break-word}}
 /* DLC-F Anfang (Fundament dlc-design 01.11.2026: gemeinsame Regeln der fünf DLC-Ansichten; Besitz Orchestrator) */
 :is(#sec-dlc,.sec-dlcp) .dlc-flat{margin:16px 0 0}
 :is(#sec-dlc,.sec-dlcp) .dlc-flat+.dlc-flat{margin-top:26px}

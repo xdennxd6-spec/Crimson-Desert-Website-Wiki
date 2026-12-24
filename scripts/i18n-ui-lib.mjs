@@ -143,6 +143,7 @@ export function wendeHandUiAn(b, UI) {
   }
   return r;
 }
+const CODE_ZAHL = /'(\d{1,3}(?:\.\d{3})+)(×| : 1| Slots)?'/g;
 export function wendeCodePatchesAn(b) {
   const fehler = [];
   for (const [name, alt, neu, n] of CODE_PATCHES) {
@@ -150,6 +151,9 @@ export function wendeCodePatchesAn(b) {
     if (n === "*" ? anz < 1 : anz !== n) { fehler.push(`Code-Patch ${name}: ${anz} Fundstelle(n), erwartet ${n}`); continue; }
     ersetze(b, alt, neu);
   }
+  // Zahlen-Beschriftungen im App-Code ('2.500×', '1.000 : 1', '300.000', '1.000 Slots') enthalten keinen deutschen Text und
+  // werden deshalb nie zur Einheit: hier bekommen sie das englische Tausenderkomma (24.12.2026, wie zahlEn für die Daten).
+  for (const k of Object.keys(b)) if (/app-\d\d-/.test(k)) b[k] = b[k].replace(CODE_ZAHL, (m, z, n) => `'${z.replace(/\./g, ",")}${n || ""}'`);
   return fehler;
 }
 

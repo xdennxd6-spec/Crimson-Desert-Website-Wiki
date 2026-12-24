@@ -240,14 +240,14 @@ const LOESUNGEN_KUER = [
  schritte:[
   {t:"Kälte erkennen",d:"Die Temperaturleiste an der Minikarte zeigt, wie kalt es ist. Je tiefer sie sinkt, desto stärker kostet die Kälte Ausdauer."},
   {t:"Früh: Umhang des hernandischen Adels",d:"Im Beitragsladen der Burg Hernand für 19 Beitragspunkte kaufen, er gibt Eisresistenz Stufe 3. Die Punkte kommen aus Nebenquests in Hernand."},
-  {t:"Essen und Trinken",d:"Klare Suppe gibt Stufe 2, Fischbrei Stufe 4. Die Wirkdauer geben die Quellen unterschiedlich an. Bier und Tees, vor allem Honigtee, helfen ebenfalls."},
+  {t:"Essen und Trinken",d:"Klare Suppe gibt Stufe 2, Fischbrei Stufe 4. Laut Spieldaten wirkt Klare Suppe 30 Sekunden und Fischbrei 60 Sekunden, Gerichte mit Stufe 6 wirken 90 Sekunden. Bier und Tees, vor allem Honigtee, helfen ebenfalls."},
   {t:"Rüstung: Frostfluch-Plattenpanzer",d:"Er liegt in der Nebelscherbenhöhle in den Rauchenden Landen von Demeniss nahe dem Berg des toten Feuers, hinter einem Wasserfall. Mit einem Stoßangriff durch den Wasserfall, den Felsen dahinter zerschlagen und die Truhe öffnen. Er gibt Stufe 7, lässt sich aber nicht aufwerten."},
-  {t:"Mehr Schutz: Frostschleier",d:"Die Abyss-Ausrüstung Frostschleier in Rüstungsteile setzen, stärkere Fassungen geben höhere Stufen."},
-  {t:"Endstufe: Kälteresistente Kuku-Rüstung",d:"Aus dem Frostfluch-Plattenpanzer lässt sich die Kälteresistente Kuku-Rüstung herstellen, laut den Wiki-Daten mit Eisresistenz Stufe 10.",conf:"einzelquelle"}
+  {t:"Mehr Schutz: Frostschleier",d:"Die Abyss-Ausrüstung Frostschleier in Rüstungsteile setzen, Frostschleier I, II und III geben Stufe 1, 2 und 3, der Wütende Frostschleier gibt Stufe 5."},
+  {t:"Endstufe: Kälteresistente Kuku-Rüstung",d:"Aus dem Frostfluch-Plattenpanzer lässt sich die Kälteresistente Kuku-Rüstung herstellen, laut Spieldaten mit Eisresistenz Stufe 10.",conf:"einzelquelle"}
  ],
  belohnung:["Weniger Ausdauerverlust in der Kälte, ab hohen Stufen Schutz vor Einfrieren"],
  hinweise:[
-  {kind:"info",txt:"Stufen laut Kamigame: Ab Stufe 5 macht dir normale Kälte nichts mehr aus, Stufe 10 schützt gegen Einfrieren, Stufe 15 macht dagegen immun. Stufe 4 reicht noch nicht."},
+  {kind:"info",txt:"Stufen laut Spieldaten: Ab Stufe 5 macht dir normale Kälte nichts mehr aus, ab Stufe 10 bleibt auch die beginnende Vereisung aus, Stufe 15 macht gegen Einfrieren immun. Jede Stufe senkt außerdem den Eisschaden um 5 %. Stufe 4 reicht noch nicht."},
   {kind:"warn",txt:"In extrem kalten Gebieten sinkt laut Kamigame auch die Gesundheit laufend. Lagerfeuer wärmen."}
  ],
  suchbegriffe:["eis resistenz","eisresistenz","eis-resistenz","ice resistance","kälteresistenz","kälteschutz","kälte","frost","frostfluch","frostschleier","frostward","umhang des hernandischen adels","fischbrei","klare suppe","honigtee","kälteresistente kuku-rüstung"],
@@ -393,19 +393,19 @@ const LOESUNGEN_KUER = [
 {slug:"geschenke-fuer-hexen", de:"Geschenke für Hexen", en:"Witch Gifts", art:"thema",
  sec:"romanze", ziel:"rom-geschenke",
  kurz:"Geschenke heben bei den Hexen Elowen, Bari, Lyselia und Areciel zuerst das normale Vertrauen. Am meisten bringen Ring der Hexen und Goldbarren, für die Romanze zählt danach nur ein Geschenk pro Spieltag.",
- voraussetzung:["Sanktum-Quests der jeweiligen Hexe abgeschlossen, Geschenke ersetzen das nicht","Hexen heiraten kann nur Kliff"],
+ voraussetzung:["Sanktum-Quests der jeweiligen Hexe abgeschlossen, Geschenke ersetzen das nicht","Wer Hexen heiraten kann, ist strittig: Mehrere Guides nennen nur Kliff, die Spieldaten erlauben den Antrag allen drei Figuren"],
  schritte:[
   {t:"Questreihe der Hexe abschließen",d:"Erst wenn die Sanktum-Reihe der Hexe erledigt ist, lässt sich mit ihr flirten. Welche Quests genau nötig sind, geben die Quellen je Hexe unterschiedlich an."},
-  {t:"Vertrauen auf 100 bringen",d:"Ring der Hexen und Goldbarren bringen bei den Hexen je bis zu 100 Vertrauen. Auch das Geheimnisvolle Geschenk bringt viel, laut einer Community-Datenbank bei Lyselia ebenfalls 100. Hirschgeweih-Tee (Rezept im Hexenhaus am Roten See) und passende Blumentöpfe wie der Topf mit einem Wüstenkaktus bringen je 20."},
+  {t:"Vertrauen auf 100 bringen",d:"Ring der Hexen, Goldbarren und Geheimnisvolles Geschenk bringen bei allen vier Hexen je 100 Vertrauen (Spieldaten). Hirschgeweih-Tee (Rezept im Hexenhaus am Roten See) und passende Blumentöpfe wie der Topf mit einem Wüstenkaktus bringen je 20."},
   {t:"Erst dann flirten",d:"Bei 100 Vertrauen flirten. Wer zu früh flirtet, verliert 10 Vertrauen."},
   {t:"Täglich pflegen",d:"Nach dem Flirt jeden Spieltag grüßen, einmal plaudern und ein Geschenk geben. Mehr als ein Geschenk am Tag bringt für die Romanze nichts, auch ein Mehrfachgeschenk zählt nur einmal."},
   {t:"Antrag",d:"Mit voller Romanzeleiste und erledigten Romanzequests ist ein Antrag möglich. Verheiratet sein kannst du nur mit einer Person."}
  ],
  belohnung:["Mehr Vertrauen, Romanze und am Ende die Heirat"],
  hinweise:[
-  {kind:"warn",txt:"Die Punktwerte gelten für das normale Vertrauen. Wie viel ein Geschenk auf der Romanzeleiste bringt, nennt keine geprüfte Quelle."},
+  {kind:"warn",txt:"Die Punktwerte oben gelten für das normale Vertrauen. Auf der Romanzeleiste bringen laut Spieldaten das Geheimnisvolle Geschenk 20, der Lieblingsgegenstand der Hexe 15, Ring der Hexen und Goldbarren je 10, Hirschgeweih-Tee und große Topfpflanzen je 6."},
   {kind:"info",txt:"Ring der Hexen: Areciel verkauft ihn laut den Wiki-Daten (questlog) für 500 Silber, GuideDragon nennt 25 Silber. Außerdem gibt es ihn als Belohnung des Kampfs gegen Goyen in Kapitel 9."},
-  {kind:"info",txt:"Goldbarren: GIGA nennt allgemein 10 Vertrauen, GuideDragon und Game Overdrive bis zu 100 bei den Hexen. Vermutlich hängt der Wert von der Person ab."},
+  {kind:"info",txt:"Goldbarren: Laut Spieldaten bringt er bei allen vier Hexen 100 normales Vertrauen und 10 auf der erweiterten Stufe. GIGA nennt den zweiten Wert, GuideDragon und Game Overdrive den ersten."},
   {kind:"info",txt:"Laut GuideDragon beendet die Heirat die Romanzen mit den anderen Hexen, und der Laden der Ehefrau kann wegfallen."}
  ],
  suchbegriffe:["geschenke für hexen","hexen geschenke","geschenk hexe","witch gifts","ring der hexen","witch's ring","goldbarren","gold bar","geheimnisvolles geschenk","hirschgeweih-tee","wüstenkaktus","vertrauen","flirten","elowen","bari","lyselia","areciel","heiraten"],

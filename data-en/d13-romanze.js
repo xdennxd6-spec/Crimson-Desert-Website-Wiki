@@ -9,10 +9,10 @@
 // Die SEO-Seite (scripts/seo-parts/romanze.mjs) liest dieselben Konstanten per extract(): reine Datenliterale, keine Funktionen.
 
 const ROM_META = {
-  checked: "13.11.2026",
-  stand: "2.05.00",
+  checked: "24.12.2026",
+  stand: "2.07.03",
   since: "29.10.2026",
-  planNote: "Recommendation of this wiki, derived from the evidence. There is no calculated fastest or cheapest route, because the point values for the advanced tier are missing except for a single figure."
+  planNote: "Recommendation of this wiki, derived from the evidence. There is no calculated fastest or cheapest route, because no value is confirmed for greeting and flirting at the extended level."
 };
 
 // Auf einen Blick. F 1.2 bis 1.6, 1.10, 4.1 bis 4.3, 4.7, 5.2, 5.7
@@ -21,7 +21,7 @@ const ROM_PATH = [
   {t: "Trust at 100", d: "Fill the normal trust first: greet, talk, give gifts, complete quests."},
   {t: "Flirt", d: "Interact > Flirt. On the first success you hand over flowers, after that the second bar starts."},
   {t: "Extended level at 100", d: "Give gifts and talk, once per type per game day."},
-  {t: "Proposal", d: "Possible at 100. Witches additionally require their Sanctum quests and the romance questline."},
+  {t: "Proposal", d: "Possible at 100. A shared residence must exist. Witches additionally require their Sanctum quests and, for Kliff, the romance questline."},
   {t: "Wedding", d: "A scene of its own. Afterward the partner can travel with you, and you can assign them a residence."}
 ];
 
@@ -41,22 +41,22 @@ const ROM_FIGS = [
   {id: "damiane", name: "Damiane", port: "cd_assets/romanze/fig-damiane.webp"}
 ];
 const ROM_MATRIX = [
-  {t: "Romance in general", kliff: {k: "yes", t: "Ja"}, oongka: {k: "yes", t: "Ja"}, damiane: {k: "yes", t: "Ja"}},
-  {t: "Courting witches", kliff: {k: "yes", t: "Ja"},
-    oongka: {k: "open", t: "Unclear", flag: "not confirmed", q: "Game8 sagt ja, VICE sagt nein."},
-    damiane: {k: "open", t: "Unclear", flag: "not confirmed", q: "Game8 sagt ja, VICE sagt nein."}},
-  {t: "Marrying witches", kliff: {k: "yes", t: "Ja"}, oongka: {k: "no", t: "Nein"}, damiane: {k: "no", t: "Nein"}},
-  {t: "Marrying NPCs with a heart", kliff: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}, oongka: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}, damiane: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}},
+  {t: "Romance in general", kliff: {k: "yes", t: "Yes"}, oongka: {k: "yes", t: "Yes"}, damiane: {k: "yes", t: "Yes"}},
+  {t: "Courting witches", kliff: {k: "yes", t: "Yes"},
+    oongka: {k: "yes", t: "Yes", flag: "Game data, Game8", q: "VICE says no; the game data does not lock out any character."},
+    damiane: {k: "yes", t: "Yes", flag: "Game data, Game8", q: "VICE says no; the game data does not lock out any character."}},
+  {t: "Marrying witches", kliff: {k: "yes", t: "Yes"}, oongka: {k: "open", t: "Yes per the game data", flag: "disputed", q: "Game8, Fextralife and VICE say no."}, damiane: {k: "open", t: "Yes per the game data", flag: "disputed", q: "Game8, Fextralife and VICE say no."}},
+  {t: "Marrying NPCs with a heart", kliff: {k: "yes", t: "Yes"}, oongka: {k: "yes", t: "Yes"}, damiane: {k: "yes", t: "Yes"}},
   {t: "Same-sex also possible", kliff: {k: "yes", t: "Yes, with heart"}, oongka: {k: "yes", t: "Yes, with heart"}, damiane: {k: "yes", t: "Yes, with heart"}},
   {t: "Own residence", kliff: {k: "yes", t: "Available", flag: "Game8", c: "unb"}, oongka: {k: "warn", t: "Must be built", flag: "Game8", c: "unb"}, damiane: {k: "warn", t: "Must be built", flag: "Game8", c: "unb"}},
   {t: "Bug in Greymanes quests", kliff: {k: "yes", t: "None"}, oongka: {k: "warn", t: "Faction quests stuck"}, damiane: {k: "warn", t: "Faction quests stuck"}}
 ];
-const ROM_MATRIX_NOTE = ["Marrying witches: only as Kliff. Game8 and VICE state this explicitly, and in the game data all romance missions carry the name Kliff.",
-  "Pearl Abyss does not confirm this. Other guides say \"all three\" in general, without naming the witches separately.", {v: "OutputLag relays a player's report from launch day about a marriage between Damiane and Bari, without evidence.", c: "unb", q: "Gegenstimme OutputLag"}];
+const ROM_MATRIX_NOTE = ["Marrying witches: the sources contradict each other here. Game8, Fextralife and VICE say it only works as Kliff. According to the game data (2.07.03), all three characters can propose to any of the four witches; only Kliff additionally needs the romance questline for it. This is our reading of the proposal conditions, it has not been tested in the game.",
+  "Pearl Abyss does not comment on this. Other guides say \"all three\" in general, without naming the witches separately.", {v: "OutputLag relays a player's report from launch day about a marriage between Damiane and Bari, without evidence; according to the game data it would be possible.", c: "unb", q: "Gegenstimme OutputLag"}];
 const ROM_FIG_HINT = {
-  kliff: "Marriageable as Kliff: the four witches and, per Game8, NPCs with a heart.",
-  oongka: "Marriageable as Oongka per Game8: NPCs with a heart. The witches stay visible but grayed out, because she only marries Kliff.",
-  damiane: "Marriageable as Damiane per Game8: NPCs with a heart. The witches stay visible but grayed out, because she only marries Kliff."
+  kliff: "Marriageable as Kliff: the four witches and NPCs with a heart.",
+  oongka: "Marriageable as Oongka: NPCs with a heart. The witches are grayed out because three guides say only Kliff can marry them; according to the game data it works with Oongka too.",
+  damiane: "Marriageable as Damiane: NPCs with a heart. The witches are grayed out because three guides say only Kliff can marry them; according to the game data it works with Damiane too."
 };
 
 // Die vier Hexen. F 2.1, 2.13 bis 2.15, Tabelle Fundort/Einstieg/Sanktums, Abschnitt 3, W7, W8, W14, W15
@@ -85,10 +85,10 @@ const ROM_WITCHES = [
     ]},
   {id: "bari", name: "Bari", title: "Witch of Kindness", titleEn: "Witch of Kindness", region: "Pailune", color: "#4a8aca", port: "cd_assets/npcs/witch-bari.webp",
     lead: "Cottage in the middle of the Crimson Lake. There is more behind her curt remarks.",
-    where: "Cottage in the middle of the Red Lake, Pailune, at Silverwolf Mountain.",
-    entry: "Freezing figure in the shelter in the tundra of Pailune: light a fire, then go to the Red Lake, quest \"Witch of Kindness\". The guides' location details differ.",
+    where: "Cottage in the middle of the Crimson Lake, Pailune, at Silver Wolf Mountain.",
+    entry: "Freezing figure in the shelter in the tundra of Pailune: light a fire, then go to the Crimson Lake, quest \"Witch of Kindness\". The guides' location details differ.",
     sanct: ["Exaltation", "Solace", "Deliverance", "Atonement"],
-    sanctLoc: "Exaltation at Silverwolf Mountain, Solace in central Pailune, Deliverance at Stormtalon Ridge, Atonement at Haunted Hill.",
+    sanctLoc: "Exaltation at Silver Wolf Mountain, Solace in central Pailune, Deliverance at Stormtalon Ridge, Atonement at Haunted Hill.",
     orders: {v: "5 quests: introduction and 4 Sanctums.", c: "unb", q: "Game Overdrive"},
     series: "Beyond the Words", seriesDe: "Wahre Gefühle hinter den Worten", seriesFlag: {v: "Series name assigned to Bari", c: "unb", q: "Game Overdrive"},
     steps: [
@@ -98,6 +98,7 @@ const ROM_WITCHES = [
       {en: "Kind Words", de: "", d: "Confess to Bari what you carried in your heart for so long. This mission has two objectives: \"Reveal your feelings to Bari\", then \"Propose to Bari\". The proposal is not a separate task (game data)."}
     ],
     goals: "\"Make the Palmar Pill Bari told you about\", \"Deliver medicine to Bari\" and \"A Village Date with Bari\"",
+     extra: "Flirting with Bari additionally requires the completed mission \"Time of Reckoning\" (also known as \"Time to Face Justice\"; game data).",
     imgs: [
       {f: "bari-reihe", alt: "Bari and an armored figure stand under a red wooden gate in front of a village"},
       {f: "bari-date-i", alt: "Village with red wooden houses among trees with red autumn leaves"},
@@ -150,27 +151,31 @@ const ROM_WITCHES = [
 const ROM_WITCH_REQ = [
   "This witch's sanctum quests completed. Gifts do not replace this.",
   "Normal trust 100 before the first flirt.",
-  "Play as Kliff for the marriage. Whether Oongka and Damiane can court them is unclear.",
+  "For the marriage, playing as Kliff is the safest option. According to the game data, Oongka and Damiane can also court and marry the witches; Game8, Fextralife and VICE deny the marriage.",
   "A dove brings her letter; once read, the quest appears in the journal. New series quests appear near 50, 75 and 100 on the extended tier."
 ];
 const ROM_ORDER_NOTE = {v: "Order inferred, not official.", c: "unb", q: "Game Overdrive"};
 const ROM_IMG_NOTE = "Game images for this series from the game data. Which step belongs to which image is not confirmed.";
-const ROM_CAND_NOTE = "Pearl Abyss has not published a candidate list. Only the four witches are confirmed by name; the game data names them, the notice only says \"witches\".";
+const ROM_CAND_NOTE = "Pearl Abyss has not published a candidate list. The notice only says \"witches\". In the game data, however, every person carries a \"marriageable\" flag: it is set for the four witches, for more than 150 other individually created people and for many ordinary residents.";
 const ROM_CAND_FOOT = "Locations and entry points of the witches come mostly from guides written before the DLC. Each witch has two separate lines: the faction series with the sanctums from the base game and the romance series from the DLC. Titles and contents of the series are in the game data; the order is inferred from their completion texts and matches Game Overdrive, but it is not official.";
 
 // Alle anderen NPCs. F Abschnitt 2 Tabelle, 2.5 bis 2.7, 3.8, 4.4, Luecken 6 und 7
 const ROM_NPCS = {
   title: "NPCs with heart icon",
-  lead: "Shopkeepers, craftsmen, wandering residents and orcs may qualify. No source has a list of names.",
+  lead: "Shop owners, craftsmen, wandering residents and orcs may qualify, but only humans and orcs. The names come from the game data.",
   rows: [
     ["How to tell", "Only by the heart icon on the trust bar in the interaction menu. Crossed out: not romanceable, regardless of trust."],
     ["Examples", {v: "Blacksmith, priest, beggar.", c: "unb", q: "OutputLag"}],
+    ["Women (humans)", "Adrina, Agnes, Alida, Ava, Bea, Cordelia, Dalia, Devota, Elise, Fatima, Greta, Gwendolyn, Hallet, Jasper, Linda, Lioewyn, Lola, Marielle, Martina, Mathilde, Raptor, Nevra Yailar, Nour, Olanelle, Rucchia, Selvia, Tessie, Tina, Vivian."],
+    ["Men (humans)", "Alden, Alexius, Alfred, Alfric, Alvaris, Alric, Anselm, Barnaby, Barrett, Bartholomew, Bartian, Bartolo, Benedict, Berman, Bernor, Berto, Brandon, Brenner, Bronton, Brooke, Caden, Cartaine, Colby, Croft, Cruise, Dwight, Edmon, Erik, Esford, Eustace, Evander, Fabian, Faisal, Fennheim, Fenton, Finley, Finn, Flint, Forgehart, Godwin, Grandige, Grimzle, Hadiza, Hailard, Harry, Hartford Celeste, Haverford, Heinrik, Herbert, Hopkins, Joaquin, Jofroy, Johan, Juan, Kathan, Colin, Rafi, Leroy, Levald, Linden, Lowell, Lucianus, Maidon, Markan, Merton, Milton, Mordale, Ned, Nita, Norden, Aldwin, Olive, Olric, Oswin, Peregrine, Perrin, Pierre, Finard, Rocco, Renier, Reyard, Reynard, Richart, Rickmore, Ronnard, Samir, Seratien, Sora, Stelecrest, Sulivan, Thomas, Tibo, Tobit, Torgel, Torian, Turnali, Uriel, Valentine, Valtus, Vincent, Virel, Werner, Willer, Wilmer, Wolfram."],
+    ["Orcs", "Bassam, Garkhan, Grania, Leonne, Mariana, Mokosh, Nancy, Renee, Terianne, Tess, Valgash."],
+    ["Others", "34 owners of farms, ranches and apiaries, plus many residents without a name of their own. Some names exist twice, such as Lola and Uriel, and not everyone with that name is marriageable; the heart icon is what counts. In spot checks, VULKK's database says the same."],
     ["Questline", {v: "No series of their own; at milestones they give recipes or items.", c: "unb", q: "Game8"}],
     ["Proposal", {v: "The bar is enough. This fits the notice, which names additional requirements only for some NPCs.", c: "unb", q: "Game8"}],
     ["Playable characters", "All three. Also same-sex, as long as the heart is shown; so Kliff also with men."],
-    ["Spieldaten", {v: "The tables know a proposal in the shop and a condition \"marriageable\"; this fits shop owners as candidates.", c: "unb", q: "eigene Auslegung"}]
+    ["Game data", "For flirting and proposing, the game checks: human or orc, \"marriageable\" flag, not married and the quest \"Pioneering\" (Chapter 3) completed, for the proposal also a shared home. You can propose inside a shop too."]
   ],
-  gap: "Names and locations of further candidates are not confirmed anywhere, neither per character nor overall. It is also open whether Oongka and Damiane can court the witches and whether the reported marriage between Damiane and Bari was really possible."
+  gap: "The locations of these people are not recorded here yet, and the list has not been checked in the game. It remains disputed whether Oongka and Damiane can marry the witches: the game data allows it, Game8, Fextralife and VICE deny it."
 };
 // F 2.8 bis 2.12, W6, W12
 const ROM_OUT = {
@@ -178,17 +183,17 @@ const ROM_OUT = {
   lead: "The playable characters among each other, Greymanes companions and a few individual cases.",
   rows: [
     "The three playable characters cannot court each other.",
-    "Greymanes companions are not romanceable.",
-    {v: "Goblins, alley vendors and children are excluded.", c: "unb", q: "OutputLag"},
-    {v: "Woosa and Naira show no romance option; Cordelia is unconfirmed.", c: "unb", q: "OutputLag"},
-    {v: "Sylvia and White Crow are considered not romanceable; the game tables have no entry for them.", c: "unb", q: "NoobFeed"}
+    "Greymane companions are not romanceable. Honorary Greymanes have to be dismissed first (Game8, Fextralife).",
+    "Goblins, street peddlers and children are excluded, as are dwarves, trolls and Shai (game data, OutputLag).",
+    "Woosa and Naira are not marriageable (game data, OutputLag). Cordelia, on the other hand, is (game data, VULKK).",
+    "Sylvia and White Crow are not marriageable (game data, NoobFeed)."
   ]
 };
 
 // Empfohlenes Vorgehen. F Abschnitt 10, W1, W2
 const ROM_PLAN = [
   {t: "Keep the game up to date", d: "At least 2.04.05, because the proposal quests could get stuck for some witches before that."},
-  {t: "One character per target", d: "Choose Kliff for a witch."},
+  {t: "One character per target", d: "For a witch, Kliff is the safest choice."},
   {t: "Check the heart icon", d: "Before you invest time and gifts."},
   {t: "For witches, do the sanctums first", d: ["Complete the sanctums and the faction questline.", {v: "This gives trust anyway.", c: "unb", q: "games.gg"}]},
   {t: "Normal trust to 100", d: "Greet, talk, give gifts and complete requests daily; equip Solidarity and the Hare Leather Mask."},
@@ -196,13 +201,14 @@ const ROM_PLAN = [
   {t: "Give a gift and talk once every game day", d: "Sleeping starts the next day."},
   {t: "Watch for the letter at around 50, 75 and 100", d: "The pigeon delivers it; then play the questline."},
   {t: "Use the camp feast", d: "If you are building up many candidates or want to save days. Costs are listed below under the feast."},
-  {t: "Build beforehand as Oongka or Damiane", d: "Build a residence before the proposal. This is a safeguard as long as the requirement is unclear."}
+  {t: "Build beforehand as Oongka or Damiane", d: "Build one of the 17 residences before the proposal. No proposal is possible without a shared home."}
 ];
 // F 1.13 bis 1.16, 1.23, 1.24, 1.26, 7.3
 const ROM_VALUES = {
   up: [
     {k: "Grüßen", v: "+5", d: "normal trust"},
-    {k: "Erzählen", v: "up to +20", d: "rare information; at Game8 in the section on the romance bar", q: "Game8"},
+    {k: "Goldbarren", v: "+100", d: "normal Trust; extended level +10 for the witches, +20 for other marriageable humans (game data)"},
+    {k: "Erzählen", v: "up to +40", d: "normal Trust; extended level up to +15 for the witches, otherwise up to +20 (game data)"},
     {k: "Aufträge", v: "usually +50", d: "State before the DLC", q: "Game8"},
     {k: "Solidarität I bis III", v: "+1 to +3", d: "State before the DLC", q: "Game8"},
     {k: "Hasenledermaske", v: "+2 per action", d: "State before the DLC", q: "Game8"}
@@ -211,7 +217,7 @@ const ROM_VALUES = {
     {k: "Flirten vor Vertrauen 100", v: "−10", d: "per attempt"},
     {k: "Antrag zu früh", v: "−15", d: "rejected; bar not stated", q: "GIGA"}
   ],
-  foot: "For the advanced tier, no other number is reliably assigned: besides the up to +20 for storytelling (Game8 only), VICE only says \"a few points\", and the gift values below name no bar."
+  foot: "In the game data (2.07.03), every gift and every topic has two values: one for the normal Trust and a smaller one for the extended level. For greeting and flirting at the extended level, no value is confirmed."
 };
 // F 1.2, 1.6 bis 1.12, 1.15, 1.17, 1.18, 1.20 bis 1.25
 const ROM_RULES = {
@@ -226,21 +232,21 @@ const ROM_RULES = {
     ["Getting-to-know-you conversation", "\"Getting to Know Them\" exists only for main love interests; choose empathetic answers. The option does not appear in the unpacked game texts."],
     ["Equipment", ["Solidarity I to III, Kindred Spirit and the Hare Leather Mask increase trust gain.", {v: "Kindred Spirit applies to animal trust.", c: "unb", q: "Game8, before the DLC"}]],
     ["Books", "New books reveal the residents' preferences. No checked source names titles and locations."],
-    ["Main Story", "Romance does not require a completed main story, only the DLC."],
+    ["Main Story", "Romance does not require a completed main story, only the DLC and the quest \"Pioneering\" (Chapter 3)."],
     ["Without the DLC", ["Saves with the DLC cannot be loaded without the DLC.", {v: "Without the DLC there is no Flirt option; the free update only brings the changes to Talk and Gifting.", c: "unb", q: "OutputLag"}]]
   ]
 };
 // F 9.1 bis 9.10, W3
 const ROM_GIFTS = {
   title: "Gifts, gold bars, platinum",
-  lead: "What works, what is open and why no fixed value for gold bars is given here.",
+  lead: "What works, how many points it gives and what the four witches like best.",
   rows: [
     ["What works", "The NPC's favorite items and gold bars."],
-    ["During the romance", [{v: "For NPCs without their own romance line, gifts give considerably less trust while you are courting them.", c: "unb", q: "Game8"}, {v: "The game tables have a dedicated gift function for romance, which could fit.", c: "unb", q: "eigene Auslegung"}]],
-    ["Value of a gold bar", [{v: "+10 for GIGA, 100 for Lyselia in a community database, +20 for the Troll Grovand in a search excerpt. Presumably this depends on the NPC and the bar.", c: "nb"}, {v: "Helps with normal trust.", c: "unb", q: "KeenGamer"}, {v: "Quickly helps the romance bar.", c: "unb", q: "OutputLag"}]],
-    ["Example: Lyselia", {v: "Gold Bar, Mysterious Gift and Ring of the Witches 100 points each; poster: Shield Constellation Poster 40 points; Horn Tea and certain flower vases 20 points each. \"Horn Tea\" does not appear like this in the game texts. The article itself recommends checking in-game.", c: "unb", q: "Game Overdrive, Fremddatenbank"}],
-    ["By race", {v: "Dwarf beer and ores +10, Orc wine +10 and ivory +20, Goblin gemstone +10, Shai Palmar leaf +30.", c: "unb", q: "Game8, before the DLC"}],
-    ["Platinum", {v: "Not mentioned as a gift in any source. The game text calls it a material for catalysts.", c: "nb"}],
+    ["During the romance", ["At the extended level, gifts count much less for everyone than for normal Trust: 100 points become 10 or 20, 40 become 15, 20 become 6, 10 become 4 and 5 become 3 (game data). Game8 describes this only for NPCs without their own questline."]],
+    ["Value of a gold bar", "Normal Trust +100. At the extended level +10 for all four witches, including Lyselia, and +20 for other marriageable humans. The only exception is Bernor with +50 and 0. For most orcs, Sea Fan Coral is on the list instead of the Gold Bar (100 and 20). The troll Grovand gives +20 and is not marriageable. This reconciles the guides' figures: GIGA gives the value of the extended level, the databases that of normal Trust."],
+    ["The four witches", "Point values of all gifts and the favorite topics of Elowen, Bari, Lyselia and Areciel are on the card \"Gifts and conversation topics of the four witches\"."],
+    ["By race", {v: "Dwarves: beer and ores +10. Orcs: wine +10, ivory +20. Goblins: gemstone +10. Shai: Palmar Leaf +30.", c: "unb", q: "Game8, before the DLC"}],
+    ["Platinum", "Counts as a gift only for dwarves (ore, 10 points), and dwarves are not marriageable. Platinum is not on the gift list of any marriageable person (game data). The game text calls it a material for catalysts."],
     ["Gift multiple", ["Since 2.04.03, multiple items with quantity selection.", {v: "A multi-gift counts as one gift action toward the daily limit.", c: "unb", q: "OutputLag, Spielerbericht"}]],
     ["Gold bars otherwise", {v: "Can also be sold, deposited at the bank and stolen.", c: "unb", q: "KeenGamer"}]
   ]
@@ -252,10 +258,10 @@ const ROM_WEDDING = {
   cap: "The wedding scene as a game image from the game data. Who stands under the veil remains open.",
   rows: [
     {t: "Basic rule", d: "Proposal at 100 on the extended tier."},
-    {t: "Witches", d: "Additionally the quests in their Sanctums and the first three missions of the romance line. The fourth mission has two objectives: first the confession, then the proposal (game data)."},
+    {t: "Witches", d: "Additionally the quests in their Sanctums and, for Kliff, the first three missions of the romance questline. The fourth mission has two objectives: first the confession, then the proposal (game data)."},
     {t: "Other NPCs", d: ["Some have additional requirements.", {v: "For normal NPCs, the bar is enough.", c: "unb", q: "Game8"}]},
     {t: "Rejection", d: "Proposals can be rejected."},
-    {t: "Residence beforehand?", d: [{v: "Unresolved: Game8 requires it, OutputLag calls that unconfirmed, the notice only mentions the assignment after the marriage. Kliff has a home anyway.", c: "nb"}]},
+    {t: "Residence beforehand?", d: "Yes. If a shared home is missing, the game refuses the proposal with its own message (game data, likewise Game8). Kliff has a home anyway, Oongka and Damiane need one of the 17 residences."},
     {t: "The scene", d: ["Dedicated scene with flower arch, guests and priest. Since patch 2.07.00, important NPCs also attend as wedding guests.",{v: "The player character wears a fixed outfit, no choice.", c: "unb", q: "OutputLag"}, "\"Wedding Attire\" and three other wedding items are broken, non-equippable armor according to the game text."]}
   ]
 };
@@ -265,8 +271,8 @@ const ROM_PERKS = [
   {i: "go", t: "Travel together", d: "Travel together via the \"Travel together\" interaction."},
   {g: "❖", t: "Gifts", d: ["The spouse regularly hands over gifts. The notice does not state type or timing.", {v: "Letters count as well.", c: "unb", q: "OutputLag"}]},
   {g: "✂", t: "Hairdresser", d: ["New in larger cities; also changes the spouse's appearance.", {v: "For the spouse, makeup only: eyeshadow, blush, lipstick.", c: "unb", q: "GIGA"}]},
-  {g: "⌂", t: "Residence", d: ["17 new residences, buildable via mission dispatches. An assigned one becomes the spouse's place of residence; the map shows Kliff, Oongka or Damiane as owner.", {v: "The wedding does not grant a house.", c: "unb", q: "Game Overdrive"}, {v: "Costs in camp resources.", c: "unb", q: "OutputLag"}]},
-  {g: "♥", t: "More closeness", d: {v: "Further interactions: hug and head pat.", c: "unb", q: "OutputLag"}},
+  {g: "⌂", t: "Residence", d: ["17 new residences, buildable via mission dispatches. An assigned one becomes the spouse's place of residence; the map shows Kliff, Oongka or Damiane as owner.", {v: "The wedding does not grant a house.", c: "unb", q: "Game Overdrive"}, "Each costs 50,000 Camp Funds plus 2,000 each of Camp Food, Camp Timber and Camp Stone; 10 members spend 24 in-game hours building it. All 17 with location are on the page \"Charting the Unknown\"."]},
+  {g: "♥", t: "More closeness", d: "More interactions with the spouse: hugging, greeting, petting, picking up, looking at the scenery together and leaning on each other while sitting (game data)."},
   {i: "info", t: "No stats stated", d: ["No source mentions combat bonuses from marriage; that is no proof that there are none.", {v: "Children, family and trophies for marrying are not confirmed.", c: "nb"}]}
 ];
 // F 8.1 bis 8.10, N137, W12
@@ -275,16 +281,16 @@ const ROM_FEST = {
   de: "Fest der Graumähnen-Gäste im Camp",
   lead: "A mission hosts a time-limited festival at the camp. NPCs with enough trust come to visit, and their trust rises faster there.",
   chips: [
-    {v: "3", t: "Members"}, {v: "18", t: "Game hours"}, {v: "13.000", t: "Wood"}, {v: "43.000", t: "Food"}, {v: "35.000", t: "Camp resources"}
+    {v: "3", t: "Members"}, {v: "18", t: "Game hours"}, {v: "13,000", t: "Camp Timber"}, {v: "43,000", t: "Camp Food"}, {v: "35,000", t: "Camp resources"}
   ],
-  chipsQ: "Game8",
+  chipsQ: "Game data, Game8",
   steps: [
-    {t: "Requirement", d: ["The camp line at Howling Hill; the notice's preview mentions a certain upgrade stage.", {v: "More precisely: the two \"Camp Expansion\" quests.", c: "unb", q: "games.gg"}]},
-    {t: "Dispatch", d: ["\"Festival Preparations\" from Ross at the camp, at Howling Hill or in Pailune.", {v: "In Pailune Camp, first complete the construction jobs \"Pond\" and \"Insect Holders\".", c: "unb", q: "Game8"}]},
+    {t: "Requirement", d: ["At Howling Hill the 4th expansion of the camp and the mission \"New Foundations\", in Pailune Camp the quest \"Homeward\"; this is what the conditions of the dispatch say (game data).", {v: "More precisely: the two \"Camp Expansion\" quests.", c: "unb", q: "games.gg"}]},
+    {t: "Dispatch", d: ["\"Festival Preparations\" from Ross at the camp, at Howling Hill or in Pailune.", {v: "In Pailune Camp, first complete the construction jobs \"Pailune Pond Construction\" and \"Pailune Insect Enclosure Construction\"; the game data does not list this as a condition.", c: "unb", q: "Game8"}]},
     {t: "Festival", d: [{v: "Starts after the dispatch and lasts 1 day 8 hours (32 game hours).", c: "unb", q: "Game8"}, {v: "The displayed wait times also apply during the festival.", c: "unb", q: "games.gg"}, "Since 2.04.03, the intervals between customer visits no longer get longer at night during festivals."]},
-    {t: "Honorary Greymanes", d: ["Certain visitors can be hired as Honorary Greymanes and dispatched like Greymanes; some functions are missing for them.", {v: "Shop owners keep their shop.", c: "unb", q: "Game8"}, "Since patch 2.07.00, up to 100 Honorary Greymanes can be recruited (previously 30). Since hotfix 2.07.02 they have additional skills such as logging and crafting (patch notes 2.07.02; what these skills do exactly is not confirmed yet)."]}
+    {t: "Honorary Greymanes", d: ["Certain visitors can be hired as Honorary Greymanes and dispatched like Greymanes; some functions are missing for them.", {v: "Shop owners keep their shop.", c: "unb", q: "Game8"}, "Since patch 2.07.00, up to 100 Honorary Greymanes can be recruited (previously 30). Since hotfix 2.07.02 they have additional skills such as Logging and Crafting (patch notes 2.07.02).", "Logging I, II and III give 10, 30 and 60 percent more reward from logging missions, Crafting enables crafting missions. In leased facilities, matching skills give a bonus to the points of the Installables; better skills cost more wages (game texts).", {v: "This bonus is 10, 40 and 100 percent for levels I, II and III.", c: "unb", q: "VULKK"}, "Which skill someone has is fixed. Logging III belongs to Erik and the owners of Lacus Farm and Cornfield Farmhouse, Crafting III belongs to Torian (game data)."]}
   ],
-  gap: "Trust threshold, factor and required upgrade tier are not published."
+  gap: "Trust threshold and factor are not published."
 };
 // F 6.4, 7.1, 7.2, 7.5
 const ROM_MULTI = {
@@ -292,7 +298,7 @@ const ROM_MULTI = {
   lead: "Multiple NPCs can be courted at the same time, but you are married to only one.",
   rows: [
     ["Simultaneously", "Multiple romances run in parallel. The notice says nothing about this; the guides agree."],
-    ["New partner", "You must break up first."],
+    ["New partner", "To do so you must first separate. After that you can marry another person."],
     ["One marriage per character?", {v: "Whether each of the three characters can have their own spouse is not answered by any source. The owner icons of the residences suggest it.", c: "nb"}],
     ["Character switching", "Use only one character per target; the reason is under Pitfalls."]
   ]
@@ -303,7 +309,8 @@ const ROM_TRAPS = [
   {kind: "warn", t: "Flirting too early", d: "Flirting before normal trust reaches 100 is rejected and costs 10 trust per attempt."},
   {kind: "warn", t: "Proposing too early", d: ["A proposal that is too early is rejected.", {v: "This costs 15 trust.", c: "unb", q: "GIGA"}]},
   {kind: "miss", t: "Character switching costs", d: ["If you flirt with an NPC as one character, the NPC's trust toward the other two drops. The German notice adds: when trust is subsequently increased.", {v: "No checked source states the amount or the affected bar.", c: "nb"}]},
-  {kind: "miss", t: "Divorce has a price", d: ["\"Break Up\" in the interaction menu, then a short scene with a registrar or an annulment letter. The notice only says: \"This, however, comes at a price.\"", {v: "No checked source states the type or amount of the price.", c: "nb"}, {v: "Elowen returned to her witch house as a Vendor, and the romance could not be rebuilt. Whether this applies in general is open.", c: "unb", q: "GIGA"}]},
+  {kind: "miss", t: "Divorce has a price", d: ["\"Break Up\" in the interaction menu, then a short scene with a registrar or an annulment letter. The notice only says: \"This, however, comes at a price.\"", "The game text \"Marriage\" names the price: Trust with this person is reset and can never be raised again. So you cannot marry the same person a second time.", {v: "Only one guide mentions a fee, without an amount; the game data for the separation contains none.", c: "unb", q: "Fextralife"}, {v: "Elowen returned to her Witch's House as a Vendor.", c: "unb", q: "GIGA"}]},
+  {kind: "miss", t: "Marriage resets other Trust", d: "After the wedding, Trust with all other people is reset. Some spouses are no longer at their old place, and their functions, such as a shop, are then gone (game text \"Courting\")."},
   {kind: "warn", t: "As Oongka or Damiane", d: ["Greymanes faction quests do not progress with these characters (known bug per Pearl Abyss).", {v: "Internally, the romance questlines are such faction quests and are likely affected.", c: "unb", q: "eigener Schluss"}]},
   {kind: "info", t: "Flirt option missing with a witch", d: "Before completing the Sanctums, the flirt option for the questline is not available; the game then points to story that is still open."},
   {kind: "info", t: "Quest does not appear", d: {v: "New quests do not always appear immediately; check letters and journal.", c: "unb", q: "Game Overdrive"}},
@@ -326,29 +333,28 @@ const ROM_FIX_NOTE = "Pearl Abyss's list of known issues has no entry on romance
 // In der App sichtbare FAQ. Die SEO-Seite hat eigene Texte in scripts/seo-content/seiten/romanze.json.
 const ROM_FAQ = [
   {q: "How do I start a romance?", a: "Check the heart icon, raise normal trust to 100, then use Interact > Flirt. After that, the extended level rises through gifting and telling stories."},
-  {q: "Who can I marry?", a: ["The witches Elowen, Bari, Lyselia and Areciel, as well as NPCs with a heart icon.", {v: "There is no name list of further candidates anywhere.", c: "nb"}]},
-  {q: "Can Oongka and Damiane marry?", a: ["Romance and marriage apply to all three characters, but the witches only marry Kliff.", {v: "Oongka and Damiane marry NPCs with a heart and must build a residence first.", c: "unb", q: "Game8"}]},
+  {q: "Who can I marry?", a: ["The witches Elowen, Bari, Lyselia and Areciel, as well as NPCs with a heart icon.", "Pearl Abyss names no names. The game data marks more than 150 other people as marriageable; the names are listed above under the NPCs with heart icon."]},
+  {q: "Can Oongka and Damiane marry?", a: "Yes, romance and marriage are available to all three characters. Oongka and Damiane have to build a residence first. For the witches, the sources contradict each other: Game8, Fextralife and VICE say only Kliff can marry them, the game data allows all three characters to propose."},
   {q: "Do I need the DLC?", a: ["Yes, romance and marriage came with \"Charting the Unknown\". A completed main story is not required.", {v: "Without the DLC there is no Flirt option.", c: "unb", q: "OutputLag"}]},
-  {q: "How many days does it take until the wedding?", a: {v: "This cannot be calculated: the point values are missing except for one single figure, and no checked source gives the minimum number of days to 100.", c: "nb"}},
-  {q: "What does a gold bar do, what does platinum do?", a: {v: "For Gold Bars the sources give different values, no value is confirmed. No source mentions Platinum as a gift.", c: "nb"}},
+  {q: "How many days does it take until the wedding?", a: {v: "This cannot be calculated reliably. The point values per gift and topic are known from the game data, and each type of interaction counts only once per game day. For greeting and flirting, however, no value is confirmed, and no checked source gives a minimum number of days to 100.", c: "nb"}},
+  {q: "What does a gold bar do, what does platinum do?", a: "A Gold Bar gives +100 normal Trust, at the extended level +10 for the witches and +20 for other marriageable humans. Platinum only counts for dwarves, and they are not marriageable (game data)."},
   {q: "What does marriage give?", a: "Map icon, traveling together, regular gifts, hairdresser and a place of residence for the partner. No source mentions combat bonuses."},
-  {q: "Can I get a divorce?", a: ["Yes, the marriage can be dissolved, \"but this comes at a price\".", {v: "No checked source states the type or amount of the price.", c: "nb"}]}
+  {q: "Can I get a divorce?", a: "Yes, the marriage can be dissolved, \"but it comes at a price\": Trust with this person is reset and can never rise again. A second marriage to them is therefore ruled out, one to another person is not."}
 ];
 
 // F Abschnitt 16
 const ROM_GAPS = [
-  "Point values per flirt and gift at the extended level (for telling stories only Game8: up to +20), minimum number of game days until 100",
-  "Value of a gold bar; platinum as a gift",
+  "Point values per flirt and greeting at the extended level; minimum number of game days until 100",
+  "Locations of the marriageable people from the game data",
   "Trust loss with the other characters: amount and affected bar",
-  "Price of divorce; whether remarrying or a new romance with the same person is possible",
-  "Candidate list per character except the four witches; excluded NPCs beyond the individual cases; whether Oongka and Damiane can romance witches; whether the reported marriage of Damiane and Bari was possible",
-  "Whether a residence is required before the wedding; names, locations and costs of the 17 residences",
+  "Whether divorce additionally costs a fee (only Fextralife, without an amount)",
+  "Whether marrying a witch as Oongka or Damiane works in the game: game data yes, Game8, Fextralife and VICE no",
   "Whether each character can have their own spouse",
   "Rewards of the romance questlines, type and frequency of spouse gifts, game stats of marriage, trophies, children",
   "Titles and locations of the new preference books",
-  "Fixed: trust threshold, factor, required upgrade level; second source for cost and duration",
-  "Official order of the quest steps; which witches were affected by the bug from 2.04.05",
-  "Game data only goes up to 2.04.03, everything is untested in game"
+  "Festival: Trust threshold and factor; second source for the duration of the festival",
+  "Official order of the quest steps; which witches the bug from 2.04.05 affected",
+  "Marriage flag, gift values and residences come from the game data 2.07.03, the witches' questlines from 2.04.03; none of it has been tested in the game"
 ];
 const ROM_LEGEND = "Normal text is official, from the game data, or from at least two independent guides.";
 const ROM_SOURCES = [
@@ -381,7 +387,11 @@ const ROM_SOURCES = [
   {t: "Game Overdrive Bari (01.11.2026)", url: "https://gameoverdrive.com.br/bari-crimson-desert-romance-casamento/"},
   {t: "Game Overdrive Lyselia (02.11.2026)", url: "https://gameoverdrive.com.br/crimson-desert-lyselia-romance-como-casar/"},
   {t: "Game Overdrive Areciel (02.11.2026)", url: "https://gameoverdrive.com.br/areciel-crimson-desert-romance-casamento/"},
-  {t: "Destructoid (30.10.2026)", url: "https://www.destructoid.com/how-to-romance-and-get-married-in-crimson-desert/"}
+  {t: "Destructoid (30.10.2026)", url: "https://www.destructoid.com/how-to-romance-and-get-married-in-crimson-desert/"},
+  {t: "VULKK Marriage (11.11.2026)", url: "https://vulkk.com/2026/11/11/crimson-desert-how-to-marry-npcs/"},
+  {t: "VULKK Facilities (14.11.2026)", url: "https://vulkk.com/2026/11/14/crimson-desert-facility-management-guide-unlock-earn-money/"},
+  {t: "Fextralife Romanze", url: "https://crimsondesertgame.wiki.fextralife.com/Romance_Guide"},
+  {t: "Hotfix 2.07.02", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=172"}
 ];
 
 /* ===== Renderer der Seite „Romanze & Ehe“ =====
@@ -447,7 +457,7 @@ function _romWitchFold(w){
 function _romNpcFold(){
   const N=ROM_NPCS,s=[N.title,N.lead,N.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' '),N.gap,'kliff oongka damiane shopkeeper craftsman orcs'].join(' ');
   return cdFold({title:N.title,lead:N.lead,icon:{h:'<i class="cd-g rom-heart">♥</i>'},tone:'var(--red)',id:'rom-c-npcs',cls:'rom-cand rom-cand--npc',h:4,
-    chips:[{t:'Kliff, Oongka, Damiane',c:'gold'},{t:'No questline of its own (Game8)'},{t:'List missing',c:'warn'}],
+    chips:[{t:'Kliff, Oongka, Damiane',c:'gold'},{t:'No questline of its own (Game8)'},{t:'Names from the game data',c:'ok'}],
     scene:{keys:['reg-pailune'],tone:'red',glyph:'♥'},aside:'<span class="rom-off-chip" aria-hidden="true"></span>',
     attrs:{'data-fig':'kliff oongka damiane','data-go-id':'npcs'},s,
     body:()=>_romRows(N.rows)+cdNote(N.gap,{kind:'warn',title:'What is missing'})});
@@ -479,7 +489,7 @@ function _romPlan(){
     +'<h5 class="rom-k rom-k--ok">Brings</h5>'+_romValueList(V.up)+'<h5 class="rom-k rom-k--warn">Costs</h5>'+_romValueList(V.down,'rom-vals--down')+'<p class="rom-small">'+cdEsc(V.foot)+'</p></aside></div>'
     +'<div class="cd-folds rom-folds">'
     +cdFold({title:ROM_RULES.title,lead:ROM_RULES.lead,icon:{h:cdIcon('info')},tone:'gold',id:'rom-regeln',h:4,s:[ROM_RULES.title,ROM_RULES.lead,ROM_RULES.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_RULES.rows)})
-    +cdFold({title:ROM_GIFTS.title,lead:ROM_GIFTS.lead,icon:{h:'<i class="cd-g">❖</i>'},tone:'gold',id:'rom-geschenke',h:4,s:[ROM_GIFTS.title,ROM_GIFTS.lead,ROM_GIFTS.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_GIFTS.rows)})
+    +cdFold({title:ROM_GIFTS.title,lead:ROM_GIFTS.lead,icon:{h:'<i class="cd-g">❖</i>'},tone:'gold',id:'rom-geschenke',h:4,s:[ROM_GIFTS.title,ROM_GIFTS.lead,ROM_GIFTS.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_GIFTS.rows)})+_thKarten('romanze')
     +'</div>';
 }
 function _romWedding(){
@@ -528,7 +538,7 @@ function _romFilter(f){
   box.querySelectorAll('.rom-cand[data-fig]').forEach(c=>{
     all++;const on=f==='all'||c.getAttribute('data-fig').split(' ').indexOf(f)>-1;
     c.classList.toggle('is-off',!on);if(on)n++;
-    const chip=c.querySelector('.rom-off-chip');if(chip){chip.textContent=on||!fig?'':'As '+fig.name+': no marriage';chip.removeAttribute('aria-hidden');}
+    const chip=c.querySelector('.rom-off-chip');if(chip){chip.textContent=on||!fig?'':'As '+fig.name+': marriage disputed';chip.removeAttribute('aria-hidden');}
   });
   const cnt=document.getElementById('rom-cnt');
   if(cnt)cnt.textContent=f==='all'?all+' candidate entries':ROM_FIG_HINT[f];

@@ -94,11 +94,14 @@ const LEX_OHNE = new Set(["SECTIONS", "RESSORTS", "FAV_KINDS", "ITEM_BEREICHE", 
   "COLLECTIBLES", "WITCHES", "BUILD_RECIPES", "SLOT_DE"]);
 const NICHT_LEX = new Set(`honig lieferung fische zuhause ermittlungs schritte schere stein papier kartenspiel ringkampf pferderennen angeln
 modisch kupfererz knochen reittiere haustiere kochen elixiere kopf schuhe mantel pferd kriegspferd hirsch warzenschwein wildtier fahrzeug
-kampf zug boxen sammler händler haendler hexe hexen gebiet karte`.split(/\s+/).filter(Boolean));
+kampf zug boxen sammler händler haendler hexe hexen gebiet karte
+spieldaten gerechnet zugfolge nachgespielt hafen schleuse kloster harpunenschmiede kutschbock malachit`.split(/\s+/).filter(Boolean));
 for (const s of alle) {
   if (LEX_FELDER.has(s.feld) && !LEX_OHNE.has(s.konst) && !istDeutsch(s.de) && !/[„“]|\bDE\b/.test(s.de)) woerter(s.de).forEach((w) => LEX.add(w));
 }
 for (const w of NICHT_LEX) LEX.delete(w);
+// Ganze Texte, die deutsch sind, obwohl jedes Wort auch englisch vorkommt (Gift = Poison, Blitz = Lightning)
+const DEUTSCH_GANZ = new Set(["an Land", "Blitz", "Gift"]);
 
 const ueber = { konstante: 0, feld: 0, muster: 0, leer: 0, sprachneutral: [], kollision: [] };
 const kandidaten = [];
@@ -110,7 +113,7 @@ for (const s of alle) {
   if (!de.trim()) { ueber.leer++; continue; }
   if (exMuster.some(([, r]) => r.test(de.trim()))) { ueber.muster++; continue; }
   const w = woerter(de);
-  if (!/[äöüß]/i.test(de) && !istDeutsch(de) && !w.some((x) => NICHT_LEX.has(x)) && w.every((x) => x.length < 2 || LEX.has(x))) { ueber.sprachneutral.push({ id: s.id, de }); continue; }
+  if (!DEUTSCH_GANZ.has(de) && !/[äöüß]/i.test(de) && !istDeutsch(de) && !w.some((x) => NICHT_LEX.has(x)) && w.every((x) => x.length < 2 || LEX.has(x))) { ueber.sprachneutral.push({ id: s.id, de }); continue; }
   if (LITERALE.has(de) && !kollErlaubt.has(de) && !kollErlaubtKonst[s.konst]) { ueber.kollision.push({ id: s.id, de }); continue; }
   kandidaten.push({ id: s.id, de, hash: sha12(de), art: artVon(de, s.feld), bereich: bereichVon(s.konst) });
 }

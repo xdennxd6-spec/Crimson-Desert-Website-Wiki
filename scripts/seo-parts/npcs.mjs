@@ -37,6 +37,7 @@
 // ctx = { data: {...}, helpers: { esc, has, imgSrc, slug, breadcrumbLd, SITE } }
 
 import { deN, deT } from "./_de.mjs";
+import { themenSeo } from "./_dlc-neu.mjs";
 
 export const SLUG = "npcs";
 export const NAV_LABEL = "Charaktere & NPCs";
@@ -170,7 +171,7 @@ export function build(ctx) {
 <p class="note">In der App findest du zusätzlich das Trust-System: wie du bei jedem NPC Vertrauen aufbaust und welche Belohnungen es bei maximalem Trust gibt.</p>
 <p class="strat"><b>Zur Datenlage:</b> ${z.ohneregion > 0 ? `Bei ${z.ohneregion} der ${z.anzahl} NPCs (${ohneRegionNamen}) ist im Datenbestand kein fester Aufenthaltsort hinterlegt — die Region-Zeile fehlt dort bewusst, statt einen Ort zu raten.` : `Bei allen ${z.anzahl} NPCs ist eine Region hinterlegt; wo die Quellen nur die Region und nicht den genauen Standort belegen, steht bewusst nur diese.`} Bei ${z.teilsbelegt} NPCs gilt die Quellenlage als dünn (nur eine Quelle bestätigt die Angaben); das steht direkt auf der jeweiligen Karte.</p>
 <p class="note">Mehrere Antagonisten sind zugleich Bosse mit eigener Kampfmechanik — Details dazu in der <a href="/bosse">Bossliste</a>. Wer stattdessen wilde und feindliche Kreaturen sucht, findet sie unter <a href="/bestiarium">Gegner</a>.</p>
-${sections}`;
+${sections}${themenSeo(ctx.helpers, "haendler")}`;
 
   const allNames = GROUPS.flatMap(([key]) => NPCS[key].map((n) => deN(n.name)));
 

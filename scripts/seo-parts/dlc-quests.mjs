@@ -101,7 +101,7 @@ export function build(ctx) {
         const o = typeof s === "string" ? { name: s } : s;
         const bad = o.c && o.c !== "ok";
         const d = val(o.d), rw = val(o.reward);
-        return `<h3 class="dq-step" id="${rid(rs + "-" + slug(o.name || "schritt-" + (i + 1)))}">${i + 1}. ${zweisprachig(o.name || "Schritt")}</h3>
+        return `<h3 class="dq-step" id="${rid(rs + "-" + slug(o.name || "schritt-" + (i + 1)))}">${i + 1}. ${zweisprachig(o.name || "Schritt", o.de)}</h3>
 ${d ? `<p class="dq-d${bad ? " ctu-unb" : ""}">${d}${bad ? " " + flag(o.c, o.q) : ""}</p>` : bad ? `<p class="dq-d">${flag(o.c, o.q)}</p>` : ""}${rw ? `\n<p class="dq-rw"><b>Belohnung:</b> ${rw}</p>` : ""}`;
       }).join("\n");
     } else {

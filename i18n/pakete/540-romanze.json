@@ -4,13 +4,6 @@
  "art": "kurz",
  "eintraege": [
   {
-   "id": "d13:ROM_GIFTS.rows[1][1][q=eigene Auslegung].v",
-   "de": "Die Spieltabellen kennen eine eigene Geschenk-Funktion zur Romanze, was dazu passen könnte.",
-   "hash": "bb7aa6b2b766",
-   "art": "kurz",
-   "en": "The game tables have a dedicated gift function for romance, which could fit."
-  },
-  {
    "id": "d13:ROM_GIFTS.rows[2][0]",
    "de": "Wert eines Goldbarrens",
    "hash": "d53f37c63178",
@@ -18,25 +11,11 @@
    "en": "Value of a gold bar"
   },
   {
-   "id": "d13:ROM_GIFTS.rows[2][1][1].v",
-   "de": "Hilft beim normalen Vertrauen.",
-   "hash": "787c4b8c10b4",
-   "art": "kurz",
-   "en": "Helps with normal trust."
-  },
-  {
-   "id": "d13:ROM_GIFTS.rows[2][1][2].v",
-   "de": "Hilft schnell bei der Romanzeleiste.",
-   "hash": "0ee68a9dbd0f",
-   "art": "kurz",
-   "en": "Quickly helps the romance bar."
-  },
-  {
    "id": "d13:ROM_GIFTS.rows[3][0]",
-   "de": "Beispiel Lyselia",
-   "hash": "5217635a556d",
+   "de": "Die vier Hexen",
+   "hash": "5c86fcdd09c1",
    "art": "kurz",
-   "en": "Example: Lyselia"
+   "en": "The four witches"
   },
   {
    "id": "d13:ROM_GIFTS.rows[4][0]",
@@ -44,13 +23,6 @@
    "hash": "b68712c4be45",
    "art": "kurz",
    "en": "By race"
-  },
-  {
-   "id": "d13:ROM_GIFTS.rows[5][1].v",
-   "de": "In keiner Quelle als Geschenk erwähnt. Der Spieltext nennt es Material für Katalysatoren.",
-   "hash": "b3e70019efe4",
-   "art": "kurz",
-   "en": "Not mentioned as a gift in any source. The game text calls it a material for catalysts."
   },
   {
    "id": "d13:ROM_GIFTS.rows[6][0]",
@@ -225,7 +197,10 @@
    "de": "Wohnsitz",
    "hash": "df0183c68f90",
    "art": "kurz",
-   "en": "Residence"
+   "en": "Residence",
+   "dub": [
+    "d04:SECTIONS[id=dlc].aka[21]"
+   ]
   },
   {
    "id": "d13:ROM_PERKS[t=Wohnsitz].d[1].v",
@@ -235,25 +210,11 @@
    "en": "The wedding does not grant a house."
   },
   {
-   "id": "d13:ROM_PERKS[t=Wohnsitz].d[2].v",
-   "de": "Kosten in Camp-Mitteln.",
-   "hash": "544cb3db0e21",
-   "art": "kurz",
-   "en": "Costs in camp resources."
-  },
-  {
    "id": "d13:ROM_PERKS[t=Mehr Nähe].t",
    "de": "Mehr Nähe",
    "hash": "8f67be9f54e3",
    "art": "kurz",
    "en": "More closeness"
-  },
-  {
-   "id": "d13:ROM_PERKS[t=Mehr Nähe].d.v",
-   "de": "Weitere Interaktionen: Umarmung und Kopftätscheln.",
-   "hash": "75a16a293e2f",
-   "art": "kurz",
-   "en": "Further interactions: hug and head pat."
   },
   {
    "id": "d13:ROM_PERKS[t=Keine Spielwerte genannt].t",
@@ -305,13 +266,6 @@
    "en": "Game hours"
   },
   {
-   "id": "d13:ROM_FEST.chips[t=Nahrung].t",
-   "de": "Nahrung",
-   "hash": "8139234ebf6c",
-   "art": "kurz",
-   "en": "Food"
-  },
-  {
    "id": "d13:ROM_FEST.chips[t=Camp-Mittel].t",
    "de": "Camp-Mittel",
    "hash": "e4862b87a084",
@@ -330,21 +284,17 @@
    "de": "Entsendung",
    "hash": "e96e63dee4b6",
    "art": "kurz",
-   "en": "Dispatch"
+   "en": "Dispatch",
+   "dub": [
+    "d12:WIKI_THEMEN[id=schiffsbau].abschnitte[0].tabelle.kopf[0]"
+   ]
   },
   {
    "id": "d13:ROM_FEST.steps[t=Entsendung].d[0]",
-   "de": "„Festival Preparations“ bei Ross im Camp, am Heulenden Hügel oder in Pailune.",
-   "hash": "fbf33badd574",
+   "de": "„Festvorbereitungen“ (Festival Preparations) bei Ross im Camp, am Heulenden Hügel oder in Pailune.",
+   "hash": "a8b4e456464e",
    "art": "kurz",
    "en": "\"Festival Preparations\" from Ross at the camp, at Howling Hill or in Pailune."
-  },
-  {
-   "id": "d13:ROM_FEST.steps[t=Entsendung].d[1].v",
-   "de": "Im Pailune-Camp vorher die Bauaufträge „Teich“ und „Insect Holders“ erledigen.",
-   "hash": "1b81d6aee8fc",
-   "art": "kurz",
-   "en": "In Pailune Camp, first complete the construction jobs \"Pond\" and \"Insect Holders\"."
   },
   {
    "id": "d13:ROM_FEST.steps[t=Fest].t",
@@ -390,10 +340,10 @@
   },
   {
    "id": "d13:ROM_FEST.gap",
-   "de": "Vertrauensschwelle, Faktor und benötigte Ausbaustufe sind nicht veröffentlicht.",
-   "hash": "76b9168db0e5",
+   "de": "Vertrauensschwelle und Faktor sind nicht veröffentlicht.",
+   "hash": "6ef769afc4c6",
    "art": "kurz",
-   "en": "Trust threshold, factor and required upgrade tier are not published."
+   "en": "Trust threshold and factor are not published."
   },
   {
    "id": "d13:ROM_MULTI.title",

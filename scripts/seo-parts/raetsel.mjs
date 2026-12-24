@@ -25,6 +25,7 @@
 // ctx = { data, helpers: { esc, has, imgSrc, slug, breadcrumbLd, SITE, extract } }
 
 import { deN, deT } from "./_de.mjs";
+import { themenSeo } from "./_dlc-neu.mjs";
 
 export const SLUG = "raetsel";
 export const NAV_LABEL = "Rätsel";
@@ -41,10 +42,11 @@ p.rae-sub{margin:4px 0 0;font-family:var(--f-mono);font-size:var(--fs-11-5);colo
 const GRUPPEN = {
   "Strongbox": ["📦", "Strongboxes",
     "Verschlossene Truhen mit fester Lösung."],
-  "Story / Abyss": ["🌀", "Story-Rätsel im Abyss",
-    "Story-Rätsel im Abyss, die meist mit Axiom Force und Force Palm gelöst werden."],
+  "Story / Abyss": ["🌀", "Rätsel im Abyss",
+    "Rätsel im Abyss, die meist mit Macht des Axioms und Kraftfaust gelöst werden."],
   "Story (Kapitel)": ["📖", "Story-Rätsel in den Kapiteln", ""],
   "Faction-Quest": ["⚔️", "Rätsel in Fraktions-Quests", ""],
+  "Labyrinth": ["🧭", "Labyrinthe", ""],
 };
 
 function gruppen(ctx) {
@@ -85,6 +87,7 @@ export function ZAHLEN(ctx) {
     abyss: n("Story / Abyss"),
     kapitel: n("Story (Kapitel)"),
     fraktion: n("Faction-Quest"),
+    labyrinthe: n("Labyrinth"),
     methoden: sammel ? (sammel.detail.match(/\([a-d]\)/g) || []).length : 0,
     unsicher: PUZZLES.filter((p) => p.conf && p.conf !== "high").length,
   };
@@ -121,7 +124,7 @@ export function build(ctx) {
 <p class="strat"><b>So funktionieren die Rätsel:</b> Pywel steckt voller Strongboxes (verschlossene Truhen mit fester Lösung) und Story-Rätsel im Abyss, die meist mit Axiom Force (L3 + rechter Stick) und Force Palm (R3) gelöst werden. Strongboxes folgen vier Mustern: feste Tastenfolge, Räder drehen, Kacheln zu einem Zielbild drehen oder einen Dial bis zum Klacken drehen.</p>
 <p class="note">Generische Ancient-Ruins-Rätsel (Statuen drehen, Laternen, Tile-Walking, Match-3, Red-Light-Green-Light) stehen nicht hier, sondern einzeln auf der Seite <a href="/ruinen">Uralte Ruinen</a>. Tipps zu versteckten Orten und Hilfsmitteln findest du unter <a href="/geheimnisse">Geheimnisse &amp; Lore</a>.</p>
 <p class="note">Wo im Fundort ein Kapitel steht, hilft der <a href="/kapitel-guide">Kapitel-Guide</a> bei der Einordnung in den Story-Verlauf.</p>
-${sections}`;
+${sections}${themenSeo(ctx.helpers, "abyss")}`;
 
   const alle = gr.flatMap((g) => g.items.map((p) => deN(p.name)));
   const jsonld = {
@@ -137,13 +140,14 @@ ${sections}`;
     ],
   };
 
-  const rest = z.anzahl - z.strongboxes - z.abyss;
+  const rest = z.anzahl - z.strongboxes - z.abyss - z.labyrinthe;
+  const laby = z.labyrinthe ? `, ${z.labyrinthe} Labyrinthe` : "";
   return {
     slugName: SLUG,
     title: `${z.anzahl} Rätsel in Crimson Desert: Lösungen für Strongboxes & Abyss`,
-    desc: `${z.anzahl} Rätsel in Crimson Desert mit Lösung und Fundort: ${z.strongboxes} Strongbox-Einträge, ${z.abyss} Abyss-Rätsel und ${rest} Quest-Rätsel der Story. Deutsch.`,
+    desc: `${z.anzahl} Rätsel in Crimson Desert mit Lösung und Fundort: ${z.strongboxes} Strongbox-Einträge, ${z.abyss} Abyss-Rätsel${laby} und ${rest} Quest-Rätsel der Story. Deutsch.`,
     h1: `${z.anzahl} Rätsel in Crimson Desert: Strongboxes & Abyss`,
-    lead: `Diese Übersicht führt <strong>${z.anzahl} Rätsel</strong> aus Crimson Desert mit Fundort und Lösung: ${z.strongboxes} Strongbox-Einträge, ${z.abyss} Story-Rätsel im Abyss und ${rest} Rätsel aus Story- und Fraktions-Quests.`,
+    lead: `Diese Übersicht führt <strong>${z.anzahl} Rätsel</strong> aus Crimson Desert mit Fundort und Lösung: ${z.strongboxes} Strongbox-Einträge, ${z.abyss} Abyss-Rätsel${laby} und ${rest} Rätsel aus Story- und Fraktions-Quests.`,
     ogImage: null,
     crumb: "Rätsel",
     bodyHtml: body,

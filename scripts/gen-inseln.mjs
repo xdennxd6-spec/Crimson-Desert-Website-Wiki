@@ -50,6 +50,16 @@ const stop = () => { if (fehler.length) { console.error('gen-inseln: ' + fehler.
 const P = JSON.parse(fs.readFileSync(PAKET.replace(/^~/, process.env.HOME), 'utf8'));
 const H = JSON.parse(fs.readFileSync(HAND, 'utf8'));
 const GEPRUEFT = H.geprueft;
+// texte_neu: Texte, die das Spiel nach dem Paket (08.11.2026) neu gefasst hat. Ersetzt wird, was im Paket noch mit „alt“ beginnt.
+const NEU = H.texte_neu || [], neuGenutzt = new Set();
+(function lauf(o) {
+  if (Array.isArray(o)) { o.forEach(lauf); return; }
+  if (!o || typeof o !== 'object') return;
+  const n = NEU.find(x => x.id === o.id && typeof o.de === 'string' && o.de.startsWith(x.alt));
+  if (n) { o.de = n.de; o.en = n.en; neuGenutzt.add(n); }
+  Object.values(o).forEach(lauf);
+})(P);
+NEU.forEach(n => { if (!neuGenutzt.has(n)) fail('texte_neu: ' + n.id + ' „' + n.alt + '“ steht nicht im Paket'); });
 const PAKET_TXT = 'inseln.json (Patch 2.04.03 + DLC dlc_01, ausgelesen 08.11.2026)';
 
 const SLUGS = ['crowtalon', 'red-hangs', 'satyros', 'iliya', 'bergel', 'samora', 'estra', 'ocula', 'nirakan', 'cloven-hoof',
@@ -338,10 +348,12 @@ for (let n = 0; n < 19; n++) {
     const w = warnungen.find(x => x.z.en.includes('"' + nameEn) || x.z.en.includes('“' + nameEn)) || warnungen.find(x => x.z.txt.includes('„' + nameDe + '“'));
     let de = nameDe;
     if (w) { const m = /„([^“]+)“/.exec(w.z.txt); if (m && m[1] !== nameDe) { st.schiffsname_abweichung = (st.schiffsname_abweichung || []).concat(nameDe + ' -> ' + m[1]); de = m[1]; } warnungen.splice(warnungen.indexOf(w), 1); }
-    const o = { de, en: nameEn, art: 'schiff', txt: ps.slice(1).join('\n\n'), beleg: sb(g.datei, z.key) + (w ? '; ' + w.g.datei + ' ' + w.z.key : '') };
+    // schiff_namen_en: nach dem Paket im Spiel geänderte englische Schiffsnamen
+    const enNeu = (H.schiff_namen_en || {})[nameEn] || nameEn;
+    const o = { de, en: enNeu, art: 'schiff', txt: ps.slice(1).join('\n\n'), beleg: sb(g.datei, z.key) + (w ? '; ' + w.g.datei + ' ' + w.z.key : '') };
     spiel(de);
     const oq = (W.DLC_QUESTS || []).find(x => x.name === 'Outlaws of the Ocean');
-    if (oq && (oq.steps || []).some(s => s.name === 'Pirate Ship: ' + nameEn)) o.link = { sec: 'dlc-quests', go: 'dlc-q-' + cdSlug(oq.name) };
+    if (oq && (oq.steps || []).some(s => String(s.name).replace(/^Pirate (?:Ship|Crew|Duo): /, '') === enNeu)) o.link = { sec: 'dlc-quests', go: 'dlc-q-' + cdSlug(oq.name) };
     ins.tiere.push(o);
   }
   for (const { g, z } of warnungen) fail(slug + ': Piraten-Warnung ohne Steckbrief ' + g.id + ' ' + z.txt.slice(0, 60));
@@ -358,7 +370,8 @@ for (let n = 0; n < 19; n++) {
 
   // --- Lage aus den Knoten (Regel des Admins)
   {
-    let k = I.knoten.filter(x => Array.isArray(x.pos) && x.pos[1] >= 200);
+    // Inseln, deren Knoten in den Spieldaten anders geschrieben sind (Pragma, Dragnar, Navra, Vergel), stehen in knoten_hand.
+    let k = I.knoten.concat((H.knoten_hand || {})[slug] || []).filter(x => Array.isArray(x.pos) && x.pos[1] >= 200);
     if (k.length) {
       const med = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
       const mx = med(k.map(x => x.pos[0])), mz = med(k.map(x => x.pos[2]));
@@ -519,7 +532,8 @@ for (const r of P.dlc_regionen_alle) {
 }
 for (const id of H.meere_ids) {
   const r = REGION_ALLE.get(id); if (!r) { fail('meere_ids: ' + id + ' fehlt'); continue; }
-  const o = { de: r.de, en: r.en, beleg: 'Spieldaten: ' + r.datei + ' region_id ' + id };
+  // meer_namen: nach dem Paket (08.11.2026) im Spiel umbenannte Gebiete, Beleg Spieldaten 2.07.03
+  const o = { de: (H.meer_namen || {})[String(id)] || r.de, en: r.en, beleg: 'Spieldaten: ' + r.datei + ' region_id ' + id };
   if (H.meer_hinweise[String(id)]) o.hinweis = H.meer_hinweise[String(id)];
   OHNE.meere.push(o);
 }

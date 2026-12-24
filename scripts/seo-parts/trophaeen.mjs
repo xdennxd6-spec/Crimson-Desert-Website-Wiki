@@ -12,6 +12,7 @@
 // ctx = { data: {...alle Datenstrukturen...}, helpers: { esc, has, imgSrc, slug, breadcrumbLd, SITE, CRAFT_CDN } }
 
 import { deN, deT } from "./_de.mjs";
+import { themenSeo } from "./_dlc-neu.mjs";
 
 export const SLUG = "trophaeen";
 export const NAV_LABEL = "Trophäen & Errungenschaften";
@@ -128,7 +129,7 @@ export function build(ctx) {
   const body = `
 <a class="cta" href="${DEEPLINK}">Interaktive Trophäen-Liste mit Fortschritt öffnen &rarr;</a>
 <p class="note">In der App hakst du jede Trophäe ab, filterst nach Wertung und siehst deinen Platin-Fortschritt in Prozent.</p>
-${missCount ? `<p class="warn"><strong>${missCount} verpassbare Trophäen:</strong> ${missList}. Diese lassen sich in einem laufenden Spieldurchgang unwiederbringlich verlieren. Sie hängen nicht an Storyabschnitten, sondern an Herausforderungen mit begrenzten Gelegenheiten; worauf du jeweils achten musst, steht im Tipp der Trophäe.</p>` : ""}
+${missCount ? `<p class="warn"><strong>${missCount} verpassbare Trophäen:</strong> ${missList}. Diese lassen sich in einem laufenden Spieldurchgang unwiederbringlich verlieren. Sie hängen nicht an Storyabschnitten, sondern an Herausforderungen mit begrenzten Gelegenheiten; worauf du jeweils achten musst, steht im Tipp der Trophäe.</p>` : ""}${themenSeo(ctx.helpers, "erfolge")}
 ${sections}`;
 
   const jsonld = {

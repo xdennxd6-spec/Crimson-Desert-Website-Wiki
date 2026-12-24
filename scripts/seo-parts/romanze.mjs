@@ -5,6 +5,8 @@
 // steht grau mit Vermerk, nicht Belegtes ebenso (Klassen ctu-unb, ctu-nb, ctu-flag kommen aus EXTRA_CSS von charting-the-unknown).
 // Zaehlung: je Kandidat eine Karte <article class="card" id="rom-...">: die Hexen plus die Sammelkarte NPCs mit Herzsymbol.
 
+import { themenSeo } from "./_dlc-neu.mjs";
+
 export const SLUG = "romanze";
 export const NAV_LABEL = "Romanze & Ehe";
 export const DEEPLINK = "/#sec-romanze";
@@ -102,7 +104,7 @@ ${npcKarte}</div>
 <p class="note">Grau mit Vermerk steht, was nur eine Quelle nennt oder ein eigener Schluss ist; „nicht belegt“ heißt gesucht, aber nichts gefunden.</p>
 ${weg}
 ${kandidaten}
-${vorgehen}
+${vorgehen}${themenSeo(ctx.helpers, "romanze", 3)}
 ${heirat}
 ${fest}
 ${fallen}

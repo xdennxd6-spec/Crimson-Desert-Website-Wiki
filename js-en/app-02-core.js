@@ -1326,6 +1326,7 @@ function renderSecrets(){
   }
 
   // Easter Eggs
+  if(eCr)eCr.insertAdjacentHTML('beforeend',_thFolds('grenzsteine'));
   const eEa=document.getElementById('secp-easter');
   if(eEa){
     eEa.innerHTML=`
@@ -1376,6 +1377,7 @@ function renderSecrets(){
   }
 
   // Hidden Weapons
+  if(eLo)eLo.insertAdjacentHTML('beforeend',_thFolds('schreine'));
   const eWe=document.getElementById('secp-weapons');
   if(eWe){
     eWe.innerHTML=`\n      <div class="sec-block cd-spot">\n        <div class="sec-block-hd"><span class="sec-block-hd-ico">⚔️</span>Hidden Weapons</div>\n        <div class="sec-block-body">\n          <p style="margin-bottom:11px">Three easily overlooked weapons. Hollow Visage and Survivor's Solitude lie in chests in caves behind waterfalls; the Vessel of Dark Pursuit is carried by the boss Antumbra's Sword in the Sanctum of Absolution.</p>\n          <div class="easter-grid">\n            ${SECRETS_HIDDEN_WEAPONS.map(w=>`
@@ -1963,7 +1965,7 @@ function renderTrophies(){
     ab.innerHTML=cdFold({title:'About this list: platforms, sources, missability',lead:A.lead,icon:'ⓘ',tone:'slate',cls:'b8-about',
       chips:[{v:'35',t:'PS5'},{v:'34',t:'Xbox / Steam'},{v:String(missCnt),t:'missable per PowerPyx',c:'red'}],s,
       body:()=>cdFacts(A.facts)+cdNote(A.miss,{kind:'warn',title:'Sources disagree on missability'})+cdNote(A.none,{title:'Challenges without their own trophy'})
-        +cdNote(_b8Dash(TROPHY_NOTE),{title:'Data status of the list'})+cdSrc(A.src)});
+        +cdNote(_b8Dash(TROPHY_NOTE),{title:'Data status of the list'})+cdSrc(A.src)})+_thFolds('erfolge');
   }
   /* Filter-Pillen */
   const fb=document.getElementById('trophy-filter');
@@ -2542,6 +2544,7 @@ function r2b11Beginner(){
       ? cdScene([ph.dataset.r2b11Scene],{glyph:'⚔',tone:'var(--gold)',w:66})
       : cdScene([ph.dataset.r2b11Scene],{full:true,hero:true,glyph:'➤',tone:'red'});
   });
+  const fo=sec.querySelector('.r2b11-cfolds'); if(fo)fo.insertAdjacentHTML('afterend',_thFolds('system','Game systems explained in brief'));
   const box=sec.querySelector('.r2b11-ctrl'); if(!box)return;
   const set=v=>{
     if(!/^(all|ps|xb|pc)$/.test(v))v='all';
@@ -3806,22 +3809,35 @@ function _sresReveal(e,q){
   try{if(typeof _openForSearch==='function')_openForSearch(el,nq);}catch(err){}
   try{if(typeof _openItemDetailsForSearch==='function')_openItemDetailsForSearch(el,_fold(q));}catch(err){}
   try{if(typeof _openCardForSearch==='function')_openCardForSearch(el,_fold(q));}catch(err){}
+  /* Steht der Suchtext nicht im Titel des Treffers, aber im Titel eines eingebetteten Aufklappers (z. B. Themen im DLC-Bereich):
+     diesen öffnen und dorthin springen statt an den Anfang der umgebenden Karte. */
+  let ziel=el;
+  const fw=_fold(q).split(' ').filter(Boolean),hat=t=>{t=_fold(t||'');return fw.every(w=>t.includes(w));};
+  if(fw.join('').length>2&&!hat(e.label))for(const d of el.querySelectorAll('details')){
+    const s=d.querySelector(':scope > summary');
+    if(s&&hat(s.textContent)){d.open=true;ziel=d;break;}
+  }
   const flash=()=>{
-    if(!el.isConnected)return;
+    if(!ziel.isConnected)return;
     if(window.cdMotion&&typeof cdMotion.scrollTo==='function'){
-      try{cdMotion.scrollTo(el,{immediate:true,offset:110});return;}catch(err){}
+      try{cdMotion.scrollTo(ziel,{immediate:true,offset:110});return;}catch(err){}
     }
-    const r=el.getBoundingClientRect();
+    const r=ziel.getBoundingClientRect();
     const top=Math.max(0,window.scrollY+r.top-110);
     try{window.scrollTo({top,behavior:'smooth'});}catch(err){window.scrollTo(0,top);}
   };
-  setTimeout(flash,60);
-  try{el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}catch(err){}
-  el.classList.remove('sres-flash');
-  void el.offsetWidth;
-  el.classList.add('sres-flash');
-  clearTimeout(el._sresFlashT);
-  el._sresFlashT=setTimeout(()=>{el.classList.remove('sres-flash');},1900);
+  /* content-visibility legt Höhen erst beim Scrollen fest, das Ziel rutscht danach oft noch weg: dreimal nachsehen.
+     Scrollt, tippt oder klickt der Besucher inzwischen selbst, bleibt die Seite stehen. */
+  let selbst=false;const halt=()=>{selbst=true;},ARTEN=['wheel','touchstart','keydown','mousedown'];
+  setTimeout(()=>{flash();ARTEN.forEach(a=>window.addEventListener(a,halt,{passive:true}));},60);
+  [300,650,1100].forEach(ms=>setTimeout(()=>{if(!selbst&&ziel.isConnected&&Math.abs(ziel.getBoundingClientRect().top-110)>30)flash();},ms));
+  setTimeout(()=>ARTEN.forEach(a=>window.removeEventListener(a,halt)),1200);
+  try{ziel.setAttribute('tabindex','-1');ziel.focus({preventScroll:true});}catch(err){}
+  ziel.classList.remove('sres-flash');
+  void ziel.offsetWidth;
+  ziel.classList.add('sres-flash');
+  clearTimeout(ziel._sresFlashT);
+  ziel._sresFlashT=setTimeout(()=>{ziel.classList.remove('sres-flash');},1900);
 }
 function _sresRefreshActive(){
   const box=document.getElementById('sres');
@@ -4498,7 +4514,7 @@ function _dlcV(x){
 }
 function _dlcP(x){if(x==null)return '';if(Array.isArray(x))return x.map(_dlcP).join(' ');return String(_dlcObj(x).v==null?'':_dlcObj(x).v);}
 function _dlcName(e,label){
-  return '<b class="dlc-n">'+cdEsc(deT(label||e.name))+'</b>'+(e.de?' <span class="dlc-de">'+cdEsc(deT(e.de))+'</span>':'')
+  return '<b class="dlc-n">'+cdEsc(deT(label||e.name))+'</b>'+(e.de&&deT(e.de)!==deT(label||e.name)?' <span class="dlc-de">'+cdEsc(deT(e.de))+'</span>':'')
     +(e.c&&e.c!=='ok'?' '+_dlcFlag(e.c,e.q):'');
 }
 function _dlcTbl(cols,rows,o){
@@ -4527,7 +4543,7 @@ function _dlcAny(arr,k){return arr.some(e=>e&&_dlcP(e[k])!=='');}
 function _dlcSteps(steps){
   return '<ol class="dlc-ol">'+steps.map(st=>{
     const o=typeof st==='string'?{name:st}:(st||{}),bad=o.c&&o.c!=='ok';
-    let t='<b class="dlc-n">'+cdEsc(deN(o.name)||'Step')+'</b>';
+    let t='<b class="dlc-n">'+cdEsc(o.de||deN(o.name)||'Step')+'</b>';
     const d=_dlcV(o.d),rw=_dlcV(o.reward);
     if(d)t+='<br>'+d;
     if(rw)t+='<br>Reward: '+rw;
@@ -4623,7 +4639,7 @@ function _dlcSCard(o){
   const bad=!!(o.c&&o.c!=='ok');
   const ico='<span class="fd-ico"><span class="fd-ico-g" aria-hidden="true">'+cdEsc(deT(o.glyph||'⚓'))+'</span>'
     +(o.img?'<img src="'+cdEsc(o.img)+'" width="56" height="56" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</span>';
-  const tags=(o.de?'<span class="dlc-de">'+cdEsc(deT(o.de))+'</span>':'')+(o.tags||'')+(bad?_dlcFlag(o.c,o.q):'');
+  const tags=(o.de&&deT(o.de)!==deN(o.name)?'<span class="dlc-de">'+cdEsc(deT(o.de))+'</span>':'')+(o.tags||'')+(bad?_dlcFlag(o.c,o.q):'');
   const rows=(o.rows||[]).filter(r=>r&&r[1]).map(r=>'<div class="crow"><span class="cl">'+cdEsc(deT(r[0]))+'</span><span class="cv">'+r[1]+'</span></div>').join('');
   return '<article class="card cd-spot fd-card dlcs-card'+(bad?' dlcs-card--unb':'')+(o.cls?' '+o.cls:'')+'"'+(o.attrs||'')+' data-s="'+cdEsc(String(o.s||o.name).toLowerCase())+'">'
     +'<header class="fd-hd">'+ico+'<div class="fd-hd-t"><h4 class="fd-name">'+cdEsc(deN(o.name))+'</h4>'+(tags?'<div class="fd-tags">'+tags+'</div>':'')+'</div></header>'
@@ -4631,6 +4647,26 @@ function _dlcSCard(o){
 }
 /* Kartenraster der Übersicht; leere Liste ergibt nichts */
 function _dlcSCards(arr){return arr.length?'<div class="dlcs-cards">'+arr.join('')+'</div>':'';}
+/* ===== Themen ohne eigene Seite (WIKI_THEMEN in data/d12-dlc.js, 24.12.2026) =====
+   _thKarten(cat): Faltkarten für ein vorhandenes .cd-folds; _thFolds(cat,titel): mit eigenem Rahmen und Überschrift;
+   _thFlach(cat): schlichte Aufklapper (_dlcA_more, ohne Kasten) für Stellen, die schon in einer Faltkarte liegen. Ohne Einträge überall ''. */
+function _thZ(x){return x&&typeof x==='object'&&x.name?_dlcName({name:x.name,c:x.c,q:x.q})+(x.d!=null?' '+_dlcV(x.d):''):_dlcV(x);}
+function _thS(x){
+  if(x==null||typeof x!=='object')return String(x==null?'':x);
+  if(Array.isArray(x))return x.map(_thS).join(' ');
+  return Object.keys(x).filter(k=>!/^(id|cat|icon|tone|c|key)$/.test(k)).map(k=>k==='name'?x[k]+' '+deN(x[k]):_thS(x[k])).join(' ');
+}
+function _thBody(e){
+  return (e.abschnitte||[]).map(a=>(a.ueberschrift?_dlcH(a.ueberschrift):'')
+    +(a.text!=null?[].concat(a.text).map(x=>'<p class="dlc-p">'+_dlcV(x)+'</p>').join(''):'')
+    +(a.liste&&a.liste.length?'<ul class="dlc-list">'+a.liste.map(x=>'<li>'+_thZ(x)+'</li>').join('')+'</ul>':'')
+    +(a.tabelle?_dlcTbl(a.tabelle.kopf,a.tabelle.zeilen.map(z=>({cells:z.map(_thZ),s:_thS(z)})),{cap:a.ueberschrift||e.t,cls:'th-tbl'}):'')).join('')
+    +(e.go||[]).map(g=>'<p class="dlc-p">'+cdGoLink(g.key,g.id||'',g.t)+'</p>').join('')+(e.q?cdSrc(e.q):'');
+}
+function _thListe(cat){return _dlcA(()=>WIKI_THEMEN).filter(e=>e.cat===cat);}
+function _thKarten(cat){return _thListe(cat).map(e=>cdFold({id:'th-'+e.id,title:e.t,lead:e.lead,icon:e.icon||'✦',tone:e.tone,chips:e.chips,cls:'dlcq-fold',s:_thS(e),body:()=>_thBody(e)})).join('');}
+function _thFolds(cat,titel){const k=_thKarten(cat);return k?(titel?'<div class="sub-t">'+cdEsc(titel)+'</div>':'')+'<div class="cd-folds" style="margin-top:12px">'+k+'</div>':'';}
+function _thFlach(cat){return _thListe(cat).map(e=>_dlcA_more(e.t,(e.lead?'<p class="dlc-p dlc-p--top">'+_dlcV(e.lead)+'</p>':'')+_thBody(e))).join('');}
 /* 2 Schiffe (Abschnitt dlc-b-schiffe, Besitz: sammeln) */
 function _dlcSecSchiffe(){
   const TRADE=_dlcA(()=>DLC_TRADE);
@@ -4651,7 +4687,7 @@ function _dlcSecSchiffe(){
   b+=_dlcH('Ship building by dispatch')+_dlcFacts(DLC_SHIPBUILD);
   b+=_dlcH('Crew: '+DLC_CREW.length+' roles')+'<ul class="dlc-crew dlcs-crew">'+DLC_CREW.map(r=>'<li class="cd-spot"><b>'+cdEsc(deT(r.role))+'</b><span>'+cdEsc(deT(r.d))+'</span></li>').join('')+'</ul>'+_dlcList(DLC_CREW_NOTES,'dlc-list--note');
   return {title:'Ships and shipbuilding',lead:DLC_SHIPS.length+' named ships, prices in Camp Funds and vendors where confirmed, shipbuilding dispatch and the '+DLC_CREW.length+' crew roles.',icon:'⚓',
-    chips:[{v:DLC_SHIPS.length,t:'Ships',c:'ice'},{v:DLC_CREW.length,t:'Crew roles'}].concat(TRADE.length?[{v:TRADE.length,t:'Trade goods'}]:[],[{t:'Stats unconfirmed',c:'warn'}]),body:b};
+    chips:[{v:DLC_SHIPS.length,t:'Ships',c:'ice'},{v:DLC_CREW.length,t:'Crew roles'}].concat(TRADE.length?[{v:TRADE.length,t:'Trade goods'}]:[]),body:b};
 }
 /* 3 Schiffsteile (Abschnitt dlc-b-teile, Besitz: sammeln). Karten wie Kochen & Elixiere, je Typ ein Regal mit Anzahl.
    Bildregel: ein Regal zeigt Spiel-Icons nur, wenn JEDES Teil darin eins hat (seit 02.11.2026 alle Regale:
@@ -4682,7 +4718,7 @@ function _dlcSecTeile(){
     return '<section class="fd-grp dlcs-grp"><h3 class="sub-t fd-grp-t">'+cdEsc(deT(lbl))+'</h3><div class="dlcs-grid">'+items.map(p=>_dlcSPart(p,img,lbl,gl)).join('')+'</div><span class="fd-grp-n" aria-hidden="true"></span></section>';
   }).join('')+'</div>';
   return {title:'Ship parts',lead:'Sails, cannons, figureheads and stern parts with vendor, price in Silver and bonuses.',icon:'⛵',flat:true,
-    chips:[{v:DLC_SHIP_PARTS.length,t:'Parts',c:'ice'},{t:'Bonuses per Game8 only',c:'warn'}],body:b};
+    chips:[{v:DLC_SHIP_PARTS.length,t:'Parts',c:'ice'}],body:b};
 }
 /* Filter nach Typ: Klassen auf den Karten (hide + data-filtered), kein Neuaufbau; leere Regale blendet CSS aus (.fd-grp:has) */
 document.addEventListener('cd-pills',e=>{
@@ -4776,10 +4812,10 @@ function _dlcQ_step(q,st,i){
   const sub=(d?'<span class="dlcq-pt">'+d+'</span>':'')+(rw?'<span class="dlcq-pt"><b class="ctu-pk">Reward:</b> '+rw+'</span>':'')
     +(bad?'<span class="dlcq-pt dlcq-fl">'+_dlcFlag(o.c,o.q)+'</span>':'');
   const img=_dlcQ_img(o.name);
-  const h=cdCheck({key:_dlcQ_KEY,id:cdSlug(q.name)+'-'+i,title:{h:'<span class="dlcq-n" aria-hidden="true">'+(i+1)+'.</span> '+cdEsc(deN(o.name)||'Step')},sub:sub?{h:sub}:null,
+  const h=cdCheck({key:_dlcQ_KEY,id:cdSlug(q.name)+'-'+i,title:{h:'<span class="dlcq-n" aria-hidden="true">'+(i+1)+'.</span> '+cdEsc(o.de||deN(o.name)||'Step')},sub:sub?{h:sub}:null,
     cls:'dlc-ck dlcq-st'+(bad?' dlc-row-'+o.c:'')+(img?' dlcq-st--img':'')});
   /* Vorschaubild (DLC_QUEST_IMGS) rechts neben der Abhak-Zeile, außerhalb des Labels (Klick vergrößert, hakt nicht ab); kaputtes Bild entfernt den Knopf */
-  return img?h.replace(/<\/div>$/,'<button type="button" class="dlcq-thumb" aria-label="Enlarge Bounty Notice: '+cdEsc(deN(o.name))+'" title="Enlarge Bounty Notice" onclick="_dlcQ_zoom(\''+escJsStr(img)+'\',\''+escJsStr(o.name)+'\')">'
+  return img?h.replace(/<\/div>$/,'<button type="button" class="dlcq-thumb" aria-label="Enlarge Bounty Notice: '+cdEsc(deN(o.name))+'" title="Enlarge Bounty Notice" onclick="_dlcQ_zoom(\''+escJsStr(img)+'\',\''+escJsStr(deN(o.name))+'\')">'
     +'<img src="'+cdEsc(img)+'" width="52" height="52" alt="Bounty Notice '+cdEsc(deN(o.name))+'" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></button></div>'):h;
 }
 function _dlcQ_img(n){return n&&typeof DLC_QUEST_IMGS!=='undefined'?DLC_QUEST_IMGS[n]||'':'';}
@@ -4801,7 +4837,7 @@ function _dlcQ_fold(q,i,useScene){
   else chips.push({v:subList.length,t:subList.length===1?'Sub-quest':'Sub-quests',c:'gold'});
   const rw=_dlcQ_rw(q);if(rw)chips.push(rw);
   if(bad)chips.push({h:_dlcFlag(q.c,q.q)});
-  const s=[q.name,q.de,q.who,G.t,_dlcP(q.start),_dlcP(q.req),_dlcP(q.subs),steps.map(x=>[x.name,_dlcP(x.d),_dlcP(x.reward)].join(' ')).join(' '),_dlcP(q.rewards),_dlcP(q.note)].join(' ');
+  const s=[q.name,q.de,q.who,G.t,_dlcP(q.start),_dlcP(q.req),_dlcP(q.subs),steps.map(x=>[x.name,x.de,_dlcP(x.d),_dlcP(x.reward)].join(' ')).join(' '),_dlcP(q.rewards),_dlcP(q.note)].join(' ');
   const body=()=>{
     let h=q.req?_dlcFacts([['Requirement',q.req]]):'';
     if(steps.length)h+=_dlcH('Steps')+'<div class="cd-checks dlcq-steps">'+steps.map((st,k)=>_dlcQ_step(q,st,k)).join('')+'</div>';
@@ -4834,7 +4870,7 @@ function _dlcSecQuests(){
   b+='<div class="cd-folds dlcq-folds">'+DLC_QUESTS.map((q,i)=>_dlcQ_fold(q,i,useScene)).join('')+'</div>';
   b+='<p class="dlc-p">All other faction quests of the Greymanes: '+cdGoLink('quests','','Quests')+'</p>';
   return {title:'DLC-Quests',lead:'The three character series, "A Wider World" and further questlines with sub-quests and rewards.',icon:'❢',flat:true,
-    chips:[{v:DLC_QUESTS.length,t:'Questlines',c:'ice'},{t:'Sub-quests mostly per Game8 only',c:'warn'}],body:b,after:_dlcQ_refresh};
+    chips:[{v:DLC_QUESTS.length,t:'Questlines',c:'ice'}],body:b,after:_dlcQ_refresh};
 }
 /* Fortschritt live: Faltkarten-Köpfe und Gesamtstand aus dem Speicher (auch für noch nicht geöffnete Karten) */
 function _dlcQ_refresh(){
@@ -4865,10 +4901,10 @@ function _dlcQ_filter(v){
 document.addEventListener('cd-pills',e=>{const d=e.detail;if(d&&d.name==='dlc-q-who')_dlcQ_filter(d.values[0]||'all');});
 document.addEventListener('cd-check',e=>{if(e.detail&&e.detail.key===_dlcQ_KEY)_dlcQ_refresh();});
 /* ===== DLC-K Kampf (01.11.2026, Lauf dlc-design): Bosskarten wie auf der Bossseite, Garten der Prüfungen als abhakbare Karten =====
-   #dlc-boss-grid erbt das Bosskarten-CSS der Bossseite. Besiegt-Speicher: alle 14 DLC-Bosse in cd_r2_dlc_bosse (Liste der
+   #dlc-boss-grid erbt das Bosskarten-CSS der Bossseite. Besiegt-Speicher: alle DLC-Bosse in cd_r2_dlc_bosse (Liste der
    Namen). Bewusst NICHT cd_bosses, auch nicht für Bosse mit w: ob der DLC-Kampf dieselbe Begegnung wie im Hauptspiel ist,
    ist laut Daten unbestätigt, und der Haken soll Statistik und Erfolge der Bossseite nicht verändern (Gegenprüfung 01.11.2026); Gartengruppen cd_r2_dlc_garten (Liste der IDs g1 bis g10). Kein Boss der DLC-Liste hat ein Porträt für alle,
-   daher tragen alle 14 Karten eine Glyphen-Schiene statt eines Bildes (Bildregel). */
+   daher tragen alle Karten eine Glyphen-Schiene statt eines Bildes (Bildregel). */
 const DLC_K_BOSSE='cd_r2_dlc_bosse',DLC_K_GARTEN='cd_r2_dlc_garten';
 let _dlcKF={st:'all',grp:'all'};
 /* Besiegt-Zustand als Funktion (Speicher einmal gelesen): Eintrag -> bool */
@@ -5147,7 +5183,7 @@ document.addEventListener('click',e=>{
 });
 /* 11 Was noch offen ist (Abschnitt dlc-b-offen, Besitz: sammeln) */
 function _dlcSecOffen(){
-  return {title:'What is still open',lead:'Two to three days after release, all guides are explicitly incomplete. This is searched for but not confirmed.',icon:'?',tone:'warn',
+  return {title:'What is still open',lead:'These points were searched for but are not confirmed. As of 24.12.2026, game version 2.07.03.',icon:'?',tone:'warn',
     chips:[{v:DLC_OPEN.length,t:'open items',c:'warn'}],body:'<ol class="dlc-ol">'+DLC_OPEN.map(x=>'<li>'+cdEsc(deT(x))+'</li>').join('')+'</ol>'};
 }
 /* Kopf je Ansicht (Fundament, Orchestrator). part leer = Übersicht. Szenen-Schlüssel aus SCENES (d09):
@@ -5193,7 +5229,7 @@ function _dlcLegend(){
 }
 function _dlcFoot(){
   const M=DLC_META;
-  return cdSrc(DLC_SOURCES.map(s=>({t:s.t,url:s.url})),'Sources')+'<p class="cd-src dlc-checked">Checked on '+cdEsc(deT(M.checked))+(M.recheck&&M.recheck!==M.checked?' (individual pages rechecked on '+cdEsc(deT(M.recheck))+')':'')+'. Guide status: seven days after release.</p>';
+  return cdSrc(DLC_SOURCES.map(s=>({t:s.t,url:s.url})),'Sources')+'<p class="cd-src dlc-checked">Checked on '+cdEsc(deT(M.checked))+(M.recheck&&M.recheck!==M.checked?' (individual pages rechecked on '+cdEsc(deT(M.recheck))+')':'')+'.</p>';
 }
 /* Sammelt die Abschnitte der Ansicht. Reihenfolge = Reihenfolge auf der Übersicht. Ein Abschnitt steht auf der
    Teilseite, deren DLC_PARTS[..].keys seinen Schlüssel enthält, sonst auf der Übersicht (nie doppelt). */
@@ -5205,7 +5241,8 @@ function renderDlc(part){
     ['reittiere',_dlcSecReittiere],['quests',_dlcSecQuests],['bosse',_dlcSecBosse],['leben',_dlcSecLeben],['ausruestung',_dlcSecGear],['offen',_dlcSecOffen]];
   const partOf={};Object.keys(DLC_PARTS).forEach(p=>DLC_PARTS[p].keys.forEach(k=>{partOf[k]=p;}));
   const B=SECS.filter(([k])=>P?partOf[k]===part:!partOf[k])
-    .map(([k,f])=>Object.assign({id:'dlc-b-'+k,tone:'ice',cls:'dlc-fold'},f(),P?{open:true}:{}));
+    .map(([k,f])=>{const o=Object.assign({id:'dlc-b-'+k,tone:'ice',cls:'dlc-fold'},f(),P?{open:true}:{}),z=(P&&o.flat?_thFolds:_thFlach)('dlc-'+k);
+      if(z)o.body=(typeof o.body==='function'?o.body():o.body||'')+z;return o;});
   const flats=B.filter(o=>P&&o.flat),folds=B.filter(o=>!(P&&o.flat));
   let h=_dlcHead(part)+_dlcJump(part,B)+_dlcLegend();
   h+=flats.map(o=>'<section class="dlc-flat" id="'+cdEsc(o.id)+'" aria-label="'+cdEsc(deT(_dlcPlain(o.title)))+'">'+(typeof o.body==='function'?o.body():o.body||'')+'</section>').join('');
@@ -7744,6 +7781,7 @@ var R2B7_ICO={
   abyss:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
   story:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
   faction:'<path d="M6 21V3.5M6 4h12l-3 4 3 4H6"/>',
+  maze:'<path d="M12 21v-4h5V7H7v6h6v-2.5M3.5 21v-17.5h17V21M7 17v4"/>',
   auto:'<rect x="5" y="2.5" width="14" height="19" rx="3"/><circle cx="12" cy="8.5" r="2.6"/><path d="M8.3 16.8l3.7-1.7 3.7 1.7M12 11.1v4"/>',
   luck:'<rect x="3.5" y="6" width="10" height="14" rx="2" transform="rotate(-10 8.5 13)"/><rect x="10.5" y="4" width="10" height="14" rx="2"/><path d="M15.5 8.6l-1.8 2.4 1.8 2.4 1.8-2.4z"/>',
   kraft:'<path d="M2.5 9.5v5M5.5 7v10M18.5 7v10M21.5 9.5v5M5.5 12h13"/>',
@@ -7854,7 +7892,8 @@ var R2B7_PZ_GRP=[
   {k:'strongbox',cat:'Strongbox',t:'Strongboxes',tone:'gold',ico:'strongbox',glyph:'◎',sub:'Strongboxes follow four patterns: fixed key sequence, turning wheels, rotating tiles into a target image, or turning a dial until it clicks.'},
   {k:'abyss',cat:'Story / Abyss',t:'Abyss Puzzles',tone:'violet',ico:'abyss',glyph:'◈',sub:''},
   {k:'story',cat:'Story (Kapitel)',t:'Story puzzles by chapter',p:'Chapters',tone:'red',ico:'story',glyph:'✦',sub:''},
-  {k:'faction',cat:'Faction-Quest',t:'Faction Quests',tone:'amber',ico:'faction',glyph:'⚑',sub:''}
+  {k:'faction',cat:'Faction-Quest',t:'Faction Quests',tone:'amber',ico:'faction',glyph:'⚑',sub:''},
+  {k:'labyrinth',cat:'Labyrinth',t:'Labyrinths',tone:'ok',ico:'maze',glyph:'▦',sub:''}
 ];
 var R2B7_ABIL=[['Force Palm','red'],['Force Palm','red'],['Axiom Force','violet'],['Axiom Force','violet'],['Flight','ice'],['Flight','ice'],['Lamp','gold'],['Lantern','gold'],['Lantern','gold']];
 function _r2b7PzParts(p){
@@ -7951,14 +7990,14 @@ function renderPuzzles(){
     hero.innerHTML=cdHero({kicker:'Puzzles',title:'Strongboxes and story puzzles',
       sub:'Pywel is full of Strongboxes (locked chests with a fixed solution) and story puzzles in the Abyss, mostly solved with Axiom Force and Force Palm.',
       scene:{keys:['pz-secret-at-the-church-pillar-of-radiance','pz-precipice-of-truth','reg-the-abyss'],pos:'50% 45%'},tone:'gold',
-      stats:[[PUZZLES.length,'Puzzles'],[4,'Strongbox methods'],[story,'Story puzzles']],cls:'r2b7-hero'})
+      stats:[[PUZZLES.length,'Puzzles'],[4,'Strongbox methods'],[story,'Abyss and story puzzles']],cls:'r2b7-hero'})
       +'<div class="r2b7-tools"><span class="r2b7-tool cd-spot"><span class="r2b7-tool-k">'+cdKey('R3')+'</span><span><b>Force Palm</b><small>R3</small></span></span>'
       +'<span class="r2b7-tool cd-spot"><span class="r2b7-tool-k">'+cdKey('L3')+'<i>+</i>'+cdKey('Stick')+'</span><span><b>Axiom Force</b><small>L3 + right stick</small></span></span>'
       +'<a class="r2b7-tool r2b7-tool--go cd-spot" href="'+cdGoHref('ruins')+'" data-go="ruins"><span class="r2b7-tool-k">'+cdIcon('go')+'</span><span><b>Ruin puzzles are on "Ancient Ruins"</b><small>Turning statues, lanterns, Tile-Walking, Match-3, Red-Light-Green-Light (all 37 ruins)</small></span></a></div>';
     var pills=document.getElementById('pz-pills');
     if(pills)pills.innerHTML=cdPills([{v:'all',t:'All',n:PUZZLES.length,on:!f}].concat(grps.map(function(g){return {v:g.k,t:g.p||g.t,n:byCat[g.cat].length,on:f===g.cat};})),{name:'r2b7-pz',label:'Filter puzzles by category'});
   }
-  tb.innerHTML=grps.map(function(g){return _r2b7Grp(g,byCat[g.cat].length,byCat[g.cat].map(function(p){return _r2b7PzCard(p,g);}).join(''),g.tone);}).join('');
+  tb.innerHTML=grps.map(function(g){return _r2b7Grp(g,byCat[g.cat].length,(g.k==='abyss'?_thKarten('abyss'):'')+byCat[g.cat].map(function(p){return _r2b7PzCard(p,g);}).join(''),g.tone);}).join('');
   var gk=(grps.find(function(g){return g.cat===f;})||{}).k;
   _r2b7Filter(tb,gk);
   var cnt=document.getElementById('puzzles-cnt'),n=f?(byCat[f]||[]).length:PUZZLES.length;
@@ -7969,7 +8008,7 @@ document.addEventListener('cd-pills',function(e){
   var pz=d.name==='r2b7-pz',root=document.getElementById(pz?'puzzles-tb':'minigame-list');if(!root)return;
   if(pz){var sel=document.getElementById('puzzles-cat'),g=R2B7_PZ_GRP.find(function(x){return x.k===d.value;});if(sel)sel.value=g?g.cat:'';}
   _r2b7Filter(root,d.value);
-  var vis=root.querySelectorAll('.r2b7-grp:not([hidden]) [data-s]').length,cnt=document.getElementById(pz?'puzzles-cnt':'mg-cnt');
+  var vis=root.querySelectorAll('.r2b7-grp:not([hidden]) [data-s]:not([id^="th-"])').length,cnt=document.getElementById(pz?'puzzles-cnt':'mg-cnt');
   reapplySearch(root,cnt,vis);
 });
 // ===== R2-B13 Färbemittel: Farbfelder je Familie statt Tabelle. Stufe aus dem Namen (Bright/Rich/Dark/Deep, sonst Basis),
@@ -9208,7 +9247,7 @@ const R2B10_STAGES=[
    lead:'Faction quest Expanding the Camp, end of the series Embers of Return (7 quests).',
    chips:[{v:'4',t:'Greymanes',c:'violet'},{v:'440',t:'Storage slots',c:'gold'},{v:'1 day 6 h',t:'Duration',i:'miss'}],
    body:()=>cdFacts([['Trigger',{h:'Faction quest <b>Expanding the Camp</b>, end of the series <b>Embers of Return</b> (7 quests)'}],['Mission',{h:'<b>Howling Hill Camp – Second Expansion</b>'}],['Duration','1 day 6 hours'],['Storage','440 Slots']])
-     +_r2b10Blk('Cost',_r2b10Cost([['crew','4','Greymanes'],['stone','60×'],['wood','60×'],['food','400×','Provisions'],['funds','1.600','Copper (= 16 Silver)']]))
+     +_r2b10Blk('Cost',_r2b10Cost([['crew','4','Greymanes'],['stone','60×'],['wood','60×'],['food','400×','Provisions'],['funds','1,600','Copper (= 16 Silver)']]))
      +cdNote({h:'Beforehand the objective <em>Secure Resources</em>: Logging @ Timberham Sawmill + Quarry @ Karin Quarry.'},{kind:'info',title:'Before'})
      +_r2b10Blk('Unlocks',_r2b10Npc([['Ronnie','Cook/Food Shop: combines the functions of Grocer, Butcher and Tavern in one stall; the vendors out in the world remain'],['Brice','Wagonmaster'],['Tranan','Quartermaster '+_r2b10Tag('Role disputed')]])
      +'<p class="r2b10-p">Ronnie and Brice both come via <em>A Rumor at Glenbright Farm</em>. House layout <em>Compact House</em>; 4 more comrades (Otto, Silvan, Aldric, Fritz) → 6 total.</p>'),
@@ -9226,7 +9265,7 @@ const R2B10_STAGES=[
    lead:'Faction quest Expanding the Camp, end of the series Solid Foundation (6 quests). Last expansion at Howling Hill.',
    chips:[{v:'10',t:'Recruits',c:'violet'},{v:'640',t:'Storage slots',c:'gold'},{t:'einquellig',c:'gold'}],
    body:()=>cdFacts([['Trigger',{h:'Faction quest <b>Expanding the Camp</b>, end of the series <b>A Firm Foundation</b> (6 quests)<br><span class="r2b10-dim">Only opens after the 3rd expansion.</span>'}],['Storage','640 Slots']])
-     +_r2b10Blk('Cost '+_r2b10Tag('einquellig','gold'),_r2b10Cost([['crew','10','Recruits'],['arm','1.500×'],['stone','2.500×'],['wood','2.500×'],['food','4.000×'],['funds','100.000×','Money']]))
+     +_r2b10Blk('Cost '+_r2b10Tag('einquellig','gold'),_r2b10Cost([['crew','10','Recruits'],['arm','1,500×'],['stone','2,500×'],['wood','2,500×'],['food','4,000×'],['funds','100,000×','Money']]))
      +cdNote({h:'All figures trace back to KeenGamer; whether 100,000 <em>Silver</em> or <em>Copper</em> is meant is disputed (factor 100). Follow-up research 23.08.2026: <b>no admissible source states the amount or unit</b>. game8, VULKK, Fextralife and gaming.tools give not a single resource figure for this tier. Against <em>Silver</em> speaks the comparison with the confirmed tiers: 100,000 Copper would be 1,000 Silver and thus ten times that of the 5th tier, whereas 100,000 Silver would be a thousand times that. Armaments are the bottleneck.'},{kind:'warn',title:'Single source, unit disputed'})
      +cdNote({h:'Before <em>Secure Resources</em> @ Azerian Manor (guard mission, secures Camp Funds).'},{kind:'info',title:'Before'})
      +_r2b10Blk('Unlocks',_r2b10Npc([['Oliver','Dyer'],['Eric','Hairdresser'],['Connor','Gem cutter']])
@@ -9241,9 +9280,9 @@ const R2B10_STAGES=[
    s:'reuniting with comrades diederik tailor tailor expert 60 percent 37 greymanes recruitment no expansion tier Pure recruitment series 7 A Rumor in quests plus A Familiar Voice at the Redfox Trading Post up to 37 comrades Skill level Expert +60% VULKK only'},
   {id:'5',n:'5th upgrade',name:'Move to Pailune',q:'Pailune',slots:1000,reg:'Pailune',st:['Costs quantified','ok'],ico:'5',
    lead:'Reconstructing Pailune, then the relocation quest The Return Home, started with Serkis in Hernand.',
-   chips:[{v:'10',t:'Recruits',c:'violet'},{v:'1.000',t:'Storage slots',c:'gold'},{v:'2 days 6 h',t:'Preparation',i:'miss'}],
-   body:()=>cdFacts([['Trigger',{h:'<b>Reconstructing Pailune</b> (series <em>Hope from Ashes</em>) → relocation quest <b>The Return Home</b> (series <em>Homeward</em>), started with <b>Serkis</b> in Hernand'}],['Condition','Howling Hill fully expanded, Pailune liberated (Ch. 7) and completely rebuilt, main story incl. epilogue'],['Storage','1.000 Slots']])
-     +_r2b10Blk('Preparation mission',_r2b10Cost([['stone','1.000×'],['wood','1.000×'],['food','1.000×'],['funds','10.000','Copper (100 Silver)'],['crew','10','Recruits'],['time','2 days 6 h','Duration']]))
+   chips:[{v:'10',t:'Recruits',c:'violet'},{v:'1,000',t:'Storage slots',c:'gold'},{v:'2 days 6 h',t:'Preparation',i:'miss'}],
+   body:()=>cdFacts([['Trigger',{h:'<b>Reconstructing Pailune</b> (series <em>Hope from Ashes</em>) → relocation quest <b>The Return Home</b> (series <em>Homeward</em>), started with <b>Serkis</b> in Hernand'}],['Condition','Howling Hill fully expanded, Pailune liberated (Ch. 7) and completely rebuilt, main story incl. epilogue'],['Storage','1,000 Slots']])
+     +_r2b10Blk('Preparation mission',_r2b10Cost([['stone','1,000×'],['wood','1,000×'],['food','1,000×'],['funds','10,000','Copper (100 Silver)'],['crew','10','Recruits'],['time','2 days 6 h','Duration']]))
      +_r2b10Blk('Unlocks','<p class="r2b10-p">Private storage as a placeable house furnishing; special cooking tools (replace Ronnie\'s cooking pot). <b>No new vendors.</b> Private storage 1,000 slots; house layout <em>Spacious Pailunese House</em>; farm 32 seeds, ranch 35 animals; Abyss Nexus in Pailune; Trophy <em>Proud Returnee</em>.</p>')
      +'<p class="r2b10-p">Building projects, risks and preparation: '+cdGoLink('camp','r2b10-c-pailune','Plan the move to Pailune')+'</p>',
    s:'5 finale stufe umzug pailune the return home homeward reconstructing pailune hope from ashes serkis 1000 slots epilog kapitel 12 abyss proud returnee pailune umzug spacious pailunese house 1000 slots farm 32 saatgut ranch 35 tiere special cooking tools abyss nexus proud returnee 5. Ausbau Umzug nach Pailune Reihe Hope from Ashes Umzugsquest The Return Home Reihe Homeward gestartet bei Serkis in Hernand Howling Hill voll ausgebaut Pailune befreit Kap. 7 und komplett wiederaufgebaut Hauptstory inkl. Epilog Vorbereitungsmission 1.000× Stone 1.000× Timber 1.000× Food 10.000 Copper 100 Silver 10 Rekruten 2 Tage 6 Stunden Privatlager als platzierbares Hausmöbel spezielle Kochwerkzeuge ersetzen Ronnies Kochtopf Keine neuen Händler Privatlager 1.000 Slots Haus-Layout Spacious Pailunese House Farm 32 Saatgut Ranch 35 Tiere Abyss-Nexus in Pailune Trophäe Proud Returnee'}
@@ -9272,7 +9311,7 @@ function renderCamp(){
   var root=document.getElementById('r2b10-camp');if(!root)return;
   var h='';
   h+=cdHero({kicker:'Kliff\'s base',title:'Greymane Camp',sub:'At Howling Hill (Hernand, south of the capital). No build menu, no XP bar: each expansion tier is a quest that unlocks an expansion mission, to which you send comrades.',
-    scene:{keys:['camp','cl-greymane','reg-hernand']},glyph:'⛫',region:'Hernand',stats:[[5,'Upgrade tiers'],['1.000','Storage slots at the end'],[3,'Conditions per tier']]});
+    scene:{keys:['camp','cl-greymane','reg-hernand']},glyph:'⛫',region:'Hernand',stats:[[5,'Upgrade tiers'],['1,000','Storage slots at the end'],[3,'Conditions per tier']]});
 
   /* 1 Stufenpfad */
   h+=_r2b10Sub('r2b10-c-path','Expansion tier by tier');
@@ -9407,8 +9446,8 @@ function renderCamp(){
     ['Cap',{h:'<b>37 named Greymanes</b> are recruitable '+_r2b10Tag('VULKK only')+'. Fextralife\'s article on Greymane Camp gives no total, and questlog keeps no count of the comrades. Late large missions tie up 8–10 people at the same time.'}],
     ['Recruit',{h:'Via the <b>“A Rumor in/at …” quests</b> of the Greymane series. Some appear in the Journal as an ordinary side quest and are not marked as a Greymane quest.'}],
     ['Skill levels',{h:'Tied to camp progress: each expansion unlocks better skills. Dispatching alone gives <b>no</b> experience.'}],
-    ['Extra workers',{h:'<b>Contribution Workers</b> via the key item <em>Seal of Devotion</em> (Tristan the Flame Knight, Flame Knights Castle / western Kingdom of Demeniss; from Chapter 8): 4 Contribution Tokens per worker, which come back after the mission ends.'}],
-    ['Unbegrenzt',{h:'<b>Grey-0 Mecha Workers</b> (from Chapter 10/11 via Marni\'s Steel Armory + <em>Chaya Research</em> in Dewhaven Keep) can be built with no known limit, each '+_r2b10Cost([['arm','5.000'],['wood','1.000'],['food','2.000'],['funds','10.000'],['crew','2','bound comrades']])+' They always have the Miner skill. This finally solves the comrade bottleneck.'}],
+    ['Extra workers',{h:'<b>Contribution Workers</b> via the key item <em>Seal of Devotion</em> (Tristan the Flame Knight, Flame Knights\' Castle / western Kingdom of Demeniss; from Chapter 8): 4 Contribution Tokens per worker, which come back after the mission ends.'}],
+    ['Unbegrenzt',{h:'<b>Grey-0 Mecha Workers</b> (from Chapter 10/11 via Marni\'s Steel Armory + <em>Chaya Research</em> in Dewhaven Keep) can be built with no known limit, each '+_r2b10Cost([['arm','5,000'],['wood','1,000'],['food','2,000'],['funds','10,000'],['crew','2','bound comrades']])+' They always have the Miner skill. This finally solves the comrade bottleneck.'}],
     ['Casualties',{h:'Comrades can become “severely injured” and are not available for the minimum headcount until the recovery timer runs out.'}]
   ];
   h+='<article class="r2b10-crew cd-spot" data-s="'+cdEsc(_r2b10S(crewS,'Required skills Without them the respective mission does not start at all',must.join(' '),'Purely yield-boosting (optional) are',opt.join(' '),crewRows.map(function(r){return r[0]+' '+r[1].h;}).join(' ')))+'">'
@@ -9418,38 +9457,38 @@ function renderCamp(){
     +cdFacts(crewRows.slice(1).filter(function(r){return r[0]!=='Unbegrenzt';}),{cls:'r2b10-crew-facts'})
     /* Feinschliff: Mecha Workers als eigenes Band, Kosten rechts statt mitten im Satz in einer schmalen Zelle */
     +'<div class="r2b10-mecha"><div class="r2b10-mecha-tx"><span class="r2b10-blk-t">Unlimited</span><p class="r2b10-p"><b>Grey-0 Mecha Workers</b> (from Chapter 10/11 via Marni\'s Steel Armory + <em>Chaya Research</em> in Dewhaven Keep) can be built with no known limit. They always have the Miner skill. This finally solves the comrade bottleneck.</p></div>'
-    +'<div class="r2b10-mecha-cost"><span class="r2b10-blk-t">Cost per Mecha Worker</span>'+_r2b10Cost([['arm','5.000'],['wood','1.000'],['food','2.000'],['funds','10.000'],['crew','2','bound comrades']])+'</div></div>'
+    +'<div class="r2b10-mecha-cost"><span class="r2b10-blk-t">Cost per Mecha Worker</span>'+_r2b10Cost([['arm','5,000'],['wood','1,000'],['food','2,000'],['funds','10,000'],['crew','2','bound comrades']])+'</div></div>'
     +'<p class="r2b10-p r2b10-dim r2b10-small">Fextralife\'s article on the Greymane Camp gives no total, and questlog keeps no count of the comrades.</p>'
     +'</article>';
 
   /* 9 Wagenhandel */
-  h+=_r2b10Sub('r2b10-c-trade','Wagon trade: status after patch 1.16.00 (map fix 1.17.00)');
+  h+=_r2b10Sub('r2b10-c-trade','Wagon trade: as of patch 2.07.03');
   h+=_r2b10Lead('Patch <b>1.16.00</b> (01.08.2026) turned trade from a sideshow into its own economic loop. Everything mentioned here comes from the official patch notes or from named guides; profit figures circulating in forums are deliberately not listed because they could not be verified.');
   var tr=[
     {t:'Unlock',ico:'⚑',tone:'gold',lead:'At the end of Chapter 2 after the victory over Kailok the Hornsplitter (game8).',chips:[{t:'Chapter 2',i:'pin'},{t:'Brice + Arnold'}],
      b:'Building wagons via dispatch requires <b>Brice</b> (Wagonmaster) and <b>Arnold</b> (Engineer) in the camp; building takes place at the <b>Timberturner Wainwright</b>. <span class="r2b10-dim">The quest names circulating for it are unconfirmed, and the guides disagree on the location of the Wainwright (east, west or northeast).</span>'},
     {t:'Wagon types',ico:'⛟',tone:'slate',lead:'Three tiers: Old Wagon, Freight Wagon, Trading Wagon (Steam guide).',chips:[{v:'3',t:'Tiers',c:'gold'},{t:'four-wheeled two-horse wagons'}],
      b:'All three are four-wheeled two-horse wagons. <span class="r2b10-dim">The game database lists the first one as <em>Worn Wagon</em>: same wagon, different name. Claims about build time, maneuverability or increased bandit attraction circulate but appear in no reliable source.</span>'},
-    {t:'Cycle',ico:'↻',tone:'ok',lead:'Pack goods → load them onto the wagon → drive to a Trading Post → sell → buy cheaply on site and use the return trip.',chips:[{v:'100',t:'Copper each',c:'gold'},{v:'1.000 : 1',t:'from camp resources'},{t:'unumkehrbar',c:'red'}],
+    {t:'Cycle',ico:'↻',tone:'ok',lead:'Pack goods → load them onto the wagon → drive to a Trading Post → sell → buy cheaply on site and use the return trip.',chips:[{v:'100',t:'Copper each',c:'gold'},{v:'1,000 : 1',t:'from camp resources'},{t:'unumkehrbar',c:'red'}],
      b:'Packing is done at <b>Carl</b> for <b>100 Copper each</b>, from camp resources at a ratio of <b>1,000 to 1</b> (PC Gamer). Packing is <b>irreversible</b>.'},
     {t:'New with 1.16: posts, prices, quantities, map',ico:'✦',tone:'gold',lead:'133 new Trading Posts, 7 regional wagon workshops, Royal Trading Posts pay four times as much.',chips:[{v:'133',t:'new posts',c:'gold'},{v:'×4',t:'Royal posts',c:'ok'},{v:'7',t:'Wagon workshops'}],
      b:'<ul class="r2b10-ul"><li><b>133 new Trading Posts</b> that only appear after the related Vendor guild quests are completed or the threat in the surrounding area is removed. <b>7 regional wagon workshops</b> (Hernand, Kingdom of Demeniss, Republic of Delesyia, Pailune, Tommaso, Urd\'avah, Varnia) now also pack and load on the road.</li>'
-      +'<li><b>Royal Trading Posts pay four times as much</b>, and the wagon no longer disappears there after delivery. Hard-to-reach posts yield more. In return, the price drops when you unload too much of the same goods in one place: a single permanent route no longer pays off.</li>'
+      +'<li><b>Royal Trading Posts pay four times as much as before</b>, and the wagon no longer disappears there after delivery. Since patch 2.07.02 (17.12.2026) they open every 3 instead of 7 days, and then all unlocked courts at the same time. Hard-to-reach posts yield more. In return, the price drops when you unload too much of the same goods in one place: a single permanent route no longer pays off.</li>'
       +'<li>The <b>minimum quantity of 25</b> is gone, goods can be sold individually. Packed goods stack up to <b>10 or 100</b> depending on price (previously 50 everywhere), unpacked up to 5 or 50. Goods can be transferred between horse and wagon. <b>More loss</b> when retrieving the horse and when destroying the wagon.</li>'
       +'<li>A dedicated <b>Trade tab on the map</b> shows posts, Royal posts, workshops and wagon routes, filters by goods, and gives market prices and the <b>average purchase price</b>. Only with this can profit be calculated cleanly at all.</li></ul>'},
     {t:'Map fix 1.17',ico:'⌖',tone:'ice',lead:'Patch 1.17.00 (07.08.2026) fixes an incorrect display of trade routes on the map.',chips:[{t:'1.17.00'},{t:'Recheck wagon routes',c:'warn'}],
      b:'<span class="r2b10-dim">The official notes do not say what the bug was. Anyone who has so far relied on displayed wagon routes should recheck them after the patch.</span>'},
     {t:'Bank and bonds',ico:'⛁',tone:'gold',lead:'Gold Bars earn interest, capped at ±40 bars per payout since 1.16.',chips:[{v:'±40',t:'Bar cap',c:'gold'},{v:'10',t:'Bonds for the vault'}],
      b:'New are the <b>vault of the Bond Bank</b> (investment from 10 deposited bonds) and the <b>Bond Shop</b> for rare items. <span class="r2b10-dim">Whether bonds are bought for 10 Gold Bars or exchanged for 10 is not clear from the official wording, check in game.</span> Separately, since 2.01.00 (04.09.2026) there is the <b>dispatch mission “Gold Bar Investment Mission”</b>: it runs through dispatch and delivers Gold Bars as a reward, not through the bank.'},
-    {t:'Trophy The Golden Merchant',ico:'♛',tone:'gold',lead:'Tied to the five trade Challenges, noticeably easier thanks to 1.16.',chips:[{v:'5',t:'Challenges'},{v:'300.000',t:'Camp Funds through trade',c:'gold'}],
-     b:'The patch did not touch them, but makes them noticeably easier; <em>Magnate of the Golden Desert</em> (300,000 Camp Funds through trade) in particular benefits from the quadrupled prices.'},
+    {t:'Trophy The Golden Merchant',ico:'♛',tone:'gold',lead:'Tied to the five trade Challenges, noticeably easier thanks to 1.16.',chips:[{v:'5',t:'Challenges'},{v:'300,000',t:'Camp Funds through trade',c:'gold'}],
+     b:'The five are <em>Traveler with Oak Barrels</em>, <em>Rainbow Mane</em>, <em>Mysterious Accessory Shop</em>, <em>Contract of the Golden Crown</em> (one delivery each to the royal courts of Hernand, Demeniss, Varnia and Delesyia) and <em>Magnate of the Golden Desert</em>. Patch 1.16.00 did not touch them, but makes them noticeably easier; <em>Magnate of the Golden Desert</em> (300,000 Camp Funds through trade) in particular benefits from the quadrupled prices.'},
     {t:'Known issue: Bank investment',ico:'⚠',tone:'red',lead:'The timer on the bank investment occasionally gets stuck on “REFRESHING”.',chips:[{t:'since April 2026',c:'red'},{t:'community reports only'}],
      b:'This is <b>not</b> new and does not originate from 1.16: reports about it exist since April 2026, and the bug persists after the patch. <span class="r2b10-dim">Officially, the same display was already reported as fixed in patch 1.02.00 (addendum of 04.04.2026, 05:00 UTC) (“bank investment refresh time would remain stuck in the Refreshing state”); whether the bug reappeared afterwards or only a partial case was fixed is unresolved. As of 29.10.2026: the item appears neither in the official Known Issues list (as of 21.09.2026, 10 items) nor in the notes from 1.16.02 through 2.04.00, neither as open nor as fixed. Patch 2.04.00 fixes only a different bank bug (the interface for changing the investment strategy was missing when opening a bank vault for the first time). The bug is confirmed only by community reports; this wiki cites no named source for it.</span>'}
   ];
   var trS='wagon trade trading wagon trading post royal wagon workshop brice arnold carl packing trade goods kailok hornsplitter goldleaf guildhouse bonds bank trade tab map trade routes map fix 1.17';
   h+='<div class="cd-folds">'+tr.map(function(x,i){
     return cdFold({id:'r2b10-tr'+i,title:x.t,lead:x.lead,icon:x.ico,tone:x.tone,chips:x.chips,body:'<p class="r2b10-p">'+x.b+'</p>',s:_r2b10S(trS,x.t,x.lead,x.b)});
-  }).join('')+'</div>';
+  }).join('')+_thKarten('handel')+'</div>';
 
   /* 10 Umzug nach Pailune */
   h+=_r2b10Sub('r2b10-c-pailune','Final tier: move to Pailune');
@@ -9474,7 +9513,7 @@ function renderCamp(){
   var pl=[
     {t:'Relocation: The Return Home',ico:'⛫',tone:'ice',lead:'Mission The Return Home (part of the quest "Homeward" in questlog), started at Serkis in Hernand.',chips:[{t:'Serkis, Hernand',i:'pin'},{t:'Epilogue required'}],
      b:'Requirement: Howling Hill fully upgraded, Pailune completely rebuilt, main story including the epilogue completed.'},
-    {t:'Payoff',ico:'✦',tone:'ok',lead:'Private Storage 640 → 1,000 slots (only reachable this way).',chips:[{v:'1.000',t:'Slots',c:'gold'},{v:'32',t:'Seeds'},{v:'35',t:'Animals'}],
+    {t:'Payoff',ico:'✦',tone:'ok',lead:'Private Storage 640 → 1,000 slots (only reachable this way).',chips:[{v:'1,000',t:'Slots',c:'gold'},{v:'32',t:'Seeds'},{v:'35',t:'Animals'}],
      b:'<em>Spacious Pailunese House</em>, Farm 32 seeds, Ranch 35 animals, special cooking tools, Abyss Nexus in Pailune, trophy <em>Proud Returnee</em>. Quest reward of <em>The Return Home</em> per questlog: Sentinel of Tenacity Helm, Slave\'s Cloth Boots, Private Storage.'},
     {t:'Price',ico:'⚖',tone:'warn',lead:'Optional, but practically irreversible (only via save rollback).',chips:[{t:'irreversibel',c:'red'},{t:'eased since 1.16',c:'ok'}],
      b:'Goldleaf Trading Center and Royal Trading Post are missing nearby; no new vendors. Anyone who stays caps their storage at 640 permanently. <b>Eased since Patch 1.16.00:</b> The notes explicitly mention a new <b>vendor at the Pailune Trading Post</b>, and Pailune is one of the 7 locations with a <b>Wainwright</b> (packing and loading on site). A Royal Trading Post in Pailune is, however, <em>not</em> confirmed.'},
@@ -9741,7 +9780,7 @@ function beschLaden(){
   if(typeof BESCHAFFUNG!=='undefined')return Promise.resolve(true);
   if(_beLaden)return _beLaden;
   _beLaden=new Promise(res=>{
-    const s=document.createElement('script');s.src='data-en/d14-beschaffung.js?v=9259265b1c';
+    const s=document.createElement('script');s.src='data-en/d14-beschaffung.js?v=214433072d';
     s.onload=()=>res(typeof BESCHAFFUNG!=='undefined');
     s.onerror=()=>{_beLaden=null;s.remove();res(false);};
     document.head.appendChild(s);
@@ -9755,8 +9794,8 @@ let _inLaden=null,_inSoll='',_inRe=null;
 function _inSkript(setze){return new Promise(res=>{const s=document.createElement('script');setze(s);s.onload=()=>res(true);s.onerror=()=>{s.remove();res(false);};document.head.appendChild(s);});}
 function inselnLaden(){
   if(typeof INSELN!=='undefined'&&typeof inselnRender==='function')return Promise.resolve(true);
-  if(!_inLaden)_inLaden=(typeof INSELN!=='undefined'?Promise.resolve(true):_inSkript(s=>{s.src='data-en/d15-inseln.js?v=755b968057';}))
-    .then(ok=>ok&&(typeof inselnRender==='function'||_inSkript(s=>{s.src='data-en/d15-inseln-app.js?v=84d125f1ca';})))
+  if(!_inLaden)_inLaden=(typeof INSELN!=='undefined'?Promise.resolve(true):_inSkript(s=>{s.src='data-en/d15-inseln.js?v=4ebe92a9ef';}))
+    .then(ok=>ok&&(typeof inselnRender==='function'||_inSkript(s=>{s.src='data-en/d15-inseln-app.js?v=197db22e5c';})))
     .then(ok=>{ok=!!ok&&typeof INSELN!=='undefined'&&typeof inselnRender==='function';if(!ok)_inLaden=null;return ok;});
   return _inLaden;
 }
@@ -9782,7 +9821,7 @@ function weltkarteLaden(){
   if(!_wkLaden){
     if(!document.getElementById('wk-css')){const c=document.createElement('link');c.id='wk-css';c.rel='stylesheet';c.href='vendor/leaflet-1.9.4.css';document.head.appendChild(c);}
     _wkLaden=(typeof L!=='undefined'?Promise.resolve(true):_inSkript(s=>{s.src='vendor/leaflet-1.9.4.min.js';}))
-      .then(ok=>ok&&(typeof WELT_ORTE!=='undefined'||_inSkript(s=>{s.src='data-en/d17-weltkarte.js?v=409f05d036';})))
+      .then(ok=>ok&&(typeof WELT_ORTE!=='undefined'||_inSkript(s=>{s.src='data-en/d17-weltkarte.js?v=1a02907486';})))
       .then(ok=>ok&&(typeof weltkarteRender==='function'||_inSkript(s=>{s.src='data-en/d17-weltkarte-app.js?v=87c16aefe9';})))
       .then(ok=>{ok=!!ok&&typeof L!=='undefined'&&typeof WELT_ORTE!=='undefined'&&typeof weltkarteRender==='function';if(!ok)_wkLaden=null;return ok;});
   }
@@ -11207,7 +11246,7 @@ function renderNpcs(){
     const G=R2B2_GRP[key],list=NPCS[key]||[];
     return `<h3 class="sub-t r2b2-band" data-r2b2-grp="${key}" style="--cd-acc:${cdTone({tone:G.tone})}"><span class="r2b2-band-g cd-g" data-g="${G.g}" aria-hidden="true"></span><span class="r2b2-band-t">${cdEsc(deT(title.replace(/^\S+\s+/,'')))}</span><span class="r2b2-band-n" data-n="${list.length}" aria-hidden="true"></span></h3>
       <p class="best-sub r2b2-band-sub" data-r2b2-grp="${key}">${cdEsc(deT(_r2b2Dash(sub)))}</p>
-      <div class="grid r2b2-grid${key==='companions'?' r2b2-grid--hero':''}" data-r2b2-grp="${key}">${list.map(n=>_r2b2Card(n,key,title)).join('')}</div>`;
+      <div class="grid r2b2-grid${key==='companions'?' r2b2-grid--hero':''}" data-r2b2-grp="${key}">${list.map(n=>_r2b2Card(n,key,title)).join('')}</div>${key==='merchants'&&_thListe('haendler').length?'<div data-r2b2-grp="merchants">'+_thFolds('haendler')+'</div>':''}`;
   }).join('');
   el.innerHTML=hero+_r2b2Trust()+pills+bands
     +`<div class="r2b2-foot">${cdSrc(['questlog game data','Fextralife','game8','PowerPyx'],'Sources')}<p class="r2b2-foot-n">Uncertain details carry the chip "partly confirmed".</p></div>`;

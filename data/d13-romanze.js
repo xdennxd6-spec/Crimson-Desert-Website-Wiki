@@ -9,10 +9,10 @@
 // Die SEO-Seite (scripts/seo-parts/romanze.mjs) liest dieselben Konstanten per extract(): reine Datenliterale, keine Funktionen.
 
 const ROM_META = {
-  checked: "13.11.2026",
-  stand: "2.05.00",
+  checked: "24.12.2026",
+  stand: "2.07.03",
   since: "29.10.2026",
-  planNote: "Empfehlung dieses Wikis, abgeleitet aus den Belegen. Einen berechneten schnellsten oder billigsten Weg gibt es nicht, weil die Punktwerte auf der erweiterten Stufe bis auf eine Einzelangabe fehlen."
+  planNote: "Empfehlung dieses Wikis, abgeleitet aus den Belegen. Einen berechneten schnellsten oder billigsten Weg gibt es nicht, weil für Grüßen und Flirten auf der erweiterten Stufe kein Wert belegt ist."
 };
 
 // Auf einen Blick. F 1.2 bis 1.6, 1.10, 4.1 bis 4.3, 4.7, 5.2, 5.7
@@ -21,7 +21,7 @@ const ROM_PATH = [
   {t: "Vertrauen auf 100", d: "Erst das normale Vertrauen füllen: grüßen, erzählen, schenken, Aufträge erledigen."},
   {t: "Flirten", d: "Interagieren > Flirten. Beim ersten Erfolg überreichst du Blumen, danach läuft die zweite Leiste."},
   {t: "Erweiterte Stufe auf 100", d: "Schenken und Erzählen, je Art einmal pro Spieltag."},
-  {t: "Heiratsantrag", d: "Möglich bei 100. Hexen verlangen zusätzlich ihre Sanktum-Quests und die Romanze-Reihe."},
+  {t: "Heiratsantrag", d: "Möglich bei 100. Ein gemeinsamer Wohnsitz muss vorhanden sein. Hexen verlangen zusätzlich ihre Sanktum-Quests und bei Kliff die Romanze-Reihe."},
   {t: "Hochzeit", d: "Eine eigene Szene. Danach kann der Partner mitreisen, und du kannst ihm einen Wohnsitz zuweisen."}
 ];
 
@@ -43,20 +43,20 @@ const ROM_FIGS = [
 const ROM_MATRIX = [
   {t: "Romanze allgemein", kliff: {k: "yes", t: "Ja"}, oongka: {k: "yes", t: "Ja"}, damiane: {k: "yes", t: "Ja"}},
   {t: "Hexen umwerben", kliff: {k: "yes", t: "Ja"},
-    oongka: {k: "open", t: "Ungeklärt", flag: "nicht belegt", q: "Game8 sagt ja, VICE sagt nein."},
-    damiane: {k: "open", t: "Ungeklärt", flag: "nicht belegt", q: "Game8 sagt ja, VICE sagt nein."}},
-  {t: "Hexen heiraten", kliff: {k: "yes", t: "Ja"}, oongka: {k: "no", t: "Nein"}, damiane: {k: "no", t: "Nein"}},
-  {t: "NPCs mit Herz heiraten", kliff: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}, oongka: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}, damiane: {k: "yes", t: "Ja", flag: "Game8", c: "unb"}},
+    oongka: {k: "yes", t: "Ja", flag: "Spieldaten, Game8", q: "VICE sagt nein; die Spieldaten sperren keine Figur."},
+    damiane: {k: "yes", t: "Ja", flag: "Spieldaten, Game8", q: "VICE sagt nein; die Spieldaten sperren keine Figur."}},
+  {t: "Hexen heiraten", kliff: {k: "yes", t: "Ja"}, oongka: {k: "open", t: "Laut Spieldaten ja", flag: "strittig", q: "Game8, Fextralife und VICE sagen nein."}, damiane: {k: "open", t: "Laut Spieldaten ja", flag: "strittig", q: "Game8, Fextralife und VICE sagen nein."}},
+  {t: "NPCs mit Herz heiraten", kliff: {k: "yes", t: "Ja"}, oongka: {k: "yes", t: "Ja"}, damiane: {k: "yes", t: "Ja"}},
   {t: "Auch gleichgeschlechtlich", kliff: {k: "yes", t: "Ja, bei Herz"}, oongka: {k: "yes", t: "Ja, bei Herz"}, damiane: {k: "yes", t: "Ja, bei Herz"}},
   {t: "Eigener Wohnsitz", kliff: {k: "yes", t: "Vorhanden", flag: "Game8", c: "unb"}, oongka: {k: "warn", t: "Muss gebaut werden", flag: "Game8", c: "unb"}, damiane: {k: "warn", t: "Muss gebaut werden", flag: "Game8", c: "unb"}},
   {t: "Fehler bei Graumähnen-Quests", kliff: {k: "yes", t: "Keiner"}, oongka: {k: "warn", t: "Fraktions­quests hängen"}, damiane: {k: "warn", t: "Fraktions­quests hängen"}}
 ];
-const ROM_MATRIX_NOTE = ["Hexen heiraten: nur als Kliff. Das sagen Game8 und VICE ausdrücklich, und in den Spieldaten tragen alle Romanze-Missionen den Namen Kliff.",
-  "Pearl Abyss bestätigt das nicht. Andere Guides sagen allgemein „alle drei“, ohne die Hexen gesondert zu nennen.", {v: "OutputLag gibt vom Starttag den Bericht eines Spielers über eine Ehe Damiane und Bari weiter, ohne Beleg.", c: "unb", q: "Gegenstimme OutputLag"}];
+const ROM_MATRIX_NOTE = ["Hexen heiraten: Hier widersprechen sich die Quellen. Game8, Fextralife und VICE sagen, das gehe nur als Kliff. Nach den Spieldaten (2.07.03) können alle drei Figuren jeder der vier Hexen einen Antrag machen; nur Kliff braucht dafür zusätzlich die Romanze-Reihe. Das ist unsere Lesart der Antragsbedingungen, im Spiel getestet ist es nicht.",
+  "Pearl Abyss äußert sich nicht dazu. Andere Guides sagen allgemein „alle drei“, ohne die Hexen gesondert zu nennen.", {v: "OutputLag gibt vom Starttag den Bericht eines Spielers über eine Ehe zwischen Damiane und Bari weiter, ohne Beleg; nach den Spieldaten wäre sie möglich.", c: "unb", q: "Gegenstimme OutputLag"}];
 const ROM_FIG_HINT = {
-  kliff: "Als Kliff heiratbar: die vier Hexen und laut Game8 NPCs mit Herz.",
-  oongka: "Als Oongka heiratbar laut Game8: NPCs mit Herz. Die Hexen bleiben ausgegraut sichtbar, weil sie nur Kliff heiratet.",
-  damiane: "Als Damiane heiratbar laut Game8: NPCs mit Herz. Die Hexen bleiben ausgegraut sichtbar, weil sie nur Kliff heiratet."
+  kliff: "Als Kliff heiratbar: die vier Hexen und NPCs mit Herz.",
+  oongka: "Als Oongka heiratbar: NPCs mit Herz. Die Hexen sind ausgegraut, weil drei Guides ihre Heirat nur Kliff zugestehen; nach den Spieldaten geht sie auch mit Oongka.",
+  damiane: "Als Damiane heiratbar: NPCs mit Herz. Die Hexen sind ausgegraut, weil drei Guides ihre Heirat nur Kliff zugestehen; nach den Spieldaten geht sie auch mit Damiane."
 };
 
 // Die vier Hexen. F 2.1, 2.13 bis 2.15, Tabelle Fundort/Einstieg/Sanktums, Abschnitt 3, W7, W8, W14, W15
@@ -98,6 +98,7 @@ const ROM_WITCHES = [
       {en: "Kind Words", de: "Freundliche Worte", d: "Bari gestehen, was man lange im Herzen trug. Diese Mission hat zwei Ziele: „Offenbare Bari deine Gefühle“, danach „Mache Bari einen Heiratsantrag“. Der Antrag ist keine eigene Aufgabe (Spieldaten)."}
     ],
     goals: "„Make the Palmar Pill Bari told you about“, „Deliver medicine to Bari“ und „A Village Date with Bari“",
+     extra: "Flirten mit Bari verlangt zusätzlich die abgeschlossene Mission „Zeit, der Gerechtigkeit ins Auge zu blicken“ (Spieldaten).",
     imgs: [
       {f: "bari-reihe", alt: "Bari und eine Gestalt in Rüstung stehen unter einem roten Holztor vor einem Dorf"},
       {f: "bari-date-i", alt: "Dorf mit roten Holzhäusern zwischen Bäumen mit rotem Herbstlaub"},
@@ -150,27 +151,31 @@ const ROM_WITCHES = [
 const ROM_WITCH_REQ = [
   "Sanktum-Quests dieser Hexe abgeschlossen. Geschenke ersetzen das nicht.",
   "Normales Vertrauen 100 vor dem ersten Flirt.",
-  "Für die Heirat als Kliff spielen. Ob Oongka und Damiane sie umwerben können, ist ungeklärt.",
+  "Für die Heirat am sichersten als Kliff spielen. Nach den Spieldaten können auch Oongka und Damiane die Hexen umwerben und heiraten, Game8, Fextralife und VICE verneinen die Heirat.",
   "Eine Taube bringt ihren Brief; gelesen steht die Quest im Tagebuch. Neue Reihen-Quests erscheinen nahe 50, 75 und 100 auf der erweiterten Stufe."
 ];
 const ROM_ORDER_NOTE = {v: "Reihenfolge erschlossen, nicht amtlich.", c: "unb", q: "Game Overdrive"};
 const ROM_IMG_NOTE = "Spielbilder zu dieser Reihe aus den Spieldaten. Welcher Schritt zu welchem Bild gehört, ist nicht belegt.";
-const ROM_CAND_NOTE = "Pearl Abyss hat keine Kandidatenliste veröffentlicht. Namentlich belegt sind nur die vier Hexen; die Spieldaten nennen sie, die Notice sagt nur „Hexen“.";
+const ROM_CAND_NOTE = "Pearl Abyss hat keine Kandidatenliste veröffentlicht. Die Notice sagt nur „Hexen“. In den Spieldaten trägt aber jede Person ein Merkmal „heiratbar“: Es steht bei den vier Hexen, bei über 150 weiteren einzeln angelegten Personen und bei vielen einfachen Bewohnern.";
 const ROM_CAND_FOOT = "Fundorte und Einstieg der Hexen stammen überwiegend aus Guides vor dem DLC. Je Hexe laufen zwei getrennte Linien: die Fraktionsreihe mit den Sanktums aus dem Basisspiel und die Romanze-Reihe aus dem DLC. Titel und Inhalte der Reihen stehen in den Spieldaten; die Reihenfolge ist aus deren Abschlusstexten erschlossen und stimmt mit Game Overdrive überein, amtlich ist sie nicht.";
 
 // Alle anderen NPCs. F Abschnitt 2 Tabelle, 2.5 bis 2.7, 3.8, 4.4, Luecken 6 und 7
 const ROM_NPCS = {
   title: "NPCs mit Herzsymbol",
-  lead: "Ladenbesitzer, Handwerker, wandernde Bewohner und Orks können infrage kommen. Eine Namensliste gibt es in keiner Quelle.",
+  lead: "Ladenbesitzer, Handwerker, wandernde Bewohner und Orks können infrage kommen, aber nur Menschen und Orks. Die Namen stammen aus den Spieldaten.",
   rows: [
     ["Woran erkennen", "Nur am Herzsymbol an der Vertrauensanzeige im Interaktionsmenü. Durchgestrichen: nicht romantisierbar, unabhängig vom Vertrauen."],
     ["Beispiele", {v: "Schmied, Priester, Bettler.", c: "unb", q: "OutputLag"}],
+    ["Frauen (Menschen)", "Adrina, Agnes, Alida, Ava, Bea, Cordelia, Dahlia, Devota, Elise, Fatima, Greta, Gwendolyn, Hallet, Jasper, Linda, Lioewyn, Lola, Marielle, Martina, Matilda, Mengum, Nevra Yailar, Nora, Olanelle, Rucchia, Selvia, Tessie, Tina, Vivian."],
+    ["Männer (Menschen)", "Alden, Alexius, Alfred, Alfric, Alpariz, Alric, Anselm, Barnaby, Barrett, Bartholomäus, Bartian, Bartolo, Benedict, Berman, Bernor, Berto, Brandon, Brenner, Bronton, Brooke, Caden, Cartaine, Colby, Croft, Cruise, Dwight, Edmon, Erik, Esford, Eustace, Evander, Fabian, Faisal, Fennheim, Fenton, Finley, Finn, Flint, Forgehart, Godwin, Grandige, Grimzle, Hadiza, Hailard, Harry, Hartford Celeste, Haverford, Heinrich, Herbert, Hopkins, Joaquin, Jofrua, Johan, Juan, Kathan, Kollen, Lafi, Leroy, Levald, Linden, Lowell, Lucianus, Maidon, Markan, Merton, Milton, Mordale, Ned, Nita, Norden, Oldren, Olive, Olric, Oswin, Peregrine, Perrin, Pierre, Pinard, Racco, Renier, Reyard, Reynard, Richart, Rickmore, Ronnard, Samir, Seratien, Shiora, Stelecrest, Sulivan, Thomas, Tibo, Tobit, Torgel, Torian, Turnali, Uriel, Valentin, Valtus, Vincent, Virel, Werner, Willer, Wilmer, Wolfram."],
+    ["Orks", "Bassam, Garkhan, Grana, Leone, Mariana, Mokash, Nancy, Renee, Terianne, Tess, Valgash."],
+    ["Weitere", "34 Besitzer von Bauernhöfen, Viehhöfen und Imkereien, dazu viele Bewohner ohne eigenen Namen. Manche Namen gibt es doppelt, etwa Matilda, Lola und Uriel, und nicht jeder Träger ist heiratbar; es zählt das Herzsymbol. In Stichproben nennt die Datenbank von VULKK dasselbe."],
     ["Questreihe", {v: "Keine eigene Reihe; bei Meilensteinen geben sie Rezepte oder Gegenstände.", c: "unb", q: "Game8"}],
     ["Antrag", {v: "Es genügt die Leiste. Das passt zur Notice, die nur für einige NPCs zusätzliche Voraussetzungen nennt.", c: "unb", q: "Game8"}],
     ["Spielfiguren", "Alle drei. Auch gleichgeschlechtlich, solange das Herz angezeigt wird; Kliff also auch mit Männern."],
-    ["Spieldaten", {v: "Die Tabellen kennen einen Antrag im Laden und eine Bedingung „heiratbar“; das passt zu Ladenbesitzern als Kandidaten.", c: "unb", q: "eigene Auslegung"}]
+    ["Spieldaten", "Für Flirt und Antrag prüft das Spiel: Mensch oder Ork, Merkmal „heiratbar“, nicht verheiratet und die Quest „Erschließung“ (Pioneering, Kapitel 3) abgeschlossen, beim Antrag zusätzlich ein gemeinsames Zuhause. Der Antrag geht auch im Laden."]
   ],
-  gap: "Namen und Fundorte weiterer Kandidaten sind nirgends belegt, weder je Figur noch insgesamt. Offen ist auch, ob Oongka und Damiane die Hexen umwerben können und ob die berichtete Ehe Damiane und Bari wirklich möglich war."
+  gap: "Die Fundorte dieser Personen sind hier noch nicht erfasst, und im Spiel geprüft ist die Liste nicht. Strittig bleibt, ob Oongka und Damiane die Hexen heiraten können: Die Spieldaten erlauben es, Game8, Fextralife und VICE verneinen es."
 };
 // F 2.8 bis 2.12, W6, W12
 const ROM_OUT = {
@@ -178,17 +183,17 @@ const ROM_OUT = {
   lead: "Die Spielfiguren untereinander, Graumähnen-Gefährten und einige Einzelfälle.",
   rows: [
     "Die drei Spielfiguren können einander nicht umwerben.",
-    "Graumähnen-Gefährten sind nicht romantisierbar.",
-    {v: "Goblins, Gassenhändler und Kinder sind ausgeschlossen.", c: "unb", q: "OutputLag"},
-    {v: "Woosa und Naira zeigen keine Romanze-Option; Cordelia ist unbestätigt.", c: "unb", q: "OutputLag"},
-    {v: "Sylvia und Weiße Krähe gelten als nicht romantisierbar; in den Spieltabellen fehlt für sie ein Eintrag.", c: "unb", q: "NoobFeed"}
+    "Graumähnen-Gefährten sind nicht romantisierbar. Ehrengraumähnen musst du vorher entlassen (Game8, Fextralife).",
+    "Goblins, Gassenhändler und Kinder sind ausgeschlossen, ebenso Zwerge, Trolle und Shai (Spieldaten, OutputLag).",
+    "Woosa und Naira sind nicht heiratbar (Spieldaten, OutputLag). Cordelia dagegen ist es (Spieldaten, VULKK).",
+    "Sylvia und Weiße Krähe sind nicht heiratbar (Spieldaten, NoobFeed)."
   ]
 };
 
 // Empfohlenes Vorgehen. F Abschnitt 10, W1, W2
 const ROM_PLAN = [
   {t: "Spiel aktuell halten", d: "Mindestens 2.04.05, weil die Antrags-Quests bei einigen Hexen davor hängen konnten."},
-  {t: "Eine Figur je Zielperson", d: "Für eine Hexe Kliff wählen."},
+  {t: "Eine Figur je Zielperson", d: "Für eine Hexe am sichersten Kliff wählen."},
   {t: "Herzsymbol prüfen", d: "Bevor du Zeit und Geschenke investierst."},
   {t: "Bei Hexen zuerst die Sanktums", d: ["Sanktums und Fraktionsreihe abschließen.", {v: "Das gibt ohnehin Vertrauen.", c: "unb", q: "games.gg"}]},
   {t: "Normales Vertrauen auf 100", d: "Täglich grüßen, erzählen, schenken, Aufträge erledigen; Solidarität und Hasenledermaske anlegen."},
@@ -196,13 +201,14 @@ const ROM_PLAN = [
   {t: "Jeden Spieltag einmal schenken und erzählen", d: "Mit Schlafen beginnst du den nächsten Tag."},
   {t: "Bei rund 50, 75 und 100 auf den Brief achten", d: "Die Taube bringt ihn; dann die Reihe spielen."},
   {t: "Camp-Fest nutzen", d: "Wenn du viele Kandidaten aufbaust oder Tage sparen willst. Kosten stehen unten beim Fest."},
-  {t: "Als Oongka oder Damiane vorher bauen", d: "Vor dem Antrag einen Wohnsitz errichten. Das ist eine Absicherung, solange die Pflicht ungeklärt ist."}
+  {t: "Als Oongka oder Damiane vorher bauen", d: "Vor dem Antrag einen der 17 Wohnsitze errichten. Ohne gemeinsames Zuhause ist kein Antrag möglich."}
 ];
 // F 1.13 bis 1.16, 1.23, 1.24, 1.26, 7.3
 const ROM_VALUES = {
   up: [
     {k: "Grüßen", v: "+5", d: "normales Vertrauen"},
-    {k: "Erzählen", v: "bis +20", d: "seltene Informationen; bei Game8 im Abschnitt zur Romanzeleiste", q: "Game8"},
+    {k: "Goldbarren", v: "+100", d: "normales Vertrauen; erweiterte Stufe +10 bei den Hexen, +20 bei anderen heiratbaren Menschen (Spieldaten)"},
+    {k: "Erzählen", v: "bis +40", d: "normales Vertrauen; erweiterte Stufe bis +15 bei den Hexen, sonst bis +20 (Spieldaten)"},
     {k: "Aufträge", v: "meist +50", d: "Stand vor dem DLC", q: "Game8"},
     {k: "Solidarität I bis III", v: "+1 bis +3", d: "Stand vor dem DLC", q: "Game8"},
     {k: "Hasenledermaske", v: "+2 je Aktion", d: "Stand vor dem DLC", q: "Game8"}
@@ -211,7 +217,7 @@ const ROM_VALUES = {
     {k: "Flirten vor Vertrauen 100", v: "−10", d: "je Versuch"},
     {k: "Antrag zu früh", v: "−15", d: "abgelehnt; Leiste nicht genannt", q: "GIGA"}
   ],
-  foot: "Für die erweiterte Stufe ist sonst keine Zahl sicher zugeordnet: Neben den bis +20 beim Erzählen (nur Game8) sagt VICE nur „ein paar Punkte“, und die Geschenkwerte unten nennen keine Leiste."
+  foot: "In den Spieldaten (2.07.03) hat jedes Geschenk und jedes Thema zwei Werte: einen für das normale Vertrauen und einen kleineren für die erweiterte Stufe. Für Grüßen und Flirten auf der erweiterten Stufe ist kein Wert belegt."
 };
 // F 1.2, 1.6 bis 1.12, 1.15, 1.17, 1.18, 1.20 bis 1.25
 const ROM_RULES = {
@@ -226,21 +232,21 @@ const ROM_RULES = {
     ["Kennenlern-Gespräch", "„Getting to Know Them“ gibt es nur bei Haupt-Liebesinteressen; empathische Antworten wählen. In den entpackten Spieltexten steht die Option nicht."],
     ["Ausrüstung", ["Solidarität I bis III, Verwandte Seele und Hasenledermaske erhöhen den Vertrauensgewinn.", {v: "Verwandte Seele gilt für Tiervertrauen.", c: "unb", q: "Game8, vor dem DLC"}]],
     ["Bücher", "Neue Bücher verraten die Vorlieben der Bewohner. Titel und Fundorte nennt keine geprüfte Quelle."],
-    ["Hauptstory", "Die Romanze braucht keinen abgeschlossenen Hauptstrang, nur das DLC."],
+    ["Hauptstory", "Die Romanze braucht keinen abgeschlossenen Hauptstrang, nur das DLC und die Quest „Erschließung“ (Pioneering, Kapitel 3)."],
     ["Ohne DLC", ["Spielstände mit DLC lassen sich ohne DLC nicht laden.", {v: "Ohne DLC gibt es keine Flirten-Option; das Gratis-Update bringt nur die Änderungen an Erzählen und Schenken.", c: "unb", q: "OutputLag"}]]
   ]
 };
 // F 9.1 bis 9.10, W3
 const ROM_GIFTS = {
   title: "Geschenke, Goldbarren, Platin",
-  lead: "Was wirkt, was offen ist und warum hier kein fester Wert für Goldbarren steht.",
+  lead: "Was wirkt, wie viele Punkte es bringt und was die vier Hexen am liebsten haben.",
   rows: [
     ["Was wirkt", "Lieblingsgegenstände des NPC und Goldbarren."],
-    ["Während der Romanze", [{v: "Bei NPCs ohne eigene Romanze-Reihe bringen Geschenke deutlich weniger Vertrauen, solange du sie umwirbst.", c: "unb", q: "Game8"}, {v: "Die Spieltabellen kennen eine eigene Geschenk-Funktion zur Romanze, was dazu passen könnte.", c: "unb", q: "eigene Auslegung"}]],
-    ["Wert eines Goldbarrens", [{v: "+10 bei GIGA, 100 bei Lyselia in einer Community-Datenbank, +20 beim Troll Grovand in einem Suchauszug. Vermutlich hängt das von NPC und Leiste ab.", c: "nb"}, {v: "Hilft beim normalen Vertrauen.", c: "unb", q: "KeenGamer"}, {v: "Hilft schnell bei der Romanzeleiste.", c: "unb", q: "OutputLag"}]],
-    ["Beispiel Lyselia", {v: "Goldbarren, Geheimnisvolles Geschenk und Ring der Hexen je 100 Punkte; Aushang: Sternbild Schild (Shield Constellation Poster) 40 Punkte; Horn Tea und bestimmte Blumenvasen je 20 Punkte. „Horn Tea“ steht so nicht in den Spieltexten. Der Artikel rät selbst zur Prüfung im Spiel.", c: "unb", q: "Game Overdrive, Fremddatenbank"}],
-    ["Nach Volk", {v: "Zwerg Bier und Erze +10, Ork Wein +10 und Elfenbein +20, Goblin Edelstein +10, Shai Palmar-Blatt +30.", c: "unb", q: "Game8, vor dem DLC"}],
-    ["Platin", {v: "In keiner Quelle als Geschenk erwähnt. Der Spieltext nennt es Material für Katalysatoren.", c: "nb"}],
+    ["Während der Romanze", ["Auf der erweiterten Stufe zählen Geschenke bei allen viel weniger als beim normalen Vertrauen: Aus 100 Punkten werden 10 oder 20, aus 40 werden 15, aus 20 werden 6, aus 10 werden 4 und aus 5 werden 3 (Spieldaten). Game8 beschreibt das nur für NPCs ohne eigene Reihe."]],
+    ["Wert eines Goldbarrens", "Normales Vertrauen +100. Auf der erweiterten Stufe +10 bei allen vier Hexen, auch bei Lyselia, und +20 bei anderen heiratbaren Menschen. Einzige Ausnahme ist Bernor mit +50 und 0. Bei den meisten Orks steht statt des Goldbarrens die Weichkoralle in der Liste (100 und 20). Der Troll Grovand gibt +20 und ist nicht heiratbar. Damit passen die Angaben der Guides zusammen: GIGA nennt den Wert der erweiterten Stufe, die Datenbanken den des normalen Vertrauens."],
+    ["Die vier Hexen", "Punktwerte aller Geschenke und die Lieblingsthemen von Elowen, Bari, Lyselia und Areciel stehen auf der Karte „Geschenke und Gesprächsthemen der vier Hexen“."],
+    ["Nach Volk", {v: "Zwerge: Bier und Erze +10. Orks: Wein +10, Elfenbein +20. Goblins: Edelstein +10. Shai: Kraftfaustblatt +30.", c: "unb", q: "Game8, vor dem DLC"}],
+    ["Platin", "Zählt nur bei Zwergen als Geschenk (Erz, 10 Punkte), und Zwerge sind nicht heiratbar. In der Geschenkliste einer heiratbaren Person steht Platin nicht (Spieldaten). Der Spieltext nennt es Material für Katalysatoren."],
     ["Mehrfach schenken", ["Seit 2.04.03 mehrere Gegenstände mit Mengenwahl.", {v: "Ein Mehrfachgeschenk zählt als eine Geschenk-Handlung fürs Tageslimit.", c: "unb", q: "OutputLag, Spielerbericht"}]],
     ["Goldbarren sonst", {v: "Lassen sich auch verkaufen, bei der Bank anlegen und stehlen.", c: "unb", q: "KeenGamer"}]
   ]
@@ -252,10 +258,10 @@ const ROM_WEDDING = {
   cap: "Die Hochzeitsszene als Spielbild aus den Spieldaten. Wer unter dem Schleier steht, bleibt offen.",
   rows: [
     {t: "Grundregel", d: "Antrag bei 100 auf der erweiterten Stufe."},
-    {t: "Hexen", d: "Zusätzlich die Quests in ihren Sanktums und die ersten drei Missionen der Romanze-Reihe. Die vierte Mission hat zwei Ziele: erst das Geständnis, dann der Antrag (Spieldaten)."},
+    {t: "Hexen", d: "Zusätzlich die Quests in ihren Sanktums und bei Kliff die ersten drei Missionen der Romanze-Reihe. Die vierte Mission hat zwei Ziele: erst das Geständnis, dann der Antrag (Spieldaten)."},
     {t: "Andere NPCs", d: ["Für einige gelten zusätzliche Voraussetzungen.", {v: "Bei normalen NPCs genügt die Leiste.", c: "unb", q: "Game8"}]},
     {t: "Ablehnung", d: "Anträge können abgelehnt werden."},
-    {t: "Wohnsitz vorher?", d: [{v: "Ungeklärt: Game8 verlangt ihn, OutputLag nennt das unbestätigt, die Notice spricht nur von der Zuweisung nach der Heirat. Kliff hat ohnehin ein Heim.", c: "nb"}]},
+    {t: "Wohnsitz vorher?", d: "Ja. Fehlt ein gemeinsames Zuhause, verweigert das Spiel den Antrag mit einem eigenen Hinweistext (Spieldaten, ebenso Game8). Kliff hat ohnehin ein Heim, Oongka und Damiane brauchen einen der 17 Wohnsitze."},
     {t: "Die Szene", d: ["Eigene Szene mit Blumenbogen, Gästen und Geistlichem. Seit Patch 2.07.00 kommen auch wichtige NPCs als Hochzeitsgäste.",{v: "Die Spielfigur trägt ein festes Outfit, ohne Wahl.", c: "unb", q: "OutputLag"}, "„Wedding Attire“ und drei weitere Hochzeitsgegenstände sind laut Spieltext kaputte, nicht ausrüstbare Rüstung."]}
   ]
 };
@@ -265,8 +271,8 @@ const ROM_PERKS = [
   {i: "go", t: "Zusammen reisen", d: "Gemeinsam unterwegs über die Interaktion „Zusammen reisen“."},
   {g: "❖", t: "Geschenke", d: ["Der Ehepartner überreicht regelmäßig Geschenke. Art und Takt nennt die Notice nicht.", {v: "Auch Briefe zählen dazu.", c: "unb", q: "OutputLag"}]},
   {g: "✂", t: "Friseur", d: ["Neu in größeren Städten; passt auch das Aussehen des Ehepartners an.", {v: "Beim Ehepartner nur Make-up: Lidschatten, Rouge, Lippenstift.", c: "unb", q: "GIGA"}]},
-  {g: "⌂", t: "Wohnsitz", d: ["17 neue Wohnsitze, errichtbar über Missionsentsendungen. Ein zugewiesener wird zum Wohnort des Ehepartners; die Karte zeigt Kliff, Oongka oder Damiane als Besitzer.", {v: "Die Hochzeit schenkt kein Haus.", c: "unb", q: "Game Overdrive"}, {v: "Kosten in Camp-Mitteln.", c: "unb", q: "OutputLag"}]},
-  {g: "♥", t: "Mehr Nähe", d: {v: "Weitere Interaktionen: Umarmung und Kopftätscheln.", c: "unb", q: "OutputLag"}},
+  {g: "⌂", t: "Wohnsitz", d: ["17 neue Wohnsitze, errichtbar über Missionsentsendungen. Ein zugewiesener wird zum Wohnort des Ehepartners; die Karte zeigt Kliff, Oongka oder Damiane als Besitzer.", {v: "Die Hochzeit schenkt kein Haus.", c: "unb", q: "Game Overdrive"}, "Jeder kostet 50.000 Camp-Mittel sowie je 2.000 Campnahrung, Lagerholz und Lagerstein; 10 Mitglieder bauen 24 Spielstunden daran. Alle 17 mit Ort stehen auf der Seite „Charting the Unknown“."]},
+  {g: "♥", t: "Mehr Nähe", d: "Weitere Interaktionen mit dem Ehepartner: Umarmen, Begrüßen, Streicheln, Hochheben, gemeinsam die Landschaft ansehen und im Sitzen aneinander anlehnen (Spieldaten)."},
   {i: "info", t: "Keine Spielwerte genannt", d: ["Kampfboni durch die Ehe nennt keine Quelle; das ist kein Beweis, dass es keine gibt.", {v: "Kinder, Familie und Trophäen zur Heirat sind nicht bestätigt.", c: "nb"}]}
 ];
 // F 8.1 bis 8.10, N137, W12
@@ -275,16 +281,16 @@ const ROM_FEST = {
   de: "Fest der Graumähnen-Gäste im Camp",
   lead: "Eine Mission richtet im Camp ein zeitlich begrenztes Fest aus. NPCs mit ausreichend Vertrauen kommen zu Besuch, dort steigt ihr Vertrauen schneller.",
   chips: [
-    {v: "3", t: "Mitglieder"}, {v: "18", t: "Spielstunden"}, {v: "13.000", t: "Holz"}, {v: "43.000", t: "Nahrung"}, {v: "35.000", t: "Camp-Mittel"}
+    {v: "3", t: "Mitglieder"}, {v: "18", t: "Spielstunden"}, {v: "13.000", t: "Lagerholz"}, {v: "43.000", t: "Campnahrung"}, {v: "35.000", t: "Camp-Mittel"}
   ],
-  chipsQ: "Game8",
+  chipsQ: "Spieldaten, Game8",
   steps: [
-    {t: "Voraussetzung", d: ["Die Camp-Reihe am Heulenden Hügel; die Vorschau der Notice spricht von einer bestimmten Ausbaustufe.", {v: "Genauer: die beiden „Camperweiterung“-Quests.", c: "unb", q: "games.gg"}]},
-    {t: "Entsendung", d: ["„Festival Preparations“ bei Ross im Camp, am Heulenden Hügel oder in Pailune.", {v: "Im Pailune-Camp vorher die Bauaufträge „Teich“ und „Insect Holders“ erledigen.", c: "unb", q: "Game8"}]},
+    {t: "Voraussetzung", d: ["Am Heulenden Hügel die 4. Erweiterung des Camps und die Mission „Zuhause wiederaufgebaut“, im Pailune-Camp die Quest „Heimwärts“; so steht es in den Bedingungen der Entsendung (Spieldaten).", {v: "Genauer: die beiden „Camperweiterung“-Quests.", c: "unb", q: "games.gg"}]},
+    {t: "Entsendung", d: ["„Festvorbereitungen“ (Festival Preparations) bei Ross im Camp, am Heulenden Hügel oder in Pailune.", {v: "Im Pailune-Camp vorher die Bauaufträge „Bau: Teich in Pailune“ und „Bau: Insektenkäfig in Pailune“ erledigen; die Spieldaten nennen das nicht als Bedingung.", c: "unb", q: "Game8"}]},
     {t: "Fest", d: [{v: "Beginnt nach der Entsendung und dauert 1 Tag 8 Stunden (32 Spielstunden).", c: "unb", q: "Game8"}, {v: "Die angezeigten Wartezeiten gelten auch beim Fest.", c: "unb", q: "games.gg"}, "Seit 2.04.03 werden die Abstände der Kundenbesuche bei Festen nachts nicht mehr länger."]},
-    {t: "Ehrengraumähnen", d: ["Bestimmte Besucher lassen sich als Ehrengraumähnen (Honorary Greymanes) anheuern und wie Graumähnen entsenden; einige Funktionen fehlen ihnen.", {v: "Ladenbesitzer behalten den Laden.", c: "unb", q: "Game8"}, "Seit Patch 2.07.00 lassen sich bis zu 100 Ehrengraumähnen anheuern (vorher 30). Seit Hotfix 2.07.02 haben sie zusätzliche Fähigkeiten wie Holzfällen und Herstellung (Patch-Notizen 2.07.02; was die Fähigkeiten genau bewirken, ist noch nicht belegt)."]}
+    {t: "Ehrengraumähnen", d: ["Bestimmte Besucher lassen sich als Ehrengraumähnen (Honorary Greymanes) anheuern und wie Graumähnen entsenden; einige Funktionen fehlen ihnen.", {v: "Ladenbesitzer behalten den Laden.", c: "unb", q: "Game8"}, "Seit Patch 2.07.00 lassen sich bis zu 100 Ehrengraumähnen anheuern (vorher 30). Seit Hotfix 2.07.02 haben sie zusätzliche Fähigkeiten wie Holzfällen und Herstellung (Patch-Notizen 2.07.02).", "Holzfällen I, II und III bringt 10, 30 und 60 Prozent mehr Belohnung bei Holzfäller-Missionen, Herstellung erlaubt Herstellungsmissionen. In gepachteten Einrichtungen geben passende Fähigkeiten einen Bonus auf die Punkte der Aufstellgegenstände, bessere Fähigkeiten kosten mehr Lohn (Spieltexte).", {v: "Dieser Bonus beträgt für die Stufen I, II und III 10, 40 und 100 Prozent.", c: "unb", q: "VULKK"}, "Welche Fähigkeit jemand hat, steht fest. Holzfällen III haben Erik und die Besitzer des Lacus- und des Kornfeld-Bauernhofs, Herstellung III hat Torian (Spieldaten)."]}
   ],
-  gap: "Vertrauensschwelle, Faktor und benötigte Ausbaustufe sind nicht veröffentlicht."
+  gap: "Vertrauensschwelle und Faktor sind nicht veröffentlicht."
 };
 // F 6.4, 7.1, 7.2, 7.5
 const ROM_MULTI = {
@@ -292,7 +298,7 @@ const ROM_MULTI = {
   lead: "Mehrere NPCs lassen sich gleichzeitig umwerben, verheiratet ist man mit einem.",
   rows: [
     ["Gleichzeitig", "Mehrere Romanzen laufen parallel. Die Notice sagt dazu nichts, die Guides stimmen überein."],
-    ["Neuer Partner", "Dafür musst du dich zuerst trennen."],
+    ["Neuer Partner", "Dafür musst du dich zuerst trennen. Danach kannst du eine andere Person heiraten."],
     ["Eine Ehe je Figur?", {v: "Ob jede der drei Figuren einen eigenen Ehepartner haben kann, beantwortet keine Quelle. Die Besitzer-Symbole der Wohnsitze legen es nahe.", c: "nb"}],
     ["Figurenwechsel", "Je Zielperson nur eine Figur verwenden; warum, steht bei den Stolperfallen."]
   ]
@@ -303,7 +309,8 @@ const ROM_TRAPS = [
   {kind: "warn", t: "Zu früh flirten", d: "Flirten vor normalem Vertrauen 100 wird abgelehnt und kostet 10 Vertrauen je Versuch."},
   {kind: "warn", t: "Zu früher Antrag", d: ["Ein zu früher Antrag wird abgelehnt.", {v: "Das kostet 15 Vertrauen.", c: "unb", q: "GIGA"}]},
   {kind: "miss", t: "Figurenwechsel kostet", d: ["Flirtest du als eine Figur mit einem NPC, sinkt dessen Vertrauen zu den beiden anderen. Die deutsche Notice ergänzt: bei anschließender Vertrauenssteigerung.", {v: "Betrag und betroffene Leiste nennt keine geprüfte Quelle.", c: "nb"}]},
-  {kind: "miss", t: "Scheidung hat ihren Preis", d: ["Im Interaktionsmenü „Ehe auflösen“ (Break Up), dann eine kurze Szene mit Standesbeamtem oder Annullierungsschreiben. Die Notice sagt nur: „Dies hat jedoch seinen Preis.“", {v: "Art und Höhe des Preises nennt keine geprüfte Quelle.", c: "nb"}, {v: "Elowen kehrte als Händlerin in ihr Hexenhaus zurück, die Romanze ließ sich nicht neu aufbauen. Ob das allgemein gilt, ist offen.", c: "unb", q: "GIGA"}]},
+  {kind: "miss", t: "Scheidung hat ihren Preis", d: ["Im Interaktionsmenü „Ehe auflösen“ (Break Up), dann eine kurze Szene mit Standesbeamtem oder Annullierungsschreiben. Die Notice sagt nur: „Dies hat jedoch seinen Preis.“", "Den Preis nennt der Spieltext „Heiraten“: Das Vertrauen zu dieser Person wird zurückgesetzt und lässt sich nie wieder steigern. Dieselbe Person kannst du also nicht noch einmal heiraten.", {v: "Eine Gebühr nennt nur ein Guide, ohne Betrag; in den Spieldaten der Trennung steht keine.", c: "unb", q: "Fextralife"}, {v: "Elowen kehrte als Händlerin in ihr Hexenhaus zurück.", c: "unb", q: "GIGA"}]},
+  {kind: "miss", t: "Heirat setzt anderes Vertrauen zurück", d: "Nach der Hochzeit wird das Vertrauen zu allen anderen Personen zurückgesetzt. Manche Ehepartner stehen nicht mehr an ihrem alten Platz, ihre Funktionen, etwa ein Laden, fallen dann weg (Spieltext „Liebesbeziehungen“)."},
   {kind: "warn", t: "Als Oongka oder Damiane", d: ["Graumähnen-Fraktionsquests laufen mit diesen Figuren nicht weiter (bekannter Fehler laut Pearl Abyss).", {v: "Die Romanze-Reihen sind intern solche Fraktionsquests und dürften betroffen sein.", c: "unb", q: "eigener Schluss"}]},
   {kind: "info", t: "Flirten fehlt bei einer Hexe", d: "Vor dem Abschluss der Sanktums steht die Flirt-Option für die Reihe nicht zur Verfügung; das Spiel verweist dann auf noch offene Geschichte."},
   {kind: "info", t: "Quest erscheint nicht", d: {v: "Neue Quests erscheinen nicht immer sofort; Briefe und Tagebuch prüfen.", c: "unb", q: "Game Overdrive"}},
@@ -326,29 +333,28 @@ const ROM_FIX_NOTE = "Die Liste bekannter Probleme von Pearl Abyss führt am 13.
 // In der App sichtbare FAQ. Die SEO-Seite hat eigene Texte in scripts/seo-content/seiten/romanze.json.
 const ROM_FAQ = [
   {q: "Wie beginne ich eine Romanze?", a: "Herzsymbol prüfen, normales Vertrauen auf 100 bringen, dann über Interagieren > Flirten. Danach steigt die erweiterte Stufe über Schenken und Erzählen."},
-  {q: "Wen kann ich heiraten?", a: ["Die Hexen Elowen, Bari, Lyselia und Areciel sowie NPCs mit Herzsymbol.", {v: "Eine Namensliste weiterer Kandidaten gibt es nirgends.", c: "nb"}]},
-  {q: "Können Oongka und Damiane heiraten?", a: ["Romanze und Heirat gelten für alle drei Figuren, die Hexen heiraten aber nur als Kliff.", {v: "Oongka und Damiane heiraten NPCs mit Herz und müssen erst einen Wohnsitz bauen.", c: "unb", q: "Game8"}]},
+  {q: "Wen kann ich heiraten?", a: ["Die Hexen Elowen, Bari, Lyselia und Areciel sowie NPCs mit Herzsymbol.", "Pearl Abyss nennt keine Namen. Die Spieldaten markieren über 150 weitere Personen als heiratbar; die Namen stehen oben bei den NPCs mit Herzsymbol."]},
+  {q: "Können Oongka und Damiane heiraten?", a: "Ja, Romanze und Heirat gelten für alle drei Figuren. Oongka und Damiane müssen zuerst einen Wohnsitz bauen. Bei den Hexen widersprechen sich die Quellen: Game8, Fextralife und VICE sagen, nur Kliff könne sie heiraten, die Spieldaten erlauben den Antrag allen drei Figuren."},
   {q: "Brauche ich das DLC?", a: ["Ja, Romanze und Heirat kamen mit „Charting the Unknown“. Einen abgeschlossenen Hauptstrang braucht es nicht.", {v: "Ohne DLC gibt es keine Flirten-Option.", c: "unb", q: "OutputLag"}]},
-  {q: "Wie viele Tage dauert es bis zur Hochzeit?", a: {v: "Das lässt sich nicht berechnen: Die Punktwerte fehlen bis auf eine Einzelangabe, die Mindestzahl der Tage bis 100 nennt keine geprüfte Quelle.", c: "nb"}},
-  {q: "Was bringt ein Goldbarren, was bringt Platin?", a: {v: "Für Goldbarren nennen die Quellen verschiedene Werte, kein Wert ist gesichert. Platin erwähnt keine Quelle als Geschenk.", c: "nb"}},
+  {q: "Wie viele Tage dauert es bis zur Hochzeit?", a: {v: "Das lässt sich nicht sicher berechnen. Die Punktwerte je Geschenk und Thema stehen aus den Spieldaten fest, und jede Interaktionsart zählt nur einmal pro Spieltag. Für Grüßen und Flirten ist aber kein Wert belegt, und eine Mindestzahl der Tage bis 100 nennt keine geprüfte Quelle.", c: "nb"}},
+  {q: "Was bringt ein Goldbarren, was bringt Platin?", a: "Ein Goldbarren bringt +100 normales Vertrauen, auf der erweiterten Stufe +10 bei den Hexen und +20 bei anderen heiratbaren Menschen. Platin zählt nur bei Zwergen, und die sind nicht heiratbar (Spieldaten)."},
   {q: "Was bringt die Ehe?", a: "Kartensymbol, gemeinsames Reisen, regelmäßige Geschenke, Friseur und einen Wohnort für den Partner. Kampfboni nennt keine Quelle."},
-  {q: "Kann ich mich scheiden lassen?", a: ["Ja, die Ehe lässt sich auflösen, „dies hat jedoch seinen Preis“.", {v: "Art und Höhe des Preises nennt keine geprüfte Quelle.", c: "nb"}]}
+  {q: "Kann ich mich scheiden lassen?", a: "Ja, die Ehe lässt sich auflösen, „dies hat jedoch seinen Preis“: Das Vertrauen zu dieser Person wird zurückgesetzt und kann nie wieder steigen. Eine zweite Ehe mit ihr ist damit ausgeschlossen, mit einer anderen Person nicht."}
 ];
 
 // F Abschnitt 16
 const ROM_GAPS = [
-  "Punktwerte je Flirt und Geschenk auf der erweiterten Stufe (beim Erzählen nur Game8: bis +20), Mindestzahl der Spieltage bis 100",
-  "Wert eines Goldbarrens; Platin als Geschenk",
+  "Punktwerte je Flirt und Gruß auf der erweiterten Stufe; Mindestzahl der Spieltage bis 100",
+  "Fundorte der heiratbaren Personen aus den Spieldaten",
   "Vertrauensverlust bei den anderen Figuren: Betrag und betroffene Leiste",
-  "Preis der Scheidung; ob erneute Heirat oder eine neue Romanze mit derselben Person möglich ist",
-  "Kandidatenliste je Figur außer den vier Hexen; ausgeschlossene NPCs jenseits der Einzelfälle; ob Oongka und Damiane Hexen umwerben können; ob die berichtete Ehe Damiane und Bari möglich war",
-  "Ob ein Wohnsitz vor der Hochzeit Pflicht ist; Namen, Orte und Kosten der 17 Wohnsitze",
+  "Ob die Scheidung zusätzlich eine Gebühr kostet (nur Fextralife, ohne Betrag)",
+  "Ob die Heirat mit einer Hexe als Oongka oder Damiane im Spiel gelingt: Spieldaten ja, Game8, Fextralife und VICE nein",
   "Ob jede Figur einen eigenen Ehepartner haben kann",
   "Belohnungen der Romanze-Reihen, Art und Takt der Ehepartner-Geschenke, Spielwerte der Ehe, Trophäen, Kinder",
   "Titel und Fundorte der neuen Vorlieben-Bücher",
-  "Fest: Vertrauensschwelle, Faktor, benötigte Ausbaustufe; Zweitquelle für Kosten und Dauer",
+  "Fest: Vertrauensschwelle und Faktor; Zweitquelle für die Dauer des Fests",
   "Amtliche Reihenfolge der Questschritte; welche Hexen der Fehler aus 2.04.05 betraf",
-  "Spieldaten reichen nur bis 2.04.03, alles ist ungetestet im Spiel"
+  "Heiratsmerkmal, Geschenkwerte und Wohnsitze stammen aus den Spieldaten 2.07.03, die Reihen der Hexen aus 2.04.03; alles ist ungetestet im Spiel"
 ];
 const ROM_LEGEND = "Normaler Text ist amtlich, aus den Spieldaten oder von mindestens zwei unabhängigen Guides.";
 const ROM_SOURCES = [
@@ -381,7 +387,11 @@ const ROM_SOURCES = [
   {t: "Game Overdrive Bari (01.11.2026)", url: "https://gameoverdrive.com.br/bari-crimson-desert-romance-casamento/"},
   {t: "Game Overdrive Lyselia (02.11.2026)", url: "https://gameoverdrive.com.br/crimson-desert-lyselia-romance-como-casar/"},
   {t: "Game Overdrive Areciel (02.11.2026)", url: "https://gameoverdrive.com.br/areciel-crimson-desert-romance-casamento/"},
-  {t: "Destructoid (30.10.2026)", url: "https://www.destructoid.com/how-to-romance-and-get-married-in-crimson-desert/"}
+  {t: "Destructoid (30.10.2026)", url: "https://www.destructoid.com/how-to-romance-and-get-married-in-crimson-desert/"},
+  {t: "VULKK Heirat (11.11.2026)", url: "https://vulkk.com/2026/11/11/crimson-desert-how-to-marry-npcs/"},
+  {t: "VULKK Einrichtungen (14.11.2026)", url: "https://vulkk.com/2026/11/14/crimson-desert-facility-management-guide-unlock-earn-money/"},
+  {t: "Fextralife Romanze", url: "https://crimsondesertgame.wiki.fextralife.com/Romance_Guide"},
+  {t: "Hotfix 2.07.02", url: "https://crimsondesert.pearlabyss.com/de-DE/News/Notice/Detail?_boardNo=172"}
 ];
 
 /* ===== Renderer der Seite „Romanze & Ehe“ =====
@@ -447,7 +457,7 @@ function _romWitchFold(w){
 function _romNpcFold(){
   const N=ROM_NPCS,s=[N.title,N.lead,N.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' '),N.gap,'kliff oongka damiane ladenbesitzer handwerker orks'].join(' ');
   return cdFold({title:N.title,lead:N.lead,icon:{h:'<i class="cd-g rom-heart">♥</i>'},tone:'var(--red)',id:'rom-c-npcs',cls:'rom-cand rom-cand--npc',h:4,
-    chips:[{t:'Kliff, Oongka, Damiane',c:'gold'},{t:'Keine eigene Reihe (Game8)'},{t:'Liste fehlt',c:'warn'}],
+    chips:[{t:'Kliff, Oongka, Damiane',c:'gold'},{t:'Keine eigene Reihe (Game8)'},{t:'Namen aus den Spieldaten',c:'ok'}],
     scene:{keys:['reg-pailune'],tone:'red',glyph:'♥'},aside:'<span class="rom-off-chip" aria-hidden="true"></span>',
     attrs:{'data-fig':'kliff oongka damiane','data-go-id':'npcs'},s,
     body:()=>_romRows(N.rows)+cdNote(N.gap,{kind:'warn',title:'Was fehlt'})});
@@ -479,7 +489,7 @@ function _romPlan(){
     +'<h5 class="rom-k rom-k--ok">Bringt</h5>'+_romValueList(V.up)+'<h5 class="rom-k rom-k--warn">Kostet</h5>'+_romValueList(V.down,'rom-vals--down')+'<p class="rom-small">'+cdEsc(V.foot)+'</p></aside></div>'
     +'<div class="cd-folds rom-folds">'
     +cdFold({title:ROM_RULES.title,lead:ROM_RULES.lead,icon:{h:cdIcon('info')},tone:'gold',id:'rom-regeln',h:4,s:[ROM_RULES.title,ROM_RULES.lead,ROM_RULES.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_RULES.rows)})
-    +cdFold({title:ROM_GIFTS.title,lead:ROM_GIFTS.lead,icon:{h:'<i class="cd-g">❖</i>'},tone:'gold',id:'rom-geschenke',h:4,s:[ROM_GIFTS.title,ROM_GIFTS.lead,ROM_GIFTS.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_GIFTS.rows)})
+    +cdFold({title:ROM_GIFTS.title,lead:ROM_GIFTS.lead,icon:{h:'<i class="cd-g">❖</i>'},tone:'gold',id:'rom-geschenke',h:4,s:[ROM_GIFTS.title,ROM_GIFTS.lead,ROM_GIFTS.rows.map(r=>r[0]+' '+_romFlat(r[1])).join(' ')].join(' '),body:()=>_romRows(ROM_GIFTS.rows)})+_thKarten('romanze')
     +'</div>';
 }
 function _romWedding(){
@@ -528,7 +538,7 @@ function _romFilter(f){
   box.querySelectorAll('.rom-cand[data-fig]').forEach(c=>{
     all++;const on=f==='all'||c.getAttribute('data-fig').split(' ').indexOf(f)>-1;
     c.classList.toggle('is-off',!on);if(on)n++;
-    const chip=c.querySelector('.rom-off-chip');if(chip){chip.textContent=on||!fig?'':'Als '+fig.name+': keine Heirat';chip.removeAttribute('aria-hidden');}
+    const chip=c.querySelector('.rom-off-chip');if(chip){chip.textContent=on||!fig?'':'Als '+fig.name+': Heirat strittig';chip.removeAttribute('aria-hidden');}
   });
   const cnt=document.getElementById('rom-cnt');
   if(cnt)cnt.textContent=f==='all'?all+' Kandidaten-Einträge':ROM_FIG_HINT[f];

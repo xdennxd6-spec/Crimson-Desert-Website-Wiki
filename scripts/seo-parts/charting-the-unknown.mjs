@@ -21,6 +21,7 @@
 // verify-seo.mjs rechnet die Soll-Menge unabhaengig aus denselben Datenstrukturen nach.
 
 import { deN, deT } from "./_de.mjs";
+import { themenSeo } from "./_dlc-neu.mjs";
 import { loesungenSeo, loesungenVerweise } from "./_loesungen.mjs";
 
 export const SLUG = "charting-the-unknown";
@@ -296,26 +297,27 @@ ${tools.length ? `<p class="note">Offiziell neu sind außerdem im Kampf einsetzb
   const offen = `<h2>Was noch offen ist (${D.OPEN.length})</h2>
 <ul class="ctu-list">${D.OPEN.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
-  const quellen = `<p class="ctu-src">Quellen: ${D.SOURCES.map((s) => `<a href="${esc(s.url)}" rel="nofollow noopener noreferrer" target="_blank">${esc(s.t)}</a>`).join(" &middot; ")}. Geprüft am ${esc(M.checked)}${M.recheck && M.recheck !== M.checked ? ` (einzelne Seiten erneut am ${esc(M.recheck)})` : ""}.</p>`;
+  const quellen = `<p class="ctu-src">Quellen: ${D.SOURCES.map((s) => s.url ? `<a href="${esc(s.url)}" rel="nofollow noopener noreferrer" target="_blank">${esc(s.t)}</a>` : esc(s.t)).join(" &middot; ")}. Geprüft am ${esc(M.checked)}${M.recheck && M.recheck !== M.checked ? ` (einzelne Seiten erneut am ${esc(M.recheck)})` : ""}.</p>`;
 
+  const th = (k) => themenSeo(ctx.helpers, "dlc-" + k, 3);
   const body = `
 <a class="cta" href="${DEEPLINK}">Alles zum DLC interaktiv in der App öffnen &rarr;</a>
 <p class="note">In der App hakst du besuchte Inseln ab und filterst die Schiffsteile nach Typ. <strong>Belegt</strong> heißt: offizielle Notes von Pearl Abyss oder mindestens zwei unabhängige Guides. Grau mit Vermerk ${flag("unb")} nennt nur eine Quelle, ${flag("nb")} heißt gesucht, aber nichts gefunden. Release, Preis und die vollständige Featureliste stehen bei den <a href="/patch-notes">Patch-Notes</a>.</p>
 ${/* LOES: Loesungen zu dieser Seite, muss vor der ersten h2 stehen (sonst eingeklappt) */ loesungenSeo(ctx.helpers, SLUG)}
 ${/* LOES K5: Verweis auf die eigenen Loesungsseiten (leer, solange es die Eintraege nicht gibt), vor der ersten h2 */ loesungenVerweise(ctx.helpers, ["der-weg-jenseits-des-sandsturms", "uralter-tempel", "jenseits-der-raender"], "Lösungen zu einzelnen DLC-Quests:")}
-${zugang}
+${zugang}${th("zugang")}
 ${schiffe}
-${bau}
-${teile}
-${inseln}
-${tauchen}
-${reittiere}
-${quests}
+${bau}${th("schiffe")}
+${teile}${th("teile")}
+${inseln}${th("inseln")}
+${tauchen}${th("tauchen")}
+${reittiere}${th("reittiere")}
+${quests}${th("quests")}
 ${bosse}
-${garten}
-${leben}
-${ausruestung}
-${offen}
+${garten}${th("bosse")}
+${leben}${th("leben")}
+${ausruestung}${th("ausruestung")}
+${offen}${th("offen")}
 ${quellen}`;
 
   const jsonld = {

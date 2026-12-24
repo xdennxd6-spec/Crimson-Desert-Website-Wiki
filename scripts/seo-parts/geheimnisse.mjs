@@ -31,6 +31,7 @@
 
 import fs from "fs";
 import { deN, deT } from "./_de.mjs";
+import { themenSeo } from "./_dlc-neu.mjs";
 
 export const SLUG = "geheimnisse";
 export const NAV_LABEL = "Geheimnisse & Lore";
@@ -250,14 +251,14 @@ ${tabelle(["Region", "Grenzsteine", "Details"], crZeilen)}
 <li>${zweiNamen("Flight", "Crow's Wing")}: Gleiten, Horizontal-Reach</li>
 <li>${esc(deN("Aerial Force Palm"))} mehrfach in der Luft einsetzen (laut PowerPyx dreimal; nach kurzem Stillstand erneut, nicht sofort hintereinander): höchste Peaks</li>
 </ul>
-<p class="note">Workaround vor dem Skill-Unlock: Precision Jumping, siehe Abschnitt „Versteckte Mechaniken“.</p>`;
+<p class="note">Workaround vor dem Skill-Unlock: Precision Jumping, siehe Abschnitt „Versteckte Mechaniken“.</p>${themenSeo(ctx.helpers, "grenzsteine", 3)}`;
 
   const eier = `<h2>🥚 Easter Eggs (${d.eier.length})</h2>
 <p class="note">Pop-Culture-Anspielungen. Quellen laut App: dropreference.com, allthings.how, thegameswiki.com, giga.de (Drachensturz-Schlucht), questlog.gg (Salvatore, Gold Bar).</p>
 <div class="grid">${d.eier.map((e) => karteMitIcon("ei", e, ctx, { ref: true, reward: true })).join("\n")}</div>`;
 
   const orte = `<h2 data-anker="Hidden Locations">📍 Versteckte Orte (${d.orte.length} Hidden Locations)</h2>
-<div class="grid">${d.orte.map((e) => karteMitIcon("ort", e, ctx, { ref: true, reward: true })).join("\n")}</div>`;
+<div class="grid">${d.orte.map((e) => karteMitIcon("ort", e, ctx, { ref: true, reward: true })).join("\n")}</div>${themenSeo(ctx.helpers, "schreine")}`;
 
   const waffen = `<h2 data-anker="Hidden Weapons">⚔️ Versteckte Waffen (${d.waffen.length} Hidden Weapons)</h2>
 <p class="geh-text">Drei leicht zu übersehende Waffen. Hollow Visage und Survivor's Solitude liegen in Truhen in Höhlen hinter Wasserfällen; die Vessel of Dark Pursuit trägt der Boss Antumbra's Sword im Sanctum of Absolution.</p>

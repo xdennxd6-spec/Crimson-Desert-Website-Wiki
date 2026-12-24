@@ -18,13 +18,6 @@
    "en": "Restaurant in Vellua, blacksmith in the Zargan Tankworks, sawmill Timberham Sawmill (Hernand)."
   },
   {
-   "id": "d12:DLC_LIVING[t=Kandidaten].d[1].v",
-   "de": "Oongka und Damiane brauchen erst einen Wohnsitz.",
-   "hash": "0d98ec62d356",
-   "art": "kurz",
-   "en": "Oongka and Damiane first need a residence."
-  },
-  {
    "id": "d12:DLC_OPEN[3]",
    "de": "Eine zweite Quelle für den Angriffswert des Lumen-Langschwerts (th.gl: 64 bei +10).",
    "hash": "f290b37de057",
@@ -33,17 +26,10 @@
   },
   {
    "id": "d12:DLC_OPEN[9]",
-   "de": "Zähmmethode von Sea Turtle, Futter für den Sun Fish, Vertrauensschwellen außer beim Schläferrochen, Werte der Unterwasser-Reittiere.",
-   "hash": "75c396932094",
+   "de": "Vertrauensschwellen von Meeresschildkröte, Rosa Mantarochen und Rosa Delfin; Werte der Unterwasser-Reittiere.",
+   "hash": "0ceabfa0ddbd",
    "art": "kurz",
-   "en": "Taming method of Sea Turtle, food for the Sun Fish, trust thresholds except for the Sleeper Ray, stats of the underwater mounts."
-  },
-  {
-   "id": "d12:DLC_SHIPS[name=Humble Rowboat].price[0]",
-   "de": "2.000 Camp-Mittel in Vellua",
-   "hash": "e3fe654c025a",
-   "art": "kurz",
-   "en": "2,000 camp funds in Vellua"
+   "en": "Trust thresholds of Sea Turtle, Pink Manta Ray and Pink Dolphin; stats of the underwater mounts."
   },
   {
    "id": "d12:DLC_SHIPS[name=Small Hernandian Ship].price",
@@ -53,7 +39,7 @@
    "en": "40,000 camp funds",
    "dub": [
     "d12:DLC_SHIPS[name=Small Demenissian Ship].price",
-    "d12:DLC_SHIPS[name=Small Delesyian Ship].price.v"
+    "d12:DLC_SHIPS[name=Small Delesyian Ship].price"
    ]
   },
   {
@@ -89,27 +75,31 @@
    "en": "Game text: large main transport ship of the Greymanes with a great deal of cargo space and heavy armament."
   },
   {
-   "id": "d12:DLC_SHIPS[name=Phantom Ship].price.v",
+   "id": "d12:DLC_SHIPS[name=Phantom Ship].price",
    "de": "kein Kaufpreis, nur Eigenbau: 750.000 Camp-Mittel",
    "hash": "9c922ed80525",
    "art": "kurz",
    "en": "no purchase price, self-build only: 750,000 camp funds",
    "dub": [
-    "d12:DLC_SHIPS[name=Assault Ship of the East].price.v"
+    "d12:DLC_SHIPS[name=Assault Ship of the East].price",
+    "d12:DLC_SHIPS[name=Flagship of the East].price",
+    "d12:DLC_SHIPS[name=The Drunken Catfish].price"
    ]
   },
   {
-   "id": "d12:DLC_SHIPS[name=Phantom Ship].vendor.v",
+   "id": "d12:DLC_SHIPS[name=Phantom Ship].vendor",
    "de": "kein Händler, nur Eigenbau nach Bauplan",
    "hash": "0cd2e1bb7d48",
    "art": "kurz",
    "en": "no vendor, self-build only from a blueprint",
    "dub": [
-    "d12:DLC_SHIPS[name=Assault Ship of the East].vendor.v"
+    "d12:DLC_SHIPS[name=Assault Ship of the East].vendor",
+    "d12:DLC_SHIPS[name=Flagship of the East].vendor",
+    "d12:DLC_SHIPS[name=The Drunken Catfish].vendor"
    ]
   },
   {
-   "id": "d12:DLC_SHIPS[name=Flagship of the East].obtain[1]",
+   "id": "d12:DLC_SHIPS[name=Flagship of the East].obtain[3]",
    "de": "Spieltext: Jians unerfüllter Traum von einem Flaggschiff für Pailune, ausgewogen und ohne Schwäche.",
    "hash": "4b075af6cfe8",
    "art": "kurz",
@@ -123,13 +113,6 @@
    "en": "Game text: the ship of the catfish man (Crogg), designed solely out of revenge; the blueprint is roughly drawn over the schematics of a warship from Demeniss."
   },
   {
-   "id": "d12:DLC_SHIPS[name=Large Delesyian Naval Ship].obtain[0].v",
-   "de": "Erwerb nicht belegt.",
-   "hash": "4d1151a43685",
-   "art": "kurz",
-   "en": "Acquisition not confirmed."
-  },
-  {
    "id": "d12:DLC_SHIPS[name=Large Delesyian Naval Ship].obtain[1]",
    "de": "Spieltext: großes Segelschiff der Marine der Republik Delesyia, ein Kampfschiff mit mehreren Kanonen, das Wasserwege und Handelsschiffe schützt.",
    "hash": "4dbd2d9e97e7",
@@ -141,7 +124,10 @@
    "de": "Schiffbau",
    "hash": "823aab121c31",
    "art": "kurz",
-   "en": "Shipbuilding"
+   "en": "Ship Construction",
+   "dub": [
+    "d12:WIKI_THEMEN[id=schiffsbau].abschnitte[0].tabelle.zeilen[1][0]"
+   ]
   },
   {
    "id": "d12:DLC_SHIPBUILD[5][0]",
@@ -149,13 +135,6 @@
    "hash": "b7eca30b0c34",
    "art": "kurz",
    "en": "Legendary Ships"
-  },
-  {
-   "id": "d12:DLC_SHIPBUILD[6][1].v",
-   "de": "Der Eigenbau kostet weniger Camp-Mittel, braucht aber mehr Material und Zeit.",
-   "hash": "26fdaebfdcbd",
-   "art": "kurz",
-   "en": "Self-build costs fewer camp funds but needs more materials and time."
   },
   {
    "id": "d12:DLC_SHIP_PARTS[name=Bright Iron Prow Cannon].price",
@@ -288,14 +267,14 @@
    "de": "Laut Steckbrief kreuzt bei der Insel die Piratenflotte „Die Teufelsbeute“ (vier Kriegsschiffe).",
    "hash": "51970632562f",
    "art": "kurz",
-   "en": "Per the bounty profile, the pirate fleet German \"Die Teufelsbeute\" (four warships) cruises near the island."
+   "en": "Per the bounty poster, the pirate fleet \"The Devils' Plunder\" (four warships) cruises near the island."
   },
   {
    "id": "d12:DLC_ISLANDS[name=Cloven Hoof Isle].info[1].v",
    "de": "Vergrabene Truhe mit dem Horn des Beschützers.",
    "hash": "984a500bd008",
    "art": "kurz",
-   "en": "Buried chest with the Horn of the Protector."
+   "en": "Buried chest with the Guardian's Horn."
   },
   {
    "id": "d12:DLC_ISLANDS[name=Navrah Island].info[0]",
@@ -346,15 +325,11 @@
    "en": "Game text: island with the weathered remains of a once-mighty civilization."
   },
   {
-   "id": "d12:DLC_ISLANDS[name=Phragma Island].info[0].v",
+   "id": "d12:DLC_ISLANDS[name=Nirakan Island].info[0].v",
    "de": "Ozeanruinen.",
    "hash": "d7dd172ea30a",
    "art": "kurz",
-   "en": "Ocean Ruins.",
-   "dub": [
-    "d12:DLC_ISLANDS[name=Carcano Island].info[0].v",
-    "d12:DLC_ISLANDS[name=Nirakan Island].info[0].v"
-   ]
+   "en": "Ocean Ruins."
   },
   {
    "id": "d12:DLC_ISLANDS[name=Carcano Island].info[1]",
@@ -375,7 +350,10 @@
    "de": "Uralte Relikte",
    "hash": "6e719a810699",
    "art": "kurz",
-   "en": "Ancient Relics"
+   "en": "Ancient Relics",
+   "dub": [
+    "d12:WIKI_THEMEN[id=ozeanruinen].abschnitte[0].tabelle.kopf[2]"
+   ]
   },
   {
    "id": "d12:DLC_DIVE[8][0]",
@@ -404,27 +382,6 @@
    "hash": "f0af4655c3fb",
    "art": "kurz",
    "en": "After the tragedy, radiant peace reigns in Pailune again; the path leads there."
-  },
-  {
-   "id": "d12:DLC_QUESTS[name=Beyond the Margins].steps[name=A Moment's Respite].q",
-   "de": "Game8; Beschreibung aus den Spieldaten",
-   "hash": "6bc9e1e33c13",
-   "art": "kurz",
-   "en": "Game8; description from the game data",
-   "dub": [
-    "d12:DLC_QUESTS[name=Beyond the Margins].steps[name=Where Rumors Gather].q",
-    "d12:DLC_QUESTS[name=Beyond the Margins].steps[name=Beyond the Sandstorm].q",
-    "d12:DLC_QUESTS[name=Beyond the Margins].steps[name=Path of the Mapmaker].q",
-    "d12:DLC_QUESTS[name=From the Ashes].steps[name=Reclaimed and Remaining].q",
-    "d12:DLC_QUESTS[name=From the Ashes].steps[name=Countess Azerian's Whereabouts].q",
-    "d12:DLC_QUESTS[name=From the Ashes].steps[name=Wavering Sentiment].q",
-    "d12:DLC_QUESTS[name=From the Ashes].steps[name=Path of the Politician].q",
-    "d12:DLC_QUESTS[name=Forged Resolve].steps[name=A New Path].q",
-    "d12:DLC_QUESTS[name=Forged Resolve].steps[name=To Scholastone].q",
-    "d12:DLC_QUESTS[name=Forged Resolve].steps[name=Unfamiliar Workshop].q",
-    "d12:DLC_QUESTS[name=Forged Resolve].steps[name=Fractured Door].q",
-    "d12:DLC_QUESTS[name=Forged Resolve].steps[name=Path of the Engineer].q"
-   ]
   },
   {
    "id": "d12:DLC_QUESTS[name=Beyond the Margins].steps[name=Familiar Faces].d[0]",

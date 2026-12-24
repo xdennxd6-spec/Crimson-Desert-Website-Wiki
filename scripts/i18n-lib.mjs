@@ -289,6 +289,14 @@ export function zahlen(s) {
   return (String(s).replace(/<[^>]+>/g, " ").match(/\d+(?:[.,]\d+)*/g) || [])
     .map((z) => z.replace(/[.,](?=\d{3}\b)/g, "").replace(",", ".")).sort();
 }
+// Zahlenformat für data-en/ (24.12.2026): Felder nur aus Zahlen ("1.611", "100.000 / 5.000") und reine Wertangaben
+// ("Health +1.000", "Iliya, 8 %") enthalten keinen deutschen Text und kommen deshalb in kein Paket. zahlEn setzt dort das englische
+// Tausenderkomma und streicht das Leerzeichen vor % (stil.md). Unberührt bleiben Versionen (1.02.00), Datumsangaben
+// (17.12.2026) und Konsolen-Builds (1.000.505).
+const NUR_ZAHL = /^[^\p{L}]*$/u, WERTANGABE = /^[A-Za-z][A-Za-z ]*,? [+−-]?\d[\d.]*(?: ?%)?$/;
+const TAUSENDER_DE = /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?!\d|[.,]\d)/g;
+export const zahlEn = (s) => (NUR_ZAHL.test(s) || WERTANGABE.test(s)
+  ? s.replace(TAUSENDER_DE, (z) => (/^1\.000\.\d{3}$/.test(z) ? z : z.replace(/\./g, ","))).replace(/(\d) %/g, "$1%") : s);
 export const htmlTags = (s) => (String(s).match(/<\/?[a-z][a-z0-9]*/gi) || []).map((x) => x.toLowerCase()).sort();
 export const platzhalter = (s) => (String(s).match(/\$\{[^}]*\}|\{\{[^}]*\}\}|%[sd]/g) || []).sort();
 

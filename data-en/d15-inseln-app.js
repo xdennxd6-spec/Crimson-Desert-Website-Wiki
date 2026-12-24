@@ -418,7 +418,7 @@ function _insSteckbrief(i,dlc){
   var mini=INS_SKIZZE_AN&&_insHatLage(i)?_insSkizze(_insArr(INSELN),{mini:true,hot:i.slug}):'';
   /* nur "Gruppe" belegt: die steht schon im Kicker des Kopfs, ein Kasten mit einer Zeile waere reine Leerflaeche */
   if(R.length<2&&!mini)return '';
-  return '<section class="ins-sb cd-spot'+(mini?' has-mini':'')+'" data-s="'+cdEsc(_insJ(s).toLowerCase())+'"><div class="ins-sb-f"><h4 class="ins-h">Bounty Notice</h4>'+cdFacts(R,{wide:true,cls:'ins-facts'})+'</div>'
+  return '<section class="ins-sb cd-spot'+(mini?' has-mini':'')+'" data-s="'+cdEsc(_insJ(s).toLowerCase())+'"><div class="ins-sb-f"><h4 class="ins-h">Profile</h4>'+cdFacts(R,{wide:true,cls:'ins-facts'})+'</div>'
     +(mini?'<figure class="ins-sb-m">'+mini+'<figcaption class="ins-cap">Location among the islands with game coordinates</figcaption></figure>':'')+'</section>';
 }
 function _insFundorte(i){

@@ -12,6 +12,8 @@
 // Eintrag entspricht (Hash). Texte, die nach dem letzten i18n-extract geändert wurden, bleiben also
 // deutsch, bis das Paket nachgezogen ist.
 //
+// Reine Zahlenfelder ohne Übersetzungseintrag bekommen das englische Tausenderkomma (zahlEn in i18n-lib, seit 24.12.2026).
+//
 // LEERE_KONSTANTEN (seit 08.11.2026): Konstanten, die in data-en/ als leeres Literal ({} bzw. []) stehen. Einziger Fall
 // ist DE_NAMES aus d00-de-namen.js (englischer Spielname -> deutscher Anzeigename). Die englische App soll die
 // englischen Spielnamen zeigen; mit leerem DE_NAMES reichen deN/deT/deQ/deE/_deS den Text unverändert durch, alle
@@ -22,7 +24,7 @@ import fs from "fs";
 import path from "path";
 import vm from "vm";
 import { fileURLToPath } from "url";
-import { ROOT, I18N, sha12, leseJson, datenDateien, dateiKurz, zeichenketten, quote, allePakete, tokens, parseDaten } from "./i18n-lib.mjs";
+import { ROOT, I18N, sha12, leseJson, datenDateien, dateiKurz, zeichenketten, quote, zahlEn, allePakete, tokens, parseDaten } from "./i18n-lib.mjs";
 
 export const DATA_EN = path.join(ROOT, "data-en");
 export const LEERE_KONSTANTEN = { "d00-de-namen.js": ["DE_NAMES"] };
@@ -106,7 +108,11 @@ export function applyEn({ leise = false } = {}) {
     for (const s of zeichenketten(src, dateiKurz(f)).sort((a, b) => a.s - b.s)) {
       if (deErs.has(s.s)) { out += src.slice(pos, s.s) + quote(deErs.get(s.s), s.q); pos = s.e; continue; }
       const u = ueb.get(s.id);
-      if (!u) continue;
+      if (!u) {
+        const z = zahlEn(s.de);
+        if (z !== s.de) { out += src.slice(pos, s.s) + quote(z, s.q); pos = s.e; }
+        continue;
+      }
       if (sha12(s.de) !== u.hash) { nVeraltet++; continue; }
       out += src.slice(pos, s.s) + quote(u.en, s.q);
       pos = s.e;

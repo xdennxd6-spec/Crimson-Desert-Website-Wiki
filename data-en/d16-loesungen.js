@@ -10,7 +10,7 @@ const LOESUNGEN_PFLICHT = [
 {slug:"der-weg-jenseits-des-sandsturms", de:"Beyond the Sandstorm", en:"Beyond the Sandstorm", art:"quest",
  sec:"dlc-quests", ziel:"dlc-q-beyond-the-margins",
  kurz:"Sixth step of Kliff's DLC questline Beyond the Edges. Once the Witches of the East have opened the sandstorm barrier, follow the light beams of the waystones through the storm, complete five tasks and turn them in to Sebastian.",
- voraussetzung:["Main quest End of the Journey completed (starts the Beyond the Edges questline)","Step The Witches of the East done: the witches open the sandstorm barrier","The skills Reflect Light and Power of the Axiom"],
+ voraussetzung:["Main quest End of the Journey completed (starts the Beyond the Edges questline)","Step The Witches of the East done: the witches open the sandstorm barrier","The skills Reflect Light and Axiom Force"],
  schritte:[
   {t:"Find a way through the sandstorm",d:"The map shows almost nothing in the sandstorm. Follow the light beams between the Marker Stones and throw Glowing Seeds to mark routes you have already walked."},
   {t:"The Five Tasks",d:"The quest objective requires five subtasks, which are all open at the same time per game data: Neighbors Shrouded by Sand, The Lost Child, The Group That Never Returned, Village Swallowed by Darkness and Distorted Light Beam."},
@@ -47,7 +47,7 @@ const LOESUNGEN_PFLICHT = [
  ],
  belohnung:["The serpent relic (quest objective); the sources name no separate reward for this step","For the whole Sea of Mist questline: Abyss Artifact, Ancient Relics and Guardian's Gaze"],
  hinweise:[
-  {kind:"info",txt:"Approach: Game8 starts at Stonewatch Harbor in Delesyia, PatchCrazy at Vellua Port (EN), both heading southeast. In the temple, Game8 swims northeast to the lever, PatchCrazy north. If in doubt, follow the quest marker."},
+  {kind:"info",txt:"Approach: Game8 starts at Stoneward Harbor in Delesyia, PatchCrazy at Vellua Port (EN), both heading southeast. In the temple, Game8 swims northeast to the lever, PatchCrazy north. If in doubt, follow the quest marker."},
   {kind:"info",txt:"The wiki lists the temple in the quest list under More Missions at Sea. Per game data and Game8, it is step 2 of Sea of Mist: The Stolen Relic, Ancient Temple, Ancient Catastrophe, The Calmed Sea."},
   {kind:"info",txt:"The Ocean Ruins of Phragma Island are a separate DLC challenge with a puzzle and not this temple (Game8)."},
   {kind:"info",txt:"Ancient Relics for Sea of Mist: game data and Game8 from 3.11. list 20, the Game8 overview from 13.11. lists 5. For the fight against Leviakan, Game8 recommends the Power Transfer ability beforehand."}
@@ -240,14 +240,14 @@ const LOESUNGEN_KUER = [
  schritte:[
   {t:"Detect cold",d:"The temperature bar at the minimap shows how cold it is. The lower it drops, the more stamina the cold costs."},
   {t:"Early: Hernandian Nobility Cloak",d:"Buy in the Hernand Castle contribution shop for 19 contribution points; it gives Ice Resistance level 3. The points come from side quests in Hernand."},
-  {t:"Food and drink",d:"Clear Soup gives level 2, Fish Porridge level 4. The sources give different durations. Beer and teas, especially Honey Tea, also help."},
+  {t:"Food and drink",d:"Clear Soup gives level 2, Fish Porridge level 4. Per the game data, Clear Soup lasts 30 seconds and Fish Porridge 60 seconds, dishes with level 6 last 90 seconds. Beer and teas, especially Honey Tea, also help."},
   {t:"Armor: Frostcurse Plate Armor",d:"Located in Mistshard Cave in the Smoking Lands of Demeniss near Mount of Dead Fire, behind a waterfall. Use a thrust attack through the waterfall, smash the rock behind it and open the chest. It gives level 7, but cannot be upgraded."},
-  {t:"More protection: Frostveil",d:"Socket the Abyss Gear Frostveil into armor pieces; stronger sockets give higher levels."},
-  {t:"Final tier: Cold-Resistant Kuku Armor",d:"Frostcurse Plate Armor can be crafted into Cold-Resistant Kuku Armor, with Ice Resistance level 10 per the wiki data.",conf:"single source"}
+  {t:"More protection: Frostveil",d:"Socket the Abyss Gear Frostward into armor pieces; Frostward I, II and III give level 1, 2 and 3, Greater Frostward gives level 5."},
+  {t:"Final tier: Cold-Resistant Kuku Armor",d:"Frostcursed Plate Armor can be crafted into Kuku Ice-Resistant Armor, with Ice Resistance level 10 per the game data.",conf:"single source"}
  ],
  belohnung:["Less stamina loss in the cold, protection from freezing at high levels"],
  hinweise:[
-  {kind:"info",txt:"Levels per Kamigame: From level 5 normal cold no longer affects you, level 10 protects against freezing, level 15 makes you immune to it. Level 4 is not enough yet."},
+  {kind:"info",txt:"Levels per the game data: from level 5, normal cold no longer affects you; from level 10, the onset of freezing stays away too; level 15 makes you immune to freezing. Each level also lowers ice damage by 5%. Level 4 is not enough yet."},
   {kind:"warn",txt:"In extremely cold areas, health also drains continuously, per Kamigame. Campfires warm you up."}
  ],
  suchbegriffe:["ice resistance","ice resistance","eis-resistenz","ice resistance","cold resistance","cold protection","cold","frost","frostcurse","frostveil","frostward","hernandian nobility cloak","fish porridge","clear soup","honey tea","cold-resistant kuku armor"],
@@ -392,24 +392,24 @@ const LOESUNGEN_KUER = [
  conf:"confirmed", seo:{seite:"pets", h3:"Unknown Animal (The Truth Unveiled): solution"}},
 {slug:"geschenke-fuer-hexen", de:"Witch Gifts", en:"Witch Gifts", art:"topic",
  sec:"romanze", ziel:"rom-geschenke",
- kurz:"Gifts first raise regular trust with the witches Elowen, Bari, Lyselia and Areciel. Ring of the Witches and Gold Bar give the most; for the romance, only one gift per in-game day counts afterward.",
- voraussetzung:["Sanctum quests of the respective witch completed, gifts do not replace this","Only Kliff can marry witches"],
+ kurz:"Gifts first raise normal trust with the witches Elowen, Bari, Lyselia and Areciel. Witch's Ring and Gold Bar give the most; for the romance, only one gift per in-game day counts afterward.",
+ voraussetzung:["Sanctum quests of the respective witch completed, gifts do not replace this","Who can marry witches is disputed: several guides name only Kliff, the game data allow the proposal for all three characters"],
  schritte:[
   {t:"Complete the witch's questline",d:"Only once the witch's Sanctum questline is completed can you flirt with her. Which quests exactly are required is stated differently by the sources for each witch."},
-  {t:"Raise trust to 100",d:"Ring of the Witches and Gold Bar give up to 100 trust each with the witches. The Mysterious Gift also gives a lot, per a community database also 100 with Lyselia. Deer Antler Tea (recipe in the Witch House at the Red Lake) and fitting flower pots such as the Desert Cactus Pot give 20 each."},
+  {t:"Raise trust to 100",d:"Witch's Ring, Gold Bar and Mysterious Gift give 100 trust each with all four witches (game data). Antler Tea (recipe in the Witch's House at Crimson Lake) and fitting flower pots such as the Desert Cactus Pot give 20 each."},
   {t:"Only then flirt",d:"Flirt at 100 trust. Flirting too early loses 10 trust."},
   {t:"Care daily",d:"After the flirt, greet every in-game day, chat once and give a gift. More than one gift per day gives nothing for the romance, even a multi-gift counts only once."},
   {t:"Proposal",d:"With a full romance bar and completed romance quests, a proposal is possible. You can only be married to one person."}
  ],
  belohnung:["More trust, romance and finally marriage"],
  hinweise:[
-  {kind:"warn",txt:"The point values apply to regular trust. No checked source states how much a gift gives on the romance bar."},
-  {kind:"info",txt:"Ring of the Witches: Areciel sells it for 500 Silver per the wiki data (questlog), GuideDragon states 25 Silver. It is also available as a reward for the fight against Goyen in Chapter 9."},
-  {kind:"info",txt:"Gold Bar: GIGA states 10 trust in general, GuideDragon and Game Overdrive up to 100 with the witches. The value presumably depends on the person."},
+  {kind:"warn",txt:"The point values above apply to normal trust. On the romance bar, per game data, the Mysterious Gift gives 20, the witch's favorite item 15, Witch's Ring and Gold Bar 10 each, Antler Tea and large potted plants 6 each."},
+  {kind:"info",txt:"Witch's Ring: Areciel sells it for 500 Silver per the wiki data (questlog), GuideDragon states 25 Silver. It is also available as a reward for the fight against Goyen in Chapter 9."},
+  {kind:"info",txt:"Gold Bar: Per game data, it gives 100 normal trust with all four witches and 10 at the extended level. GIGA gives the second value, GuideDragon and Game Overdrive the first."},
   {kind:"info",txt:"Per GuideDragon, marriage ends the romances with the other witches, and the wife's shop may be lost."}
  ],
  suchbegriffe:["gifts for witches","witches gifts","gift witch","witch gifts","witches' ring","witch's ring","gold bar","gold bar","mysterious gift","hirschgeweih-tee","desert cactus","trust","flirt","elowen","bari","lyselia","areciel","marry"],
- quellen:[{t:"GuideDragon: Marrying all 4 witches",url:"https://guidedragon.de/en/guides/crimson-desert-alle-4-hexen-heiraten-geschenke-vertrauen-flirten/",datum:"2026-11-14"},{t:"Game8: Romanze",url:"https://game8.co/games/Crimson-Desert/archives/584417",datum:"2026-11-14"},{t:"GIGA: Romance and marriage",url:"https://www.giga.de/games/crimson-desert-romanze-starten-beziehungen-beginnen-heiraten--01M66GXSGA89E1VD0ZE0T85WQ8",datum:"2026-11-14"},{t:"Game Overdrive: Lyselia",url:"https://gameoverdrive.com.br/crimson-desert-lyselia-romance-como-casar/",datum:"2026-11-14"},{t:"Nerdschalk: Witches' ring",url:"https://nerdschalk.com/crimson-desert-witchs-ring-and-greymanes-earring-location-achieve-enlightenment-in-nest-of-valor-thinning-blade/",datum:"2026-11-14"}],
+ quellen:[{t:"GuideDragon: Marrying all 4 witches",url:"https://guidedragon.de/en/guides/crimson-desert-alle-4-hexen-heiraten-geschenke-vertrauen-flirten/",datum:"2026-11-14"},{t:"Game8: Romanze",url:"https://game8.co/games/Crimson-Desert/archives/584417",datum:"2026-11-14"},{t:"GIGA: Romance and marriage",url:"https://www.giga.de/games/crimson-desert-romanze-starten-beziehungen-beginnen-heiraten--01M66GXSGA89E1VD0ZE0T85WQ8",datum:"2026-11-14"},{t:"Game Overdrive: Lyselia",url:"https://gameoverdrive.com.br/crimson-desert-lyselia-romance-como-casar/",datum:"2026-11-14"},{t:"Nerdschalk: Witch's Ring",url:"https://nerdschalk.com/crimson-desert-witchs-ring-and-greymanes-earring-location-achieve-enlightenment-in-nest-of-valor-thinning-blade/",datum:"2026-11-14"}],
  conf:"confirmed", seo:{seite:"witches", h3:"Gifts for witches: what works"}},
 {slug:"geschichten-aus-den-ecken-von-hernand", de:"Tales from the Corners of Hernand", en:"Tales from the Corners of Hernand", art:"quest",
  sec:"quests", tab:"sq", ziel:null, ort:"#sq-list .q5-bar",

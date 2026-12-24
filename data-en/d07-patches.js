@@ -8,8 +8,8 @@ const PATCHES=[
       "Fixed: In the <b>housing system</b>, the game occasionally crashed when moving the <b>Cozy Winter Festival Tree</b> (<em>Cozy Winter Festival Tree</em>) and the <b>Dazzling Winter Festival Tree</b> (<em>Dazzling Winter Festival Tree</em>). Both trees were only added with 2.07.02."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation and Epic Games Store: <em>patch available now</em>. XBOX and Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 18.12.2026). No download size, no build number.",
-      "Known issues: The official list (boardNo 68, as of 17.12.2026 06:40 UTC, checked 18.12.2026) still lists the Winter Festival Tree crash as open, although 2.07.03 fixes it. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 18.12. XBOX and Mac App Store were still in preparation). No download size, no build number.",
+      "Known issues: The official list (boardNo 68, checked 24.12.2026) no longer lists the Winter Festival Tree crash. Pearl Abyss removed the item without changing the list's timestamp (17.12.2026, 06:40 UTC). Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.07.03, Pearl Abyss, 17.12.2026 11:40 UTC (boardNo 173), German and English versions cross-checked."
     ]}
   ]},
@@ -23,8 +23,8 @@ const PATCHES=[
     {cat:"Graumähnen, Hinterhofläden und Möbel",items:[
       "<b>Uriel</b>, <b>Grano</b> and <b>Varke</b>, who were previously hard to recruit, now appear near the places where their quests end: Uriel in <b>Senia</b> after “Missing Relic” (<em>Missing Relic</em>), Grano at the <b>Redfox Trading Post</b> (<em>Redfox Trading Post</em>) after “Broken Silence” (<em>Broken Silence</em>), Varke at <b>Torchlight Cabin</b> (<em>Torchlight Cabin</em>) after “Legendary Animals” (<em>Legendary Animals</em>).",
       "<b>Honorary Greymanes</b> (<em>Honorary Greymanes</em>) have gained additional skills such as logging and crafting.",
-      "<b>Back alley shops</b> (<em>back alley shops</em>) carry new items and now also buy <b>unpackaged trade goods</b>. In addition, there are 5 new back alley shops; the notice does not name their locations.",
-      "Some furniture shops now sell the <b>Cozy Winter Festival Tree</b> (<em>Cozy Winter Festival Tree</em>), the <b>Dazzling Winter Festival Tree</b> (<em>Dazzling Winter Festival Tree</em>) and <b>Gift Boxes</b> (<em>Gift Boxes</em>) for the housing system. The notice does not say which shops. A crash when moving the two trees was fixed with 2.07.03."
+      "<b>Back alley shops</b> (<em>back alley shops</em>) carry new items and now also buy <b>unpackaged trade goods</b>. In addition, there are 5 new back alley shops. <span style='color:var(--gdim)'>The notice does not name their locations; they are on the Vendors page, card \"Five New Back Alley Shops\".</span>",
+      "Some furniture shops now sell the <b>Cozy Winter Festival Tree</b> (<em>Cozy Winter Festival Tree</em>), the <b>Dazzling Winter Festival Tree</b> (<em>Dazzling Winter Festival Tree</em>) and <b>Gift Boxes</b> (<em>Gift Boxes</em>) for the housing system. <span style='color:var(--gdim)'>In the game, these are three stacks of gifts for the Winter Festival. Shops and prices are on the DLC page, card \"Winter Festival Furniture\".</span> A crash when moving the two trees was fixed with 2.07.03."
     ]},
     {cat:"Weitere Fehlerbehebungen",items:[
       "Fixed: After taking part in the <b>Darkhooves Grand Prix</b> (<em>Darkhooves Grand Prix</em>), other horse races could no longer be won.",
@@ -32,8 +32,8 @@ const PATCHES=[
       "Fixed: Bows, guns, ship cannons and similar weapons played no sound effects."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 18.12.2026; on 17.12. XBOX was still in preparation). No download size, no build number.",
-      "Known issues: The official list (boardNo 68) was updated on 17.12.2026 at 06:40 UTC. New on it: possible crashes when moving the two Winter Festival Trees (fixed with 2.07.03) and reef and shop icons that appear too small aboard a ship (DLC). Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 24.12.2026; its successor 2.07.03 is available in the Mac App Store; on 17.12. XBOX was still in preparation). No download size, no build number.",
+      "Known issues: The official list (boardNo 68) was updated on 17.12.2026 at 06:40 UTC. New on it: possible crashes when moving the two Winter Festival Trees (fixed with 2.07.03 and since removed from the list) and reef and shop icons that appear too small aboard a ship (DLC). Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.07.02, Pearl Abyss, 17.12.2026 00:00 UTC (boardNo 172), German and English versions cross-checked."
     ]}
   ]},
@@ -43,18 +43,18 @@ const PATCHES=[
       "Fixed: The sound effects of the <b>shotgun</b> (<em>shotgun</em>) sounded unnatural."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 18.12.2026; on 11.12. XBOX was still in preparation). No download size, no build number.",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 24.12.2026; the later hotfix 2.07.03 is available in the Mac App Store; on 11.12. XBOX was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) still shows the state of 10.12.2026, 05:20 UTC (checked 11.12.2026); none of the bugs fixed here were on it. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
       "Source: official patch notes version 2.07.01, Pearl Abyss, 11.12.2026 08:40 UTC (boardNo 168), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.07.00",date:"10.12.2026",size:"Regular patch for all platforms, released on 10.12.2026 at 04:55 UTC per the notice, i.e. 05:55 CET (boardNo 167; Steam 05:02 UTC). Without the title suffix “All Platforms Hotfix”. Around 60 items: important NPCs as wedding guests, castle construction in 7 in-game days, up to 100 Honorary Greymanes, new path tools and many fixes in the housing system and in “Free Building” mode, new sources for furniture, a changed ownership condition for Flame Knights Castle as well as crash and quest fixes. No download size, no build number.",features:[
+  {ver:"2.07.00",date:"10.12.2026",size:"Regular patch for all platforms, released on 10.12.2026 at 04:55 UTC per the notice, i.e. 05:55 CET (boardNo 167; Steam 05:02 UTC). Without the title suffix “All Platforms Hotfix”. Around 60 items: important NPCs as wedding guests, castle construction in 7 in-game days, up to 100 Honorary Greymanes, new path tools and many fixes in the housing system and in “Free Building” mode, new sources for furniture, a changed ownership condition for Flame Knights' Castle as well as crash and quest fixes. No download size, no build number.",features:[
     {cat:"Neue Inhalte und Verbesserungen",items:[
       "Important NPCs now attend a <b>wedding</b> as guests.",
       "Paths can be placed and demolished in more ways in the <b>housing system</b>.",
       "In <b>“Free Building”</b> mode, the horizontal position of doors and windows can now be adjusted more precisely.",
       "<b>Castle construction</b> now takes 7 in-game days.",
-      "The furnishing shop of <b>Drakesfall Castle</b> (<em>Drakesfall Castle</em>) now sells the furniture that was previously sold at Flame Knights Castle.",
+      "The furnishing shop of <b>Drakesfall Castle</b> (<em>Drakesfall Castle</em>) now sells the furniture that was previously sold at Flame Knights' Castle.",
       "<b>Unpacked trade goods</b> obtained on the ocean can now be sold at the <b>Black Market</b> (<em>Trade Goods Black Market</em>).",
       "<b>Wainwrights</b> (<em>Wainwright</em>) that previously sold nothing now carry goods.",
       "New way to obtain <b>knowledge about Thornvine monsters</b> (<em>Thornvine</em>).",
@@ -72,8 +72,8 @@ const PATCHES=[
       "Furniture previously sold at the <b>Provisioner's Shop</b> (<em>Provisioner's Shop</em>) is now sold by furniture merchants.",
       "New sources for previously unobtainable furniture: <b>Timberham Wardrobe</b> (<em>Timberham Wardrobe</em>) from Vincent at the Timberham Sawmill furniture shop; <b>Slim-Legged Table</b> and <b>Rustic Wood Table</b> (<em>Slim-Legged Table, Rustic Wood Table</em>) from Eirik at the Beighen Furniture shop (German version: “Erik”); <b>The Sitting Lion</b> (<em>The Sitting Lion</em>) from Barnaby at the Salt Road Trading Post furniture shop.",
       "<b>Pailunese Chalice of Oaths</b> (<em>Pailunese Chalice of Oaths</em>) can be placed in the housing system with the matching knowledge.",
-      "New ownership condition for <b>Flame Knights Castle</b>: instead of the quest “From the Ashes” (<em>From the Ashes</em>), it is now the quest <b>“A Memory Beyond Ashes”</b> (<em>A Memory Beyond Ashes</em>). A castle construction already in progress may be cancelled as a result.",
-      "Fixed: The <b>Cannon Blacksmith</b> left Flame Knights Castle as soon as the housing system became available there, and his wares were then no longer obtainable. While he is at the castle, he sells the <b>Steel Blaster</b> (<em>Steel Blaster</em>) and the <b>Bismuth Two-Handed Cannon</b> (<em>Bismuth Two-Handed Cannon</em>); once the housing system is available, both can be bought at the Greymanes Equipment Shop or the Camp Equipment Shop, which can be placed in the castle."
+      "New ownership condition for <b>Flame Knights' Castle</b>: instead of the quest “From the Ashes” (<em>From the Ashes</em>), it is now the quest <b>“A Memory Beyond Ashes”</b> (<em>A Memory Beyond Ashes</em>). A castle construction already in progress may be cancelled as a result.",
+      "Fixed: The <b>Cannon Blacksmith</b> left Flame Knights' Castle as soon as the housing system became available there, and his wares were then no longer obtainable. While he is at the castle, he sells the <b>Steel Blaster</b> (<em>Steel Blaster</em>) and the <b>Bismuth Two-Handed Cannon</b> (<em>Bismuth Two-Handed Cannon</em>); once the housing system is available, both can be bought at the Greymanes Equipment Shop or the Camp Equipment Shop, which can be placed in the castle."
     ]},
     {cat:"Wohn-System und Freies Bauen: Fehlerbehebungen",items:[
       "Fixed: Fences only appeared in the “All” category of the housing system, not in their own category (English <em>fences</em>, the German version says “walls”).",
@@ -121,7 +121,7 @@ const PATCHES=[
       "Fixed: <b>\"Drifting Boxes\"</b> (<em>Drifting Box</em>), the reward for destroying a <b>pirate ship</b>, appeared inside the ship."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 01.12.2026). No download size, no build number.",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 01.12. the Mac App Store was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) still shows the status of 26.11.2026, 15:00 UTC (checked 01.12.2026); none of the bugs fixed here were on it. Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.06.01, Pearl Abyss, 30.11.2026 12:55 UTC (boardNo 164), German and English versions cross-checked."
     ]}
@@ -180,7 +180,7 @@ const PATCHES=[
       "Fixed: When discovering house plots in <b>Pragma</b> and on <b>Estra Island</b>, the associated outpost was not activated."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 27.11.2026). No download size, no build number.",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 27.11. the Mac App Store was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) was updated on 26.11.2026 at 15:00 UTC and counts 14 items in the German version, 13 in the English version. No longer listed are the incorrectly displayed faction quest information (fixed with 2.05.01) and the mount that disappears after the Garden of Trials. Pearl Abyss maintains the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.06.00, Pearl Abyss, 26.11.2026 12:20 UTC (boardNo 163), German and English versions cross-checked."
     ]}
@@ -302,7 +302,7 @@ const PATCHES=[
       "New: <b>Mounts</b> can now also be summoned and ridden in housing areas that do not belong to any village."
     ]},
     {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 13.11.2026). No download size, no build number.",
+      "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 13.11. the Mac App Store was still in preparation). No download size, no build number.",
       "XBOX: With 2.05.00, the DLC pre-order bonuses and the Twitch Drops rewards can be claimed (Menu > Misc > Options > Add-on, \"Update\"). The related notice (boardNo 155) has been marked as resolved since 13.11.2026.",
       "Known issues: The official list (boardNo 68) was updated on 13.11.2026 at 08:10 UTC and counts 15 items in the German version and 14 in the English version. The AMD item, the trade goods from Samora Island and the XBOX item are removed; new are incorrectly displayed faction quest information and a mount disappearing after the \"Garden of Trials\". Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.05.00, Pearl Abyss, 13.11.2026 05:50 UTC (boardNo 157), German and English versions cross-checked."
@@ -488,7 +488,7 @@ const PATCHES=[
     ]},
     {cat:"Ein erfüllteres Leben in Pywel",items:[
       "The <b>housing system</b> was expanded: design and build your own floor plan, place walls and windows freely (menu \"Decorate\" › \"House Floor Plan\" › \"Free Build\"). Available once the camp at <b>Howling Hill</b> is completed and <b>\"Luke's Request\"</b> (<em>Luke's Request</em>) from the Greymanes faction quests in \"Grounds of the Sunrise\" (<em>Grounds of the Sunrise</em>) is finished.",
-      "<b>Two castles</b> you can design yourself: <b>Drakesfall Castle</b> (<em>Drakesfall Castle</em>) after the main quest \"End of the Journey\" and liberating the stronghold, <b>Flame Knight's Castle</b> (<em>Flame Knight's Castle</em>) after Damiane's quest \"Politician\" (<em>Politician</em>) and liberating the stronghold. <span style='color:var(--gdim)'>Note: The DLC content overview (boardNo 137) mentions three specific castles, while the patch notes name two. The discrepancy is open.</span>",
+      "<b>Two castles</b> you can design yourself: <b>Drakesfall Castle</b> (<em>Drakesfall Castle</em>) after the main quest \"Journey's End\" and liberating the stronghold, <b>Flame Knights' Castle</b> (<em>Flame Knights' Castle</em>) after Damiane's quest \"Politician\" (<em>Politician</em>) and liberating the stronghold. <span style='color:var(--gdim)'>Note: The DLC content overview (boardNo 137) mentions three specific castles, while the patch notes name two. The discrepancy is open.</span>",
       "Strongholds owned by the Greymanes are now shown in <b>blue</b> on the map. <span style='color:var(--gdim)'>Note: The English version says <em>light blue</em>.</span>",
       "New <b>management content</b> for liberated strongholds with its own map tab <b>\"Facilities\"</b> (<em>Facilities</em>): rent strongholds and run a <b>restaurant, sawmill, smithy, or tailor shop</b> there. The facilities keep running even when you are far away, special customers occasionally show up, and there are new rewards.",
       "New mission for a <b>camp festival</b>: For a limited time, NPCs with enough trust visit the camp, where trust rises faster. Certain visitors can be hired as <b>Honorary Greymanes</b> (<em>Honorary Greymanes</em>) and dispatched on missions like regular Greymanes, though some functions are unavailable for them.",
@@ -521,7 +521,7 @@ const PATCHES=[
       "[Oongka/Damiane] Fixed: NPCs did not react hostilely in the \"Accompany\" state. <span style='color:var(--gdim)'>Note: This does not affect the blocked Greymanes faction quests as Damiane or Oongka, which are still on the known issues list.</span>"
     ]},
     {cat:"Steuerung",items:[
-      "[Kliff] Fixed: <b>\"Aerial Swing\"</b> (<em>Aerial Swing</em>) could not be used in flight while the <b>Power of the Axiom</b> was connected to an object."
+      "[Kliff] Fixed: <b>\"Aerial Swing\"</b> (<em>Aerial Swing</em>) could not be used in flight while the <b>Axiom Force</b> was connected to an object."
     ]},
     {cat:"Kampf / Aktion",items:[
       "Attack animation and effect of <b>\"Counter\"</b> (<em>Counter</em>) were improved.",
@@ -736,7 +736,7 @@ const PATCHES=[
       "Source: official patch notes version 2.00.01, Pearl Abyss, 28.08.2026 00:00 UTC (boardNo 126), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.00.00",date:"25.08.2026",size:"The largest patch since release and the reason for the version jump from 1.18 to 2.0: With it, the game is called <b>Crimson Desert Enhanced</b>. Released 25.08.2026 18:20 UTC (boardNo 123), 49 individual items in seven sections. Key parts are five new voice-overs including an Arabic interface, a reworked skill learning system with the new currency Abyss Linkage, eight new Kliff skills, additional story scenes and a phased Golden Star boss fight. The update is free for all existing players. The page lists all six platforms with <em>Patch now available</em> (as of 01.10.2026); according to the capture, it still listed the Mac App Store as <em>in preparation</em> on 31.08.2026 at 23:07 UTC, although version 2.0.2 (\"This patch applies the Crimson Desert Enhanced update\") is already listed there on 27.08.2026 according to the Apple version history.",features:[
+  {ver:"2.00.00",date:"25.08.2026",size:"The largest patch since release and the reason for the version jump from 1.18 to 2.0: With it, the game is called <b>Crimson Desert Enhanced</b>. Released 25.08.2026 18:20 UTC (boardNo 123), 49 individual items in seven sections. Key parts are five new voice-overs including an Arabic interface, a reworked skill learning system with the new currency Abyss Link, eight new Kliff skills, additional story scenes and a phased Golden Star boss fight. The update is free for all existing players. The page lists all six platforms with <em>Patch now available</em> (as of 01.10.2026); according to the capture, it still listed the Mac App Store as <em>in preparation</em> on 31.08.2026 at 23:07 UTC, although version 2.0.2 (\"This patch applies the Crimson Desert Enhanced update\") is already listed there on 27.08.2026 according to the Apple version history.",features:[
     {cat:"Enhanced — die Kernänderungen",items:[
       "The <b>main story and quests</b> were improved, the <b>comprehensibility of the main story</b> was improved. To deepen the <b>boss stories</b>, <b>lore, items, memory fragments as well as dialogues and conversations</b> were added. <span style='color:var(--gdim)'>Assessment: the most consequential item of the entire patch for a wiki, and at the same time the vaguest. The notes name no boss, no location and no number for this item. Which memory fragments were added and where they are located is therefore open.</span>",
       "<b>Five new voice-over languages</b>: German, French, Spanish, Japanese, Brazilian Portuguese. Also <b>Arabic</b> as a new game language for interface and subtitles. <span style='color:var(--gdim)'>Context: On Steam, PlayStation, Xbox and Epic, the desired language must be selected and downloaded via the platform settings, not in the game menu; Pearl Abyss has published a separate guide (boardNo 124).</span>",
@@ -761,7 +761,7 @@ const PATCHES=[
     {cat:"Kampf / Aktion",items:[
       "The quest <b>\"Unerwartetes Geschenk\"</b> was changed so that the skill <b>\"Doppelsprung\"</b> is learned as the gift reward from <b>Bilwise</b>. <span style='color:var(--gdim)'>Context: This ties the double jump to a specific quest. The notes do not say how players obtained it before the patch.</span>",
       "<b>Damage taken by companion characters</b> has been reduced.",
-      "The <b>Power of the Axiom</b> could not be used during flight in <b>safe zones</b> — fixed.",
+      "The <b>Axiom Force</b> could not be used during flight in <b>safe zones</b> — fixed.",
       "You took damage when near the <b>Phantom Knights of the Forgotten General</b> as they appeared — fixed. <span style='color:var(--gdim)'>Context: The German version speaks of multiple Phantom Knights, the English version only of a single one.</span>",
       "The <b>ricochet shot effect of Archer Gloves</b> was not applied when firing <b>special arrows</b> — fixed.",
       "After using the <b>\"Lift\"</b> skill, a character was thrown in a different direction than the throwing motion indicated — fixed.",
@@ -1181,7 +1181,7 @@ const PATCHES=[
       "Oongka: description of the skill 'Ergreifen' adjusted to the equipped weapon",
       "Muskets and pistols can now be used while sliding",
       "Counter Stance: could wrongly be used with a flag equipped — fixed (no longer usable with a flag)",
-      "Power of the Axiom: improved soft lock-on usage; fixed input lock when summoning Black Star during Power of the Axiom (no input possible except movement/jump)"
+      "Axiom Force: improved soft lock-on usage; fixed input lock when summoning Black Star during Axiom Force (no input possible except movement/jump)"
     ]},
     {cat:"Quality of Life",items:[
       "Summoned pets now rest together with the character when the character lies down in a bed",
@@ -1365,7 +1365,7 @@ const PATCHES=[
       "Damiane and Oongka can now equip 'Mining Drill' and 'Chainsaw'",
       "Damiane/Oongka: Spirit recovery increase when leveling 'Fokus' did not work correctly — fixed",
       "'Explosive Evasion Shot' and 'Will of the Wind' improved — Special Arrows trigger more reliably",
-      "Wyvern can now be mounted directly via 'Power of the Axiom' (without 'Clamp')",
+      "Wyvern can now be mounted directly via 'Axiom Force' (without 'Clamp')",
       "Adjusted attack patterns of Golem monsters",
       "Oongka: cannonball consumption of 'Scatter Shot' while wall-clinging fixed; drill bonus yield while wall-clinging fixed",
       "Stamina cost of the Wyvern ground attack reduced"
@@ -1442,7 +1442,7 @@ const PATCHES=[
     ]},
     {cat:"Steuerung & UI",items:[
       "[Controller] Basic interaction (Y/Triangle) is no longer a long press in the 'Default' preset",
-      "[Controller] Power of the Axiom: buttons now freely remappable",
+      "[Controller] Axiom Force: buttons now freely remappable",
       "[Keyboard/Mouse] Save error with secondary key bindings fixed",
       "[Keyboard/Mouse] Archery/shooting competitions: character goes into aiming mode immediately",
       "Mission Dispatch menu: category tabs changed from region-based to mission-based",
@@ -1469,7 +1469,7 @@ const PATCHES=[
     {cat:"Fixes",items:[
       "Rematch: progress no longer reverted to an earlier state after a victory",
       "Some bosses damaged themselves when attacking — fixed",
-      "Fixed attack animations being interrupted with Power of the Axiom / Force Palm on a mount",
+      "Fixed attack animations being interrupted with Axiom Force / Force Palm on a mount",
       "Double jump triggered despite a single Vault input — fixed",
       "Vault could not be used as a counter — fixed",
       "Fixed incorrect attack power calculation for Kliff's 'Phantom Strike' and Damiane's 'Retribution'",
@@ -1765,13 +1765,13 @@ const PATCHES=[
     ]},
     {cat:"Kampf & Steuerung",items:[
       "Teleportation now also possible while mounted, falling, swimming, or climbing",
-      "New skill 'Sky Kick of the Crow' (Kliff); Damiane/Oongka receive 'Power of the Axiom' and 'Veil of Wind'",
+      "New skill 'Sky Kick of the Crow' (Kliff); Damiane/Oongka receive 'Axiom Force' and 'Veil of Wind'",
       "Boss lock-on distance and mechanics improved"
     ]},
     {cat:"UI & Grafik",items:[
       "Chest/cave/Abyss icons show collection/exploration status; bulk grouping of items",
       "Intel Arc GPU support, Intel XeSS 3.0 + Frame Generation, AMD Anti-Lag 2; Enhanced Raytracing (PS5 Base/Xbox Series X)",
-      "New accessibility options: Minimum Font Size, fast forward up to 4x, expanded camera options, 'Weapon Display'"
+      "New options under \"Accessibility\": minimum font size (Minimum Font Size) and expanded camera options; under \"Language and Gameplay\": fast forward speed up to 4x plus display of the melee weapons and the ranged weapon (Weapon Display)"
     ]},
     {cat:"Hotfix 1.03.01 (12.04.)",items:[
       "Veil of the Wind: fixed projectiles bouncing off/disappearing (among others Xbox wireless controller)",
@@ -1794,7 +1794,7 @@ const PATCHES=[
       "Bank: The investment update display got stuck on 'Refreshing' — fixed (addendum to the revision of 04.04.2026, 05:00 UTC)"
     ]},
     {cat:"Grafik",items:[
-      "New option 'Headgear Visibility' (Always Show in Combat / Hide in Cutscenes / Always Hide)",
+      "New option \"Display Headgear\" (Headgear Visibility) with four settings: Always Show, Show in Combat, Hide in Cutscenes, Always Hide",
       "FSR quality improved (FSR SDK 2.2 on PC); PS5 Pro: PSSR Sharpen + Native AA; Xbox Series X: 4K upscaling in Performance Mode"
     ]}
   ]},
@@ -2291,7 +2291,7 @@ const ENEMIES={
  // DLC Charting the Unknown (09.11.2026): Meereskreaturen aus character.dlc_01 + knowledge.dlc_01; Notizen in eigenen Worten nach den Lexikontexten.
  // Drops und genaue Fundorte bewusst nur, wo belegt.
  meer:[
-  {name:"Giant Hydrothermal Salamander",de:"Giant Hydrothermal Salamander",region:"Großer Ozean (DLC), bei den Hydrothermalquellen der Tiefsee (Hydrothermalfeld, Großes Hydrothermalquellen-Areal)",drops:"Hide of the giant Hydrothermal Salamander (per item text from this animal; chance not confirmed)",note:"Ancient giant of the deep sea with pitch-black skin, bright yellow stripes, spikes and a thick carapace. Its skin is considered an especially heat-resistant material and is needed for shipbuilding in the DLC. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Giant Hydrothermal Salamander",de:"Giant Hydrothermal Salamander",region:"Großer Ozean (DLC), bei den Hydrothermalquellen der Tiefsee (Hydrothermalfeld, Großes Hydrothermalquellen-Areal)",drops:"Giant Hydrothermal Salamander Hide 1 to 2 (100%), Large Bone 5 to 10 (100%), Sturdy Hide 10 to 20 (100%), Tough Meat 5 to 10 (100%), Ancient Relic 1 to 3 (100%), Copper 50 to 100 (10%), Cylindrical Wooden Box 2 to 3 (5%)",note:"Ancient giant of the deep sea with pitch-black skin, bright yellow stripes, spikes and a thick carapace. Its skin is considered an especially heat-resistant material and is needed for shipbuilding in the DLC. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Hydrothermal Salamander",de:"Hydrothermal Salamander",region:"Großer Ozean (DLC), bei den Hydrothermalquellen der Tiefsee (Hydrothermalfeld, Großes Hydrothermalquellen-Areal)",drops:"—",note:"Smaller relative of the Giant Hydrothermal Salamander with a spiny back. Lives peacefully at the hot springs and camouflages itself almost perfectly with its rock-like skin. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Giant Manta Ray",de:"Giant Manta Ray",region:"Großer Ozean (DLC Charting the Unknown), Tiefen der Großen Korallenregion",drops:"—",note:"Giant ray whose fins are spread out like a cloak. Despite its enormous shadow, gentle per the game text. Not to be confused with the tameable Manta Ray and the Pink Manta Ray (see Mounts). Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Angel Shark",de:"Angel Shark",region:"Großer Ozean (DLC Charting the Unknown), Meeresgrund",drops:"—",note:"In the English game Angel Shark (German Engelhai), in the German game German \"Engelrochen\". Flat fish with wing-like fins: buries itself in the sand, lurks motionless and darts out in a flash when hunting. Source: DLC game texts (character/knowledge.dlc_01)."},
@@ -2299,18 +2299,18 @@ const ENEMIES={
   {name:"Eagle Ray",de:"Eagle Ray",region:"Großer Ozean (DLC Charting the Unknown)",drops:"—",note:"White-spotted ray that glides through the water like a bird of prey. Fends off attackers with the venomous stinger on its tail. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Megalodon",de:"Megalodon",region:"Großer Ozean (DLC Charting the Unknown), finstere Tiefen",drops:"—",note:"Giant shark that was thought to be extinct. Per the game text, no creature has survived its bite. The image is the encyclopedia image \"Giant Shark\" from the game files. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Kraken",de:"Kraken",region:"Großer Ozean (DLC Charting the Unknown), Tiefsee",drops:"—",note:"Massive creature with long arms that lurks in the deep sea. Anyone who dives too deep or past the map boundary is dragged into the depths by a Kraken in a cutscene once the countdown runs out (see DLC page, Diving). Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Sea Serpent",de:"Sea Serpent",region:"Großer Ozean (DLC Charting the Unknown), u. a. Seetangwald der Seeschlangengewässer",drops:"—",note:"Serpent-shaped sea creature that winds through the depths like a fish. Mentioned in Hotfix 2.04.02 as an enemy class in the ocean. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Sea Serpent",de:"Sea Serpent",region:"Großer Ozean (DLC Charting the Unknown): Seetangwald der Seeschlangengewässer, Korallenriffbeete, Korallenmeer, Felsgebiet, Meer der toten Korallen, Korallenregion und offener Ozean",drops:"Small Bone 1 (100%), Lean Meat 1 to 2 (100%), Poison 2 to 4 (100%)",note:"Serpent-shaped sea creature that winds through the depths like a fish. Mentioned in Hotfix 2.04.02 as an enemy class in the ocean. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Siren",de:"Siren",region:"Großer Ozean (DLC Charting the Unknown)",drops:"—",note:"Legendary sea creature that lures sailors into the depths with its song. Per the game text, hardly any witnesses have survived an encounter. Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Jellyfish",de:"Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"—",note:"Common jellyfish without bones or organs, also called \"living ghost\" in the game. Jellyfish count among the hazards when diving. Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Electric Jellyfish",de:"Electric Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"—",note:"Looks like a normal jellyfish, but discharges electricity through its tentacle tips. Even a light touch deals heavy damage. Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Venomous Jellyfish",de:"Venomous Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"—",note:"Highly venomous jellyfish, even being near it is dangerous. Properly prepared, a special ingredient per the game text. Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Giant Jellyfish",de:"Giant Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"—",note:"Ancient, giant jellyfish, called \"living giant ghost of the seas\" in the game. The DLC has the material Giant Jellyfish Skin. Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Giant Electric Jellyfish",de:"Giant Electric Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"—",note:"Much larger than the Electric Jellyfish, with extremely long tentacles. Its electric shocks paralyze sea creatures over a wide radius per the game text. Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Giant Venomous Jellyfish",de:"Giant Venomous Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"—",note:"Giant venomous jellyfish whose tentacles hang in the water like a deadly net. Even a brief touch can be lethal. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Jellyfish",de:"Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"Jellyfish Bell 1 (100%), Ancient Relic 1 (5%)",note:"Common jellyfish without bones or organs, also called \"living ghost\" in the game. Jellyfish count among the hazards when diving. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Electric Jellyfish",de:"Electric Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"Shocking Jellyfish Bell 1 (100%), Ancient Relic 1 (5%)",note:"Looks like a normal jellyfish, but discharges electricity through its tentacle tips. Even a light touch deals heavy damage. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Venomous Jellyfish",de:"Venomous Jellyfish",region:"Ozeane von Pywel (DLC)",drops:"Bitter Jellyfish Bell 1 (100%), Poison 1 to 2 (100%), Ancient Relic 1 (5%)",note:"Highly venomous jellyfish, even being near it is dangerous. Properly prepared, a special ingredient per the game text. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Giant Jellyfish",de:"Giant Jellyfish",region:"Seetangwald in der Belcross-See, Seetangwald der Seeschlangengewässer, Korallenregion, Große Korallenregion, Großes Felsgebiet, Großer Tiefseegraben (DLC)",drops:"Giant Jellyfish Skin 1 to 2 (100%), Jellyfish Bell 10 to 20 (100%), Ancient Relic 1 to 3 (30%), Cylindrical Wooden Box 1 (5%), Natural Pearl 1 (1%)",note:"Ancient, giant jellyfish, called \"living giant ghost of the seas\" in the game. The DLC has the material Giant Jellyfish Skin. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Giant Electric Jellyfish",de:"Giant Electric Jellyfish",region:"Tiefseegraben, Großer Tiefseegraben (DLC)",drops:"Giant Jellyfish Skin 1 to 2 (100%), Shocking Jellyfish Bell 10 to 20 (100%), Ancient Relic 1 to 3 (30%), Cylindrical Wooden Box 1 (5%), Natural Pearl 1 (1%)",note:"Much larger than the Electric Jellyfish, with extremely long tentacles. Its electric shocks paralyze sea creatures over a wide radius per the game text. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Giant Venomous Jellyfish",de:"Giant Venomous Jellyfish",region:"Meer der toten Korallen, Großes Felsgebiet (DLC)",drops:"Giant Jellyfish Skin 1 to 2 (100%), Bitter Jellyfish Bell 10 to 20 (100%), Poison 10 to 20 (100%), Ancient Relic 1 to 3 (30%), Cylindrical Wooden Box 1 (5%), Natural Pearl 1 (1%)",note:"Giant venomous jellyfish whose tentacles hang in the water like a deadly net. Even a brief touch can be lethal. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"King Crab",de:"King Crab",region:"Großer Ozean (DLC Charting the Unknown)",drops:"—",note:"Massive crab with a thick shell and huge claws, which it raises threateningly when in danger. Its meat is considered a delicacy. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Snow Crab",de:"Snow Crab",region:"Großer Ozean (DLC Charting the Unknown), kalter Meeresgrund",drops:"—",note:"Orange armored crab with long legs. Usually sluggish, but raises its sharp claws when threatened. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Coralback Crab",de:"Coralback Crab",region:"Großer Ozean (DLC Charting the Unknown), Korallenriffe",drops:"—",note:"Marine relative of the Stoneback Crab: entire coral colonies grow on its shell, making it almost impossible to spot in the reef. Source: DLC game texts (character/knowledge.dlc_01)."},
-  {name:"Pearl Moss Crocodile",de:"Pearl Moss Crocodile",fundort:"37 locations on the Pywel map; nearest named places: Marnis Drill Tower, Spearhead Monolith, Windcrest Fortress, South Gate of Dornwall, Marnis Aeronaut Research Base (distances 264 to around 3600 units).",drops:"—",note:"Moss-covered Crocodile with pearl-studded, stone-like skin. Lies in ambush pressed flat against rocks and strikes as soon as prey passes by. Source: DLC game texts (character/knowledge.dlc_01)."},
+  {name:"Pearl Moss Crocodile",de:"Pearl Moss Crocodile",fundort:"37 locations on the Pywel map; nearest named places: Marni's Drilling Rig, Spearhead Monolith, Fort Windridge, Thornbriar South Gate, Aeronautical Research Base (distances 264 m to around 3.6 km).",drops:"—",note:"Moss-covered Crocodile with pearl-studded, stone-like skin. Lies in ambush pressed flat against rocks and strikes as soon as prey passes by. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Hydrothermal Turtle",de:"Hydrothermal Turtle",region:"Großer Ozean (DLC), bei den Hydrothermalquellen der Tiefsee (Hydrothermalfeld, Großes Hydrothermalquellen-Areal)",drops:"—",note:"Turtle with a heat- and pressure-resistant shell, feeds on the small animals at the hot springs. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Pearl Octopus",de:"Pearl Octopus",region:"Großer Ozean (DLC), bei den Hydrothermalquellen der Tiefsee (Hydrothermalfeld, Großes Hydrothermalquellen-Areal)",drops:"—",note:"Red octopus that hides in warm rock crevices at the hot springs and snatches small crustaceans in a flash. Internal English name Pearl Octopus. Source: DLC game texts (character/knowledge.dlc_01)."},
   {name:"Scaly-Foot Snail",de:"Scaly-Foot Snail",region:"Großer Ozean (DLC), bei den Hydrothermalquellen der Tiefsee (Hydrothermalfeld, Großes Hydrothermalquellen-Areal)",drops:"—",note:"Deep-sea snail whose foot is armored with hard scales. Withstands extreme heat and high water pressure. Source: DLC game texts (character/knowledge.dlc_01)."},
@@ -2328,7 +2328,7 @@ const ENEMIES={
   {name:"Antumbra Order",region:"Ganz Pywel",drops:"Cloth Piece, Thin Hide; rare: Sword of Greed, Greymanes' Leather Helm",note:"Dark cult that blasphemes light and life and worships darkness with human sacrifices. Shrines throughout Pywel; promises 'equality and freedom through darkness'."},
   {name:"Bastier's Inquisitors",region:"Demeniss",drops:"Iron Ore, Copper Ore, Fleece, Captive's Cloth Armor; war dogs: Small Bone, Long Hair Hide, Fang",note:"Also known as Righteous Inquisitors (the individual enemies are called \"Righteous Inquisitor\" in questlog). The Righteous Tribunal, once founded to fight corruption, degenerated into Bastier's instrument of power — today it persecutes the people instead of protecting them."},
   {name:"Crow Brothers",region:"Demeniss",drops:"Cloth Piece, Thin Hide; rare: Greymanes' Leather Armor",note:"Followers of Draven, the Crowcaller. They learn his killing techniques, receive a share of his power and cast dark magic; they constantly crave their master's recognition."},
-  {name:"Flame Knights",region:"Demeniss (Flame Knights Castle, West)",drops:"Cloth Piece, Thin Hide, Light Copper Pouch (chance); per questlog drop table additionally: Iron Ore, Fleece, Copper Ore, Small Bone",note:"Fire-obsessed knights under the patronage of Lucian Bastier who occupy Flame Knights Castle in western Demeniss — they fight with fire-infused weapons and gunpowder; commanded by the optional boss Tristan the Flame Knight. [1.13.00: new special attacks received — details not yet documented.]"},
+  {name:"Flame Knights",region:"Demeniss (Flame Knights' Castle, West)",drops:"Cloth Piece, Thin Hide, Light Copper Pouch (chance); per questlog drop table additionally: Iron Ore, Fleece, Copper Ore, Small Bone",note:"Fire-obsessed knights under the patronage of Lucian Bastier who occupy Flame Knights' Castle in western Demeniss — they fight with fire-infused weapons and gunpowder; commanded by the optional boss Tristan the Flame Knight. [1.13.00: new special attacks received — details not yet documented.]"},
   {name:"Mistwood Hunters",region:"Pailune (Wayward Woods)",drops:"Sleep Arrow, Arrow Bundle, Packed Salt, Cloth Scraps",note:"Poachers who turn the forest spirits of the Wayward Woods into money — they hunt everything that moves and plunge the order of the forest into chaos."},
   {name:"Black Bears",region:"Pailune (Ashclaw Keep, Steinnfell Fortress u.a.; laut Boss-Einträgen auch im Raum Calphade)",drops:"Cloth Piece, Thin Hide; Chance: Elegant Carmine Helm Blueprint, Elegant Carmine Armor Blueprint, Small Staglord Banner Pike; Black Bear Siege Engine: Cogwheel, Lubricant",note:"Myurdin's faction — once, alongside the Greymanes, one of Pailune's strongest fighting forces, it cowardly murdered Jian and crushed the Greymanes; siege engines and Lava Bears in its arsenal. Officers are called 'Black Bear Vice Captain' in-game (questlog npc 1000303 and 1003110; listed in the wiki as miniboss 'Black Bear Captain', assignment to a specific fight is not confirmed)."},
   {name:"Lonely Jackals",region:"Pailune (Hauptstadt)",drops:"Cloth Piece, Thin Hide, Light Copper Pouch (chance); Paulus additionally: Beer, Jerky, Arrow",note:"Ludvig's faction — once lived alongside the Greymanes, swore allegiance to the Black Bears after the Greymanes were driven out, and has since ruthlessly oppressed the population of the capital."},

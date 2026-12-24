@@ -66,6 +66,8 @@ const NAMEN_WIE_RESTWORT = [
   // Händler Norden, Provisioner's Shop in Kharonso (questlog, d02 DYES Silver Grey Dye): "Vendor Norden",
   // "Vendors: Alden (8 Copper), Berto (8 Copper), Norden (8 Copper)", "Sold by Norden"
   { name: "Norden", re: /(\b[Vv]endors?:?\s+(?:[A-Z][A-Za-z']+ \([^()]*\),\s+)*|\bSold by )Norden\b/g, anfang: true },
+ // Derselbe Händler in der alphabetischen Namensliste der heiratbaren Personen (d13 ROM_NPCS, 24.12.2026)
+ { name: "Norden", re: /(\bNita, )Norden\b(?=, Aldwin\b)/g, anfang: false },
 ];
 
 // Zitat direkt nach "German"/"DE" (höchstens 25 Zeichen dazwischen, ohne Satzende), in " " „ “ “ ” ' ' ‚ ‘
