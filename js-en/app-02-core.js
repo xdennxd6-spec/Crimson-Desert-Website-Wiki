@@ -10102,8 +10102,11 @@ async function initVisitorCount(){
   _vsAdminCheck();
   addEventListener("hashchange",()=>{ if(location.hash.startsWith("#zaehler=")) _vsAdminCheck(); });
   const sid=_vsSid();
+  // cd_vs: "0" = Besuch vom Server noch nicht bestätigt, "1" = bestätigt. Bis dahin trägt jede Anfrage hit=1, auch der
+  // Minuten-Ping (seit 30.12.2026). Vorher ging der Besuch verloren, wenn die erste Anfrage scheiterte oder die Seite
+  // vor der Antwort neu geladen wurde. Doppelt wird nichts: Der Server zählt eine Kennung nur beim ersten Mal.
   const newSess=!sessionStorage.getItem("cd_vs");
-  if(newSess) sessionStorage.setItem("cd_vs","1");
+  if(newSess) sessionStorage.setItem("cd_vs","0");
 
   // --- 1) SOFORTIGER localStorage-Baseline (funktioniert immer, nie "—") ---
   const day=_vsBerlinDay();
@@ -10117,9 +10120,9 @@ async function initVisitorCount(){
   _vsSet("sv-online", "1"); // mindestens man selbst
 
   // --- 2) Server-Werte holen und ueberschreiben (nur bei ok:true) ---
-  const fetchVisits=async(hit)=>{
+  const fetchVisits=async()=>{
     const qs=new URLSearchParams({sid});
-    if(hit) qs.set("hit","1");
+    if(sessionStorage.getItem("cd_vs")!=="1") qs.set("hit","1");
     const r=await fetch("/api/visits?"+qs.toString(),{
       method:"GET",
       headers:{ Accept:"application/json" },
@@ -10128,6 +10131,7 @@ async function initVisitorCount(){
     if(!r.ok) throw new Error("HTTP "+r.status);
     const d=await r.json();
     if(!d||d.ok!==true) throw new Error("bad payload");
+    sessionStorage.setItem("cd_vs","1");
     return d;
   };
 
@@ -10139,16 +10143,15 @@ async function initVisitorCount(){
     if(Number.isFinite(d.online)){ _vsSet("sv-online", _vsFmt(Math.max(1,d.online))); }
   };
 
-  // Nur bei NEUER Session inkrementieren (?hit=1), sonst read-only.
-  try{ apply(await fetchVisits(newSess)); }
+  try{ apply(await fetchVisits()); }
   catch{ /* Fehler -> localStorage-Fallback bleibt stehen, Felder sind gefuellt */ }
 
-  // --- 3) Praesenz-Ping alle 60 s (read-only, kein hit) haelt "Online" aktuell ---
+  // --- 3) Praesenz-Ping alle 60 s haelt "Online" aktuell und holt einen unbestaetigten Besuch nach ---
   // Nur solange der Tab sichtbar ist: versteckt = Pause (spart Anfragen und zaehlt
   // Hintergrund-Tabs nicht als "online"), wieder sichtbar = sofort einmal abfragen, dann
   // wieder im 60-s-Takt.
   const tick=async()=>{
-    try{ apply(await fetchVisits(false)); }
+    try{ apply(await fetchVisits()); }
     catch{ /* Ping-Fehler ignorieren, alte Werte stehen lassen */ }
   };
   const startPing=()=>{ if(!_vsPing) _vsPing=setInterval(tick,60000); };

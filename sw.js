@@ -1,6 +1,6 @@
 // Crimson Desert Guide — Service Worker
 // Network-First fuer index.html + data/*.js, Stale-while-Revalidate fuer Assets & CDN-Bilder
-const CACHE_VERSION = 'cd-guide-v81';
+const CACHE_VERSION = 'cd-guide-v82';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 // Bildvorrat seit 01.12.2026 mit festem Namen: ein Sprung von CACHE_VERSION löscht die Bilder der Besucher nicht mehr.
 // Bilder tragen Dateinamen/URLs ohne Versionsbezug und werden per Stale-while-Revalidate ohnehin aufgefrischt.
@@ -38,7 +38,7 @@ const CORE_ASSETS = [
   // 11/2026 (Performance-Paket): die ausgelagerten App-Blöcke aus js/app-*.js —
   // gleiche Behandlung wie data/*.js (network-first, ?v=-Prüfwert), sonst fehlen sie offline.
   './js/app-01-fundament.js?v=62065b00eb',
-  './js/app-02-core.js?v=79e37adaa4',
+  './js/app-02-core.js?v=8d4c02787f',
   './js/app-03-sync.js?v=65b3ea6cb2',
   './js/app-04-ruinen.js?v=0a812ea75d',
   './js/app-05-motion-kern.js?v=834da11c34',
