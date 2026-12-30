@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <script>if(!location.hash)history.replaceState(null,"","#sec=bosses");</script>
+<script>(function(c){function weg(){c.remove("cd-boot-seo");}c.add("cd-boot-seo");addEventListener("load",function(){setTimeout(weg,0);});setTimeout(weg,20000);})(document.documentElement.classList);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- MOTION 10/2026 · Bereich A: Kopf-Schnipsel (setzt html.cd-motion vor dem ersten Paint) -->
@@ -12,7 +13,7 @@
      Ist die Übersicht das Ziel, zeigt cd-boot-start sie samt statischem Kopf (#start-root) schon vorher und das Szenenbild lädt
      mit hoher Priorität. showSec() nimmt die Klasse beim ersten Aufruf wieder weg. -->
 <style>html.cd-boot-start #sec-start{display:block}html.cd-boot-start .sec.active:not(#sec-start){display:none}</style>
-<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
+<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else if(/^[a-z0-9-]+$/.test(h)&&document.documentElement.classList.contains('cd-boot-seo'))return;else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
 <meta name="google-site-verification" content="gukeBZhhWrukmK6bsMCEXmzfAC2fZpnOVxlKW6P6xGw">
 <title>Alle 100 Bosse in Crimson Desert: Liste &amp; Strategien</title>
 <meta name="description" content="Komplette Liste aller 100 Bosse in Crimson Desert: Region, Kapitel, Schwächen, Hinweise zum Parieren und Ausweichen, Drops und Kampf-Strategie für jeden Boss. Deutsch.">
@@ -48,6 +49,8 @@
 <link rel="stylesheet" href="app.css?v=8ec2e32006">
 <script src="consent.js?v=2"></script>
 <style id="seo-more-css">
+html.cd-boot-seo .seo-more{display:none}
+html.cd-boot-seo .sec.active{visibility:hidden;min-height:100vh}
 .seo-more{--bg:#0a0b12;--panel:rgba(20,22,38,.55);--panel-2:rgba(15,17,28,.62);--rail-bg:rgba(22,24,40,.5);
 --line:rgba(198,204,236,.16);--line-strong:rgba(198,204,236,.30);
 --ink-hi:#f2f0fb;--ink:#dcdcf0;--ink-dim:#a6a8c6;--ink-faint:#7d7fa0;
@@ -231,6 +234,7 @@ font-size:var(--fs-10);font-weight:700;text-transform:uppercase;letter-spacing:.
 .seo-more p.kg-miss{margin:4px 0 0;font-size:13px;color:var(--ink);background:rgba(255,90,68,.09);border-left:3px solid var(--red);border-radius:8px;padding:8px 11px}
 .seo-more p.kg-hint{margin:4px 0 0;font-size:13px;color:var(--ink-dim);background:rgba(198,204,236,.05);border-left:3px solid var(--line-strong);border-radius:8px;padding:8px 11px}
 .seo-more span.kg-unsure{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-family:var(--f-mono);font-size:var(--fs-10);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1a1204;background:var(--amber)}
+.seo-more ul.kg-namen{margin:10px 0 12px;padding-left:20px;font-size:14px;color:var(--ink-dim);columns:2 240px}
 .seo-more p.kg-spoiler{font-size:13.5px;color:var(--ink-dim);max-width:78ch;margin:12px 0 0}
 .seo-more article.card img.mnt-img{aspect-ratio:3/2;object-fit:cover}
 .seo-more details.mnt-notes>summary{cursor:pointer;font-family:var(--f-mono);font-size:var(--fs-11);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin-bottom:6px}
@@ -324,6 +328,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 .seo-more details.seo-daten>summary::after{content:"+";font-size:18px;color:var(--red);line-height:1}
 .seo-more details.seo-daten[open]>summary::after{content:"\2013"}
 .seo-more details.seo-daten>.seo-daten-in{padding:0 16px 16px}
+.seo-more .seo-herkunft{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:560px){.seo-more{padding:18px 14px 14px}.seo-more details.seo-daten>.seo-daten-in{padding:0 10px 12px}}
 </style>
 </head>
@@ -1024,7 +1029,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <aside class="seo-more" data-s="" aria-label="Mehr zu diesem Thema">
 <span class="seo-more-k">Mehr zu diesem Thema</span>
 <h2 class="seo-more-h1">Alle 100 Bosse in Crimson Desert</h2>
-<p class="lead">Diese Übersicht listet alle <strong>100 Bosse</strong> aus Crimson Desert mit Fundort, Kapitel, Schwäche, Empfehlung zum Parieren oder Ausweichen, Drops und einer kurzen Strategie. Aufgeteilt in Story-Bosse nach Kapitel und Bosse ohne festes Kapitel (überwiegend Fraktions- und Weltbosse, dazu Sanctum- und weitere optionale Bosse).</p>
+<p class="lead">Du suchst einen bestimmten Boss oder bereitest dich auf den nächsten Kampf vor? Hier stehen alle <strong>100 Bosse</strong> aus Crimson Desert auf einer Seite.</p>
 
 <p class="intro">Diese Übersicht führt alle 100 erfassten Bosse von Crimson Desert auf: 32 Story-Bosse in der Reihenfolge der Kapitel und 68 weitere Bosse ohne festes Kapitel, darunter Fraktions-, Welt-, Sanktum- und weitere optionale Gegner. Zu jedem Boss stehen Fundort, auslösende Quest, Schwäche, die empfohlene Reaktion (Blitz-Konter oder Schnelles Ausweichen), die Beute und eine kurze Strategie. Wo es für ein Feld keine belastbare Quelle gibt, fehlt die Zeile in der Karte, statt dass ein Wert erfunden wird. Die Seite eignet sich, um einzelne Kämpfe vorzubereiten; in der App lassen sich Bosse zusätzlich filtern, abhaken und mit Notizen versehen.</p>
 <p class="kontext">Die normalen Gegner der Regionen, also Wildtiere, besondere Kreaturen und Gegner-Fraktionen, stehen mit Region und Drops im <a href="/bestiarium">Bestiarium</a>. Die Werte der Waffen, die Bosse fallen lassen, findest du in der <a href="/waffen">Waffen-Datenbank</a>, und in welchem Kapitel ein Story-Boss wartet, zeigt der <a href="/kapitel-guide">Kapitel-Guide</a>.</p>
@@ -1681,6 +1686,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <summary>Haben alle Bosse in Crimson Desert eine Elementschwäche?</summary>
 <p>Nein. Nur bei 80 der 100 Bosse ist eine Schwäche dokumentiert, etwa ein Element wie Feuer. Bei den übrigen steht im Feld Schwäche ein Gedankenstrich, weil dazu keine belastbare Quelle vorliegt. Eine eigene Kampf-Strategie hat dagegen jeder der 100 Bosse.</p>
 </details>
+<p class="note seo-herkunft">Quellen: questlog.gg, Fextralife, game8, PowerPyx &middot; Fan-Projekt, kein offizielles Pearl-Abyss-Angebot &middot; <a href="/impressum">Impressum</a></p>
 </aside>
 <!--/seo-inhalt-->
   </section>
@@ -2655,10 +2661,10 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 </div>
 <script src="data/d00-de-namen.js?v=e1c6206a30" defer fetchpriority="low"></script>
 <script src="data/d01-weapons.js?v=45b5feeca7" defer fetchpriority="low"></script>
-<script src="data/d02-crafting.js?v=bcb18da8fe" defer fetchpriority="low"></script>
+<script src="data/d02-crafting.js?v=fa3a77cdb4" defer fetchpriority="low"></script>
 <script src="data/d03-main-quests.js?v=a2b4261956" defer fetchpriority="low"></script>
 <script src="data/d04-armor-imgs.js?v=ef4698af17" defer fetchpriority="low"></script>
-<script src="data/d05-fac-data.js?v=4b71ec32c8" defer fetchpriority="low"></script>
+<script src="data/d05-fac-data.js?v=78a5bdc210" defer fetchpriority="low"></script>
 <script src="data/d06-items.js?v=5e4743bc9f" defer fetchpriority="low"></script>
 <script src="data/d07-patches.js?v=67aff06dfc" defer fetchpriority="low"></script>
 <script src="data/d08-ruins-data.js?v=1584c23442" defer fetchpriority="low"></script>
@@ -2674,7 +2680,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <!-- LOES Ende -->
 <script src="data/d18-synthese-blaupausen.js?v=70f7d55e25" defer fetchpriority="low"></script>
 <script src="js/app-01-fundament.js?v=62065b00eb" defer></script>
-<script src="js/app-02-core.js?v=8d4c02787f" defer></script>
+<script src="js/app-02-core.js?v=ad0a8c3062" defer></script>
 
 
 <style>@media(max-width:480px){#guide-links{line-height:1.8}}</style>

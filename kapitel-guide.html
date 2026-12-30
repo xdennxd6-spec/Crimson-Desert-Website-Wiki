@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <script>if(!location.hash)history.replaceState(null,"","#sec=chapters");</script>
+<script>(function(c){function weg(){c.remove("cd-boot-seo");}c.add("cd-boot-seo");addEventListener("load",function(){setTimeout(weg,0);});setTimeout(weg,20000);})(document.documentElement.classList);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- MOTION 10/2026 · Bereich A: Kopf-Schnipsel (setzt html.cd-motion vor dem ersten Paint) -->
@@ -12,13 +13,13 @@
      Ist die Übersicht das Ziel, zeigt cd-boot-start sie samt statischem Kopf (#start-root) schon vorher und das Szenenbild lädt
      mit hoher Priorität. showSec() nimmt die Klasse beim ersten Aufruf wieder weg. -->
 <style>html.cd-boot-start #sec-start{display:block}html.cd-boot-start .sec.active:not(#sec-start){display:none}</style>
-<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
+<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else if(/^[a-z0-9-]+$/.test(h)&&document.documentElement.classList.contains('cd-boot-seo'))return;else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
 <meta name="google-site-verification" content="gukeBZhhWrukmK6bsMCEXmzfAC2fZpnOVxlKW6P6xGw">
 <title>Wie viele Kapitel hat Crimson Desert? Alle 12 in der Übersicht</title>
-<meta name="description" content="Crimson Desert hat 12 Kapitel plus Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und verpassbare Inhalte.">
+<meta name="description" content="Crimson Desert hat 12 Kapitel plus Prolog und Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und Verpassbares.">
 <link rel="canonical" href="https://crimson-desert-wiki.com/kapitel-guide">
 <meta property="og:title" content="Wie viele Kapitel hat Crimson Desert? Alle 12 in der Übersicht">
-<meta property="og:description" content="Crimson Desert hat 12 Kapitel plus Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und verpassbare Inhalte.">
+<meta property="og:description" content="Crimson Desert hat 12 Kapitel plus Prolog und Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und Verpassbares.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimson-desert-wiki.com/kapitel-guide">
 <meta property="og:site_name" content="Crimson Desert Wiki">
@@ -29,7 +30,7 @@
 <meta property="og:image:alt" content="Wie viele Kapitel hat Crimson Desert? Alle 12 in der Übersicht">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wie viele Kapitel hat Crimson Desert? Alle 12 in der Übersicht">
-<meta name="twitter:description" content="Crimson Desert hat 12 Kapitel plus Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und verpassbare Inhalte.">
+<meta name="twitter:description" content="Crimson Desert hat 12 Kapitel plus Prolog und Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und Verpassbares.">
 <meta name="twitter:image" content="https://crimson-desert-wiki.com/cd_assets/bosses/umbra-final.jpg">
 <meta name="theme-color" content="#0a0b12">
 <link rel="manifest" href="site.webmanifest">
@@ -39,7 +40,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="cd_assets/icons/favicon-16.png">
 <link rel="apple-touch-icon" href="cd_assets/icons/apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://crimson-desert-wiki.com/"},{"@type":"ListItem","position":2,"name":"Kapitel-Guide","item":"https://crimson-desert-wiki.com/kapitel-guide"}]},{"@type":"ItemList","name":"Alle Kapitel der Story von Crimson Desert","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kapitel 1: Prolog und Erste Begegnung"},{"@type":"ListItem","position":2,"name":"Kapitel 2: Goldene Gier"},{"@type":"ListItem","position":3,"name":"Kapitel 3: Heulender Hügel"},{"@type":"ListItem","position":4,"name":"Kapitel 4: Der Preis des Wissens"},{"@type":"ListItem","position":5,"name":"Kapitel 5: Ungebetener Gast"},{"@type":"ListItem","position":6,"name":"Kapitel 6: Risse im Schild"},{"@type":"ListItem","position":7,"name":"Kapitel 7: Heimkehr"},{"@type":"ListItem","position":8,"name":"Kapitel 8: Die Blutkrönung"},{"@type":"ListItem","position":9,"name":"Kapitel 9: Der Weise der Wüste"},{"@type":"ListItem","position":10,"name":"Kapitel 10: Gegenangriff"},{"@type":"ListItem","position":11,"name":"Kapitel 11: Realität und Wahrheit"},{"@type":"ListItem","position":12,"name":"Kapitel 12: Abysskreatur"},{"@type":"ListItem","position":13,"name":"Epilog: Journey's End"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie viele Kapitel hat Crimson Desert?","acceptedAnswer":{"@type":"Answer","text":"Der Kapitel-Guide führt 12 nummerierte Kapitel und einen Epilog, zusammen also 13 Einträge. Der Prolog ist dort kein eigener Eintrag, sondern gehört zum ersten Kapitel („Prolog und Erste Begegnung“). Die Hauptquest-Liste des Wiki zählt den Prolog dagegen als eigenen Abschnitt und kommt deshalb auf 14 Abschnitte: Prolog, zwölf Kapitel und Epilog. Das ist der Datenstand des Wiki, keine offizielle Angabe."}},{"@type":"Question","name":"Gibt es in Crimson Desert einen Epilog?","acceptedAnswer":{"@type":"Answer","text":"Ja, der Epilog „Ende der Reise“ ist im Wiki als letzter Eintrag geführt. Laut den Missionsbeschreibungen besteht er nur aus Lauf-, Dialog- und Cutscene-Quests ohne Bosskampf; der letzte Bosskampf der Story ist Umbra (Final) im letzten nummerierten Kapitel. Mit dem Abschluss von „Ein neuer Anfang“ gibt es die Gold-Trophäe „Expert Storyteller“."}},{"@type":"Question","name":"Welche Infos bekomme ich zu jedem Kapitel?","acceptedAnswer":{"@type":"Answer","text":"Jede Karte nennt den deutschen und englischen Titel, die Region, den oder die Bosse in Kampfreihenfolge, wichtige Key Items und Belohnungen, einen Tipp und, falls vorhanden, eine Warnung vor Verpassbarem. Regionsangaben mit geringerer Sicherheit sind als solche markiert; wo die Region nicht klar ist, entfällt die Zeile."}},{"@type":"Question","name":"Welche Kapitel enthalten verpassbare Inhalte?","acceptedAnswer":{"@type":"Answer","text":"In drei Kapiteln warnt der Guide vor Verpassbarem: Riesentritt (Watch & Learn im Duell gegen Matthias), Kraftfaust: Fokus (Observe-Hologramm auf dem Weg zum Scholastein-Institut) und ein manueller Spielstand vor dem Tor zum Verdorbenen Caliburn im letzten nummerierten Kapitel. Die betroffenen Karten tragen den Hinweis „Verpassbar“."}},{"@type":"Question","name":"Welche Bosse warten im letzten Kapitel?","acceptedAnswer":{"@type":"Answer","text":"Die Bosskette im letzten nummerierten Kapitel lautet laut Wiki: Verdorbener Caliburn, danach Myurdin, the Avatar of Umbra und zuletzt Umbra (Final). Für das True Ending müssen zusätzlich alle Voraussetzungen erfüllt sein, die das Wiki auf der Seite zum True Ending auflistet."}},{"@type":"Question","name":"Wo finde ich die einzelnen Quests der Kapitel?","acceptedAnswer":{"@type":"Answer","text":"Die Hauptquests jedes Kapitels mit Auslöser, Voraussetzung und Belohnung stehen in der Hauptquest-Liste des Wiki. Der Kapitel-Guide gibt dir die Übersicht pro Kapitel, die Hauptquest-Liste die Details pro Quest."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://crimson-desert-wiki.com/"},{"@type":"ListItem","position":2,"name":"Kapitel-Guide","item":"https://crimson-desert-wiki.com/kapitel-guide"}]},{"@type":"ItemList","name":"Alle Kapitel der Story von Crimson Desert","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kapitel 1: Prolog und Erste Begegnung"},{"@type":"ListItem","position":2,"name":"Kapitel 2: Goldene Gier"},{"@type":"ListItem","position":3,"name":"Kapitel 3: Heulender Hügel"},{"@type":"ListItem","position":4,"name":"Kapitel 4: Der Preis des Wissens"},{"@type":"ListItem","position":5,"name":"Kapitel 5: Ungebetener Gast"},{"@type":"ListItem","position":6,"name":"Kapitel 6: Risse im Schild"},{"@type":"ListItem","position":7,"name":"Kapitel 7: Heimkehr"},{"@type":"ListItem","position":8,"name":"Kapitel 8: Die Blutkrönung"},{"@type":"ListItem","position":9,"name":"Kapitel 9: Der Weise der Wüste"},{"@type":"ListItem","position":10,"name":"Kapitel 10: Gegenangriff"},{"@type":"ListItem","position":11,"name":"Kapitel 11: Realität und Wahrheit"},{"@type":"ListItem","position":12,"name":"Kapitel 12: Abysskreatur"},{"@type":"ListItem","position":13,"name":"Epilog: Ende der Reise"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie viele Kapitel hat Crimson Desert?","acceptedAnswer":{"@type":"Answer","text":"Crimson Desert hat 12 nummerierte Kapitel, dazu einen Prolog und einen Epilog. Der Kapitel-Guide fasst den Prolog mit dem ersten Kapitel zusammen („Prolog und Erste Begegnung“) und kommt so auf 13 Karten. Die Hauptquest-Liste führt Prolog und Epilog als eigene Abschnitte und zählt deshalb 14."}},{"@type":"Question","name":"Gibt es in Crimson Desert einen Epilog?","acceptedAnswer":{"@type":"Answer","text":"Ja, der Epilog „Ende der Reise“ ist im Wiki als letzter Eintrag geführt. Laut den Missionsbeschreibungen besteht er nur aus Lauf-, Dialog- und Cutscene-Quests ohne Bosskampf; der letzte Bosskampf der Story ist Umbra (Final) im letzten nummerierten Kapitel. Mit dem Abschluss von „Ein neuer Anfang“ gibt es die Gold-Trophäe „Expert Storyteller“."}},{"@type":"Question","name":"Welche Infos bekomme ich zu jedem Kapitel?","acceptedAnswer":{"@type":"Answer","text":"Jede Karte nennt den deutschen und englischen Titel, die Region, den oder die Bosse in Kampfreihenfolge, wichtige Key Items und Belohnungen, einen Tipp und, falls vorhanden, eine Warnung vor Verpassbarem. Regionsangaben mit geringerer Sicherheit sind als solche markiert; wo die Region nicht klar ist, entfällt die Zeile."}},{"@type":"Question","name":"Welche Kapitel enthalten verpassbare Inhalte?","acceptedAnswer":{"@type":"Answer","text":"In drei Kapiteln warnt der Guide vor Verpassbarem: Riesentritt (Watch & Learn im Duell gegen Matthias), Kraftfaust: Fokus (Observe-Hologramm auf dem Weg zum Scholastein-Institut) und ein manueller Spielstand vor dem Tor zum Verdorbenen Caliburn im letzten nummerierten Kapitel. Die betroffenen Karten tragen den Hinweis „Verpassbar“."}},{"@type":"Question","name":"Welche Bosse warten im letzten Kapitel?","acceptedAnswer":{"@type":"Answer","text":"Die Bosskette im letzten nummerierten Kapitel lautet laut Wiki: Verdorbener Caliburn, danach Myurdin, the Avatar of Umbra und zuletzt Umbra (Final). Für das True Ending müssen zusätzlich alle Voraussetzungen erfüllt sein, die das Wiki auf der Seite zum True Ending auflistet."}},{"@type":"Question","name":"Wo finde ich die einzelnen Quests der Kapitel?","acceptedAnswer":{"@type":"Answer","text":"Die Hauptquests jedes Kapitels mit Auslöser, Voraussetzung und Belohnung stehen in der Hauptquest-Liste des Wiki. Der Kapitel-Guide gibt dir die Übersicht pro Kapitel, die Hauptquest-Liste die Details pro Quest."}}]}]}
 </script>
 <!-- 11/2026 (Performance-Paket): data/*.js und die App-Blöcke (js/app-*.js) laden mit defer – der Parser läuft
      ohne Blockieren durch, alle Skripte werden parallel geholt und dann – exakt wie zuvor – in Dokumentreihenfolge
@@ -48,6 +49,8 @@
 <link rel="stylesheet" href="app.css?v=8ec2e32006">
 <script src="consent.js?v=2"></script>
 <style id="seo-more-css">
+html.cd-boot-seo .seo-more{display:none}
+html.cd-boot-seo .sec.active{visibility:hidden;min-height:100vh}
 .seo-more{--bg:#0a0b12;--panel:rgba(20,22,38,.55);--panel-2:rgba(15,17,28,.62);--rail-bg:rgba(22,24,40,.5);
 --line:rgba(198,204,236,.16);--line-strong:rgba(198,204,236,.30);
 --ink-hi:#f2f0fb;--ink:#dcdcf0;--ink-dim:#a6a8c6;--ink-faint:#7d7fa0;
@@ -231,6 +234,7 @@ font-size:var(--fs-10);font-weight:700;text-transform:uppercase;letter-spacing:.
 .seo-more p.kg-miss{margin:4px 0 0;font-size:13px;color:var(--ink);background:rgba(255,90,68,.09);border-left:3px solid var(--red);border-radius:8px;padding:8px 11px}
 .seo-more p.kg-hint{margin:4px 0 0;font-size:13px;color:var(--ink-dim);background:rgba(198,204,236,.05);border-left:3px solid var(--line-strong);border-radius:8px;padding:8px 11px}
 .seo-more span.kg-unsure{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-family:var(--f-mono);font-size:var(--fs-10);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1a1204;background:var(--amber)}
+.seo-more ul.kg-namen{margin:10px 0 12px;padding-left:20px;font-size:14px;color:var(--ink-dim);columns:2 240px}
 .seo-more p.kg-spoiler{font-size:13.5px;color:var(--ink-dim);max-width:78ch;margin:12px 0 0}
 .seo-more article.card img.mnt-img{aspect-ratio:3/2;object-fit:cover}
 .seo-more details.mnt-notes>summary{cursor:pointer;font-family:var(--f-mono);font-size:var(--fs-11);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin-bottom:6px}
@@ -324,6 +328,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 .seo-more details.seo-daten>summary::after{content:"+";font-size:18px;color:var(--red);line-height:1}
 .seo-more details.seo-daten[open]>summary::after{content:"\2013"}
 .seo-more details.seo-daten>.seo-daten-in{padding:0 16px 16px}
+.seo-more .seo-herkunft{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:560px){.seo-more{padding:18px 14px 14px}.seo-more details.seo-daten>.seo-daten-in{padding:0 10px 12px}}
 </style>
 </head>
@@ -983,7 +988,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
       <details class="cd-fold cd-spot r2b11-mech" data-s="belegstand der tasten welche tasten einzeln bestätigt sind und welche aus früherer recherche stammen. die xbox-spalte ist die übliche entsprechung der playstation-tasten (✕/a, ○/b, ▢/x, △/y, l1/lb, r1/rb, l2/lt, r2/rt, r3/rs, l3/ls) und nicht taste für taste aus dem spiel belegt. einzeln bestätigt sind parieren (l1 / lb / ctrl) und ausweichen (○ / b / alt) bei 8bittoast sowie essen (d-pad rechts / f3) und force palm (r3 / am pc laut powerpyx das mausrad, die tabelle führt mmb) bei powerpyx. nicht belegt sind axiom force (l3 / tab; powerpyx nennt l3 / tab nur für healing palm nach r3) und die übrigen pc-tasten (shift, leertaste, f, q, h); sie stammen aus früherer recherche. im spiel unter „shortcuts and input settings“ prüfen. einzelne konsolen-belegungen (lock-on-richtung, menü-tasten) können je nach quelle leicht abweichen." style="--cd-acc:var(--slate)"><summary><span class="cd-fold-ico" aria-hidden="true"><svg class="cd-i" aria-hidden="true" focusable="false"><use href="#cd-i-info"/></svg></span><span class="cd-fold-main"><h3 class="cd-fold-t">Belegstand der Tasten</h3><span class="cd-fold-lead">Welche Tasten einzeln bestätigt sind und welche aus früherer Recherche stammen.</span></span><span class="cd-fold-arr" aria-hidden="true"><svg class="cd-i" aria-hidden="true" focusable="false"><use href="#cd-i-chev"/></svg></span></summary><div class="cd-fold-body"><p>Die Xbox-Spalte ist die übliche Entsprechung der PlayStation-Tasten (✕/A, ○/B, ▢/X, △/Y, L1/LB, R1/RB, L2/LT, R2/RT, R3/RS, L3/LS) und nicht Taste für Taste aus dem Spiel belegt.</p><p>Einzeln bestätigt sind Parieren (L1 / LB / Ctrl) und Ausweichen (○ / B / Alt) bei 8BitToast sowie Essen (D-Pad rechts / F3) und Kraftfaust (R3 / am PC laut PowerPyx das Mausrad, die Tabelle führt MMB) bei PowerPyx.</p><p>Nicht belegt sind Macht des Axioms (L3 / Tab; PowerPyx nennt L3 / Tab nur für Healing Palm nach R3) und die übrigen PC-Tasten (Shift, Leertaste, F, Q, H); sie stammen aus früherer Recherche. Im Spiel unter „Shortcuts and Input Settings“ prüfen.</p><p>Einzelne Konsolen-Belegungen (Lock-On-Richtung, Menü-Tasten) können je nach Quelle leicht abweichen.</p></div></details>
     </div>
   </section>
-  <section class="sec active" id="sec-bosses">
+  <section class="sec" id="sec-bosses">
     <h2 class="sec-t"><span class="sec-sym">☠</span> Bosse</h2>
     <div class="stats-strip dr-a1-prog" role="group" aria-label="Dein Fortschritt">
       <span class="dr-a1-plbl">Dein Fortschritt</span>
@@ -1600,7 +1605,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
     </div>
     <div id="food-tb" class="fd-list"></div>
   </section>
-  <section class="sec" id="sec-chapters">
+  <section class="sec active" id="sec-chapters">
     <h2 class="sec-t"><span class="sec-sym">▤</span> Kapitel-Guide</h2>
     <section class="r2b3-jr cd-spot" id="qst-hero" aria-label="Story-Reise: Prolog, 12 Kapitel und Epilog"></section>
     <div class="r2b3-bar" id="ch-filter"></div>
@@ -1609,13 +1614,15 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <aside class="seo-more" data-s="" aria-label="Mehr zu diesem Thema">
 <span class="seo-more-k">Mehr zu diesem Thema</span>
 <h2 class="seo-more-h1">Alle 12 Kapitel in Crimson Desert: Übersicht der Story</h2>
-<p class="lead">Crimson Desert hat laut Wiki-Daten <strong>12 nummerierte Kapitel</strong> plus einen <strong>Epilog</strong>. Diese Übersicht führt jedes Kapitel mit Titel, Region, Boss, Key Items, Verpassbarem und Tipp auf. Der Prolog gehört zum ersten Kapitel.</p>
-<p class="intro">Die Story von Crimson Desert gliedert das Wiki in 12 nummerierte Kapitel und einen Epilog. Jede Karte dieser Übersicht nennt Titel, Region, die Bosse in Kampfreihenfolge, wichtige Key Items und einen Tipp. Verpassbares ist ausdrücklich markiert, und Angaben mit geringerer Sicherheit tragen einen Vermerk. Der Prolog gehört in diesem Guide zum ersten Kapitel. Die Karten enthalten Spoiler zu Bossen und Belohnungen.</p>
+<p class="lead">Crimson Desert hat <strong>12 Kapitel</strong>, dazu einen <strong>Prolog</strong> und einen <strong>Epilog</strong>:</p>
+<ul class="kg-namen"><li>Kapitel 1: Prolog und Erste Begegnung</li><li>Kapitel 2: Goldene Gier</li><li>Kapitel 3: Heulender Hügel</li><li>Kapitel 4: Der Preis des Wissens</li><li>Kapitel 5: Ungebetener Gast</li><li>Kapitel 6: Risse im Schild</li><li>Kapitel 7: Heimkehr</li><li>Kapitel 8: Die Blutkrönung</li><li>Kapitel 9: Der Weise der Wüste</li><li>Kapitel 10: Gegenangriff</li><li>Kapitel 11: Realität und Wahrheit</li><li>Kapitel 12: Abysskreatur</li><li>Epilog: Ende der Reise</li></ul>
+<p class="lead">Der Prolog steht in diesem Guide zusammen mit dem ersten Kapitel auf einer Karte.</p>
+<p class="intro">Jede Karte dieser Übersicht nennt Titel, Region, die Bosse in Kampfreihenfolge, wichtige Key Items und einen Tipp. Verpassbares ist ausdrücklich markiert, und Angaben mit geringerer Sicherheit tragen einen Vermerk.</p>
 <p class="kontext">Die einzelnen Quests jedes Kapitels mit Auslöser, Voraussetzung und Belohnung stehen in der <a href="/hauptquests">Hauptquest-Liste</a>, die Bosse mit Strategie in der <a href="/bosse">Boss-Übersicht</a>. Was du für das versteckte Ende zusätzlich brauchst, listet die <a href="/true-ending">True-Ending-Checkliste</a>. Im zweiten Kapitel bekommst du die Visione, mit der du gefundene Erinnerungen abspielst; wie du <a href="/geheimnisse">Erinnerungsfragmente findest</a>, steht bei den Geheimnissen.</p>
 
 <p class="note">In der App kannst du jedes Kapitel als abgeschlossen markieren und so deinen Story-Fortschritt abhaken.</p>
 <p class="note">Alle einzelnen Quests der Kapitel stehen in den <a href="/hauptquests">Hauptquests</a>, die Bosse mit Werten und Taktik in der <a href="/bosse">Bossliste</a>.</p>
-<p class="kg-spoiler">Spoiler-Hinweis: Die Karten nennen Bosse, Belohnungen und Story-Ereignisse der jeweiligen Kapitel. Der Prolog gehört in diesem Guide zum ersten Kapitel; die Hauptquest-Liste führt ihn dagegen als eigenen Abschnitt, daher zählt sie 14 Abschnitte.</p>
+<p class="kg-spoiler">Spoiler-Hinweis: Die Karten nennen Bosse, Belohnungen und Story-Ereignisse der jeweiligen Kapitel. Die Hauptquest-Liste führt Prolog und Epilog als eigene Abschnitte und zählt deshalb 14.</p>
 
 
 <details class="seo-daten"><summary>Komplette Liste zum Nachschlagen (13 Abschnitte)</summary><div class="seo-daten-in">
@@ -1691,7 +1698,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <ul class="stats"><li><b>Region:</b> Abyss <span class="kg-unsure">Zuordnung weniger sicher</span></li><li><b>Boss:</b> Corrupted Caliburn → Myurdin, the Avatar of Umbra → Umbra (Final)</li><li><b>Key Items:</b> Verzerrtes Urteil (Belohnung &#39;Ein Schatten in der Leere&#39;, Verdorbener Caliburn), True Ending wenn alle Voraussetzungen erfüllt</li></ul>
 <p class="kg-miss"><b>Verpassbar:</b> Manuellen Save vor dem Tor zum Verdorbenen Caliburn anlegen (Mission &#39;Ein Schatten in der Leere&#39;, Dimensionsrahmen): Wer nach dem ersten Boss das Spiel beendet, wird weit weggespawnt und kann das Tor nicht erneut betreten (PowerPyx); dieselbe Warnung steht bei PowerPyx in &#39;Blendende Dunkelheit&#39; (&#39;Give Up&#39; nicht wählen, Spiel nicht schließen)</p><p class="strat"><b>Tipp:</b> Caliburn: Schattenkopien ausweichen, bei Stillstand hinter ihn dodgen und Schwerangriff-Kombo. Umbra Final: auf Schwarzstern; Feuerbälle aufs Auge, bis die gelbe Stunleiste voll ist, dann abspringen und das Auge mit Kraftfaust treffen (2–3×).</p>
 </article></div>
-<h2 id="a-epilog-journeys-end">Epilog: Journey&#39;s End</h2>
+<h2 id="a-epilog-journeys-end">Epilog: Ende der Reise</h2>
 <div class="kg-list"><article class="card" id="kap-epilog">
 <p class="kg-en">Epilog · Englischer Titel: Journey&#39;s End</p>
 <ul class="stats"><li><b>Boss:</b> Kein Boss (laut den Missionsbeschreibungen nur Lauf-, Dialog- und Cutscene-Quests; der letzte Bosskampf ist Umbra (Final) in Kap. 12)</li><li><b>Key Items:</b> Gold-Trophäe/Achievement &#39;Expert Storyteller&#39; mit Abschluss von &#39;Ein neuer Anfang&#39; (offizielles Story-Ende); Lederrüstung des dunklen Vollstreckers (nur Damiane, von Countess Azerian im Azerian-Anwesen, Demeniss; Guide-Angabe); Axt der Apokalypse (Belohnung von &#39;Blendende Dunkelheit&#39;, Übergabe im Pailune-Epilog laut nerdschalk)</li></ul>
@@ -1703,7 +1710,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <h2 id="a-haeufige-fragen">Häufige Fragen (6)</h2>
 <details class="faq">
 <summary>Wie viele Kapitel hat Crimson Desert?</summary>
-<p>Der Kapitel-Guide führt 12 nummerierte Kapitel und einen Epilog, zusammen also 13 Einträge. Der Prolog ist dort kein eigener Eintrag, sondern gehört zum ersten Kapitel („Prolog und Erste Begegnung“). Die Hauptquest-Liste des Wiki zählt den Prolog dagegen als eigenen Abschnitt und kommt deshalb auf 14 Abschnitte: Prolog, zwölf Kapitel und Epilog. Das ist der Datenstand des Wiki, keine offizielle Angabe.</p>
+<p>Crimson Desert hat 12 nummerierte Kapitel, dazu einen Prolog und einen Epilog. Der Kapitel-Guide fasst den Prolog mit dem ersten Kapitel zusammen („Prolog und Erste Begegnung“) und kommt so auf 13 Karten. Die Hauptquest-Liste führt Prolog und Epilog als eigene Abschnitte und zählt deshalb 14.</p>
 </details>
 <details class="faq">
 <summary>Gibt es in Crimson Desert einen Epilog?</summary>
@@ -1725,6 +1732,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <summary>Wo finde ich die einzelnen Quests der Kapitel?</summary>
 <p>Die Hauptquests jedes Kapitels mit Auslöser, Voraussetzung und Belohnung stehen in der <a href="/hauptquests">Hauptquest-Liste</a> des Wiki. Der Kapitel-Guide gibt dir die Übersicht pro Kapitel, die Hauptquest-Liste die Details pro Quest.</p>
 </details>
+<p class="note seo-herkunft">Quellen: questlog.gg, Fextralife, game8, PowerPyx &middot; Fan-Projekt, kein offizielles Pearl-Abyss-Angebot &middot; <a href="/impressum">Impressum</a></p>
 </aside>
 <!--/seo-inhalt-->
   </section>
@@ -2114,10 +2122,10 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 </div>
 <script src="data/d00-de-namen.js?v=e1c6206a30" defer fetchpriority="low"></script>
 <script src="data/d01-weapons.js?v=45b5feeca7" defer fetchpriority="low"></script>
-<script src="data/d02-crafting.js?v=bcb18da8fe" defer fetchpriority="low"></script>
+<script src="data/d02-crafting.js?v=fa3a77cdb4" defer fetchpriority="low"></script>
 <script src="data/d03-main-quests.js?v=a2b4261956" defer fetchpriority="low"></script>
 <script src="data/d04-armor-imgs.js?v=ef4698af17" defer fetchpriority="low"></script>
-<script src="data/d05-fac-data.js?v=4b71ec32c8" defer fetchpriority="low"></script>
+<script src="data/d05-fac-data.js?v=78a5bdc210" defer fetchpriority="low"></script>
 <script src="data/d06-items.js?v=5e4743bc9f" defer fetchpriority="low"></script>
 <script src="data/d07-patches.js?v=67aff06dfc" defer fetchpriority="low"></script>
 <script src="data/d08-ruins-data.js?v=1584c23442" defer fetchpriority="low"></script>
@@ -2133,7 +2141,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <!-- LOES Ende -->
 <script src="data/d18-synthese-blaupausen.js?v=70f7d55e25" defer fetchpriority="low"></script>
 <script src="js/app-01-fundament.js?v=62065b00eb" defer></script>
-<script src="js/app-02-core.js?v=8d4c02787f" defer></script>
+<script src="js/app-02-core.js?v=ad0a8c3062" defer></script>
 
 
 <style>@media(max-width:480px){#guide-links{line-height:1.8}}</style>

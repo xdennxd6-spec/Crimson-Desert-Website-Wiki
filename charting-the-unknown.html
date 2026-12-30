@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <script>if(!location.hash)history.replaceState(null,"","#sec=dlc");</script>
+<script>(function(c){function weg(){c.remove("cd-boot-seo");}c.add("cd-boot-seo");addEventListener("load",function(){setTimeout(weg,0);});setTimeout(weg,20000);})(document.documentElement.classList);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- MOTION 10/2026 · Bereich A: Kopf-Schnipsel (setzt html.cd-motion vor dem ersten Paint) -->
@@ -12,7 +13,7 @@
      Ist die Übersicht das Ziel, zeigt cd-boot-start sie samt statischem Kopf (#start-root) schon vorher und das Szenenbild lädt
      mit hoher Priorität. showSec() nimmt die Klasse beim ersten Aufruf wieder weg. -->
 <style>html.cd-boot-start #sec-start{display:block}html.cd-boot-start .sec.active:not(#sec-start){display:none}</style>
-<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
+<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else if(/^[a-z0-9-]+$/.test(h)&&document.documentElement.classList.contains('cd-boot-seo'))return;else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
 <meta name="google-site-verification" content="gukeBZhhWrukmK6bsMCEXmzfAC2fZpnOVxlKW6P6xGw">
 <title>Charting the Unknown DLC: Schiffe, Inseln &amp; Guide</title>
 <meta name="description" content="Crimson Desert DLC Charting the Unknown: 18 Schiffe, 30 Schiffsteile, Inseln, Tauchen, Haie, Quests, Garten der Prüfungen und neue Ausrüstung.">
@@ -48,6 +49,8 @@
 <link rel="stylesheet" href="app.css?v=8ec2e32006">
 <script src="consent.js?v=2"></script>
 <style id="seo-more-css">
+html.cd-boot-seo .seo-more{display:none}
+html.cd-boot-seo .sec.active{visibility:hidden;min-height:100vh}
 .seo-more{--bg:#0a0b12;--panel:rgba(20,22,38,.55);--panel-2:rgba(15,17,28,.62);--rail-bg:rgba(22,24,40,.5);
 --line:rgba(198,204,236,.16);--line-strong:rgba(198,204,236,.30);
 --ink-hi:#f2f0fb;--ink:#dcdcf0;--ink-dim:#a6a8c6;--ink-faint:#7d7fa0;
@@ -231,6 +234,7 @@ font-size:var(--fs-10);font-weight:700;text-transform:uppercase;letter-spacing:.
 .seo-more p.kg-miss{margin:4px 0 0;font-size:13px;color:var(--ink);background:rgba(255,90,68,.09);border-left:3px solid var(--red);border-radius:8px;padding:8px 11px}
 .seo-more p.kg-hint{margin:4px 0 0;font-size:13px;color:var(--ink-dim);background:rgba(198,204,236,.05);border-left:3px solid var(--line-strong);border-radius:8px;padding:8px 11px}
 .seo-more span.kg-unsure{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-family:var(--f-mono);font-size:var(--fs-10);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1a1204;background:var(--amber)}
+.seo-more ul.kg-namen{margin:10px 0 12px;padding-left:20px;font-size:14px;color:var(--ink-dim);columns:2 240px}
 .seo-more p.kg-spoiler{font-size:13.5px;color:var(--ink-dim);max-width:78ch;margin:12px 0 0}
 .seo-more article.card img.mnt-img{aspect-ratio:3/2;object-fit:cover}
 .seo-more details.mnt-notes>summary{cursor:pointer;font-family:var(--f-mono);font-size:var(--fs-11);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin-bottom:6px}
@@ -324,6 +328,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 .seo-more details.seo-daten>summary::after{content:"+";font-size:18px;color:var(--red);line-height:1}
 .seo-more details.seo-daten[open]>summary::after{content:"\2013"}
 .seo-more details.seo-daten>.seo-daten-in{padding:0 16px 16px}
+.seo-more .seo-herkunft{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:560px){.seo-more{padding:18px 14px 14px}.seo-more details.seo-daten>.seo-daten-in{padding:0 10px 12px}}
 </style>
 </head>
@@ -983,7 +988,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
       <details class="cd-fold cd-spot r2b11-mech" data-s="belegstand der tasten welche tasten einzeln bestätigt sind und welche aus früherer recherche stammen. die xbox-spalte ist die übliche entsprechung der playstation-tasten (✕/a, ○/b, ▢/x, △/y, l1/lb, r1/rb, l2/lt, r2/rt, r3/rs, l3/ls) und nicht taste für taste aus dem spiel belegt. einzeln bestätigt sind parieren (l1 / lb / ctrl) und ausweichen (○ / b / alt) bei 8bittoast sowie essen (d-pad rechts / f3) und force palm (r3 / am pc laut powerpyx das mausrad, die tabelle führt mmb) bei powerpyx. nicht belegt sind axiom force (l3 / tab; powerpyx nennt l3 / tab nur für healing palm nach r3) und die übrigen pc-tasten (shift, leertaste, f, q, h); sie stammen aus früherer recherche. im spiel unter „shortcuts and input settings“ prüfen. einzelne konsolen-belegungen (lock-on-richtung, menü-tasten) können je nach quelle leicht abweichen." style="--cd-acc:var(--slate)"><summary><span class="cd-fold-ico" aria-hidden="true"><svg class="cd-i" aria-hidden="true" focusable="false"><use href="#cd-i-info"/></svg></span><span class="cd-fold-main"><h3 class="cd-fold-t">Belegstand der Tasten</h3><span class="cd-fold-lead">Welche Tasten einzeln bestätigt sind und welche aus früherer Recherche stammen.</span></span><span class="cd-fold-arr" aria-hidden="true"><svg class="cd-i" aria-hidden="true" focusable="false"><use href="#cd-i-chev"/></svg></span></summary><div class="cd-fold-body"><p>Die Xbox-Spalte ist die übliche Entsprechung der PlayStation-Tasten (✕/A, ○/B, ▢/X, △/Y, L1/LB, R1/RB, L2/LT, R2/RT, R3/RS, L3/LS) und nicht Taste für Taste aus dem Spiel belegt.</p><p>Einzeln bestätigt sind Parieren (L1 / LB / Ctrl) und Ausweichen (○ / B / Alt) bei 8BitToast sowie Essen (D-Pad rechts / F3) und Kraftfaust (R3 / am PC laut PowerPyx das Mausrad, die Tabelle führt MMB) bei PowerPyx.</p><p>Nicht belegt sind Macht des Axioms (L3 / Tab; PowerPyx nennt L3 / Tab nur für Healing Palm nach R3) und die übrigen PC-Tasten (Shift, Leertaste, F, Q, H); sie stammen aus früherer Recherche. Im Spiel unter „Shortcuts and Input Settings“ prüfen.</p><p>Einzelne Konsolen-Belegungen (Lock-On-Richtung, Menü-Tasten) können je nach Quelle leicht abweichen.</p></div></details>
     </div>
   </section>
-  <section class="sec active" id="sec-bosses">
+  <section class="sec" id="sec-bosses">
     <h2 class="sec-t"><span class="sec-sym">☠</span> Bosse</h2>
     <div class="stats-strip dr-a1-prog" role="group" aria-label="Dein Fortschritt">
       <span class="dr-a1-plbl">Dein Fortschritt</span>
@@ -1641,7 +1646,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
   </section>
 
   <!-- DLC „Charting the Unknown“ (31.10.2026): Inhalt per renderDlc() aus data/d12-dlc.js, Ausrüstung aus WEAPONS/ARMOR (Feld dlc) -->
-  <section class="sec" id="sec-dlc">
+  <section class="sec active" id="sec-dlc">
     <h2 class="sec-t"><span class="sec-sym">⚓</span> Charting the Unknown <span class="sec-t-en">DLC</span></h2>
     <div id="dlc-root"></div>
   <!--seo-inhalt-->
@@ -2640,6 +2645,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <summary>Welche neuen Waffen und Rüstungen bringt der DLC?</summary>
 <p>Pearl Abyss nennt keine Einzelnamen. Belegt sind unter anderem das Lumen-Schwert aus den Vergessenen Ozeanruinen, das Lumen-Langschwert als Abschlussbelohnung im Garten der Prüfungen, das Harpunengewehr aus der Reihe „Auf in eine größere Welt“ und die Void-Rüstung, deren Brustteil im Raum des Bosses Ritter der Leere liegt. Alle im Wiki eingetragenen DLC-Teile tragen auf den Seiten <a href="/waffen">Waffen</a> und <a href="/ruestungen">Rüstungen</a> das Etikett DLC.</p>
 </details>
+<p class="note seo-herkunft">Quellen: questlog.gg, Fextralife, game8, PowerPyx &middot; Fan-Projekt, kein offizielles Pearl-Abyss-Angebot &middot; <a href="/impressum">Impressum</a></p>
 </aside>
 <!--/seo-inhalt-->
   </section>
@@ -2990,10 +2996,10 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 </div>
 <script src="data/d00-de-namen.js?v=e1c6206a30" defer fetchpriority="low"></script>
 <script src="data/d01-weapons.js?v=45b5feeca7" defer fetchpriority="low"></script>
-<script src="data/d02-crafting.js?v=bcb18da8fe" defer fetchpriority="low"></script>
+<script src="data/d02-crafting.js?v=fa3a77cdb4" defer fetchpriority="low"></script>
 <script src="data/d03-main-quests.js?v=a2b4261956" defer fetchpriority="low"></script>
 <script src="data/d04-armor-imgs.js?v=ef4698af17" defer fetchpriority="low"></script>
-<script src="data/d05-fac-data.js?v=4b71ec32c8" defer fetchpriority="low"></script>
+<script src="data/d05-fac-data.js?v=78a5bdc210" defer fetchpriority="low"></script>
 <script src="data/d06-items.js?v=5e4743bc9f" defer fetchpriority="low"></script>
 <script src="data/d07-patches.js?v=67aff06dfc" defer fetchpriority="low"></script>
 <script src="data/d08-ruins-data.js?v=1584c23442" defer fetchpriority="low"></script>
@@ -3009,7 +3015,7 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 <!-- LOES Ende -->
 <script src="data/d18-synthese-blaupausen.js?v=70f7d55e25" defer fetchpriority="low"></script>
 <script src="js/app-01-fundament.js?v=62065b00eb" defer></script>
-<script src="js/app-02-core.js?v=8d4c02787f" defer></script>
+<script src="js/app-02-core.js?v=ad0a8c3062" defer></script>
 
 
 <style>@media(max-width:480px){#guide-links{line-height:1.8}}</style>

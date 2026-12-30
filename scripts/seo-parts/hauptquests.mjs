@@ -1,4 +1,4 @@
-// parts/hauptquests.mjs — Seite "Hauptquests" (MAIN_QUESTS, 14 Kapitel).
+// parts/hauptquests.mjs — Seite "Hauptquests" (MAIN_QUESTS, 14 Abschnitte: Prolog, 12 Kapitel, Epilog).
 //
 // Aufbau: CTA + Hinweis (wie jede Seite) -> Warnbox mit den verpassbaren
 // Quests (vorgezogen, analog side-quests.mjs und trophaeen.mjs) -> je ein <h2>
@@ -54,6 +54,9 @@ export function COUNT_CHECK(ctx) {
   };
 }
 
+// Nummerierte Kapitel ohne Prolog und Epilog (gleiche Zaehlung wie /kapitel-guide).
+const nummeriert = (MAIN_QUESTS) => MAIN_QUESTS.filter((c) => /^\d+$/.test(String(c.ch))).length;
+
 const alleQuests = (MAIN_QUESTS) => MAIN_QUESTS.flatMap((c) => c.quests);
 
 // Datenmengen, die die redaktionellen Texte in scripts/seo-content/ per
@@ -63,7 +66,8 @@ export function ZAHLEN(ctx) {
   const q = alleQuests(MAIN_QUESTS);
   return {
     anzahl: q.length,
-    kapitel: MAIN_QUESTS.length,
+    kapitel: nummeriert(MAIN_QUESTS),
+    abschnitte: MAIN_QUESTS.length,
     verpassbar: q.filter((x) => x.miss).length,
     unsicher: q.filter((x) => x.conf === "medium").length,
     bosse: MAIN_QUESTS.filter((c) => c.boss).length,
@@ -168,7 +172,7 @@ ${sections}`;
     title: `Alle ${q.length} Hauptquests in Crimson Desert: Reihenfolge & Belohnung`,
     desc: `Alle ${q.length} Hauptquests von Crimson Desert vom Prolog bis zum Epilog in Spielreihenfolge: wo jede Quest startet, was sie voraussetzt, was sie bringt und was verpassbar ist.`,
     h1: `Alle ${q.length} Hauptquests in Crimson Desert`,
-    lead: `Diese Übersicht listet alle <strong>${q.length} Hauptquests</strong> von Crimson Desert in Spielreihenfolge, aufgeteilt auf <strong>${MAIN_QUESTS.length} Kapitel</strong>, jeweils mit Auslöser, Voraussetzung, Belohnung und dem Bosskampf des Kapitels.`,
+    lead: `Crimson Desert hat <strong>${q.length} Hauptquests</strong>, verteilt auf <strong>${nummeriert(MAIN_QUESTS)} Kapitel</strong>, dazu Prolog und Epilog. Die Liste folgt der Spielreihenfolge und nennt zu jeder Quest Auslöser, Voraussetzung und Belohnung, dazu den Bosskampf des Kapitels.`,
     ogImage: "cd_assets/bosses/umbra-final.jpg",
     crumb: "Hauptquests",
     bodyHtml: body,

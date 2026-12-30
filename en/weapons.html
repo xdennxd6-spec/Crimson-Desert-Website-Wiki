@@ -15,7 +15,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
      Ist die Übersicht das Ziel, zeigt cd-boot-start sie samt statischem Kopf (#start-root) schon vorher und das Szenenbild lädt
      mit hoher Priorität. showSec() nimmt die Klasse beim ersten Aufruf wieder weg. -->
 <style>html.cd-boot-start #sec-start{display:block}html.cd-boot-start .sec.active:not(#sec-start){display:none}</style>
-<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
+<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else if(/^[a-z0-9-]+$/.test(h)&&document.documentElement.classList.contains('cd-boot-seo'))return;else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
 <meta name="google-site-verification" content="gukeBZhhWrukmK6bsMCEXmzfAC2fZpnOVxlKW6P6xGw">
 <title>Crimson Desert Weapons: All 571 Weapons with Stats &amp; Locations</title>
 <meta name="description" content="All 571 weapons in Crimson Desert with Attack, Critical Rate, Abyss Gear sockets, Refinement +0/+10 and where to find each one, plus vendors and recipes.">
@@ -1723,10 +1723,10 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 </div>
 <script src="data-en/d00-de-namen.js?v=67e3ddddff" defer fetchpriority="low"></script>
 <script src="data-en/d01-weapons.js?v=d871b1c8ae" defer fetchpriority="low"></script>
-<script src="data-en/d02-crafting.js?v=e6c5aa28c1" defer fetchpriority="low"></script>
+<script src="data-en/d02-crafting.js?v=0a52381b2f" defer fetchpriority="low"></script>
 <script src="data-en/d03-main-quests.js?v=4925b39911" defer fetchpriority="low"></script>
 <script src="data-en/d04-armor-imgs.js?v=97ce7b8f89" defer fetchpriority="low"></script>
-<script src="data-en/d05-fac-data.js?v=aa91589481" defer fetchpriority="low"></script>
+<script src="data-en/d05-fac-data.js?v=bb7eec3e7d" defer fetchpriority="low"></script>
 <script src="data-en/d06-items.js?v=7b68b4fee7" defer fetchpriority="low"></script>
 <script src="data-en/d07-patches.js?v=3f59b6619a" defer fetchpriority="low"></script>
 <script src="data-en/d08-ruins-data.js?v=9a1026e16e" defer fetchpriority="low"></script>
@@ -1742,7 +1742,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <!-- LOES Ende -->
 <script src="data-en/d18-synthese-blaupausen.js?v=319d84b357" defer fetchpriority="low"></script>
 <script src="js-en/app-01-fundament.js?v=d72175d7d0" defer></script>
-<script src="js-en/app-02-core.js?v=c88ddcd9ca" defer></script>
+<script src="js-en/app-02-core.js?v=f904dbac15" defer></script>
 
 
 <style>@media(max-width:480px){#guide-links{line-height:1.8}}</style>

@@ -118,7 +118,9 @@ ${schritte}
 ${val(q.rewards) ? `<p class="dq-rw"><b>Belohnungen der Reihe:</b> ${val(q.rewards)}</p>` : ""}${q.note ? `\n<p class="note">${val(q.note)}</p>` : ""}`;
   }).join("\n");
 
-  const toc = `<nav class="dq-toc" aria-label="Questreihen"><h2>Alle ${z.reihen} Questreihen</h2>
+  // Die h2 muss VOR dem <nav> stehen: gen-seo teilt den Inhalt an der ersten h2, ein vorher geöffnetes Element würde zerschnitten.
+  const toc = `<h2>Alle ${z.reihen} Questreihen</h2>
+<nav class="dq-toc" aria-label="Questreihen">
 <ol>${QUESTS.map((q) => `<li><a href="#dq-${slug(q.name)}">${esc(q.de || deN(q.name))}</a>${stepsOf(q).length ? ` <small>(${stepsOf(q).length} Schritte)</small>` : ""}</li>`).join("")}</ol></nav>`;
 
   const body = `

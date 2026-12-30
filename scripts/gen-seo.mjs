@@ -1190,7 +1190,8 @@ ${dlcNeu({ esc, slug }, {
     title: `Alle ${BOSSES.length} Bosse in Crimson Desert: Liste & Strategien`,
     desc: `Komplette Liste aller ${BOSSES.length} Bosse in Crimson Desert: Region, Kapitel, Schwächen, Hinweise zum Parieren und Ausweichen, Drops und Kampf-Strategie für jeden Boss. Deutsch.`,
     h1: `Alle ${BOSSES.length} Bosse in Crimson Desert`,
-    lead: `Diese Übersicht listet alle <strong>${BOSSES.length} Bosse</strong> aus Crimson Desert mit Fundort, Kapitel, Schwäche, Empfehlung zum Parieren oder Ausweichen, Drops und einer kurzen Strategie. Aufgeteilt in Story-Bosse nach Kapitel und Bosse ohne festes Kapitel (überwiegend Fraktions- und Weltbosse, dazu Sanctum- und weitere optionale Bosse).`,
+    // Nur ein kurzer Einstieg: Aufteilung und Felder der Karten nennt schon das Intro direkt darunter (intros.json).
+    lead: `Du suchst einen bestimmten Boss oder bereitest dich auf den nächsten Kampf vor? Hier stehen alle <strong>${BOSSES.length} Bosse</strong> aus Crimson Desert auf einer Seite.`,
     ogImage: "cd_assets/bosses/umbra-final.jpg",
     crumb: "Bosse",
     bodyHtml: body,
@@ -1471,7 +1472,7 @@ const CTX = {
   content: { trophaeen: SEO_TROPHAEEN },
   // extract(name): weitere Datenkonstanten fuer neue Module (seit 07.10.2026),
   // statt fuer jede Seite "data" oben zu erweitern. Wirft, wenn es sie nicht gibt.
-  helpers: { esc, has, imgSrc, slug, breadcrumbLd, SITE, CRAFT_CDN, extract },
+  helpers: { alsWort, esc, has, imgSrc, slug, breadcrumbLd, SITE, CRAFT_CDN, extract },
 };
 
 // ── App-Fassung der Seiten (01.11.2026) ───────────────────────────────────────
@@ -1522,6 +1523,8 @@ function cssBegrenzen(css, scope) {
   return out;
 }
 const SEO_MORE_CSS = `<style id="seo-more-css">
+html.cd-boot-seo .seo-more{display:none}
+html.cd-boot-seo .sec.active{visibility:hidden;min-height:100vh}
 ${cssBegrenzen(SHARED_CSS, ".seo-more")}
 .seo-more{margin:44px 0 8px;padding:22px 22px 18px;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;
 background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.62}
@@ -1533,8 +1536,15 @@ background:linear-gradient(180deg,rgba(255,90,68,.06),transparent 240px);color:v
 .seo-more details.seo-daten>summary::after{content:"+";font-size:18px;color:var(--red);line-height:1}
 .seo-more details.seo-daten[open]>summary::after{content:"\\2013"}
 .seo-more details.seo-daten>.seo-daten-in{padding:0 16px 16px}
+.seo-more .seo-herkunft{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:560px){.seo-more{padding:18px 14px 14px}.seo-more details.seo-daten>.seo-daten-in{padding:0 10px 12px}}
 </style>`;
+// Herkunftszeile am Ende des Blocks (27.12.2026): stand bis zum App-Umbau in der Fußzeile jeder Seite.
+const SEO_HERKUNFT = `<p class="note seo-herkunft">Quellen: questlog.gg, Fextralife, game8, PowerPyx &middot; Fan-Projekt, kein offizielles Pearl-Abyss-Angebot &middot; <a href="/impressum">Impressum</a></p>`;
+// Der Zielbereich ist im HTML schon aktiv. Bis die App ihn füllt, stünde der Block ganz oben und würde beim Start weit nach
+// unten geschoben (CLS bis 0,57, gemessen 27.12.2026). Dasselbe passiert mit dem noch leeren Gerüst des Bereichs (Filter,
+// Aufklapper). Mit JavaScript bleibt beides deshalb bis zum ersten showSec() ausgeblendet, ohne JavaScript ist es sofort da. Startet die App nicht, zeigt ihn load, spätestens nach 20 s der Timer.
+const SEO_BOOT = `<script>(function(c){function weg(){c.remove("cd-boot-seo");}c.add("cd-boot-seo");addEventListener("load",function(){setTimeout(weg,0);});setTimeout(weg,20000);})(document.documentElement.classList);</script>`;
 function appFassung(slugName) {
   const T = SEITEN_TEILE.get(slugName), ziel = APP_ZIEL[slugName];
   if (!T || !ziel) throw new Error(`App-Fassung: keine Teile oder kein Ziel für ${slugName}`);
@@ -1561,7 +1571,7 @@ function appFassung(slugName) {
   ersetze(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n${JSON.stringify(T.jsonld)}\n</script>`, "JSON-LD");
   // Die versteckte Hauptüberschrift der App (für Screenreader) nennt das Thema der Seite; sichtbar steht es im Block unten.
   ersetze(/<h1 class="vh">[\s\S]*?<\/h1>/, `<h1 class="vh">${esc(T.h1)}</h1>`, "h1");
-  ersetze(/<head>/, `<head>\n<script>if(!location.hash)history.replaceState(null,"","#${ziel}");</script>`, "head");
+  ersetze(/<head>/, `<head>\n<script>if(!location.hash)history.replaceState(null,"","#${ziel}");</script>\n${SEO_BOOT}`, "head");
   ersetze(/<\/head>/, `${SEO_MORE_CSS}\n</head>`, "/head");
 
   // Inhalt aufteilen: Einleitung und Hinweise (alles vor der ersten h2), DLC-Abschnitt, Fragen offen; Daten eingeklappt.
@@ -1587,8 +1597,15 @@ ${daten ? `<details class="seo-daten"><summary>Komplette Liste zum Nachschlagen 
 ${daten}
 </div></details>` : ""}
 ${faq}
+${SEO_HERKUNFT}
 </aside>
 ${SEO_ENDE}`;
+  // Zielbereich schon im ausgelieferten HTML aktiv (27.12.2026): index.html hat dort fest sec-bosses. Ohne oder vor dem
+  // Skript war sonst die Boss-Seite offen und der eigene Block unsichtbar. showSec setzt beim Start dieselbe Klasse.
+  ersetze(/<section class="sec active" id="sec-bosses">/, '<section class="sec" id="sec-bosses">', "aktiver Bereich sec-bosses");
+  const zielTag = new RegExp(`<section class="(sec(?: [^"]*)?)" id="sec-${secId}"`), zielM = zielTag.exec(a);
+  if (!zielM) throw new Error(`App-Fassung ${slugName}: Bereich sec-${secId} nicht gefunden`);
+  ersetze(zielTag, `<section class="${zielM[1]} active" id="sec-${secId}"`, `Bereich sec-${secId}`);
   // Ende des Bereichs: passendes </section>, verschachtelte <section> (z. B. in sec-crafting) mitgezählt
   const start = a.indexOf(`id="sec-${secId}"`);
   if (start < 0 || a.indexOf(`id="sec-${secId}"`, start + 1) >= 0) throw new Error(`App-Fassung ${slugName}: Bereich sec-${secId} nicht eindeutig`);
@@ -1645,7 +1662,8 @@ function eigenerInhalt(html) {
     eins(/<meta property="og:image" content="[^"]*">/),
     eins(/<script type="application\/ld\+json">[\s\S]*?<\/script>/),
     eins(/<h1 class="vh">[\s\S]*?<\/h1>/),
-    i >= 0 && j > i ? t.slice(i, j) : t,
+    // Die Herkunftszeile steht wortgleich auf jeder Seite und zählt nicht als eigener Inhalt.
+    i >= 0 && j > i ? t.slice(i, j).replace(/\n?<p class="note seo-herkunft">[\s\S]*?<\/p>/, "") : t,
   ].join("\n");
 }
 const geaendert = new Set(seiten.filter(([file, content]) => {

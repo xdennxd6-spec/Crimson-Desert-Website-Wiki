@@ -2662,7 +2662,7 @@ function showSec(id, opts){
   // querySelector-Selektor bauen -> SyntaxError. Darum hier auf '' normalisieren, damit der
   // bestehende !sec-Fallback (seit 10/2026 die Übersicht 'start') greift.
   if(id&&!/^[a-z0-9-]+$/.test(id))id='';
-  document.documentElement.classList.remove('cd-boot-start');
+  document.documentElement.classList.remove('cd-boot-start','cd-boot-seo'); // cd-boot-seo: Block „Mehr zu diesem Thema“ der SEO-Seiten, gesetzt von gen-seo
   const sec=document.getElementById('sec-'+id);
   // Registratur: das Nav-Item ist jetzt ein Konsolen-.leaf und existiert nur, wenn
   // sein Ressort gerade in der Konsole steht. Der Guard haengt deshalb NUR an der
@@ -2758,8 +2758,28 @@ function _applyTabParam(sec,tab){
   const btn=document.getElementById(pre+tab);
   if(btn&&btn.tagName==='BUTTON')btn.click();
 }
+// Direktlink auf eine Sprungmarke im Block „Mehr zu diesem Thema“ (z. B. /hexen#a-hexen): Bereich öffnen, in dem der Block steht,
+// Aufklapper öffnen und hinspringen. Ist der Bereich schon offen, springt der Browser selbst. Gibt false zurück, wenn es keine solche Marke ist.
+function _seoAnker(start){
+  const id=location.hash.slice(1);
+  if(!/^[a-z0-9-]+$/.test(id))return false;
+  const el=document.getElementById(id),block=el&&el.closest('.seo-more'),sec=block&&block.closest('.sec');
+  if(!sec)return false;
+  if(!start&&sec.classList.contains('active'))return true;
+  showSec(sec.id.replace(/^sec-/,''),{skipUrl:true});
+  if(typeof _cdGoOpen==='function')_cdGoOpen(el);
+  let bewegt=false;
+  const stopp=()=>{bewegt=true;};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(n=>window.addEventListener(n,stopp,{once:true,passive:true}));
+  const hin=()=>{if(bewegt||location.hash.slice(1)!==id)return;if(window.cdMotion)cdMotion.scrollTo(el,{immediate:true});else el.scrollIntoView({block:'start'});};
+  setTimeout(hin,60);
+  // Nach load noch einmal: Bilder und nachgeladene Teile darüber verschieben das Ziel
+  if(document.readyState!=='complete')window.addEventListener('load',()=>setTimeout(hin,250),{once:true});
+  return true;
+}
 function _applyUrlState(){
   const s=_readUrlState();
+  if(!s.sec&&!s.q&&_seoAnker())return;
   if(s.sec)showSec(s.sec,{skipUrl:true,keepSearch:!!s.q,insel:s.insel,ort:s.ort});
   if(s.sec&&s.tab)_applyTabParam(s.sec,s.tab);
   // R2 Fundament: #sec=x&go=<Eintrag> (cdGoHref, z. B. Mittelklick auf einen Sprung-Link) springt zum Eintrag
@@ -3574,8 +3594,18 @@ function _sresLabel(el){
 function _sresBuild(){
   // Ohne die spaeteren Datendateien gaebe es nur einen halben Index — dann lieber spaeter neu versuchen.
   if(typeof ensureAllRendered!=='function'||typeof autoSearchTags!=='function')return null;
-  if(typeof ensureAllRendered==='function')ensureAllRendered();
-  if(typeof autoSearchTags==='function')autoSearchTags(document);
+  /* Mehrere Bereiche lesen beim Rendern das Suchfeld (Checklisten zeigen dann Treffer statt der Liste). Steht dort schon
+     Text (Querverweis mit Suche, sehr schnelles Tippen), käme ein anderer Index heraus als bei leerem Feld und bliebe bis
+     zum Neuladen. Deshalb während des Aufbaus leeren und danach samt Schreibmarke zurücksetzen. */
+  const si=document.getElementById('si'),alt=si?si.value:'';
+  let von=null,bis=null;
+  if(alt){try{von=si.selectionStart;bis=si.selectionEnd;}catch(e){}si.value='';}
+  try{
+    ensureAllRendered();
+    autoSearchTags(document);
+  }finally{
+    if(alt){si.value=alt;if(von!=null)try{si.setSelectionRange(von,bis);}catch(e){}}
+  }
   const list=[],seen=new Set();
   document.querySelectorAll('.sec').forEach(sec=>{
     const secId=sec.id.replace(/^sec-/,'');
@@ -3962,18 +3992,9 @@ function _sresKeyPanel(ev){
         setTimeout(()=>{try{_sresEnsure();}catch(e){}},60);
       });
     }
-    /* Zusaetzlich in der Leerlaufzeit vorbereiten: Wer erst spaeter sucht, wartet dann
-       gar nicht. Auf Datensparsamkeit/2G wird der Aufbau nicht vorgezogen. */
-    const prefetch=()=>{
-      if(_SRES)return;
-      let skip=false;
-      try{const c=navigator.connection;if(c&&(c.saveData||/^(slow-)?2g$/.test(c.effectiveType||'')))skip=true;}catch(e){}
-      if(skip)return;
-      if(typeof requestIdleCallback==='function')requestIdleCallback(()=>{try{_sresEnsure();}catch(e){}},{timeout:5000});
-      else setTimeout(()=>{try{_sresEnsure();}catch(e){}},2500);
-    };
-    if(document.readyState==='complete')prefetch();
-    else window.addEventListener('load',prefetch,{once:true});
+    /* NIE wieder ohne Nutzeraktion aufbauen (Leerlauf, load, Timer), so war es vom 16.11. bis 27.12.2026:
+       Der Aufbau rendert ALLE Bereiche ins Dokument. Google sah dadurch auf jeder Unterseite dieselben rund
+       125.000 Wörter und brach vor dem eigenen Inhalt ab. verify-seo prüft das. */
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
@@ -9780,7 +9801,7 @@ function beschLaden(){
   if(typeof BESCHAFFUNG!=='undefined')return Promise.resolve(true);
   if(_beLaden)return _beLaden;
   _beLaden=new Promise(res=>{
-    const s=document.createElement('script');s.src='data-en/d14-beschaffung.js?v=214433072d';
+    const s=document.createElement('script');s.src='data-en/d14-beschaffung.js?v=6b3b9851b2';
     s.onload=()=>res(typeof BESCHAFFUNG!=='undefined');
     s.onerror=()=>{_beLaden=null;s.remove();res(false);};
     document.head.appendChild(s);
@@ -9803,8 +9824,9 @@ function inselnLaden(){
 function renderInseln(slug){
   if(typeof slug==='string')_inSoll=slug;
   const root=document.getElementById('inseln-root');if(!root)return;
-  if(!root.firstChild)root.innerHTML=cdNote('Loading island data.');
-  inselnLaden().then(ok=>{if(ok)inselnRender(root,_inSoll);else root.innerHTML=cdNote('Island data could not be loaded. Please reload the page.',{kind:'warn'});});
+  // Platz freihalten, bis die Daten da sind: sonst steht der Block darunter kurz oben und springt dann weit nach unten (CLS 0,40)
+  if(!root.firstChild){root.innerHTML=cdNote('Loading island data.');root.style.minHeight='100vh';}
+  inselnLaden().then(ok=>{root.style.minHeight='';root.style.display='none';void root.offsetHeight;root.style.display='';if(ok)inselnRender(root,_inSoll);else root.innerHTML=cdNote('Island data could not be loaded. Please reload the page.',{kind:'warn'});});
 }
 // Link aus dem Fundort-Fenster: Fenster schließen, Insel öffnen
 function inselGo(slug){
@@ -11495,7 +11517,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const urlState=_readUrlState();
   if(urlState.sec){
     _applyUrlState();
-  } else {
+  } else if(!_seoAnker(true)) {
     // Erstbesuch (kein Hash, kein cd_sec): Übersichtsseite statt Bosse (Navigations-Umbau 10/2026)
     const lastSec=localStorage.getItem('cd_sec')||'start';
     showSec(lastSec);

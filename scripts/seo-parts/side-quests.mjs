@@ -120,6 +120,13 @@ ${isReal(q.craft) ? `<p>${esc(q.craft)}</p>` : ""}
     .map((q) => `<a href="#${esc(rowId(q))}">${esc(deN(q.q))}</a> <span class="muted">(${esc(deT(q.region))})</span>`)
     .join(", ");
 
+  // Verpassbare Quests als Satzteil fuer den Lead: "A in Hernand sowie B, C und D in Pailune".
+  const missSatz = regions
+    .map((r) => [r, SIDE_QUESTS.filter((q) => q.miss && q.region === r).map((q) => deN(q.q))])
+    .filter(([, namen]) => namen.length)
+    .map(([r, namen]) => `${namen.length > 1 ? namen.slice(0, -1).join(", ") + " und " : ""}${namen[namen.length - 1]} in ${deT(r)}`)
+    .join(" sowie ");
+
   const body = `
 <a class="cta" href="${DEEPLINK}">Interaktive Nebenquest-Liste mit Fortschritt öffnen &rarr;</a>
 <p class="note">In der App hakst du jede Nebenquest ab, siehst deinen Fortschritt je Region und kannst alle Haken auf einmal zurücksetzen.</p>
@@ -147,7 +154,7 @@ ${sections}`;
     title: `Alle ${SIDE_QUESTS.length} Nebenquests in Crimson Desert: Guide & Belohnungen`,
     desc: `Alle ${SIDE_QUESTS.length} Nebenquests in Crimson Desert im Überblick: nach Region sortiert, mit Auslöser, Voraussetzung, Belohnung und ${missCount} verpassbaren Quests als Warnhinweis.`,
     h1: `Alle ${SIDE_QUESTS.length} Nebenquests in Crimson Desert`,
-    lead: `Diese Übersicht listet alle <strong>${SIDE_QUESTS.length} Nebenquests</strong> von Crimson Desert nach Region sortiert, jeweils mit Auslöser, Voraussetzung und Belohnung. <strong>${missCount} davon sind verpassbar</strong>; worauf es jeweils ankommt, steht im Tipp der Quest.`,
+    lead: `Von den <strong>${SIDE_QUESTS.length} Nebenquests</strong> in Crimson Desert sind <strong>${missCount} verpassbar</strong>${missCount ? `: ${esc(missSatz)}` : ""}. Alle Nebenquests stehen hier nach Region sortiert mit Auslöser, Voraussetzung und Belohnung.`,
     ogImage: "cd_assets/bosses/umbra-final.jpg",
     crumb: "Nebenquests",
     bodyHtml: body,

@@ -11,7 +11,7 @@
      Ist die Übersicht das Ziel, zeigt cd-boot-start sie samt statischem Kopf (#start-root) schon vorher und das Szenenbild lädt
      mit hoher Priorität. showSec() nimmt die Klasse beim ersten Aufruf wieder weg. -->
 <style>html.cd-boot-start #sec-start{display:block}html.cd-boot-start .sec.active:not(#sec-start){display:none}</style>
-<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
+<script>(function(){var s='',h=location.hash.replace(/^#/,''),m=/^sec-([a-z0-9-]+)$/.exec(h)||/(?:^|&)sec=([a-z0-9-]+)/.exec(h);if(m)s=m[1];else if(/^[a-z0-9-]+$/.test(h)&&document.documentElement.classList.contains('cd-boot-seo'))return;else{try{s=localStorage.getItem('cd_sec')||'';}catch(e){}}if((s||'start')!=='start')return;document.documentElement.classList.add('cd-boot-start');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='cd_assets/scenes/start-hd.webp';l.fetchPriority='high';document.head.appendChild(l);})();</script>
 <meta name="google-site-verification" content="gukeBZhhWrukmK6bsMCEXmzfAC2fZpnOVxlKW6P6xGw">
 <title>Crimson Desert Wiki Deutsch: Bosse, Waffen, Quests &amp; Guides</title>
 <meta name="description" content="Das deutsche Crimson Desert Wiki: 100 Bosse, 571 Waffen, alle Haupt- und Nebenquests, Ruinen-Lösungen, Crafting, Patch-Notes und True-Ending-Checkliste. Kostenlos.">
@@ -1735,10 +1735,10 @@
 </div>
 <script src="data/d00-de-namen.js?v=e1c6206a30" defer fetchpriority="low"></script>
 <script src="data/d01-weapons.js?v=45b5feeca7" defer fetchpriority="low"></script>
-<script src="data/d02-crafting.js?v=bcb18da8fe" defer fetchpriority="low"></script>
+<script src="data/d02-crafting.js?v=fa3a77cdb4" defer fetchpriority="low"></script>
 <script src="data/d03-main-quests.js?v=a2b4261956" defer fetchpriority="low"></script>
 <script src="data/d04-armor-imgs.js?v=ef4698af17" defer fetchpriority="low"></script>
-<script src="data/d05-fac-data.js?v=4b71ec32c8" defer fetchpriority="low"></script>
+<script src="data/d05-fac-data.js?v=78a5bdc210" defer fetchpriority="low"></script>
 <script src="data/d06-items.js?v=5e4743bc9f" defer fetchpriority="low"></script>
 <script src="data/d07-patches.js?v=67aff06dfc" defer fetchpriority="low"></script>
 <script src="data/d08-ruins-data.js?v=1584c23442" defer fetchpriority="low"></script>
@@ -1754,7 +1754,7 @@
 <!-- LOES Ende -->
 <script src="data/d18-synthese-blaupausen.js?v=70f7d55e25" defer fetchpriority="low"></script>
 <script src="js/app-01-fundament.js?v=62065b00eb" defer></script>
-<script src="js/app-02-core.js?v=8d4c02787f" defer></script>
+<script src="js/app-02-core.js?v=ad0a8c3062" defer></script>
 
 
 <style>@media(max-width:480px){#guide-links{line-height:1.8}}</style>

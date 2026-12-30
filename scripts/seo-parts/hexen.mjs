@@ -40,6 +40,17 @@ span.hx-slot{white-space:nowrap}
 const SYNTH_CDN = "cd_assets/ql";
 const SLOT_DE = { Weapon: "Waffe", Armor: "Rüstung", Both: "Waffe/Hand/Fuß" };
 
+// Wohnort je Hexe als Halbsatz fuer den Lead (Wortlaut wie in der FAQ "Wo finde ich die Hexen?").
+// Kommt in WITCHES eine Hexe dazu, bricht build() ab, statt sie im ersten Satz zu verschweigen.
+const WOHNORT = {
+  "Hexe Sylvia": "Sylvia in der Schattenflüsterhöhle nördlich von Hernand-Stadt",
+  "Hexe Elowen": "Elowen im Hexenhaus in den Alfonso-Ländereien im Süden von Hernand",
+  "Hexe Bari": "Bari in einer Hütte am Roten See beim Silberwolfberg in Pailune",
+  "Hexe Lyselia": "Lyselia in einer verborgenen Höhle südöstlich des Jijeong-Tempels im Schlangenmoor in Demeniss",
+  "Hexe Areciel": "Areciel in einem Haus auf halber Höhe einer Klippe westlich von Urdavah in der Crimson Desert",
+  "White Crow": "die Weiße Krähe in einem Baumhaus im Irrwald westlich von Pailune",
+};
+
 const clean = (n) => String(n || "").replace(/\s+\d+$/, "");
 const silber = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Silber`;
 
@@ -140,6 +151,11 @@ export function build(ctx) {
     throw new Error("hexen.mjs: Gruppierung deckt nicht alle Rezepte ab");
   }
 
+  const ohneOrt = W.filter((w) => !WOHNORT[w.name]).map((w) => w.name);
+  if (ohneOrt.length) throw new Error("hexen.mjs: WOHNORT fehlt für " + ohneOrt.join(", "));
+  const orte = W.map((w) => WOHNORT[w.name]);
+  const wohnorte = orte.slice(0, -1).join(", ") + " und " + orte[orte.length - 1];
+
   const amuletRow = (c) => {
     const m = SIGIL[clean(c.name)];
     if (!MOUNTS.some((x) => x.name === m.mount)) throw new Error(`hexen.mjs: Mount ${m.mount} nicht in MOUNTS`);
@@ -196,8 +212,8 @@ ${sonstigeSection}`;
     slugName: SLUG,
     title: `Alle ${z.hexen} Hexen in Crimson Desert finden: Wohnort & Rezepte`,
     desc: `Alle ${z.hexen} Hexen in Crimson Desert finden und freischalten: Wohnort und Dienste je Hexe, dazu ${z.rezepte} Synthese-Rezepte für Abyss Cores und Sigil-Amulette mit Zutaten.`,
-    h1: `Hexen-Guide: ${z.hexen} Hexen und ${z.rezepte} Synthese-Rezepte`,
-    lead: `Der Hexen-Guide zu Crimson Desert erklärt alle <strong>${z.hexen} Hexen</strong> mit Wohnort, Freischaltung, Diensten und Sanctum-Questlinie. Dazu stehen alle <strong>${z.rezepte} Synthese-Rezepte</strong> der Hexen-Werkstatt in Tabellen: ${z.stufen} Stufen-Cores, ${z.effektcores} Effekt-Cores, ${z.amulette} Sigil-Mount-Amulette und ${z.sonstige} sonstige Rezepte.`,
+    h1: `Alle ${z.hexen} Hexen in Crimson Desert: Fundorte und Rezepte`,
+    lead: `Die <strong>${z.hexen} Hexen</strong> in Crimson Desert findest du an diesen Orten: ${esc(wohnorte)}. Zu jeder Hexe steht hier, wie du sie freischaltest und welche Dienste und Questlinien belegt sind, dazu alle <strong>${z.rezepte} Synthese-Rezepte</strong> der Hexen-Werkstatt mit Zutaten.`,
     ogImage: null,
     crumb: "Hexen & Fusion",
     bodyHtml: body,

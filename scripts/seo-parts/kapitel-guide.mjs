@@ -11,7 +11,7 @@
 // Klammer am Ende (bei Kapitel 1 "Dead of Night / The First Encounter"). Die <h2> zeigt
 // "Kapitel N: Deutscher Titel"; der englische Titel steht als eigene Zeile in der Karte.
 // Beim Epilog besteht der deutsche Titel nur aus "Epilog", dort lautet die Ueberschrift
-// "Epilog: Journey's End".
+// "Epilog: Ende der Reise" (deN), die Sprungmarke bleibt a-epilog-journeys-end (data-anker).
 //
 // Sonderfaelle in den Feldern:
 //  - boss beim Epilog beginnt mit einem Gedankenstrich ("– (laut den Missionsbeschreibungen ...)"),
@@ -39,6 +39,7 @@ p.kg-en{margin:0;font-family:var(--f-mono);font-size:var(--fs-11-5);color:var(--
 p.kg-miss{margin:4px 0 0;font-size:13px;color:var(--ink);background:rgba(255,90,68,.09);border-left:3px solid var(--red);border-radius:8px;padding:8px 11px}
 p.kg-hint{margin:4px 0 0;font-size:13px;color:var(--ink-dim);background:rgba(198,204,236,.05);border-left:3px solid var(--line-strong);border-radius:8px;padding:8px 11px}
 span.kg-unsure{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-family:var(--f-mono);font-size:var(--fs-10);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1a1204;background:var(--amber)}
+ul.kg-namen{margin:10px 0 12px;padding-left:20px;font-size:14px;color:var(--ink-dim);columns:2 240px}
 p.kg-spoiler{font-size:13.5px;color:var(--ink-dim);max-width:78ch;margin:12px 0 0}
 `.trim();
 
@@ -90,8 +91,13 @@ export function build(ctx) {
 
   const heading = (c) => {
     const { de, en } = titelTeile(c.title);
-    return istEpilog(c) ? `Epilog: ${en || de}` : `Kapitel ${c.num}: ${de}`;
+    return istEpilog(c) ? `Epilog: ${deN(en || de)}` : `Kapitel ${c.num}: ${de}`;
   };
+
+  // Offene Namensliste im Lead, deutsche Titel ohne Klammerzusatz.
+  const namen = d.chapters.map((c) => {
+    return `<li>${esc(heading(c))}</li>`;
+  }).join("");
 
   const regionLi = (c) => {
     const r = d.region[String(c.num)];
@@ -121,14 +127,14 @@ ${miss}${tipp}
 </article>`;
   };
 
-  const abschnitte = d.chapters.map((c) => `<h2>${esc(heading(c))}</h2>
+  const abschnitte = d.chapters.map((c) => `<h2${istEpilog(c) ? ` data-anker="${esc(`Epilog: ${titelTeile(c.title).en}`)}"` : ""}>${esc(heading(c))}</h2>
 <div class="kg-list">${card(c)}</div>`).join("\n");
 
   const body = `
 <a class="cta" href="${DEEPLINK}">Kapitel-Guide mit Fortschritts-Tracking in der App öffnen &rarr;</a>
 <p class="note">In der App kannst du jedes Kapitel als abgeschlossen markieren und so deinen Story-Fortschritt abhaken.</p>
 <p class="note">Alle einzelnen Quests der Kapitel stehen in den <a href="/hauptquests">Hauptquests</a>, die Bosse mit Werten und Taktik in der <a href="/bosse">Bossliste</a>.</p>
-<p class="kg-spoiler">Spoiler-Hinweis: Die Karten nennen Bosse, Belohnungen und Story-Ereignisse der jeweiligen Kapitel. Der Prolog gehört in diesem Guide zum ersten Kapitel; die Hauptquest-Liste führt ihn dagegen als eigenen Abschnitt, daher zählt sie ${z.hq} Abschnitte.</p>
+<p class="kg-spoiler">Spoiler-Hinweis: Die Karten nennen Bosse, Belohnungen und Story-Ereignisse der jeweiligen Kapitel. Die Hauptquest-Liste führt Prolog und Epilog als eigene Abschnitte und zählt deshalb ${z.hq}.</p>
 ${abschnitte}`;
 
   const jsonld = {
@@ -149,9 +155,12 @@ ${abschnitte}`;
     // Titel/Description am 24.10.2026 nachgeschaerft (Search Console: Klickrate 1,6 % bei Position 10,7):
     // Kapitelzahl plus Epilog vorn, konkreter Nutzen (Bosse, Verpassbares) statt "Übersicht & Guide".
     title: `Wie viele Kapitel hat Crimson Desert? Alle ${z.kapitel} in der Übersicht`,
-    desc: `Crimson Desert hat ${z.kapitel} Kapitel plus Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und verpassbare Inhalte.`,
+    desc: `Crimson Desert hat ${z.kapitel} Kapitel plus Prolog und Epilog. Die Übersicht nennt je Kapitel Region, Bosse in Kampfreihenfolge, Key Items, einen Tipp und Verpassbares.`,
     h1: `Alle ${z.kapitel} Kapitel in Crimson Desert: Übersicht der Story`,
-    lead: `Crimson Desert hat laut Wiki-Daten <strong>${z.kapitel} nummerierte Kapitel</strong> plus einen <strong>Epilog</strong>. Diese Übersicht führt jedes Kapitel mit Titel, Region, Boss, Key Items, Verpassbarem und Tipp auf. Der Prolog gehört zum ersten Kapitel.`,
+    // Der Lead steht in <p class="lead">; fuer die Liste wird der Absatz geschlossen und danach neu geoeffnet.
+    lead: `Crimson Desert hat <strong>${z.kapitel} Kapitel</strong>, dazu einen <strong>Prolog</strong> und einen <strong>Epilog</strong>:</p>
+<ul class="kg-namen">${namen}</ul>
+<p class="lead">Der Prolog steht in diesem Guide zusammen mit dem ersten Kapitel auf einer Karte.`,
     ogImage: null,
     crumb: "Kapitel-Guide",
     bodyHtml: body,

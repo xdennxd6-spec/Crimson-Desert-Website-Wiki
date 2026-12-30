@@ -260,6 +260,35 @@ console.log(`\n[Pruefwerte der Datendateien]`);
   }
 }
 
+// 27.12.2026: Der Suchindex rendert beim Aufbau ALLE Bereiche ins Dokument. Lief er im Leerlauf nach dem Laden, sah Google
+// auf jeder Seite dieselben rund 125.000 Wörter. Erlaubt ist er nur in den Suchfunktionen selbst und beim Fokus im Suchfeld.
+console.log(`\n[Suchindex nur auf Nutzeraktion]`);
+ok(appTexte.some(({ text }) => /classList\.remove\([^)]*'cd-boot-seo'/.test(text)), "showSec gibt den Block der SEO-Seiten frei (cd-boot-seo)");
+{
+  const ERLAUBT = new Set(["ensureAllRendered", "_sresBuild", "_sresEnsure", "_sresFind", "_doSearchImpl", "_searchOtherSections"]);
+  const quellen = [{ file: "index.html", text: fs.readFileSync(path.join(ROOT, "index.html"), "utf8") }, ...appTexte,
+    ...fs.readdirSync(path.join(ROOT, "data")).filter(f => f.endsWith(".js")).map(f => ({ file: "data/" + f, text: fs.readFileSync(path.join(ROOT, "data", f), "utf8") }))];
+  const verboten = [];
+  let fokus = 0;
+  for (const { file, text } of quellen) {
+    let fn = "", imFokus = false;
+    text.split(/\r?\n/).forEach((zeile, i) => {
+      // Funktionen der obersten Ebene beginnen in Spalte 0, eine schließende Klammer in Spalte 0 beendet sie
+      const kopf = /^(?:async )?\(?function (\w+)/.exec(zeile);
+      if (kopf) fn = kopf[1];
+      if (/^\s*si\.addEventListener\('focus',/.test(zeile)) imFokus = true;
+      if (/\b(?:ensureAllRendered|_sresEnsure|_sresBuild)\b\s*[(),;]/.test(zeile) && !/^\s*(?:\/\/|\/?\*)/.test(zeile)) {
+        if (fn === "_initSearchResults" && imFokus) fokus++;
+        else if (!ERLAUBT.has(fn)) verboten.push(`${file}:${i + 1}`);
+      }
+      if (/^\s*\}\);\s*$/.test(zeile)) imFokus = false;
+      if (/^\}/.test(zeile) || (kopf && /\}\s*$/.test(zeile))) fn = "";
+    });
+  }
+  ok(verboten.length === 0, `kein Aufbau des Suchindex ohne Nutzeraktion, z. B. im Leerlauf oder bei load (gefunden: ${verboten.join(", ") || "-"})`);
+  ok(fokus === 1, `js/app-02-core.js: Suchindex entsteht beim Fokus im Suchfeld (Stellen: ${fokus})`);
+}
+
 const titles = new Set(), descs = new Set();
 const refImgPaths = new Set();
 
@@ -288,6 +317,24 @@ for (const [file, exp] of Object.entries(pages)) {
   ok(/<link rel="canonical" href="https:\/\/crimson-desert-wiki\.com\//.test(c), "canonical gesetzt");
   const startZiel = exp.sec.replace(/^\/#sec-/, "sec=").replace(/^\/#/, "");
   ok(c.includes(`history.replaceState(null,"","#${startZiel}`), `öffnet beim Laden den App-Bereich (#${startZiel})`);
+  // 27.12.2026: genau der Zielbereich ist schon im HTML aktiv (nicht mehr sec-bosses aus index.html).
+  const sollSec = "sec-" + /^sec=([a-z0-9-]+)/.exec(startZiel)[1];
+  const aktiv = [...c.matchAll(/<section\b[^>]*>/g)].map((m) => m[0])
+    .filter((t) => { const k = ((/\sclass="([^"]*)"/.exec(t) || [])[1] || "").split(/\s+/); return k.includes("sec") && k.includes("active"); })
+    .map((t) => (/\sid="([^"]*)"/.exec(t) || [])[1]);
+  ok(aktiv.length === 1 && aktiv[0] === sollSec, `genau der Zielbereich ${sollSec} ist aktiv (gefunden: ${aktiv.join(", ") || "-"})`);
+  // Ein nicht passend geschlossenes Element im Block schließt fremde Behälter der App (27.12.2026: /dlc-quests, #main war 0 px breit).
+  const offen = []; let schief = "";
+  for (const m of seo.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/g)) {
+    if (/^(?:img|br|hr|wbr|input|source|col)$/.test(m[2])) continue;
+    if (!m[1]) offen.push(m[2]);
+    else { const l = offen.pop(); if (l !== m[2]) { schief = `</${m[2]}> schließt <${l || "-"}>`; break; } }
+  }
+  if (!schief && offen.length) schief = `nicht geschlossen: ${offen.join(", ")}`;
+  ok(!schief, `Elemente im Block sauber verschachtelt (${schief || "ok"})`);
+  // Maskierte HTML-Tags stehen für Besucher und Google als Quelltext im Satz.
+  const maskiert = seo.match(/&(?:amp;)?(?:lt|#0*60|#x0*3c);\/?[a-z][a-z0-9]*(?=[\s\/&>])[^<]{0,30}/gi) || [];
+  ok(maskiert.length === 0, `keine maskierten HTML-Tags im Block (gefunden: ${maskiert.length}${maskiert.length ? " -> " + maskiert.slice(0, 3).join(" | ") : ""})`);
 
   // JSON-LD valide?
   const ld = [...c.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -408,7 +455,9 @@ const ERLAUBTE_ZAHLEN = {
   "hauptquests.html": [N_MAIN_QUESTS, MAIN_QUESTS.length,
     zaehl(MAIN_QUESTS.flatMap((c) => c.quests), (q) => q.miss),
     zaehl(MAIN_QUESTS.flatMap((c) => c.quests), (q) => q.conf === "medium"),
-    zaehl(MAIN_QUESTS, (c) => c.boss)],
+    zaehl(MAIN_QUESTS, (c) => c.boss),
+    // Intro und FAQ nennen die nummerierten Kapitel ohne Prolog und Epilog.
+    zaehl(MAIN_QUESTS, (c) => /^\d+$/.test(String(c.ch)))],
   // FAQ (faq.json) nennt die Gesamtzahl aller Patches und Aenderungen, dazu Patches, Aenderungen und
   // Kategorien der 2.x-Seite und die Zahl der 1.x-Patches; das Intro des Umbaus nennt die Zahl der
   // 2.x- und 1.x-Patches, das Datum des ersten 2.x-Patches (Enhanced) und "1.x" im Archivlink.
@@ -735,20 +784,26 @@ const SEITEN_MIT_WERKZEUG = ["bosse", "waffen", "ruestungen", "crafting",
   "der-weg-jenseits-des-sandsturms", "uralter-tempel", "jenseits-der-raender"];
 {
   const app = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
-  const appRumpf = app.slice(app.indexOf("</head>")).replace(/<h1 class="vh">[\s\S]*?<\/h1>/, "");
+  // Der aktive Bereich unterscheidet sich gewollt (oben je Seite geprüft), deshalb hier auf beiden Seiten ohne "active".
+  const ohneAktiv = (h) => h.replace(/(<section class="sec[^"]*?) active(?=[ "])/g, "$1");
+  const appRumpf = ohneAktiv(app.slice(app.indexOf("</head>")).replace(/<h1 class="vh">[\s\S]*?<\/h1>/, ""));
   for (const s of SEITEN_MIT_WERKZEUG) {
     const t = fs.readFileSync(path.join(ROOT, s + ".html"), "utf8").replace(/\r\n/g, "\n");
     const start = /^[\s\S]*?<head>\n<script>(if\(!location\.hash\)history\.replaceState\(null,"","#[a-z0-9=&-]+"\);)<\/script>/.exec(t);
     let fehler = null;
     try { if (start) new Function(start[1]); } catch (e) { fehler = e.message; }
     ok(!!start && !fehler, `${s}.html: Start-Skript steht als erstes im <head> und kompiliert${fehler ? " — " + fehler : ""}`);
+    // 27.12.2026: Block bis zum App-Start ausgeblendet, sonst springt das Layout (CLS bis 0,57). Mit Rückfall, falls die App nicht startet.
+    const kopf = t.slice(0, t.indexOf("</head>"));
+    ok(/<script>\(function\(c\)\{[^<]*c\.add\("cd-boot-seo"\);addEventListener\("load",[^<]*setTimeout\(weg,\d+\);[^<]*<\/script>/.test(kopf) && kopf.includes("html.cd-boot-seo .seo-more{display:none}"),
+      `${s}.html: Block wartet auf den App-Start (cd-boot-seo) und hat einen Rückfall`);
     const si = t.indexOf("<!--seo-inhalt-->"), se = t.indexOf("<!--/seo-inhalt-->");
     const seo = si >= 0 && se > si ? t.slice(si, se) : "";
     ok(!!seo && !/<script/i.test(seo), `${s}.html: Seiteninhalt-Block vorhanden und ohne Skript`);
     const h2 = [...seo.matchAll(/<h2([^>]*)>/g)].filter((m) => !/seo-more-h1/.test(m[1]));
     const ohneId = h2.filter((m) => !/\sid="a-/.test(m[1])).length;
     ok(ohneId === 0, `${s}.html: alle ${h2.length} Abschnitte im Block mit Sprung-id (ohne id: ${ohneId})`);
-    const ohneBlock = t.slice(t.indexOf("</head>")).replace(/<!--seo-inhalt-->[\s\S]*?<!--\/seo-inhalt-->\n  /, "").replace(/<h1 class="vh">[\s\S]*?<\/h1>/, "");
+    const ohneBlock = ohneAktiv(t.slice(t.indexOf("</head>")).replace(/<!--seo-inhalt-->[\s\S]*?<!--\/seo-inhalt-->\n  /, "").replace(/<h1 class="vh">[\s\S]*?<\/h1>/, ""));
     ok(ohneBlock === appRumpf, `${s}.html: außerhalb von <head> und Block identisch mit index.html (App aktuell)`);
   }
 }
