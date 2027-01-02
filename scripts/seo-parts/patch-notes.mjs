@@ -131,7 +131,7 @@ export function buildSeite(ctx, archiv) {
   const { esc, slug, breadcrumbLd } = ctx.helpers;
   const seitenSlug = archiv ? ARCHIV_SLUG : SLUG;
   const spieler = (p) => {
-    const s = UMBAU && UMBAU_TEXT.spieler[p.ver];
+    const s = UMBAU && (p.tipp || UMBAU_TEXT.spieler[p.ver]);
     return s ? `<p class="pspieler"><b>Was heißt das für dich?</b> ${esc(s.replace(/^Für dich heißt das:\s*/, ""))}</p>` : "";
   };
 

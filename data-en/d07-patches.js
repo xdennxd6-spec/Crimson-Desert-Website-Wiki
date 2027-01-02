@@ -3,53 +3,53 @@
 // Datei laedt als klassisches Script-Tag (src) VOR dem Hauptscript in index.html.
 // Enthaelt: PATCHES, MINIGAMES, ENEMY_IMGS, ENEMIES, BEST_PH_PAL, NPC_PAL, QLG, NPC_IMGS, NPC_IMGS_CDN, NPCS
 const PATCHES=[
-  {ver:"2.07.03",date:"17.12.2026",size:"Hotfix for all platforms, released on 17.12.2026 at 11:40 UTC per the notice, i.e. 12:40 CET (boardNo 173), just under 12 hours after 2.07.02. 1 bug fix, no new content: a crash when moving the new Winter Festival Trees in the housing system. No download size, no build number.",features:[
-    {cat:"Fehlerbehebungen",items:[
+  {ver:"2.07.03",kurz:"Winter Festival tree crash fixed.",date:"17.12.2026",tipp:"You can move the Cozy Winter Festival Tree and the Dazzling Winter Festival Tree again. In Housing mode, look under Gardens for the trees and under Boxes for the gift stacks.",size:"Hotfix for all platforms, released on 17.12.2026 at 11:40 UTC per the notice, i.e. 12:40 CET (boardNo 173), just under 12 hours after 2.07.02. 1 bug fix, no new content: a crash when moving the new Winter Festival Trees in the housing system. No download size, no build number.",features:[
+    {cat:"Bug fixes",items:[
       "Fixed: In the <b>housing system</b>, the game occasionally crashed when moving the <b>Cozy Winter Festival Tree</b> (<em>Cozy Winter Festival Tree</em>) and the <b>Dazzling Winter Festival Tree</b> (<em>Dazzling Winter Festival Tree</em>). Both trees were only added with 2.07.02."
     ]},
-    {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 18.12. XBOX and Mac App Store were still in preparation). No download size, no build number.",
-      "Known issues: The official list (boardNo 68, checked 24.12.2026) no longer lists the Winter Festival Tree crash. Pearl Abyss removed the item without changing the list's timestamp (17.12.2026, 06:40 UTC). Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
+    {cat:"Platforms and source",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 02.01.2027; on 18.12. XBOX and Mac App Store were still in preparation). No download size, no build number.",
+      "Known issues: The official list (boardNo 68, checked 02.01.2027) no longer lists the Winter Festival Tree crash. Pearl Abyss removed the item without changing the list's timestamp (17.12.2026, 06:40 UTC). Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.07.03, Pearl Abyss, 17.12.2026 11:40 UTC (boardNo 173), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.07.02",date:"17.12.2026",size:"Hotfix for all platforms, released on 17.12.2026 at 00:00 UTC per the notice, i.e. 01:00 CET (boardNo 172; Steam 06:04 UTC). Despite the hotfix title it brings new features: Royal Trading every 3 days instead of 7 with new unlock conditions, Uriel, Grano and Varke easier to recruit, additional skills for Honorary Greymanes, 5 new back alley shops, Winter Festival decorations and 4 bug fixes. No download size, no build number.",features:[
-    {cat:"Königlicher Handel",items:[
+  {ver:"2.07.02",kurz:"Royal Trading every 3 in-game days.",date:"17.12.2026",tipp:"When Royal Trading opens, check the notice at the court first. It lists the requested goods, the price and the quantity limit. Pack only what you need. Back alley shops also buy unpackaged trade goods.",size:"Hotfix for all platforms, released on 17.12.2026 at 00:00 UTC per the notice, i.e. 01:00 CET (boardNo 172; Steam 06:04 UTC). Despite the hotfix title it brings new features: Royal Trading every 3 days instead of 7 with new unlock conditions, Uriel, Grano and Varke easier to recruit, additional skills for Honorary Greymanes, 5 new back alley shops, Winter Festival decorations and 4 bug fixes. No download size, no build number.",features:[
+    {cat:"Royal Trading",items:[
       "New unlock conditions for <b>Royal Trading</b> (<em>Royal Trading</em>), each permanent once met: <b>Varnia</b> after visiting the region for the first time, <b>Hernand</b> after the quest “The End of Greed” (<em>The End of Greed</em>), <b>Demeniss</b> after the quest “Bloodstained Throne” (<em>Bloodstained Throne</em>), <b>Delesyia</b> after the quest “Foreboding Shadow” (<em>Foreboding Shadow</em>).",
       "Royal Trading now opens every <b>3 days instead of 7</b>.",
       "A notification now appears when Royal Trading opens.",
       "Fixed: Royal Trading ended immediately if a quest was completed while it was open."
     ]},
-    {cat:"Graumähnen, Hinterhofläden und Möbel",items:[
+    {cat:"Greymanes, back alley shops and furniture",items:[
       "<b>Uriel</b>, <b>Grano</b> and <b>Varke</b>, who were previously hard to recruit, now appear near the places where their quests end: Uriel in <b>Senia</b> after “Missing Relic” (<em>Missing Relic</em>), Grano at the <b>Redfox Trading Post</b> (<em>Redfox Trading Post</em>) after “Broken Silence” (<em>Broken Silence</em>), Varke at <b>Torchlight Cabin</b> (<em>Torchlight Cabin</em>) after “Legendary Animals” (<em>Legendary Animals</em>).",
       "<b>Honorary Greymanes</b> (<em>Honorary Greymanes</em>) have gained additional skills such as logging and crafting.",
       "<b>Back alley shops</b> (<em>back alley shops</em>) carry new items and now also buy <b>unpackaged trade goods</b>. In addition, there are 5 new back alley shops. <span style='color:var(--gdim)'>The notice does not name their locations; they are on the Vendors page, card \"Five New Back Alley Shops\".</span>",
       "Some furniture shops now sell the <b>Cozy Winter Festival Tree</b> (<em>Cozy Winter Festival Tree</em>), the <b>Dazzling Winter Festival Tree</b> (<em>Dazzling Winter Festival Tree</em>) and <b>Gift Boxes</b> (<em>Gift Boxes</em>) for the housing system. <span style='color:var(--gdim)'>In the game, these are three stacks of gifts for the Winter Festival. Shops and prices are on the DLC page, card \"Winter Festival Furniture\".</span> A crash when moving the two trees was fixed with 2.07.03."
     ]},
-    {cat:"Weitere Fehlerbehebungen",items:[
+    {cat:"Additional bug fixes",items:[
       "Fixed: After taking part in the <b>Darkhooves Grand Prix</b> (<em>Darkhooves Grand Prix</em>), other horse races could no longer be won.",
       "Fixed: “Store selected items” (<em>Store selected items</em>) could not be used in private storage.",
       "Fixed: Bows, guns, ship cannons and similar weapons played no sound effects."
     ]},
-    {cat:"Plattformen und Quelle",items:[
-      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 24.12.2026; its successor 2.07.03 is available in the Mac App Store; on 17.12. XBOX was still in preparation). No download size, no build number.",
+    {cat:"Platforms and source",items:[
+      "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 02.01.2027; its successor 2.07.03 is available in the Mac App Store; on 17.12. XBOX was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) was updated on 17.12.2026 at 06:40 UTC. New on it: possible crashes when moving the two Winter Festival Trees (fixed with 2.07.03 and since removed from the list) and reef and shop icons that appear too small aboard a ship (DLC). Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.07.02, Pearl Abyss, 17.12.2026 00:00 UTC (boardNo 172), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.07.01",date:"11.12.2026",size:"Hotfix for all platforms, released on 11.12.2026 at 08:40 UTC per the notice, i.e. 09:40 CET (boardNo 168; Steam 08:43 UTC). 2 bug fixes, no new content: occasional crashes and the unnatural sound of the shotgun. No download size, no build number.",features:[
-    {cat:"Fehlerbehebungen",items:[
+  {ver:"2.07.01",kurz:"Crash and shotgun sound fixes.",date:"11.12.2026",tipp:"If the game occasionally crashes or the shotgun sounds off, check your game version. This hotfix addresses both problems.",size:"Hotfix for all platforms, released on 11.12.2026 at 08:40 UTC per the notice, i.e. 09:40 CET (boardNo 168; Steam 08:43 UTC). 2 bug fixes, no new content: occasional crashes and the unnatural sound of the shotgun. No download size, no build number.",features:[
+    {cat:"Bug fixes",items:[
       "Fixed: The game occasionally crashed.",
       "Fixed: The sound effects of the <b>shotgun</b> (<em>shotgun</em>) sounded unnatural."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 24.12.2026; the later hotfix 2.07.03 is available in the Mac App Store; on 11.12. XBOX was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) still shows the state of 10.12.2026, 05:20 UTC (checked 11.12.2026); none of the bugs fixed here were on it. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
       "Source: official patch notes version 2.07.01, Pearl Abyss, 11.12.2026 08:40 UTC (boardNo 168), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.07.00",date:"10.12.2026",size:"Regular patch for all platforms, released on 10.12.2026 at 04:55 UTC per the notice, i.e. 05:55 CET (boardNo 167; Steam 05:02 UTC). Without the title suffix “All Platforms Hotfix”. Around 60 items: important NPCs as wedding guests, castle construction in 7 in-game days, up to 100 Honorary Greymanes, new path tools and many fixes in the housing system and in “Free Building” mode, new sources for furniture, a changed ownership condition for Flame Knights' Castle as well as crash and quest fixes. No download size, no build number.",features:[
-    {cat:"Neue Inhalte und Verbesserungen",items:[
+  {ver:"2.07.00",kurz:"Castles take 7 in-game days to build.",date:"10.12.2026",tipp:"To claim Flame Knights' Castle, complete “A Memory Beyond Ashes”. Check your construction order after updating. The change in requirements can cancel an order already in progress. Allow 7 in-game days for construction.",size:"Regular patch for all platforms, released on 10.12.2026 at 04:55 UTC per the notice, i.e. 05:55 CET (boardNo 167; Steam 05:02 UTC). Without the title suffix “All Platforms Hotfix”. Around 60 items: important NPCs as wedding guests, castle construction in 7 in-game days, up to 100 Honorary Greymanes, new path tools and many fixes in the housing system and in “Free Building” mode, new sources for furniture, a changed ownership condition for Flame Knights' Castle as well as crash and quest fixes. No download size, no build number.",features:[
+    {cat:"New content and improvements",items:[
       "Important NPCs now attend a <b>wedding</b> as guests.",
       "Paths can be placed and demolished in more ways in the <b>housing system</b>.",
       "In <b>“Free Building”</b> mode, the horizontal position of doors and windows can now be adjusted more precisely.",
@@ -68,14 +68,14 @@ const PATCHES=[
       "The world map icon of the <b>Southern Quarry</b> is now a quarry icon.",
       "Items registered as housing furniture no longer show a house icon in the inventory and in tooltips."
     ]},
-    {cat:"Möbel, Burg der Flammenritter und Händler",items:[
+    {cat:"Furniture, Flame Knights' Castle and vendors",items:[
       "Furniture previously sold at the <b>Provisioner's Shop</b> (<em>Provisioner's Shop</em>) is now sold by furniture merchants.",
       "New sources for previously unobtainable furniture: <b>Timberham Wardrobe</b> (<em>Timberham Wardrobe</em>) from Vincent at the Timberham Sawmill furniture shop; <b>Slim-Legged Table</b> and <b>Rustic Wood Table</b> (<em>Slim-Legged Table, Rustic Wood Table</em>) from Eirik at the Beighen Furniture shop (German version: “Erik”); <b>The Sitting Lion</b> (<em>The Sitting Lion</em>) from Barnaby at the Salt Road Trading Post furniture shop.",
       "<b>Pailunese Chalice of Oaths</b> (<em>Pailunese Chalice of Oaths</em>) can be placed in the housing system with the matching knowledge.",
       "New ownership condition for <b>Flame Knights' Castle</b>: instead of the quest “From the Ashes” (<em>From the Ashes</em>), it is now the quest <b>“A Memory Beyond Ashes”</b> (<em>A Memory Beyond Ashes</em>). A castle construction already in progress may be cancelled as a result.",
       "Fixed: The <b>Cannon Blacksmith</b> left Flame Knights' Castle as soon as the housing system became available there, and his wares were then no longer obtainable. While he is at the castle, he sells the <b>Steel Blaster</b> (<em>Steel Blaster</em>) and the <b>Bismuth Two-Handed Cannon</b> (<em>Bismuth Two-Handed Cannon</em>); once the housing system is available, both can be bought at the Greymanes Equipment Shop or the Camp Equipment Shop, which can be placed in the castle."
     ]},
-    {cat:"Wohn-System und Freies Bauen: Fehlerbehebungen",items:[
+    {cat:"Bug fixes for Housing and Free Construction",items:[
       "Fixed: Fences only appeared in the “All” category of the housing system, not in their own category (English <em>fences</em>, the German version says “walls”).",
       "Fixed: Some placeable items such as shelters did not follow the cursor properly when moved.",
       "Fixed: After changing the room size and repainting the floor, the displayed cost sometimes differed from the amount actually paid.",
@@ -84,7 +84,7 @@ const PATCHES=[
       "Fixed (Free Building): “Registration required” notice when selecting a floor or ceiling; paths could not be placed despite sufficient Camp Funds; disappearing paths or an incorrect preview; resizing with the mouse not shown in the preview; valid positions marked red during continuous placement.",
       "Fixed: In some regions such as <b>Estra Island</b>, items placed in “Free Building” mode did not stay fixed in place."
     ]},
-    {cat:"Quests und Spielwelt: Fehlerbehebungen",items:[
+    {cat:"Quest and world fixes",items:[
       "Fixed: No loot appeared after defeating <b>Gwen Kraber</b> and liberating <b>Roothold</b> (<em>Roothold</em>).",
       "Fixed: The sub-mission “Build a Small Sailing Ship” of the mission <b>“A Call from Beyond the Horizon”</b> (<em>A Call from Beyond the Horizon</em>) sometimes could not be completed.",
       "Fixed: The quest <b>“Legendary Hunter”</b> did not progress after defeating Gareth and obtaining “Trace of the Legendary Hunter”, not even after raising trust with Gareth.",
@@ -97,7 +97,7 @@ const PATCHES=[
       "Fixed: <b>Weapon Throw</b> did not work properly with the <b>Lumen Sword</b> in the left hand.",
       "Fixed: [Oongka] Oongka's <b>Kuku Rocket Pack</b> swayed unnaturally when riding Blackstar, horses and other mounts."
     ]},
-    {cat:"Technik, Steuerung und UI",items:[
+    {cat:"Technical changes, controls and UI",items:[
       "Fixed: [PS5] Crash on the character loading screen when starting the game.",
       "Fixed: [XBOX Series S] Crash caused by memory issues while loading.",
       "Fixed: Save files with far-advanced progress could freeze while loading or interfere with movement and interactions.",
@@ -106,28 +106,28 @@ const PATCHES=[
       "Fixed: Icons of unlearned skills looked unnatural; iron chains sometimes swung unusually fast.",
       "Fixed localization errors in all languages."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch available now</em>. Mac App Store: <em>currently in preparation</em> (state of the notice when retrieved on 10.12.2026). No download size, no build number.",
       "Known issues: The official list (boardNo 68) was updated on 10.12.2026 at 05:20 UTC, 25 minutes after the patch. Pearl Abyss keeps the full list in the notice “Crimson Desert Known Issues” (boardNo 68).",
       "Source: official patch notes version 2.07.00, Pearl Abyss, 10.12.2026 04:55 UTC (boardNo 167), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.06.01",date:"30.11.2026",size:"Hotfix for all platforms, released on 30.11.2026 at 12:55 UTC per the notice, i.e. 13:55 CET (boardNo 164; Steam 12:57 UTC). 5 bug fixes, no new content: graphics (yellow tint in shadows, blurry pupils, blurry interaction UI), climbing without the DLC and the Drifting Boxes from pirate ships. No download size, no build number.",features:[
-    {cat:"Fehlerbehebungen",items:[
+  {ver:"2.06.01",kurz:"Climbing works again without the DLC.",date:"30.11.2026",tipp:"After sinking a pirate ship, you no longer need to enter the wreck to reach the Drifting Boxes. This fixes the bug that caused the reward to appear inside the ship.",size:"Hotfix for all platforms, released on 30.11.2026 at 12:55 UTC per the notice, i.e. 13:55 CET (boardNo 164; Steam 12:57 UTC). 5 bug fixes, no new content: graphics (yellow tint in shadows, blurry pupils, blurry interaction UI), climbing without the DLC and the Drifting Boxes from pirate ships. No download size, no build number.",features:[
+    {cat:"Bug fixes",items:[
       "Fixed: Yellow tones stood out too strongly in <b>shadows</b> (<em>noticeable yellow tint in shaded areas</em>).",
       "Fixed: Without the <b>DLC</b>, characters could not properly <b>climb</b> walls and other terrain objects.",
       "Fixed: The <b>interaction UI</b> was occasionally displayed blurry.",
       "Fixed: Characters' <b>pupils</b> appeared blurry in certain situations.",
       "Fixed: <b>\"Drifting Boxes\"</b> (<em>Drifting Box</em>), the reward for destroying a <b>pirate ship</b>, appeared inside the ship."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 01.12. the Mac App Store was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) still shows the status of 26.11.2026, 15:00 UTC (checked 01.12.2026); none of the bugs fixed here were on it. Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.06.01, Pearl Abyss, 30.11.2026 12:55 UTC (boardNo 164), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.06.00",date:"26.11.2026",size:"Regular patch for all platforms, released on 26.11.2026 at 12:20 UTC per the notice, i.e. 13:20 CET (boardNo 163; Steam secondary release not until 14:22 UTC). Without the title suffix \"Hotfix for all platforms\". Approx. 50 items, focused on an overhaul of the housing system: placeable items are registered once and can then be placed any number of times for Camp Funds, placement costs and facility levels were recalculated. Also the Dewhaven Shotgun at the vendor, upgradable cooking utensils, a toned-down Gigantified Titan and 24 bug fixes. No download size, no build number.",features:[
-    {cat:"Wohn-System und Aufstellgegenstände",items:[
+  {ver:"2.06.00",kurz:"Place extra furniture with Camp Funds.",date:"26.11.2026",tipp:"Register each furnishing once. You can then spend Camp Funds to place additional copies. Furniture you have already placed is registered automatically.",size:"Regular patch for all platforms, released on 26.11.2026 at 12:20 UTC per the notice, i.e. 13:20 CET (boardNo 163; Steam secondary release not until 14:22 UTC). Without the title suffix \"Hotfix for all platforms\". Approx. 50 items, focused on an overhaul of the housing system: placeable items are registered once and can then be placed any number of times for Camp Funds, placement costs and facility levels were recalculated. Also the Dewhaven Shotgun at the vendor, upgradable cooking utensils, a toned-down Gigantified Titan and 24 bug fixes. No download size, no build number.",features:[
+    {cat:"Housing and placeable items",items:[
       "<b>Placeable items</b> can now be placed without owning them: once registered, additional copies can be set up for <b>Camp Funds</b>. Furniture that is already placed is registered automatically.",
       "Anyone who had placed two or more copies of the same furniture gets the purchase price refunded in Camp Funds for all but one.",
       "<b>Rare placeable items</b> that were previously limited to one copy can also be placed multiple times after registration.",
@@ -140,20 +140,20 @@ const PATCHES=[
       "In the housing system, you can choose the area a <b>wallpaper</b> is applied to.",
       "If the housing system has multiple interaction targets, switch between them with the <b>D-pad</b>."
     ]},
-    {cat:"Weitere Inhalte",items:[
+    {cat:"Additional content",items:[
       "Items obtained via <b>Add-ons</b> can now be stored in the <b>Storage</b>.",
       "The <b>Visione items</b> sold in the shop have been recategorized from \"Key Items\" to \"Items\".",
       "The <b>\"Dewhaven Shotgun\"</b> (<em>Dewhaven Shotgun</em>) can now be bought from <b>Cannon Blacksmith Forrex</b> at the Rustfield Scrapyard in Dewhaven (<em>Rustfield Scrapyard, Dewhaven</em>).",
       "<b>Cooking utensil gear</b> received as a management reward can now be upgraded to the next tier.",
       "The remaining time until restock is now shown for the goods of the <b>Wagon Workshop</b>."
     ]},
-    {cat:"Steuerung, Kampf, Grafik, Lokalisierung",items:[
+    {cat:"Controls, combat, graphics and localization",items:[
       "Fixed: The acceleration of the <b>Propulsion Breathing Device</b> (<em>Propulsion Breathing Device</em>) did not adjust when the run button was rebound.",
       "The difficulty of the attack patterns of the <b>Gigantified Titan</b> (<em>Gigantified Titan</em>) was adjusted.",
       "New option: With <b>Frame Generation</b> enabled, the sharpness enhancement can be turned on or off.",
       "Fixed localization errors in all languages, improved translation quality overall."
     ]},
-    {cat:"Fehlerbehebungen",items:[
+    {cat:"Bug fixes",items:[
       "Fixed: Crew members went to the camp after an <b>Exploration Mission</b> if their number exceeded the ship's capacity.",
       "The unobtainable knowledge <b>\"Wagon Lamp\"</b> (<em>Wagon Lamp</em>) was removed from the knowledge list.",
       "Fixed: Some items appeared to overlap with the character's body.",
@@ -179,19 +179,19 @@ const PATCHES=[
       "A changed <b>voice language</b> only takes effect after quitting and restarting the game.",
       "Fixed: When discovering house plots in <b>Pragma</b> and on <b>Estra Island</b>, the associated outpost was not activated."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 27.11. the Mac App Store was still in preparation). No download size, no build number.",
       "Known issues: The official list (boardNo 68) was updated on 26.11.2026 at 15:00 UTC and counts 14 items in the German version, 13 in the English version. No longer listed are the incorrectly displayed faction quest information (fixed with 2.05.01) and the mount that disappears after the Garden of Trials. Pearl Abyss maintains the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.06.00, Pearl Abyss, 26.11.2026 12:20 UTC (boardNo 163), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.05.01",date:"19.11.2026",size:"Hotfix for all platforms, released on 19.11.2026 at 05:00 UTC, i.e. 06:00 CET (boardNo 161). 19 items: three improvements and 16 bug fixes, no new content. Focus areas are the inventory, cutscenes and equipment, several stuck quests, Free Build, and the UI display. No download size, no build number.",features:[
-    {cat:"Verbesserungen",items:[
+  {ver:"2.05.01",kurz:"Read treasure maps in your inventory.",date:"19.11.2026",tipp:"Select a treasure map or wanted poster in your inventory, open Details and choose Examine. For books, you need to have acquired the corresponding Knowledge first.",size:"Hotfix for all platforms, released on 19.11.2026 at 05:00 UTC, i.e. 06:00 CET (boardNo 161). 19 items: three improvements and 16 bug fixes, no new content. Focus areas are the inventory, cutscenes and equipment, several stuck quests, Free Build, and the UI display. No download size, no build number.",features:[
+    {cat:"Improvements",items:[
       "<b>Treasure maps, wanted posters, books</b> and other items can now be inspected directly in the inventory: \"Details\" > \"Inspect\". Books only if the knowledge of the respective book has already been obtained.",
       "When <b>dyeing</b> and <b>cutting hair</b>, the camera can be rotated by dragging with the mouse across the entire screen, no longer just in a partial area.",
       "The unnatural movement of the <b>upper body when starting to walk</b> was improved."
     ]},
-    {cat:"Fehlerbehebungen",items:[
+    {cat:"Bug fixes",items:[
       "Fixed: Some <b>underwater vehicles</b> did not accelerate when the control method (Movement) was set to \"Classic\".",
       "[Damiane] Fixed: <b>\"Skystep\"</b> (<em>Skystep</em>) occasionally did not execute properly.",
       "Fixed: <b>Kutum</b> did not attack in certain situations.",
@@ -209,17 +209,17 @@ const PATCHES=[
       "Fixed: Certain <b>map icons</b> were occasionally not displayed.",
       "Fixed: The information on <b>faction quests</b> was not displayed properly."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 20.11.2026). No download size, no build number.",
       "Known issues: The official list (boardNo 68) still shows the status of 13.11.2026, 08:10 UTC, with 15 items in the German version (checked 20.11.2026). One of them, the incorrectly displayed <b>faction quest information</b>, is reported as fixed in this patch and is still listed there. <span style='color:var(--gdim)'>Note: The list apparently was not updated for the patch; this says nothing about the bug itself.</span> Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.05.01, Pearl Abyss, 19.11.2026 05:00 UTC (boardNo 161), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.05.00",date:"13.11.2026",size:"First larger patch after the hotfix series for the DLC, released on 13.11.2026 at 05:50 UTC, i.e. 06:50 CET (boardNo 157; Steam secondary release 05:59 UTC). Without the title suffix \"Hotfix for all platforms\". The DLC \"Charting the Unknown\" is thus also released for Mac. 69 items: free building and housing system, diving, seafaring, quest blockers, \"Retry\" from the last phase for three bosses, Leviathan's Scale on Bergel Island, the Harpoon Gun at the vendor. No download size, no build number.",features:[
-    {cat:"Neues",items:[
+  {ver:"2.05.00",kurz:"Buy extra Harpoon Guns on the coast.",date:"13.11.2026",tipp:"Once you have acquired your first Harpoon Gun, you can buy more from Fishing Dock Vendors near the sea. After defeating Leviakan, you can also get Leviakan's Scales on Bergel Island.",size:"First larger patch after the hotfix series for the DLC, released on 13.11.2026 at 05:50 UTC, i.e. 06:50 CET (boardNo 157; Steam secondary release 05:59 UTC). Without the title suffix \"Hotfix for all platforms\". The DLC \"Charting the Unknown\" is thus also released for Mac. 69 items: free building and housing system, diving, seafaring, quest blockers, \"Retry\" from the last phase for three bosses, Leviakan's Scales on Bergel Island, the Harpoon Gun at the vendor. No download size, no build number.",features:[
+    {cat:"What's new",items:[
       "The DLC <b>\"Charting the Unknown\"</b> is now also available for <b>Mac</b>. It can be purchased and downloaded via the \"Buy DLC\" menu on the title screen."
     ]},
-    {cat:"Inhalt",items:[
+    {cat:"Contents",items:[
       "Fixed: Items equipped by <b>Greymanes</b> were duplicated.",
       "New: After first obtaining it, the <b>Harpoon Gun</b> (<em>Harpoon Gun</em>) can also be bought from the vendor at fishing spots near the sea.",
       "Fixed: The <b>upgrade levels</b> of equipment from the pre-order bonus or the Deluxe Edition were reset when an account without access rights to these items saved and loaded.",
@@ -230,7 +230,7 @@ const PATCHES=[
       "New: In certain <b>boss fights</b>, \"Retry\" now starts at the last reached phase of the fight. Per the notice (spoiler), this affects: <b>Awakened Ludvig</b>, <b>Lava Myurdin</b> and <b>Awakened Bastier</b>.",
       "New: <b>Canine Charter's Diving Helm</b> and <b>Canine Charter's Diving Suit</b> can be crafted at the workbench (<em>Canine Charter's Diving Helm / Diving Suit</em>).",
       "[Kliff] Fixed: In the quest <b>\"Beyond the Margins\"</b> (<em>Beyond the Margins</em>), the purified state of a waystone was reset after 7 days.",
-      "New: After defeating <b>Leviathan</b>, you now receive <b>Leviathan's Scale</b> on <b>Bergel Island</b>.",
+      "New: After defeating <b>Leviakan</b>, you now receive <b>Leviakan's Scales</b> on <b>Bergel Island</b>.",
       "The unit prices of goods for sale in <b>Management</b> were adjusted.",
       "The material amount for crafting <b>wagon equipment</b> was adjusted.",
       "Fixed: For certain quests, the associated NPCs disappeared when \"Details\" was selected on the map; the quest could not be continued.",
@@ -250,12 +250,12 @@ const PATCHES=[
       "New: <b>Abyss Gear</b> (<em>Abyss Gears</em>) is now among the trust rewards of the <b>Witches</b>.",
       "New: Additional <b>ambergris</b> (<em>ambergris</em>) near the giant bones on the seafloor. <span style='color:var(--gdim)'>Note: The English version mentions <em>giant whale bones at Seafloor Plain</em>.</span>"
     ]},
-    {cat:"Steuerung",items:[
+    {cat:"Controls",items:[
       "The <b>Assault Ship of the East</b> (<em>Assault Ship of the East</em>) can now be boarded from the left and right.",
       "In <b>\"Free Build\"</b> mode, the button for placing during house building was changed.",
       "Fixed: While <b>diving</b>, no interactions with objects were possible with certain drawn weapons."
     ]},
-    {cat:"Kampf / Aktion",items:[
+    {cat:"Combat / Action",items:[
       "Fixed: Repeated use of <b>Focus</b> while diving made the character move abnormally fast.",
       "Fixed: In some <b>underwater caves</b>, the character was launched into the air when surfacing.",
       "Fixed: Enemies in the <b>Precipice of Truth</b> (<em>Precipice of Truth</em>) did not attack the player.",
@@ -272,14 +272,14 @@ const PATCHES=[
       "The visibility of the aiming aid effect for the firing angle of <b>ship cannons</b> was improved.",
       "Fixed: Nine new <b>elixirs</b> were not listed properly in the inventory: Luftis', Fluvas' and Lucaris' Elixir, each as lesser, normal and superior elixir. <span style='color:var(--gdim)'>Note: The English version refers to ungrouped elixirs.</span>"
     ]},
-    {cat:"Grafik und Einstellungen",items:[
+    {cat:"Graphics and settings",items:[
       "[AMD] Fixed: In certain regions, the game crashed in RDNA 4 environments with driver version 26.10.1 or higher when the <b>\"Cinematic\"</b> (<em>Cinematic</em>) option was active. <span style='color:var(--gdim)'>Note: The AMD item has thus been removed from the list of known issues.</span>",
       "Occasional frame drops when falling from a great height on the island were reduced."
     ]},
-    {cat:"Lokalisierung",items:[
+    {cat:"Localization",items:[
       "Localization errors in all languages were fixed, localization quality improved."
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "Fixed: The <b>Constellation Helm</b> (<em>Constellation Helm</em>) could not be unequipped while swimming.",
       "Fixed: When visiting another character's house, their spouse appeared without the customized appearance.",
       "The skill descriptions of Damiane's <b>\"Skystep\"</b> (<em>Skystep</em>) and Oongka's <b>\"Vertical Flight\"</b> (<em>Vertical Flight</em>) were adjusted to match the actual trigger conditions.",
@@ -301,15 +301,15 @@ const PATCHES=[
       "Fixed: <b>Blackstar</b> (<em>Blackstar</em>) could be summoned during certain important quests.",
       "New: <b>Mounts</b> can now also be summoned and ridden in housing areas that do not belong to any village."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>patch available now</em> (state of the notice when retrieved on 24.12.2026; on 13.11. the Mac App Store was still in preparation). No download size, no build number.",
       "XBOX: With 2.05.00, the DLC pre-order bonuses and the Twitch Drops rewards can be claimed (Menu > Misc > Options > Add-on, \"Update\"). The related notice (boardNo 155) has been marked as resolved since 13.11.2026.",
       "Known issues: The official list (boardNo 68) was updated on 13.11.2026 at 08:10 UTC and counts 15 items in the German version and 14 in the English version. The AMD item, the trade goods from Samora Island and the XBOX item are removed; new are incorrectly displayed faction quest information and a mount disappearing after the \"Garden of Trials\". Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.05.00, Pearl Abyss, 13.11.2026 05:50 UTC (boardNo 157), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.04.08",date:"06.11.2026",size:"Patch after the seven DLC hotfixes, released on 06.11.2026 at 09:50 UTC, i.e. 10:50 CET (boardNo 152; Steam secondary release 09:52 UTC). Unlike its predecessors, without the title suffix \"Hotfix for All Platforms\" and with staggered rollout. 26 items under the Patch Details heading: framerate, underwater caves, Free Building and Housing system, sailing, the proposal quest with the witches, Leviathan's Scale as new loot. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+  {ver:"2.04.08",hotfix:false,kurz:"New loot from Leviakan.",date:"06.11.2026",tipp:"If you lost control of your character in an underwater cave or could not dive again, try that spot again after updating. Both issues have been fixed.",size:"Patch after the seven DLC hotfixes, released on 06.11.2026 at 09:50 UTC, i.e. 10:50 CET (boardNo 152; Steam secondary release 09:52 UTC). Unlike its predecessors, without the title suffix \"Hotfix for All Platforms\" and with staggered rollout. 26 items under the Patch Details heading: framerate, underwater caves, Free Building and Housing system, sailing, the proposal quest with the witches, Leviakan's Scales as new loot. No download size, no build number.",features:[
+    {cat:"Patch details",items:[
       "<b>Framerate drops</b> in certain areas have been reduced. Pearl Abyss continues to work on the drops that occur in certain situations or with some content.",
       "Fixed: The <b>sailing ship's steering wheel</b> did not turn when steering.",
       "[PS5] Fixed: Crashes occurred in some <b>cutscenes</b>.",
@@ -337,24 +337,24 @@ const PATCHES=[
       "Fixed: The game could crash when approaching the <b>castle or administration facilities</b> from a distance after a large number of floor coverings had been placed there.",
       "New: Encountering a <b>school of fish</b> now displays the related help text."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac) and PlayStation: <em>patch now available</em>. XBOX, Epic Games Store and Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 07.11.2026). No download size, no build number.",
       "Known issues: The official list (boardNo 68) was not updated for this patch, still as of 05.11.2026, 03:00 UTC, 15 items. Only on 10.11.2026 at 06:00 UTC was an AMD item added (16 items: with driver version 26.10.1 some graphics are displayed incorrectly, Pearl Abyss recommended version 26.8.1 or older until fixed). After 2.05.00 it disappeared from the list again on 13.11.2026. Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.04.08, Pearl Abyss, 06.11.2026 09:50 UTC (boardNo 152), German and English versions cross-checked."
     ]}
   ]},
-  {ver:"2.04.07",date:"05.11.2026",size:"Seventh hotfix after the DLC launch, released on 05.11.2026 at 03:20 UTC at the latest, i.e. 04:20 CET (boardNo 151; Steam secondary release 03:20 UTC; the detail page gives 00:00 UTC in both language versions, i.e. 01:00 CET; the discrepancy is unresolved). A single item under the Patch Details heading, no new content. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+  {ver:"2.04.07",kurz:"Nibrak Cloth Armor no longer vanishes.",date:"05.11.2026",tipp:"This hotfix prevents Nibrak Cloth Armor from disappearing. Pearl Abyss does not say whether it restores armor you already lost.",size:"Seventh hotfix after the DLC launch, released on 05.11.2026 at 03:20 UTC at the latest, i.e. 04:20 CET (boardNo 151; Steam secondary release 03:20 UTC; the detail page gives 00:00 UTC in both language versions, i.e. 01:00 CET; the discrepancy is unresolved). A single item under the Patch Details heading, no new content. No download size, no build number.",features:[
+    {cat:"Patch details",items:[
       "Fixed: The item <b>German \"Niburak-Stoffrüstung\"</b> (<em>Nibrak Cloth Armor</em>) disappeared. <span style='color:var(--gdim)'>Note: The notice names neither the trigger nor the circumstances and does not say whether disappeared armor comes back.</span>"
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>Patch now available</em>. Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 05.11.2026). No download size, no build number. <span style='color:var(--gdim)'>Context: The Mac App Store has lagged behind across all seven hotfixes since the DLC launch.</span>",
       "Known issues: The official list (boardNo 68) was updated on 05.11.2026 at 03:00 UTC and now has 15 items. Removed is the return to the title screen when gifting multiple times, which 2.04.06 reported as fixed. Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.04.07, Pearl Abyss, 05.11.2026 00:00 UTC per the detail page (boardNo 151), German and English versions cross-checked; Steam news 05.11.2026 03:20 UTC."
     ]}
   ]},
-  {ver:"2.04.06",date:"04.11.2026",size:"Sixth hotfix after the DLC launch, released on 04.11.2026 at 05:10 UTC, i.e. 06:10 CET (boardNo 150; Steam secondary release also 05:10 UTC). 24 items under the single heading Patch Details, no new content: crashes, pioneering missions, trade goods, the Lumen one-handed sword, Free Building and several items from the known issues list. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+  {ver:"2.04.06",kurz:"Fixes for stalled pioneering missions.",date:"04.11.2026",tipp:"If a ship near the anchorage or multiple active pioneering missions blocked your progress, check the earlier mission again. Both issues have been fixed.",size:"Sixth hotfix after the DLC launch, released on 04.11.2026 at 05:10 UTC, i.e. 06:10 CET (boardNo 150; Steam secondary release also 05:10 UTC). 24 items under the single heading Patch Details, no new content: crashes, pioneering missions, trade goods, the Lumen one-handed sword, Free Building and several items from the known issues list. No download size, no build number.",features:[
+    {cat:"Patch details",items:[
       "[AMD] Fixed: With driver version 26.10.1, the game crashed in the <b>Pailune</b> region when the <b>\"Cinematic\"</b> (<em>Cinematic</em>) option was enabled. <span style='color:var(--gdim)'>Note: The item is thereby removed from the known issues list. An earlier AMD item on 26.10.1 was already considered fixed with 2.04.02 and returned in modified form on 01.11.2026.</span>",
       "<b>Framerate drops</b> in certain areas were reduced. Pearl Abyss continues to work on the drops that occur in certain situations or with some content. <span style='color:var(--gdim)'>Note: The English version initially said <em>Fixed</em> and was corrected to <em>Improved</em> on 04.11.2026.</span>",
       "Fixed: the <b>crew members</b> on board spoke an unnaturally large number of dialogues.",
@@ -380,38 +380,38 @@ const PATCHES=[
       "Fixed: The screen stayed black under certain circumstances after entering <b>\"Free Build\"</b> mode.",
       "Fixed: The game occasionally crashed when approaching a house built in <b>\"Free Build\"</b> mode."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 05.11.2026). No download size, no build number. <span style='color:var(--gdim)'>Note: On the first retrieval on 04.11.2026, Epic was still listed as \"being prepared\".</span>",
       "Known issues: The official list (boardNo 68) was updated on 04.11.2026 at 06:00 UTC and now has 16 entries. Only the AMD entry is removed. Four topics reported as fixed in this hotfix were still listed there on 04.11.2026: multi-gifting, trade goods when loading, sound effects underwater and the Camel constellation. Multi-gifting has been removed since 05.11.2026 (03:00 UTC); the list still carries the other three there as well. Pearl Abyss keeps the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.04.06, Pearl Abyss, 04.11.2026 05:10 UTC (boardNo 150), German and English versions cross-checked; time confirmed via Steam news (04.11.2026 05:10 UTC)."
     ]}
   ]},
-  {ver:"2.04.05",date:"01.11.2026",size:"Fifth hotfix after the DLC launch, released on 01.11.2026 shortly before 14:21 UTC, i.e. shortly before 15:21 CET (boardNo 149; Steam second release 14:21 UTC; the detail page incorrectly states 04:28 UTC in both language versions, the time of the previous hotfix). Four items under the single heading Patch Details, bug fixes only, no new content: one crash and three blocked quests. With this hotfix XBOX is up to date again, only the Mac App Store is still pending. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+  {ver:"2.04.05",kurz:"Crash during the Ravok fight fixed.",date:"01.11.2026",tipp:"Kliff can continue “Beyond the Margins” without a fishing rod. If the game crashed during the fight with Ravok of the Savage Fangs, try the fight again with this hotfix.",size:"Fifth hotfix after the DLC launch, released on 01.11.2026 shortly before 14:21 UTC, i.e. shortly before 15:21 CET (boardNo 149; Steam second release 14:21 UTC; the detail page incorrectly states 04:28 UTC in both language versions, the time of the previous hotfix). Four items under the single heading Patch Details, bug fixes only, no new content: one crash and three blocked quests. With this hotfix XBOX is up to date again, only the Mac App Store is still pending. No download size, no build number.",features:[
+    {cat:"Patch details",items:[
       "Fixed: The game crashed during the fight against <b>Ravok</b>. <span style='color:var(--gdim)'>Note: German \"der Wilde Reißer Ravok\", English <em>Ravok of the Savage Fangs</em>. This refers to the leader of the Savage Fangs faction, documented since the base game, not a new DLC boss. The crash had been on the known issues list since 01.11.2026, 03:00 UTC and is removed from it again with this fix.</span>",
       "Fixed: Damiane's own quest <b>German \"Aus der Asche\"</b> (<em>End and Beginning</em>) could not be continued if the main quest \"End of the Journey\" was completed within a certain time period. <span style='color:var(--gdim)'>Note: Pearl Abyss does not say which time period. The item had been on the known issues list since 01.11.2026, 03:00 UTC. The official German quest name is German \"Aus der Asche\", confirmed by the German version of these patch notes.</span>",
       "Fixed: <b>Quests in which you can propose to some witches</b> could not be continued.",
       "Fixed: Kliff's quest <b>German \"Jenseits der Ränder\"</b> (<em>Beyond the Margins</em>) could not be continued as long as the player did not have a <b>fishing rod</b> in their possession."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em>. No download size, no build number. <span style='color:var(--gdim)'>Note: XBOX lagged behind at 2.04.03 and 2.04.04 and is up to date again here. The Mac App Store has lagged behind since the DLC launch across all five hotfixes.</span>",
       "Known issues: The official list (boardNo 68) was updated together with this hotfix on 01.11.2026 at 14:00 UTC. The two items fixed here (Ravok, Damiane's quest) are removed. Two items are new: the <b>return to the title screen</b> when several items are gifted to an NPC at once (a follow-up bug of the multi-select introduced with 2.04.03), and again the <b>AMD driver error 26.10.1</b>, now as a crash in Pailune with the \"Cinematic\" option enabled, with the new workaround of driver version 26.9.1 or older. Pearl Abyss maintains the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.04.05 (hotfix for all platforms), Pearl Abyss, 01.11.2026 (boardNo 149), German and English versions cross-checked; timing per Steam news (01.11.2026 14:21 UTC). <span style='color:var(--gdim)'>Note: The detail page incorrectly states 04:28 UTC in both language versions, the time of the predecessor boardNo 148. The same error already occurred with boardNo 146. For the cleanly dated hotfixes, Steam was 3 to 16 minutes after the board, so the actual release is at approx. 14:05 to 14:21 UTC.</span>"
     ]}
   ]},
-  {ver:"2.04.04",date:"01.11.2026",size:"Fourth hotfix after the DLC launch, released on 01.11.2026 at 04:28 UTC, i.e. 05:28 CET (boardNo 148; Steam second release 04:31 UTC). Only three items under the single heading Patch Details, bug fixes only, no new content. The first item is the most serious of the 2.04 series: a duplication bug with equipment that counts as a key item. At release, the patch was not yet available on XBOX and in the Mac App Store. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+  {ver:"2.04.04",kurz:"Gear no longer duplicates on reload.",date:"01.11.2026",tipp:"Key equipment you give a Greymane stays equipped when you reload or log in again. This no longer creates a duplicate in your inventory.",size:"Fourth hotfix after the DLC launch, released on 01.11.2026 at 04:28 UTC, i.e. 05:28 CET (boardNo 148; Steam second release 04:31 UTC). Only three items under the single heading Patch Details, bug fixes only, no new content. The first item is the most serious of the 2.04 series: a duplication bug with equipment that counts as a key item. At release, the patch was not yet available on XBOX and in the Mac App Store. No download size, no build number.",features:[
+    {cat:"Patch details",items:[
       "Fixed: <b>Equipment pieces that count as key items</b> were automatically unequipped after loading a save or logging in again and additionally <b>duplicated</b> in the inventory if they had been equipped on a Greymane. <span style='color:var(--gdim)'>Note: Instead of logging in again, the English version mentions restarting the game (<em>restarting the game</em>).</span>",
       "Fixed: Livestock registered at the <b>Livestock Farm</b> disappeared.",
       "Fixed: Some <b>gifting</b> interfaces were displayed in Korean. <span style='color:var(--gdim)'>Note: The English version words it more narrowly, saying <em>some text in the \"Gift\" UI</em> was affected.</span>"
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation and Epic Games Store: <em>patch now available</em>. XBOX and Mac App Store: <em>currently being prepared</em> (state of the notice when retrieved on 01.11.2026). No download size, no build number. <span style='color:var(--gdim)'>Note: XBOX first fell behind with 2.04.03 and stayed behind here; only with 2.04.05 was XBOX up to date again. The Mac App Store has lagged behind since the DLC launch across all hotfixes.</span>",
       "Source: official patch notes version 2.04.04 (hotfix for all platforms), Pearl Abyss, 01.11.2026 04:28 UTC (boardNo 148), German and English versions cross-checked; timing confirmed via Steam news (01.11.2026 04:31 UTC)."
     ]}
   ]},
   {ver:"2.04.03",date:"31.10.2026",size:"Third hotfix after the DLC launch, released on 31.10.2026 at 12:00 UTC, i.e. 13:00 CET (boardNo 147; Steam second release 12:16 UTC). 13 items under the single heading Patch Details, no new content: pioneering missions, the gifting feature, festivals, flying pets, spouse gifts and several display bugs. At release, the patch was not yet available on XBOX and in the Mac App Store. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "Fixed: Certain <b>pioneering missions</b> (<em>pioneering missions</em>) could not be completed under certain circumstances.",
       "<b>Gifting</b> (<em>Gift</em>): You can now select multiple items at once and set the quantity per item.",
       "Fixed: When <b>gifting</b>, items were returned instead of handed over.",
@@ -426,18 +426,18 @@ const PATCHES=[
       "[Keyboard/Mouse] Fixed: <b>Key prompts</b> overlapped during interactions.",
       "Fixed: The player character's <b>arms</b> trembled when facing an enemy."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation and Epic Games Store: <em>patch now available</em>. XBOX and Mac App Store: <em>currently being prepared</em> (status of the notice when retrieved on 01.11.2026). No download size, no build number.",
       "Known issues: The official list (boardNo 68) was updated on 31.10.2026 at 14:00 UTC. New entries include, among others, disappearing <b>livestock on the ranch</b> and Gift menus partly displayed in Korean (per Pearl Abyss fixed with the next patch). The following update on 01.11.2026 at 03:00 UTC added the Damiane quest <b>\"From the Ashes\"</b> (<em>End and Beginning</em>), which cannot be continued if \"End of the Journey\" was completed within a certain time period, and missing movement sounds underwater. Pearl Abyss maintains the full list in the notice \"Crimson Desert Known Issues\" (boardNo 68).",
       "Source: official patch notes version 2.04.03 (hotfix for all platforms), Pearl Abyss, 31.10.2026 12:00 UTC (boardNo 147), German and English versions cross-checked; time confirmed via Steam news (31.10.2026 12:16 UTC)."
     ]}
   ]},
   {ver:"2.04.02",date:"30.10.2026",size:"Second hotfix after the DLC launch, released on 30.10.2026 (boardNo 146) between 15:00 and 17:00 UTC, i.e. 16:00 to 18:00 CET. 17 items under the single heading Patch Details, no new content; the focus is on the DLC additions spouse, sailing ships, diving and administration facilities. Pearl Abyss never released a version 2.04.01; it seems likely that the 2.04.00 hotfix was called that internally and that 2.04.02 brought the correction of the version display announced there. Pearl Abyss does not confirm this. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "Fixed: The <b>spouse</b> and the Greymane followed you into the water in certain situations.",
       "Fixed: The <b>spouse</b> repeatedly behaved unusually in combat.",
       "Fixed: <b>Pirates</b> teleported when they fell into the water.",
-      "Fixed: The <b>Leviathan</b> stopped moving in certain situations.",
+      "Fixed: The <b>Leviakan</b> stopped moving in certain situations.",
       "Fixed: The <b>sea serpent</b> did not attack properly. <span style='color:var(--gdim)'>Note: The English version says <em>sea serpents would not attack you</em>, i.e. plural and without the qualifying \"properly\".</span>",
       "Fixed: <b>NPCs</b> did not come out again after entering the toilet.",
       "Fixed: Some <b>sailing ships</b> stopped and no longer moved.",
@@ -452,13 +452,13 @@ const PATCHES=[
       "Fixed: Some <b>interactions</b> were not possible when the lantern was switched on while <b>diving</b>.",
       "Fixed: The character caught fire when trying to <b>board a ship</b> and could not board as a result."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em>. No download size, no build number.",
       "Source: official patch notes version 2.04.02 (hotfix for all platforms), Pearl Abyss, 30.10.2026 (boardNo 146), German and English versions cross-checked. <span style='color:var(--gdim)'>Note: The detail page gives 00:00 UTC as the release time, the same as for the previous hotfix (boardNo 145). That cannot be right: The patch fixes a bug that was only added to the known issues list at 03:00 UTC, and the post was not yet on the board at 08:40 UTC. A release between 15:00 UTC (known issues list update) and 17:00 UTC (second release on Steam) is verifiable.</span>"
     ]}
   ]},
   {ver:"2.04.00 Hotfix",date:"30.10.2026",size:"First hotfix after the DLC launch, released per the notice on 30.10.2026 at 00:00 UTC, i.e. 01:00 CET, two hours after the DLC patch (boardNo 145; Steam second release 07:26 UTC). Nine bug fixes under the single heading Patch Details, no new content; half of them concern the DLC additions sailing ship, diving and free building. Special note: Per the notes, the in-game version display stayed at 2.04.00 even after the hotfix, the changes took effect anyway, and the display is to be corrected with a later patch per the notes. No download size, no build number.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "Fixed: Some <b>Ascend</b> abilities (<em>Ascend</em>) were not applied correctly.",
       "[Damiane] Fixed: <b>Shield Toss</b> (<em>Shield Toss</em>) could be used several times in a row while diving.",
       "Per the English version, the <b>Glowing Seeds</b> (<em>Glowing Seeds</em>) can now be taken out during combat. <span style='color:var(--gdim)'>Note: The language versions contradict each other here. The English version words the change as an improvement (\"can now be taken out during combat\"), the German one as a bug fix with the opposite effect (\"fixed: Glowing Seeds could also be taken out during combat\"). Which direction applies cannot be determined from the notes.</span>",
@@ -469,16 +469,16 @@ const PATCHES=[
       "The flow of the quest <b>\"Footsteps in Unfamiliar Lands\"</b> (<em>Footsteps in Unfamiliar Lands</em>) was improved so that the mission can be played directly from the starting point.",
       "Fixed: <b>Kliff</b> was revived in a non-enterable region under certain circumstances after dying in the desert."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>currently being prepared</em>. No download size, no build number.",
       "Source: official patch notes version 2.04.00 (hotfix for all platforms), Pearl Abyss, 30.10.2026 00:00 UTC per detail page (boardNo 145), German and English versions cross-checked; Steam second release on 30.10.2026 at 07:26 UTC."
     ]}
   ]},
   {ver:"2.04.00",date:"29.10.2026",size:"The DLC patch: 2.04.00 brings the first DLC <b>\"Charting the Unknown\"</b> (<em>Crimson Desert Enhanced: Charting the Unknown</em>), released on 29.10.2026 at 22:00 UTC, i.e. 23:00 CET (boardNo 140). The notes divide it into four DLC chapters (story, ocean, life in Pywel, new threats), ten points under New, 18 main changes in six areas and ten points under Miscellaneous. Key features are a dedicated quest each for Kliff, Oongka and Damiane after \"Journey's End\", diving with a breath gauge, sailing ships including sea trade, free building in housing, two customizable castles, marriage via extended trust levels and the combat content \"Garden of Trials\". Important for Cross-Save: Saves from an environment with the DLC can neither be loaded without the DLC nor used via Cross-Save. The notes give no download size; on Mac (Steam and Mac App Store) the full game package must be downloaded again once.",features:[
-    {cat:"Die Reise geht weiter",items:[
+    {cat:"The journey continues",items:[
       "A <b>dedicated quest</b> was added for each of <b>Kliff, Oongka and Damiane</b>. After completing the main quest <b>\"Journey's End\"</b> (<em>Journey's End</em>), you can find them in the \"Journal\" (<em>Journal</em>) menu. <span style='color:var(--gdim)'>Note: The notes announce new stories, ranging from an ominous presence in the desert and a political conflict to an ancient secret beneath the waves.</span>"
     ]},
-    {cat:"Erkundet den Ozean",items:[
+    {cat:"Explore the ocean",items:[
       "New quest <b>\"A Wider World\"</b> (<em>A Wider World</em>), set at sea. It starts after completing the main quest <b>\"Howling Hill\"</b> (<em>Howling Hill</em>) and sufficiently expanding the <b>Greymane Camp</b>.",
       "<b>Diving</b> with a new <b>breath gauge</b>: The higher the maximum breath capacity, the longer you can dive. Refinement of a <b>diving suit</b> increases the maximum breath capacity, new dishes regenerate it temporarily, and the <b>A.T.A.G.</b> gets sea exploration equipment that lets you dive.",
       "<b>Ships</b> as new means of transport: A <b>sailing ship</b> can be built yourself via a shipbuilding mission (dispatch) or bought from <b>ship managers</b> (<em>fleetmasters</em>) throughout Pywel. The ship managers in <b>Demeniss</b> and <b>Delesyia</b> sell ship equipment for individual outfitting. With the sailing ship you can engage in <b>sea trade</b>, and new trade goods are added for it.",
@@ -486,7 +486,7 @@ const PATCHES=[
       "Several <b>uncharted islands</b> (<em>uncharted islands</em>) with development missions.",
       "Numerous <b>treasure maps</b> (<em>treasure maps</em>) were added."
     ]},
-    {cat:"Ein erfüllteres Leben in Pywel",items:[
+    {cat:"A richer life in Pywel",items:[
       "The <b>housing system</b> was expanded: design and build your own floor plan, place walls and windows freely (menu \"Decorate\" › \"House Floor Plan\" › \"Free Build\"). Available once the camp at <b>Howling Hill</b> is completed and <b>\"Luke's Request\"</b> (<em>Luke's Request</em>) from the Greymanes faction quests in \"Grounds of the Sunrise\" (<em>Grounds of the Sunrise</em>) is finished.",
       "<b>Two castles</b> you can design yourself: <b>Drakesfall Castle</b> (<em>Drakesfall Castle</em>) after the main quest \"Journey's End\" and liberating the stronghold, <b>Flame Knights' Castle</b> (<em>Flame Knights' Castle</em>) after Damiane's quest \"Politician\" (<em>Politician</em>) and liberating the stronghold. <span style='color:var(--gdim)'>Note: The DLC content overview (boardNo 137) mentions three specific castles, while the patch notes name two. The discrepancy is open.</span>",
       "Strongholds owned by the Greymanes are now shown in <b>blue</b> on the map. <span style='color:var(--gdim)'>Note: The English version says <em>light blue</em>.</span>",
@@ -496,12 +496,12 @@ const PATCHES=[
       "A total of <b>17 new residences</b>, buildable via mission dispatches. The spouse lives in an assigned residence, and the map shows the owner's icon (Kliff, Oongka, or Damiane).",
       "New minigame <b>\"Dice Game\"</b> (<em>Banker's Dice</em>), playable in <b>Demeniss</b> and <b>Delesyia</b>."
     ]},
-    {cat:"Neue Bedrohungen tauchen auf",items:[
+    {cat:"New threats emerge",items:[
       "New combat content <b>\"Garden of Trials\"</b> (<em>Garden of Trials</em>) after the main quest \"End of the Journey\", <b>10 groups</b> in total. Play alone or with the companions who accompanied you before entering, up to three characters (Kliff, Oongka, Damiane) in freely selectable order. <b>No healing from dishes</b>; if a character is defeated, the next one keeps fighting. Each completed group grants an effect that improves an existing ability. <span style='color:var(--gdim)'>Note: The German version places it \"in the Abyss near the Axiom Archive\", while the English version says <em>near the Axiom Archive Abyss</em>.</span>",
       "New <b>equipment</b>: armor, weapons, gear for mounts and pets, Abyss Gear, and more. <span style='color:var(--gdim)'>Note: The notes do not name individual items.</span>",
       "Several new, powerful <b>bosses</b>; a rematch against some is possible via <b>memory fragments</b>. <span style='color:var(--gdim)'>Note: The notes do not name the bosses.</span>"
     ]},
-    {cat:"Neues",items:[
+    {cat:"What's new",items:[
       "<b>Save files from a DLC environment</b> can neither be loaded in a non-DLC environment nor used via <b>Cross-Save</b>.",
       "The <b>NPC interaction</b> was reworked: \"Talk\" and \"Give Gift\" as separate entries, \"Interact\" for general interactions. Through \"Talk\" you share knowledge and gain trust, new books reveal residents' preferences, and the cooldown after a trust-raising interaction is displayed.",
       "Dedicated <b>insect habitat</b>; plus three new <b>legendary insects</b> with sighting reports.",
@@ -513,17 +513,17 @@ const PATCHES=[
       "There is a wagon workshop in <b>port areas</b>.",
       "The <b>maximum stack size</b> of items was increased across the board."
     ]},
-    {cat:"Inhalt",items:[
+    {cat:"Contents",items:[
       "Fixed: When storing or retrieving multiple non-stackable items at once, the action only applied to one.",
       "Fixed: In the mission <b>\"Talk to Grimnir\"</b> (<em>Talk to Grimnir</em>), the \"Wait\" button was occasionally missing.",
       "New objects for the <b>Collectibles Chest</b> (<em>Collectibles Chest</em>).",
       "Fixed: The progress of the challenge <b>\"Bow Aimed at Fate V\"</b> (<em>Bow Aimed at Fate V</em>) was displayed incorrectly.",
       "[Oongka/Damiane] Fixed: NPCs did not react hostilely in the \"Accompany\" state. <span style='color:var(--gdim)'>Note: This does not affect the blocked Greymanes faction quests as Damiane or Oongka, which are still on the known issues list.</span>"
     ]},
-    {cat:"Steuerung",items:[
+    {cat:"Controls",items:[
       "[Kliff] Fixed: <b>\"Aerial Swing\"</b> (<em>Aerial Swing</em>) could not be used in flight while the <b>Axiom Force</b> was connected to an object."
     ]},
-    {cat:"Kampf / Aktion",items:[
+    {cat:"Combat / Action",items:[
       "Attack animation and effect of <b>\"Counter\"</b> (<em>Counter</em>) were improved.",
       "The preparation time of Oongka's <b>\"Scatter Shot\"</b> (<em>Scatter Shot</em>) and Damiane's <b>\"Shield Toss\"</b> (<em>Shield Toss</em>) was reduced.",
       "Fixed: Some illusions did not perform a charge in the fight against the <b>Forgotten General</b>."
@@ -537,13 +537,13 @@ const PATCHES=[
       "Icon colors by region status: Occupied red, Rebuilding light red, Incident yellow, Undeveloped gray.",
       "The area in which the <b>fog of war</b> clears on the map now depends on the means of transportation."
     ]},
-    {cat:"Grafik und Einstellungen",items:[
+    {cat:"Graphics and settings",items:[
       "<b>Upscaling and frame generation</b> can be selected separately, for example DLSS upscaling with FSR frame generation."
     ]},
-    {cat:"Lokalisierung",items:[
+    {cat:"Localization",items:[
       "Localization errors were fixed in all languages and general quality was improved."
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "<b>Golden Apple Hedgehogs</b> (<em>Golden Apple Hedgehogs</em>) appear less often.",
       "Abyss Gear <b>\"Efficiency\"</b> (<em>Efficiency</em>): Instead of an n% chance to consume one less crafting material, it now reduces material costs when crafting by n%.",
       "Fixed: Gloves clipped through the book when \"inspecting\" it.",
@@ -555,7 +555,7 @@ const PATCHES=[
       "Fixed: The interface for changing the investment strategy was missing when opening a <b>Strongbox</b> (<em>Strongbox</em>) for the first time. <span style='color:var(--gdim)'>Note: a different bank bug from the Bank Investment refreshing timer tracked in the wiki; the notes do not list that one as fixed.</span>",
       "Fixed: The trigger conditions of some Abyss Gear were not applied correctly."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>in preparation</em> (as of 29.10.2026, 22:47 UTC). No download size.",
       "On <b>Steam (Mac)</b> and in the <b>Mac App Store</b>, this patch requires a one-time re-download of the full game package due to technical adjustments to the Mac version. <span style='color:var(--gdim)'>Note: Per the release announcement (boardNo 143), the DLC is also available on the Mac App Store, and the update may appear there somewhat later. Whether the DLC is already playable there is unconfirmed.</span>",
       "Known issues: The notes only link to the official list (boardNo 68), which at release still showed the status of 21.09.2026, 14:00 UTC and contained no DLC entries (checked 29.10.2026). Since 30.10.2026 it also lists DLC items, see the hotfixes above.",
@@ -563,29 +563,29 @@ const PATCHES=[
     ]}
   ]},
   {ver:"2.03.02",date:"23.09.2026",size:"Third patch within a week and second hotfix for 2.03.00, three bug fixes under the single heading Patch Details. Released on 23.09.2026 at 04:45 UTC (boardNo 133). One of the three items, the missing map icons, had only been added to the official known issues list two days earlier.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "<b>Grimnir</b> did not appear under certain circumstances during the quest <b>\"The Mysterious Pot\"</b> — fixed. <span style='color:var(--gdim)'>Note: The same quest from the Kilnden workshop was already listed several times in the bug list in earlier patches, see below.</span>",
       "The <b>icons of newly discovered objects</b> were not displayed on the map in some regions — fixed. <span style='color:var(--gdim)'>Note: Pearl Abyss had re-added exactly this bug to the known issues list as of 21.09.2026 and kept it listed there despite the fix. Only with the update of 30.10.2026 (03:00 UTC) did the item disappear from the list.</span>",
       "In the Abyss <b>\"Äthersruh\"</b>, the <b>energy core</b> was not detected and progress was blocked — fixed. <span style='color:var(--gdim)'>Note: The English version mentions one core, the German version several.</span>"
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>in preparation</em>. No download size, no build number.",
       "Source: official patch notes version 2.03.02, Pearl Abyss, 23.09.2026 04:45 UTC (boardNo 133), German and English versions cross-checked."
     ]}
   ]},
   {ver:"2.03.01",date:"21.09.2026",size:"First hotfix for 2.03.00, three bug fixes under the single heading Patch Details: lantern aiming with changed controller bindings, the duo minigame in Tommaso, and a crash during NPC interactions. Released on 21.09.2026 at 14:00 UTC (boardNo 132).",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "If the button for <b>lantern aiming</b> was changed in the controller customization, the action did not work with the new button — fixed.",
       "In <b>Tommaso</b>, the NPCs for <b>Duo</b> (German \"Zweiblatt\") did not appear and the minigame was not playable there — fixed. <span style='color:var(--gdim)'>Note: This makes the notes evidence for Tommaso as another Duo location; the minigame overview has been updated accordingly.</span>",
       "The game crashed in certain situations during <b>interaction with NPCs</b> — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>in preparation</em>. No download size, no build number.",
       "Source: official patch notes version 2.03.01, Pearl Abyss, 21.09.2026 14:00 UTC (boardNo 132), German and English versions cross-checked."
     ]}
   ]},
   {ver:"2.03.00",date:"18.09.2026",size:"Patch 2.03.00 brings 21 items in seven areas: two additions for Water Stride (jumping, and sliding with Dunstläufer), the camera function \"Precise Movement\" in Photo Mode, Silver bundles on restart with a carried-over save, DLSS Ray Reconstruction with the latest Transformer model, and a series of bug fixes, including enemy horses that were too fast in horse racing and skipped waiting times in missions. Released on 18.09.2026 at 01:00 UTC (boardNo 131); in US Pacific time (18:00) it was still 17.09., which MP1st also states (\"Brings Bug Fixes on September 17\"); the official overview shows no date. The notes themselves summarize it as \"various bugs fixed and stabilization work\".",features:[
-    {cat:"Inhalt",items:[
+    {cat:"Contents",items:[
       "When <b>starting a new game with existing save data carried over</b>, Silver from 1,000 units upward is now credited as a stackable <b>Silver bundle</b>. <span style='color:var(--gdim)'>Note: The notes state neither the denomination of the bundles nor what happens to amounts below 1,000.</span>",
       "<b>Photo Mode</b> has a new function, <b>\"Precise Movement\"</b> (German <em>Precise Movement</em>), for finer camera control. <span style='color:var(--gdim)'>Note: after the camera tilt from 2.01.00, the second Photo Mode addition in two weeks.</span>",
       "Enemy horses moved too fast in <b>horse racing</b> — fixed.",
@@ -594,13 +594,13 @@ const PATCHES=[
       "The notice <b>\"Lumberjack Sighting\"</b> now keeps appearing until it has been read.",
       "When retrying the quest <b>\"Secrets Hidden in the Dark\"</b>, the guide NPC appeared in the wrong place — fixed."
     ]},
-    {cat:"Steuerung",items:[
+    {cat:"Controls",items:[
       "The <b>QTE after being grabbed by a Bear</b> behaved differently depending on the button pressed — fixed.",
       "The button for <b>ability details</b> in the stable and pet management was changed. <span style='color:var(--gdim)'>The notes do not state the new binding.</span>",
       "During the quest <b>\"Follow the Mysterious Voice\"</b>, the character could no longer be controlled — fixed.",
       "The character froze when using certain items <b>in the saddle</b> — fixed."
     ]},
-    {cat:"Kampf / Aktion",items:[
+    {cat:"Combat / Action",items:[
       "Jumping is now possible during <b>Water Stride</b>. <span style='color:var(--gdim)'>Note: The name is officially confirmed here for the first time (German \"Wasserlauf\"). It does not appear in the 2.00.00 notes; community sources list the ability as one of the eight new Kliff abilities from 2.00.00 (partly as Water Slide).</span>",
       "With <b>Dunstläufer</b> shoes equipped (German \"Dunstläufer\"), sliding is now possible during Water Stride. <span style='color:var(--gdim)'>Note: The notes state only this condition. Whether the shoes previously had other effects beyond their stats is not clear from them.</span>",
       "Enemies knocked back in combat did not fall off cliffs in certain situations — fixed.",
@@ -610,56 +610,56 @@ const PATCHES=[
       "Certain UI texts <b>jittered when scrolling</b> — fixed. <span style='color:var(--gdim)'>Note: Jittering UI texts were already on the bug list in 2.02.00, there without reference to scrolling.</span>",
       "Some UI texts were displayed incorrectly — fixed."
     ]},
-    {cat:"Grafik und Einstellungen",items:[
+    {cat:"Graphics and settings",items:[
       "The <b>NVIDIA Streamline SDK</b> was updated to version 2.14.1. As a result, <b>DLSS Ray Reconstruction</b> now uses the latest Transformer model."
     ]},
-    {cat:"Lokalisierung",items:[
+    {cat:"Localization",items:[
       "Localization errors were fixed in all languages and general quality was improved."
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "<b>Image noise on armor</b> was especially noticeable indoors — fixed. <span style='color:var(--gdim)'>Note: The same item appears word for word in the English version of 2.02.00. The German version of 2.02.00 words it differently (grain reduced). The notes do not explain why it had to be fixed a second time.</span>",
       "Horses looked unnatural with certain <b>horse armors</b> — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX and Epic Games Store: <em>patch now available</em>. Mac App Store: <em>in preparation</em>. No download size, no build number.",
       "Source: official patch notes version 2.03.00, Pearl Abyss, 18.09.2026 01:00 UTC (boardNo 131), German and English versions cross-checked."
     ]}
   ]},
   {ver:"2.02.00",date:"11.09.2026",size:"Patch 2.02.00 brings Cross-Save for Mac and twelve bug fixes in six areas. Released on 11.09.2026 at 05:30 UTC (boardNo 130). At release it was available for Steam (PC/Mac), PlayStation, XBOX and Epic; the Mac App Store was still in preparation. Addendum 01.10.2026: The official page now also lists the Mac App Store with <em>Patch now available</em>. In the Mac App Store itself, the corresponding version 2.0.8 (\"adds the cross-save feature for Mac\") is listed per Apple since 16.09.2026 (02:16 UTC); when Pearl Abyss updated the page is not confirmed. The notes give no download size and no build number.",features:[
-    {cat:"Neue Funktion",items:[
+    {cat:"New feature",items:[
       "[Mac] <b>Cross-Save</b> was added. <span style='color:var(--gdim)'>The notes explain neither the requirements nor the exact scope of the transfer.</span>"
     ]},
-    {cat:"Inhalt",items:[
+    {cat:"Contents",items:[
       "When shining the lantern on an <b>NPC</b>, their owned items were not visible — fixed.",
       "The <b>housing feature</b> was not unlocked when the banner was placed at <b>Howling Hill Camp</b> with a full inventory — fixed.",
       "<b>Dornwallfestung</b> (German \"Dornwallfestung\") could not be liberated — fixed.",
       "After loading certain saves, items occasionally disappeared from the <b>trade goods storage</b> — fixed.",
       "During <b>\"Alustin's Words\"</b>, the letter disappeared under certain circumstances and blocked quest progress — fixed."
     ]},
-    {cat:"Steuerung",items:[
+    {cat:"Controls",items:[
       "Chaining <b>\"Force Palm: Dive\"</b> after <b>\"Force Palm: Jump\"</b> did not work correctly in certain situations — fixed. <span style='color:var(--gdim)'>Note: The German version writes \"Kraftfaust: Springen\" to \"Kraftfaust: Abtauchen\"; the mapping to the English names follows only the order in the sentence; the questlog game data (ability 10373) now confirm it. Community sources list Force Palm: Dive as one of the eight new Kliff abilities from 2.00.00; the 2.00.00 notes name none of them.</span>"
     ]},
     {cat:"UI",items:[
       "UI texts <b>trembled</b> in certain situations — fixed."
     ]},
-    {cat:"Grafik und Einstellungen",items:[
+    {cat:"Graphics and settings",items:[
       "The game could crash when starting a new game with <b>DLSS Frame Generation</b> enabled — fixed."
     ]},
-    {cat:"Lokalisierung",items:[
+    {cat:"Localization",items:[
       "Localization errors were fixed in all languages and general quality was improved.",
       "Certain <b>Arabic text</b> was not displayed correctly — fixed."
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "On armor, <b>image noise</b> was especially noticeable indoors — fixed. <span style='color:var(--gdim)'>Note: The German version says here that the grain was \"reduced\"; the English version reports the item as fixed. It appears again in 2.03.00.</span>",
       "Kliff's appearance looked unnatural with the <b>Crow Cloth Blindfold</b> (German \"Krähen-Stoffaugenbinde\") at certain settings — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Steam (PC), Steam (Mac), PlayStation, XBOX, Epic Games Store and Mac App Store: <em>Patch now available</em> (as of 01.10.2026). At release the Mac App Store was still <em>in preparation</em>, see above. No download size, no build number.",
       "Source: official patch notes version 2.02.00, Pearl Abyss, 11.09.2026 05:30 UTC (boardNo 130); post header and platform status of both language versions compared on 01.10.2026."
     ]}
   ]},
   {ver:"2.01.00",date:"04.09.2026",size:"First content patch after the Enhanced rework, released 04.09.2026 04:20 UTC (boardNo 128). The notes themselves summarize it as \"various bug fixes and stabilization measures\", but that understates it: of the 35 items in six categories, 27 are phrased as \"A problem was fixed\" (count of the German version; the English version comes to 28 with \"Fixed\"), the rest are adjustments and three genuine additions — a new dispatch mission, camera tilt in Photo Mode and a tenfold increase of Camp resources when donating Silver. All platforms except the Mac App Store were supplied at the time of release. The download on Steam is around 3.7 GB per vulkk.com; Pearl Abyss itself gives no size, MP1st (console build 1.000.505, 04.09.2026) gives none either, and there is no second source for the 3.7 GB (checked 06.10.2026; vulkk.com was blocked for direct access). The figure therefore remains a single source.",features:[
-    {cat:"Inhalt",items:[
+    {cat:"Contents",items:[
       "In the <b>Greymane Camp</b>, the furniture was loaded but not the house — fixed.",
       "A different mount was summoned in certain situations when <b>summoning Blackstar</b> — fixed. <span style='color:var(--gdim)'>Context: Blackstar was already on the bug list in 2.00.00, where the issue was a missing cooldown. Two patches in a row on the same mount.</span>",
       "The quest <b>\"The Cursed Knight\"</b> was not completed even though all sub-missions had been fulfilled — fixed. <span style='color:var(--gdim)'>Context: a progression blocker. The notes do not say whether affected save files are repaired retroactively or whether the quest has to be restarted.</span>",
@@ -670,7 +670,7 @@ const PATCHES=[
       "The camera can now be tilted in <b>Photo Mode</b>.",
       "When <b>donating Silver to the Camp</b>, you now receive <b>ten times the amount of Camp resources</b>. <span style='color:var(--gdim)'>Context: the only quantified balance change of the patch. The rate before the tenfold increase is not in these or earlier notes, so no absolute value can be derived from it. Research has been paid for in Camp resources since 1.18.00; research costs given in Silver from before that are therefore no longer directly transferable. According to the notes, the tenfold increase only affects the Camp resources received when donating Silver.</span>"
     ]},
-    {cat:"Kampf / Aktion",items:[
+    {cat:"Combat / Action",items:[
       "Flight was canceled when <b>\"Force Transfer\"</b> was used during flight — fixed.",
       "The attack after using <b>\"Ambush\"</b> was executed in a direction other than toward the target in some situations — fixed.",
       "Characters froze <b>below the water surface</b> when <b>\"Body Slam\"</b> was used in shallow water — fixed.",
@@ -684,15 +684,15 @@ const PATCHES=[
       "In certain environments, <b>Spanish could not be selected as voice language</b> — fixed. <span style='color:var(--gdim)'>Context: one of the five voice languages added only ten days earlier with 2.00.00.</span>",
       "The user interface was not displayed correctly in certain situations — fixed."
     ]},
-    {cat:"Grafik und Einstellungen",items:[
+    {cat:"Graphics and settings",items:[
       "Noticeable <b>image noise</b> occurred in <b>rainy weather or near puddles</b> — fixed.",
       "[Mac] Interiors appeared very dark on <b>M5 devices</b> due to a lighting rendering error — fixed.",
       "<b>Frame drops</b> occurred near fences when placing outdoor items in <b>Residence Mode</b> — fixed."
     ]},
-    {cat:"Lokalisierung",items:[
+    {cat:"Localization",items:[
       "Localization errors in all languages were fixed and the overall quality of the localization was improved. <span style='color:var(--gdim)'>Context: same catch-all entry as in 2.00.00, with no information on which languages or which passages.</span>"
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "<b>Interaction with NPCs</b> had a delay — fixed.",
       "The available amount for <b>Gold Bar payout</b> was displayed incorrectly when the player owned more items than the inventory could hold — fixed.",
       "The <b>Martial Monk's Cloth Robe</b> (English Martial Monk's Cloth Robe, questlog item 1000319) was categorized as a <b>headgear</b> item — fixed. <span style='color:var(--gdim)'>Context: an incorrect slot assignment in the equipment system, not a pure display error.</span>",
@@ -706,38 +706,38 @@ const PATCHES=[
       "<b>Scabbards</b> are no longer displayed for <b>unequipped swords</b>.",
       "During the quest <b>\"Thinning Blade\"</b>, the player could only interact with the <b>Stone Tablet</b> while standing on it — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "At the time of release, the patch was available for <b>Steam (PC)</b>, <b>Steam (Mac)</b>, <b>PlayStation</b>, <b>XBOX</b> and the <b>Epic Games Store</b>; for the <b>Mac App Store</b> it was still <b>being prepared</b>. <b>Update 09.09.2026:</b> The official page now lists all six platforms including the <b>Mac App Store</b> with \"Patch now available\" — the lag has therefore been made up. <span style='color:var(--gdim)'>Context: The Mac App Store lagged behind at release. The publisher does not state when Pearl Abyss changed the page; the notice still carries only the release date 04.09.2026. In the Mac App Store itself, version 2.0.6 (\"various bug fixes and stability improvements\") is listed in Apple's version history on 09.09.2026, matching the time of the update. For the previous versions as well, the Mac App Store build arrived only days after the board date according to the version history: 2.00.00 on 27.08.2026, 2.00.01 on 31.08.2026, 2.00.02 on 02.09.2026.</span>",
       "Source: official patch notes version 2.01.00, Pearl Abyss, 04.09.2026 04:20 UTC (boardNo 128), German and English versions cross-checked."
     ]}
   ]},
   {ver:"2.00.02",date:"28.08.2026",size:"Second hotfix after the Enhanced overhaul, three items under the single heading Patch Details. The official page lists all six platforms with the status <em>Patch now available</em>; that they were supplied at the same time is not confirmed (in the Mac App Store, the matching version 2.0.5 is listed in the version history on 02.09.2026). The stated date 28.08.2026 is the timestamp of the notice on the official board (00:00 UTC, identical to 2.00.01), not a confirmed release date; indications point to 01.09.2026. There is an unresolved contradiction regarding the date, see the assessment below.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "The <b>lip sync</b> of characters was improved in some cutscenes. <span style='color:var(--gdim)'>Assessment: The English version says <em>partially improved</em> here, while the German version omits \"partially\" and therefore sounds like a complete fix. The same difference appears in 2.00.01, so it is not a slip but a pattern of the German version.</span>",
       "<b>Controls</b> were no longer possible when using the <b>small crane at Karin Quarry</b> — fixed.",
       "While <b>riding</b>, the player was forcibly dismounted upon colliding with a <b>wandering vendor</b> — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "All six platforms (Steam PC, Steam Mac, PlayStation, XBOX, Epic Games Store, Mac App Store) are listed individually with the status <em>Patch now available</em>.",
       "<b>Unresolved date contradiction:</b> The official page carries the <b>same</b> timestamp 28.08.2026 00:00 UTC for 2.00.01 and 2.00.02, in both the German and the English version. Two separate hotfixes at the same second are implausible. Further indications point to <b>01.09.2026</b> for 2.00.02: The Steam announcement for the hotfix appeared on 01.09.2026 at 04:53 UTC (the one for 2.00.01 on 28.08.2026 at 13:21 UTC); for the other 46 mirrored patch posts, the Steam announcement comes at most about 23 hours after the board timestamp, here it is over four days. MP1st published its article (console build 1,000,493) on 01.09. with the wording <em>here are the fixes for today</em>, and in the Mac App Store the matching version 2.0.5 is listed on 02.09.2026. <span style='color:var(--gdim)'>We enter the official board date because the primary source takes precedence in this project, and we record the contradiction here instead of silently resolving it. The timestamp 00:00 UTC appears on the board for exactly three patch posts (1.04.02, 2.00.01, 2.00.02) and differs significantly from the Steam post for all three; it looks like a placeholder without a time of day. Console build numbers in the format 1,000,xxx never appear on the Pearl Abyss page and are considered unofficial here.</span>",
       "Source: official patch notes version 2.00.02, Pearl Abyss (boardNo 127), German and English versions cross-checked."
     ]}
   ]},
   {ver:"2.00.01",date:"28.08.2026",size:"First hotfix after the Enhanced overhaul, four items under the single heading Patch Details. Two of the four items are directly tied to the new features from 2.00.00: the Arabic text display and the lip sync of the newly voiced cutscenes. The Mac launch and the frame rate stand on their own.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "Some <b>texts</b> were displayed incorrectly when the <b>text language was set to Arabic</b> — fixed. <span style='color:var(--gdim)'>Assessment: Arabic was added three days earlier with 2.00.00 as a new interface and subtitle language.</span>",
       "The <b>lip sync</b> of characters was improved in some cutscenes. <span style='color:var(--gdim)'>Assessment: The English version says <em>partially improved</em>, the German version omits \"partially\". The background is probably the five new voice-overs from 2.00.00.</span>",
       "The <b>frame rate</b> dropped in certain situations — fixed.",
       "[Steam Mac] The game could not be launched in certain <b>macOS environments</b> — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "All six platforms (Steam PC, Steam Mac, PlayStation, XBOX, Epic Games Store, Mac App Store) are listed individually with the status <em>Patch now available</em>.",
       "<b>Known Issues page (boardNo 68):</b> The official list of known issues contained an entry about <b>Arabic help texts and key bindings not being displayed</b>, even though this patch reports the faulty Arabic text display as fixed. <span style='color:var(--gdim)'>Assessment: The wordings are not identical, so these may be two different bugs. Comparison on 08.09.2026: Both language versions of the Known Issues page then showed the same update status of 08.09.2026, 06:00 UTC and still listed the Arabic help text bug. Addendum 01.10.2026: The current list (update status 21.09.2026, 14:00 UTC, German and English) no longer contains an Arabic entry; when and why it was removed is not stated by Pearl Abyss. Whether it was identical to the fixed text bug remains open.</span>",
       "Source: official patch notes version 2.00.01, Pearl Abyss, 28.08.2026 00:00 UTC (boardNo 126), German and English versions cross-checked."
     ]}
   ]},
   {ver:"2.00.00",date:"25.08.2026",size:"The largest patch since release and the reason for the version jump from 1.18 to 2.0: With it, the game is called <b>Crimson Desert Enhanced</b>. Released 25.08.2026 18:20 UTC (boardNo 123), 49 individual items in seven sections. Key parts are five new voice-overs including an Arabic interface, a reworked skill learning system with the new currency Abyss Link, eight new Kliff skills, additional story scenes and a phased Golden Star boss fight. The update is free for all existing players. The page lists all six platforms with <em>Patch now available</em> (as of 01.10.2026); according to the capture, it still listed the Mac App Store as <em>in preparation</em> on 31.08.2026 at 23:07 UTC, although version 2.0.2 (\"This patch applies the Crimson Desert Enhanced update\") is already listed there on 27.08.2026 according to the Apple version history.",features:[
-    {cat:"Enhanced — die Kernänderungen",items:[
+    {cat:"Core changes in Enhanced",items:[
       "The <b>main story and quests</b> were improved, the <b>comprehensibility of the main story</b> was improved. To deepen the <b>boss stories</b>, <b>lore, items, memory fragments as well as dialogues and conversations</b> were added. <span style='color:var(--gdim)'>Assessment: the most consequential item of the entire patch for a wiki, and at the same time the vaguest. The notes name no boss, no location and no number for this item. Which memory fragments were added and where they are located is therefore open.</span>",
       "<b>Five new voice-over languages</b>: German, French, Spanish, Japanese, Brazilian Portuguese. Also <b>Arabic</b> as a new game language for interface and subtitles. <span style='color:var(--gdim)'>Context: On Steam, PlayStation, Xbox and Epic, the desired language must be selected and downloaded via the platform settings, not in the game menu; Pearl Abyss has published a separate guide (boardNo 124).</span>",
       "<b>\"Abyss Link\"</b> (English: <em>Abyss Link</em>) was added as a new currency for learning skills. When a character learns a skill using an <b>Abyss Artifact</b>, <b>all other playable characters automatically receive Abyss Link equal to the Abyss Artifacts used</b>.",
@@ -748,17 +748,17 @@ const PATCHES=[
       "<b>On the confirmation status of these eight names:</b> They do not appear in the 2.00.00 notes. A single Western guide site is the original source, several other sites visibly copy from it, partly with their own typos. Independently, a Korean specialist article from 03.09.2026 confirms the number and effects. <span style='color:var(--gdim)'>Deliberately NOT adopted are the circulating figures on Abyss Artifact costs, level requirements and the assignment to the ability trees: the original source contradicts itself on the tree assignment within the same article, and for the costs there is only this one line of data. German names only appear in later official notes: German \"Wasserlauf\" for Water Stride (2.03.00) and, assigned by sentence order, German \"Kraftfaust: Abtauchen\" for Descending Force Palm (2.02.00). For the remaining six, no German names are documented in the notes. Addendum 04.10.2026: The questlog game data now list all eight abilities including German names (among others German \"Kraftfaust: Abtauchen\" for Descending Force Palm, German \"Flug verbessern\" for the official name Enhanced Flight); level requirements and tree assignment per Fextralife are now in the abilities section, and discrepancies between the guides are noted there.</span>",
       "The <b>main quest UI</b> has been improved."
     ]},
-    {cat:"Inhalt",items:[
+    {cat:"Contents",items:[
       "<b>Crafting items at the Kilnden workshop</b> did not work properly — fixed.",
       "The <b>Blackstar</b> could be ridden <b>without a cooldown</b> in certain situations — fixed.",
       "When captured as a wanted outlaw in the <b>war-torn Calphade region</b>, you were locked in the <b>Calphade Castle prison</b> — fixed."
     ]},
-    {cat:"Steuerung",items:[
+    {cat:"Controls",items:[
       "The option <b>\"Flying Mount Controls\"</b> was added, found in the menu \"Misc – Input\". <span style='color:var(--gdim)'>Note: The notes give no examples. The wiki lists the dragons Schwarzstern, Wyvern and Wild Wyvern (temporary) as flying mounts; the hot air balloons (Wolkenpfad Cloud Wagon, Himmelsweg Cloud Wagon) are listed there as vehicles — whether the option affects them too is not confirmed.</span>",
       "With <b>\"Camera\"</b>, the flying mount moves in the direction the camera is facing.",
       "With <b>\"Manual\"</b>, the flying mount's movement does not follow the camera direction; ascending and descending is done via a separate input. <span style='color:var(--gdim)'>Context: In the English version, the verb is missing at exactly this point and the sentence breaks off mid-statement. The German version is complete here and therefore the more reliable source.</span>"
     ]},
-    {cat:"Kampf / Aktion",items:[
+    {cat:"Combat / Action",items:[
       "The quest <b>\"Unerwartetes Geschenk\"</b> was changed so that the skill <b>\"Doppelsprung\"</b> is learned as the gift reward from <b>Bilwise</b>. <span style='color:var(--gdim)'>Context: This ties the double jump to a specific quest. The notes do not say how players obtained it before the patch.</span>",
       "<b>Damage taken by companion characters</b> has been reduced.",
       "The <b>Axiom Force</b> could not be used during flight in <b>safe zones</b> — fixed.",
@@ -771,10 +771,10 @@ const PATCHES=[
       "The <b>contribution currency UI</b> occasionally was not hidden during gameplay — fixed.",
       "Certain <b>skill lore entries</b> were displayed in the <b>\"Notifications\"</b> tab — fixed."
     ]},
-    {cat:"Lokalisierung",items:[
+    {cat:"Localization",items:[
       "Localization errors in all languages were fixed and the overall quality of the localization was improved."
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "The <b>afterimage</b> appeared with a delay when a <b>memory fragment was illuminated with the lantern</b> — fixed.",
       "In <b>Chapter 2</b>, the hint text did not disappear when a memory fragment was obtained with the <b>\"Reflect Light\"</b> skill — fixed.",
       "<b>Damiane</b> could use <b>Shield Throw</b> while falling — fixed.",
@@ -790,43 +790,43 @@ const PATCHES=[
       "Certain <b>terrain objects</b> were displayed incorrectly — fixed.",
       "If <b>Wusa or Maegu</b> dies during the tutorial cutscene in <b>Chapter 9 \"An Unknown Voice\"</b>, it can now be restarted."
     ]},
-    {cat:"Was Enhanced für Bestandsspieler bedeutet",items:[
+    {cat:"What Enhanced means for returning players",items:[
       "The update is <b>free</b> and is added automatically with the latest version. It is <b>not a new product</b>: Steam App ID, PlayStation and Xbox product identifiers remain the same as at launch, only the displayed title was changed. A second purchase is not necessary.",
       "<b>Existing save files remain usable.</b> The only restriction is the one-time skill reset with refund described above.",
       "Source: official patch notes version 2.00.00, Pearl Abyss, 25.08.2026 18:20 UTC (boardNo 123), German and English versions cross-checked point by point; plus the accompanying announcements on Enhanced (boardNo 125) and language support (boardNo 124)."
     ]}
   ]},
   {ver:"1.18.02",date:"16.08.2026",size:"Second hotfix of the day, six hours after 1.18.01. Release 10:00 UTC. Four bug fixes under the single heading Patch Details — the notes have no subcategories for this patch. All six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) are listed individually with the status <em>Patch now available</em>. Unlike 1.15.00 through 1.18.00, where the page still lists the Mac App Store as \"in-progress\" to this day, here it is listed as \"available\"; a capture from 20.08.2026 already shows this for 1.18.01. Availability on the Mac App Store at the time of release was therefore not confirmed: its version history lists 1.0.37 on 18.08.2026 and 1.0.38 on 19.08.2026. The focus is on two bugs that affected player holdings: a Greymanes display stuck at 0 and reset Silver",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "The number of <b>Greymanes</b> was displayed as <b>0</b> in the <b>Camp currency UI</b> — fixed. <span style='color:var(--gdim)'>Context: The notes do not say whether only the display was wrong or the actual amount, and name neither a condition nor the affected saves. The English version speaks of <em>comrades</em> at this point, the German version of <em>Graumähnen</em> — the same fix, just named differently in each language version.</span>",
       "On certain saves, the amount of owned <b>Silver was reset</b> when the quest <b>Secret Deal</b> was completed — fixed. <span style='color:var(--gdim)'>Context: the most serious item of this hotfix, because it destroyed player holdings. The notes do NOT say whether Silver that was already lost will be refunded, which saves were affected, and whether the loss was complete or partial.</span>",
       "The <b>player's movement animations</b> looked choppy or unnatural — fixed. <span style='color:var(--gdim)'>Context: It is not stated whether this was tied to a platform, a frame rate, or a specific type of movement.</span>",
       "In certain situations, the <b>character could no longer be controlled after using the shop</b> — fixed. <span style='color:var(--gdim)'>Context: The triggering situation is not named. The notes also do not say whether reloading helped or whether the save was blocked.</span>"
     ]},
-    {cat:"Known Issues (Stand 17.08.2026)",items:[
+    {cat:"Known Issues (as of 17.08.2026)",items:[
       "The official Known Issues page (boardNo 68) was revised on <b>17.08.2026 at 09:00 UTC</b> and now lists <b>10 items</b> instead of the 13 as of 15.08.2026. <span style='color:var(--gdim)'>Context: This is not an update but a rewrite of the list. The page has no change history, so it cannot be traced which items were removed and which were merged. The patch notes for 1.18.01 and 1.18.02 do not mention the revision at all.</span>",
       "<b>The previously unexplained count discrepancy has resolved itself</b>: On 15.08.2026 the page stated a total of 14 with only 13 items listed. The version from 17.08.2026 has no total at all. <span style='color:var(--gdim)'>Context: So the discrepancy was not corrected; the number was simply removed. Which count was right remains open.</span>",
       "<span style='color:var(--gdim)'>The ten tracked issues: missing interaction with NPCs, mounts and objects (with the official workaround of restarting the game), immobile fish while fishing, blocked Greymanes faction quests as Damiane or Oongka, the dodge key with the <em>Hold</em> setting, NPCs not riding along on legendary mounts for quest progress, two Mac issues (mouse cursor position in housing mode, colorblind filter not applied to the UI), the PlayStation freeze when entering names quickly on the virtual keyboard (with the request to type slowly), the white screen on the GTX 1060 with FSR Upscaling combined with Frame Generation, and the FSR4 rain bug.</span>",
       "<span style='color:var(--gdim)'>Oddity on the official page, deliberately not smoothed over here: The Mac item on the colorblind filter is the only one phrased in the perfect tense (\"a problem was fixed\"), even though it is listed under <em>Known Issues</em>. Either the fix was left in the list by mistake or the wording is an editorial error. This wiki reproduces the wording without interpreting it.</span>"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.18.02 (notice board boardNo 120, release 16.08.2026 10:00 UTC), title <b>Patch Notes Version 1.18.02 (Hotfix for All Platforms)</b>. Primary source retrieved directly in both language versions. Three independent captures agree on all four items and were additionally cross-checked against the full page text.",
       "<span style='color:var(--gdim)'>Negative findings, explicitly checked: The page gives <b>no build number</b> in the format 1.000.xxx — a targeted text search across both language versions returns zero hits. It also has <b>no subcategories</b> such as Content, Bug Fixes, or Others, only the single heading <em>Patch Details</em>; differing structures come from the trade press, not from Pearl Abyss. Under <em>Known Issues</em>, the patch page itself lists no actual items, only a link to boardNo 68.</span>",
       "<span style='color:var(--gdim)'>The \"four items\" figure is this wiki's count, not a quote: There is no introductory sentence before the list under <em>Patch Details</em> on the official page that states a number.</span>"
     ]}
   ]},
   {ver:"1.18.01",date:"16.08.2026",size:"First of two hotfixes on this day, less than 25 hours after the large cumulative patch 1.18.00. Release 04:00 UTC. Four bug fixes under the single heading Patch Details, all six platforms listed individually with the status <em>Patch now available</em>. Notable is less the content than the reference: three of the four items clear up exactly the bugs that had been newly added to the official Known Issues list the day before",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "With a <b>lit lantern</b>, the <b>interaction menu opened with a delay</b> when talking to an NPC — fixed. <span style='color:var(--gdim)'>Context: This item appeared as a new entry in the official Known Issues list on 15.08.2026 and was thus officially known for about a day. The notes do not say how long the delay was.</span>",
       "Some <b>housing system items</b> placed in <b>version 1.12.00 or earlier</b> were not displayed — fixed. <span style='color:var(--gdim)'>Context: also an item that had been newly added to the Known Issues list the day before. Whether the items were only invisible or actually lost, and whether they return on their own after the patch, is not stated.</span>",
       "The game <b>crashed in certain situations right after connecting</b> — fixed. <span style='color:var(--gdim)'>Context: the most severe of the three Known Issues items rolled back, worded there as unexpected closing after launch. The German version speaks of a crash after connecting, the English one of unexpected closing after launch — same fix, translated differently. Neither version names the triggering situation.</span>",
       "Certain <b>regions on the world map</b> were displayed incorrectly — fixed. <span style='color:var(--gdim)'>Context: the only one of the four items with no precursor in the Known Issues list. Which regions were affected and what the display error was, the notes do not say. A link to the distinction between map areas introduced in 1.18.00 is plausible, but the notes do not make it.</span>"
     ]},
-    {cat:"Einordnung",items:[
+    {cat:"Context",items:[
       "<b>Three of the four new Known Issues from 15.08.2026 are resolved by this hotfix</b>: delayed interaction menu, invisible housing items and the crash after launch. <span style='color:var(--gdim)'>Of this group of four, only the item stating that interactions with NPCs, mounts and certain objects are unavailable in certain situations remains open. It is still listed first in the revised list from 17.08.2026, now supplemented by the official workaround of restarting the game.</span>",
       "<span style='color:var(--gdim)'>This mapping is a comparison made by this wiki, not a statement by Pearl Abyss: the patch notes for 1.18.01 do not mention the Known Issues list and nowhere claim to clear items from it. The wording matches so closely, however, that coincidence is ruled out.</span>"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.18.01 (Notice Board boardNo 119, release 16.08.2026 04:00 UTC), title <b>Patch Notes Version 1.18.01 (Hotfix for All Platforms)</b>. Primary source retrieved directly in both language versions, three independent captures additionally cross-checked against the full page text.",
       "<span style='color:var(--gdim)'>Negative findings, explicitly checked: <b>no build number</b> in the format 1.000.xxx on the page (the only similar-looking number is the version reference 1.12.00 in the body text), <b>no subcategories</b> except <em>Patch Details</em>, and under <em>Known Issues</em> only a reference link instead of items of its own. One of the three captures wrongly counted this link as a fifth patch item — the confirmed count is four.</span>"
     ]}
@@ -888,7 +888,7 @@ const PATCHES=[
       "In <b>shops</b> and <b>dye houses</b>, with <b>Preview Only Selected</b> active, a shield was displayed after equipping <b>dual weapons</b>, fixed. <span style='color:var(--gdim)'>Context: Purely a preview display bug; the notes do not say that the actual equipment was affected. German option name, translated: <em>Show Selected Items Only</em>. Related in topic, but a different bug than the shield bug from 1.16.03.</span>",
       "Sound effects of <b>Abyss Gear abilities</b> were played even when their volume was set to <b>0</b>, fixed. <span style='color:var(--gdim)'>Context: So too loud, not too quiet. Trade press reports that describe this item as volume being too low reverse the official wording and are wrong. The German version specifies sound effect volume, while the English one only says <em>their volume</em>.</span>"
     ]},
-    {cat:"Known Issues (Stand 15.08.2026)",items:[
+    {cat:"Known Issues (as of 15.08.2026)",items:[
       "The official Known Issues page (boardNo 68) was updated on <b>15.08.2026 at 12:50 UTC</b>, about nine hours AFTER the patch. It now lists <b>13 items</b>, compared to 9 as of the previously documented state of 04.08.2026. <span style='color:var(--gdim)'>Context: The patch notes for 1.18.00 themselves list no known issue at all and do not say whether the list was updated for this patch. The page keeps no change history; the timing suggests a connection, but it is not officially confirmed. Note on the count: a total given on the page said 14, but 13 items were actually listed. <b>Addendum of 21.08.2026:</b> The discrepancy was never corrected. The page was rewritten on 17.08.2026 and has since stated no total at all, with 10 items instead of 13. See the entry for 1.18.02.</span>",
       "<b>New compared to the state of 04.08.2026</b> are four items: The interaction menu opens <b>with a delay</b> when talking to an NPC while the lantern is lit. <span style='color:var(--gold);font-weight:600'>Fixed in Hotfix 1.18.01 on 16.08.2026.</span>",
       "Interactions with <b>NPCs, mounts, and certain objects</b> are unavailable in certain situations. <span style='color:var(--gdim)'>The only one of the four new items still open. It is listed first in the revised list of 17.08.2026, now supplemented by the official workaround of restarting the game.</span>",
@@ -896,7 +896,7 @@ const PATCHES=[
       "The game may <b>close unexpectedly</b> after launch in certain situations. <span style='color:var(--gold);font-weight:600'>Fixed in Hotfix 1.18.01 on 16.08.2026.</span> <span style='color:var(--gdim)'>Context: the most severe of the four new items. The list does not state platform, cause, or frequency. It was officially open for just under one day.</span>",
       "<span style='color:var(--gdim)'>The known nine issues remain listed unchanged: immobile fish while fishing, blocked Greymanes faction quests as Damiane or Oongka, the Evasion Control key with the Hold setting, NPCs not riding along on Legendary Animal mounts, two Mac issues (cursor position during furniture placement, colorblind filter not applied to the UI), the PlayStation freeze when typing quickly on the virtual keyboard, the white screen on the GTX 1060 with FSR Upscaling combined with Frame Generation, and the FSR4 rain bug. Noteworthy: The GTX 1060 issue stays on the list although 1.18.00 explicitly fixes a rendering bug with FSR and XeSS Frame Generation for this card, so either these are two different bugs or the list has not been updated at this point.</span>"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.18.00 (notice board boardNo 117, release 15.08.2026 03:43 UTC), English title <b>[Updates] Patch Notes Version 1.18.00</b>. Primary source retrieved directly in both language versions and extracted from the page source, not from search snippets. The official structure is Major Updates / Update Schedule / Update / Patch Details > Main Improvements (Content, Controls, Combat / Action, UI, Graphics / Settings, Localization, Others) / Known Issues. All 42 items under Main Improvements are recorded above; three independent captures of the primary source match item by item.",
       "The official self-description under <b>Major Updates</b> reads in full: this patch brings various bug fixes and stability improvements. <span style='color:var(--gdim)'>Noteworthy: The new knowledge category Quests, in terms of content the biggest change, is NOT highlighted there, but is only listed below under Content. A maintenance window, a download size, and a date for the Mac App Store are not stated.</span>",
       "Console build <b>1.000.457</b>: <b>not officially documented</b>. A regex search for the pattern 1.000.xxx across the complete HTML of both language versions returns zero hits; Pearl Abyss states no build number at all in this notice. The number comes solely from MP1st (\"Crimson Desert Update 1.000.457 Applies Version 1.18.0 on August 15\"); the article text is now accessible (read on 06.10.2026) and says 'Console gamers will see this download as Crimson Desert update 1.000.457' without distinguishing PS5 and Xbox and without a patch size. Which console(s) the number refers to remains unconfirmed.",
@@ -922,7 +922,7 @@ const PATCHES=[
     {cat:"Localization",items:[
       "Various localization errors fixed and localization quality improved in all languages. <span style='color:var(--gdim)'>Note: The official wording is <em>across all languages</em>; no individual languages, regions, or examples are named.</span>"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.17.00 (notice board boardNo 116, release 07.08.2026 12:30 UTC), primary source retrieved directly and checked verbatim: date, UTC time, platform status, and all 7 items in the four categories Content, Combat / Action, UI, and Localization confirmed. Mirrored in the game's Steam news.",
       "Console build <b>1,000,434</b> — <b>not officially documented</b>; the number appears only in the article titles of MP1st and updatecrazy.com, the official page gives no build number. Whether it applies to PS5, Xbox, or both is not confirmed. No checked source gives a patch size.",
       "The official <b>Known Issues list</b> (boardNo 68) still carries the status of 04.08.2026 05:20 UTC and was not updated again for this patch; its 9 items are listed under the 1.16.03 entry.",
@@ -933,7 +933,7 @@ const PATCHES=[
     {cat:"Fixes",items:[
       "<b>Incorrect equipment quantity after saving and loading</b>: Obtaining certain equipment, then saving and reloading the game, could cause the <b>quantity of other equipment</b> to be incorrect — fixed. <span style='color:var(--gdim)'>Note: The official wording is <em>the quantity of other equipment to become incorrect</em>. The notes do not say whether only the display or the actual inventory was affected; the cause and the affected equipment pieces are not named either.</span>"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.16.04 (Notice Board boardNo 115, release 05.08.2026 09:00 UTC), titled <b>Patch Notes Version 1.16.04 (All Platforms Hotfix)</b>. Primary source retrieved directly: the fix above is the only content item. Despite the title <em>All Platforms</em>, the <b>Mac App Store</b> was explicitly not yet supplied at release (Patch available at a later time, in-progress). At the end, the notes refer to the separate notice <b>Crimson Desert Known Issues</b>.",
       "Console build <b>1.000.428</b> — <b>not officially documented</b>; the number appears in the title of the MP1st article (\"Crimson Desert Update 1.000.428 for August 5 Delivers Equipment Fix via Version 1.16.04\", 05.08.2026), whose text is now accessible (read on 06.10.2026) and confirms the console assignment ('Console gamers will see this as Crimson Desert update 1.000.428'). The article does not state a patch size. The aggregator updatecrazy.com was not checked again.",
       "<span style='color:var(--gdim)'>Delimitation: Trade press summaries of build 1.000.428 additionally mention the shield fix and the loading screen fix. Neither belongs to 1.16.04: the shield fix comes from 1.16.03 (boardNo 114), the loading screen fix from 1.16.02 (boardNo 112). The MP1st article itself lists them under \"Previous hotfixes\" as a recap next to the one item of the current hotfix; this suggests a cumulative summary (inferred from the article structure). That the console build technically bundles several hotfixes is not confirmed by the article.</span>"
@@ -943,7 +943,7 @@ const PATCHES=[
     {cat:"Fixes",items:[
       "<b>Shields</b> when <b>Dual-Wielding</b>: Certain shields disappeared after switching to <b>Dual-Wielded Weapons</b> (wielding two weapons at once), saving and then reloading the save: fixed. <span style='color:var(--gdim)'>Assessment: This is the only substantive item of the official notes; they list it without its own category heading, so filing it under Fixes is an interpretation. Cause, affected shields and possible side effects are not named officially.</span>"
     ]},
-    {cat:"Known Issues (Stand 04.08.2026)",items:[
+    {cat:"Known Issues (as of 04.08.2026)",items:[
       "The official Known Issues page (boardNo 68, Last updated 04.08.2026 05:20 UTC) now lists <b>9 items</b>; as of 02.08.2026, as documented in this wiki, there were 12. Among the removed items is the standalone <b>Ray Regeneration</b> item — fittingly, hotfix 1.16.02 fixes the graphics bug on Radeon RX 9070 XT and higher. <span style='color:var(--gdim)'>Note: The page keeps no change history and gives no reason for removals; the connection is plausible but not officially confirmed. Which two other items were removed cannot be confirmed. The 9 items verbatim:</span>",
       "Fish caught while fishing in certain areas cannot move",
       "<b>Greymane</b> faction quests cannot be continued when playing as <b>Damiane</b> or <b>Oongka</b>",
@@ -955,7 +955,7 @@ const PATCHES=[
       "[NVIDIA GTX 1060] 'FSR Upscaling' combined with 'Frame Generation' causes a white screen",
       "[FSR4] In rainy environments, the rain disappears or the image becomes blurry or distorted"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.16.03 (Notice Board boardNo 114, release 04.08.2026 04:50 UTC), title <b>Patch Notes Version 1.16.03 (All Platforms Hotfix)</b>. Primary source retrieved directly and checked verbatim; at the end the notes refer to the separate notice <b>Crimson Desert Known Issues</b> (boardNo 68), whose 9 items are listed above.",
       "Console build <b>1.000.426</b> — <b>not officially documented</b>; the assignment comes from the MP1st article title (\"Crimson Desert Update 1.000.426 for Ver. 1.16.03 Released as Third Patch in Three Days\", 04.08.2026), whose text is now accessible (read on 06.10.2026): It names as the latest fix the disappearance of certain shields after switching to dual-wielding, lists the fixes of the earlier hotfix from the same day and carries the Known Issues as of 04.08.2026. No patch size is given there either; DSOGaming, TwistedVoxel and GameRant have no article of their own on 1.16.03.",
       "<span style='color:var(--gdim)'>Search engine warning: AI summaries repeatedly mix the fixes from 1.16.02 (loading screen/black screen, Ray Regeneration, Mac MetalFX) into 1.16.03. Fetching boardNo 114 directly clearly shows only the one shield fix.</span>"
@@ -968,7 +968,7 @@ const PATCHES=[
       "<b>Mac:</b> Fixed a crash with <b>MetalFX Denoising Upscaler</b> enabled.",
       "In <b>Housing mode</b>, the <b>interior functions</b> were unavailable under certain circumstances — fixed."
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.16.02 (Notice Board boardNo 112, release 03.08.2026 14:40 UTC). Console build 1.000.425 — this number is <b>not officially documented</b> and was only found at MP1st; the official page itself gives no build number."
     ]}
   ]},
@@ -976,12 +976,12 @@ const PATCHES=[
     {cat:"Content",items:[
       "After loading trade goods at a <b>regional wagon workshop</b>, the storage interfaces in camp (private storage, feed trough, collectibles chest) sometimes showed the wagon cargo interface instead of their own — fixed. <span style='color:var(--gdim)'>The official text explicitly says only that the <em>interface</em> appeared incorrectly. Whether contents were also swapped is not stated anywhere; corresponding community interpretations are unconfirmed.</span>"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.16.01 (Notice Board boardNo 111, release 02.08.2026 01:00 UTC). Console build 1.000.424 — this number is <b>not officially documented</b> and was found only at MP1st in the trade press checked. No explained intent underlies the wording 'regional wagon workshop'; it linguistically separates it from Brice's workshop in camp."
     ]}
   ]},
   {ver:"1.16.00",date:"01.08.2026",size:"Large trade update (All Platforms). Steam (PC/Mac), PlayStation, Xbox Series X|S & Epic Games Store immediately; Mac App Store in progress (the page still lists it that way to this day; in the Mac App Store, version 1.0.34 with \"Improved trading-related contents\" and \"Improved bank-related contents\" is recorded on 06.08.2026 per the version history). Release 03:30 UTC. Per DSOGaming approx. 5.7 GB and about 150 changes. The biggest intervention in the trade system so far: 133 new trading posts, quadrupled prices at Royal Trading Posts, 7 regional wagon workshops and a bond system at the bank",features:[
-    {cat:"Neu · Handelsposten",items:[
+    {cat:"New trading posts",items:[
       "<b>133 new trading posts</b> added, explicitly including the Vendor at the <b>Pailune Trading Post</b>",
       "New trading posts appear <b>only after progress</b>: either when existing Merchant Guild quests are completed or the threat in the surrounding area has been eliminated. <span style='color:var(--gdim)'>This sentence appears only in the German and Korean versions of the patch notes — the English version officially breaks off mid-sentence ('quests related to'). Anyone relying on the EN notes will not find the condition.</span>",
       "Adjusted the type and quantity of goods sold at trading posts overall",
@@ -991,18 +991,18 @@ const PATCHES=[
       "<b>Wagons no longer disappear</b> after a delivery to a Royal Trading Post (previously the vehicle was gone afterward)",
       "Trade goods prices at <b>Royal Trading Posts quadrupled</b>. <span style='color:var(--gdim)'>No source states what this means in absolute numbers; neither Pearl Abyss nor the trade press or guides list before-and-after prices.</span>"
     ]},
-    {cat:"Neu · Handelswaren",items:[
+    {cat:"New trade goods",items:[
       "<b>28 new trade goods</b>: 24 high-value and 4 general. <span style='color:var(--gdim)'>The names are not officially listed.</span>",
       "<b>Stack limits changed:</b> packaged trade goods stack up to 10 or 100 depending on price (previously a uniform 50 for all 31 packaged goods), unpackaged up to 5 or 50",
       "Trade goods can now also be <b>sold individually</b> — the old minimum quantity of 25 per good is removed",
       "Trade goods loaded on wagon and horse can be <b>moved between each other</b>",
       "<b>More goods loss</b> when retrieving the horse and when destroying and collecting the wagon. <span style='color:var(--gdim)'>Whether this is meant to target the horse-call fast travel trick recommended by PowerPyx is not stated in the notes; plausible, but not confirmed.</span>"
     ]},
-    {cat:"Neu · Wagenwerkstätten",items:[
+    {cat:"New wagon workshops",items:[
       "<b>7 Wagon Workshops</b> across Pywel as waypoints: <b>Hernand, Demeniss, Delesyia, Pailune, Tommaso, Urd'avah, Varnia</b>",
       "Trade goods can now be <b>packed and loaded</b> at the wagon workshop — packing is no longer tied solely to Carl in Greymane Camp"
     ]},
-    {cat:"Neu · Karte & Komfort",items:[
+    {cat:"New map and quality of life features",items:[
       "When riding a wagon, the minimap shows the <b>drivable roads</b>",
       "<b>New Trade tab on the map</b> with Trading Posts, Royal Trading Posts, Wagon Workshops and wagon routes",
       "Filter function for posts that sell a desired good; detail view shows the full market prices",
@@ -1010,7 +1010,7 @@ const PATCHES=[
       "Packaged goods can be transferred to the map's item filter from the horse, wagon, shop and storage screens; when checking on the map, the amount held on horse and wagon is shown",
       "Vendors with goods from ongoing <b>trade events</b> have a separate marker in the trade tab"
     ]},
-    {cat:"Neu · Bank & Anleihen",items:[
+    {cat:"New banking and bond features",items:[
       "Profit and loss from bank interest are capped at <b>40 Gold Bars maximum</b>. <span style='color:var(--gdim)'>That interest was previously uncapped is stated only in secondary sources and is not officially confirmed.</span>",
       "<b>Bond Bank vault</b> added. An investment starts once <b>10 or more bonds</b> are deposited. <span style='color:var(--gdim)'>The Korean version names the Hernand bank as the location; the English and German versions name none.</span>",
       "Bond ↔ Gold Bar exchange at a ratio of <b>1 to 10</b>. <span style='color:var(--gdim)'>The direction is unclear: the official sentence is grammatically ambiguous, the Korean version reads more like 'bond exchangeable for 10 Gold Bars', Sportskeeda reads it the other way round as a purchase. Until clarified in game, do not derive a buying recommendation from it.</span>",
@@ -1038,7 +1038,7 @@ const PATCHES=[
       "Numerous Damiane and Oongka fixes (shield abilities, Sky Step, Eye of the Typhoon, gliding after cancel, Focus: Defense)",
       "Bombs from the Bleed Bandits' Alchemy Explosive Pack no longer hit allies"
     ]},
-    {cat:"Steuerung",items:[
+    {cat:"Controls",items:[
       "Special equipment in quick access was not immediately usable after the first load — fixed",
       "Eating dishes on mounts was impossible on 'Hard' difficulty — fixed",
       "Mounting was not possible with a club — fixed; unintended repeated stopping while running corrected"
@@ -1057,11 +1057,11 @@ const PATCHES=[
       "[Oongka/Damiane] Fixed the Silver increase effect of Abyss Gear not working on items such as the Copper Pouch",
       "Fixed various display errors with weapons, outfits, dyes, and camera handling"
     ]},
-    {cat:"Known Issues (Stand 02.08.2026)",items:[
+    {cat:"Known Issues (as of 02.08.2026)",items:[
       "The official Known Issues page lists 12 items, including errors with Ray Regeneration and FSR 4.1. <b>No longer included</b> is the camp storage/wagon cargo bay bug; accordingly, Hotfix 1.16.01 fixes it",
       "<span style='color:var(--gdim)'>Still open and <b>not</b> caused by 1.16.00: the timer bug in Bank Investment reported since April 2026 (status stays on 'REFRESHING'). It persists after the patch.</span>"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.16.00 (Notice Board boardNo 110, release 01.08.2026 03:30 UTC), evaluated here from the <b>German version</b> because the English one cuts off mid-sentence at the trading posts; disputed passages additionally checked against the Korean version. Size and number of changes from DSOGaming. Console build 1.000.423 is <b>not officially documented</b> and comes from the trade press (MP1st); the dating to 31.07. given there is a time zone artifact of the US editorial team. Secondary sources: PC Gamer, GamesRadar, allthings.how, gamegpu, Steam guides. 298 individual facts collected, 82 of them cross-checked; unconfirmed community figures (Bond Shop prices, wagon stat values, new chest locations) were deliberately not included."
     ]}
   ]},
@@ -1094,15 +1094,15 @@ const PATCHES=[
       "Improved stability of the escape function with a stolen wagon (wagon disappeared)",
       "Kliff sank into the ground on slopes when using 'Sturmhieb' — fixed"
     ]},
-    {cat:"Known Issues (Stand 24.07.2026)",items:[
+    {cat:"Known Issues (as of 24.07.2026)",items:[
       "Various issues from earlier versions remain open (among others platform-specific cross-save errors on PlayStation, movement restrictions while fishing, and individual UI glitches); the official Known Issues page is maintained separately"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.15.00 (notice board boardNo 109, release 24.07.2026 02:40 UTC), console build 1.000.407 (not officially documented, per MP1st article title). Verified against VULKK, TwistedVoxel, GameRant and MP1st. Pure bugfix patch without new quests, areas or balance changes; the only content-relevant item is the relocation of the 'Mace of Ambition'."
     ]}
   ]},
   {ver:"1.14.00",date:"16.07.2026",size:"Cross-Save update (All Platforms). Steam (PC/Mac), PlayStation, Xbox Series X|S & Epic Games Store immediately; Mac App Store follows later (in progress). Release 09:00 UTC. Addendum 01.10.2026: The page now lists the Mac App Store as <em>Patch available now</em>; captures show <em>in progress</em> as late as 16.07.2026 at 16:14 UTC and <em>available</em> on 29.07.2026 at 21:19 UTC. In the Mac App Store, version 1.0.30 (\"Added a cross-save feature\") is listed in the version history on 20.07.2026.",features:[
-    {cat:"Neues Feature",items:[
+    {cat:"New feature",items:[
       "Cross-Save (Cross-Progression) introduced: save files can now be linked across platforms via the Pearl Abyss ID. Supported are PS5, Xbox Series X|S, Steam and Epic Games Store",
       "There is exactly one shared Cross-Save slot per Pearl Abyss ID, shared by all linked accounts",
       "No automatic sync: progress must be uploaded manually to the Cross-Save slot before each platform switch; the most recently uploaded state applies",
@@ -1129,7 +1129,7 @@ const PATCHES=[
       "Sound effects of 'Ators Kugel' kept playing even though the orb had already disappeared — fixed",
       "NPCs could not pass through open wooden gates — fixed"
     ]},
-    {cat:"Known Issues (Stand 16.07.2026)",items:[
+    {cat:"Known Issues (as of 16.07.2026)",items:[
       "[AMD] Crash with driver version 26.6.2 or higher (incl. hotfix 26.6.3). Workaround: driver 26.6.1 or older, or 26.6.4 or newer",
       "[NVIDIA GTX 1060] 'FSR Upscaling' combined with 'Frame Generation' causes a white screen",
       "[FSR4] In rainy environments, the rain disappears or the image becomes blurry or distorted",
@@ -1137,7 +1137,7 @@ const PATCHES=[
       "Greymanes faction quests cannot be continued when playing as Damiane or Oongka",
       "If Damiane dies immediately after 'Shield Throw', she can no longer use the shield and its associated skills. Workaround: reload the save"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.14.00 (Notice Board boardNo 108, release 16.07.2026 09:00 UTC) as well as the separate Cross-Save guide (boardNo 107, 16.07.2026 10:10 UTC) and the updated Known Issues page (boardNo 68, 16.07.2026 10:30 UTC). Verified against VULKK, GamesRadar+, RPG Site, Noisy Pixel and DSOGaming. The patch notes comprise 10 documented items: 1 new feature (Cross-Save) plus 9 fixes (Content 2, Combat/Action 2, Localization 1, Others 4). No balance changes, no new items, quests or areas."
     ]}
   ]},
@@ -1150,15 +1150,15 @@ const PATCHES=[
       "Fixed: German \"Hohenmark-Ruinen\" could not be liberated",
       "Fixed: the fodder level supply did not decrease even though ranch livestock were eating nearby"
     ]},
-    {cat:"Grafik & Performance",items:[
+    {cat:"Graphics & Performance",items:[
       "Improved: framerate drops in certain environments"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.13.01 'Version 1.13.01 (All Platforms Hotfix)' (notice board boardNo 106, release 08.07.2026 05:51 UTC). The notes cover only Bear riding, rendering, NPC/quest bugs (Oongka follow, Hoenmark Ruins, challenge rewards, ranch feed stand) and performance. NO boss fight fix (a circulating X rumor about one is not backed by the official notes)."
     ]}
   ]},
   {ver:"1.13.00",date:"03.07.2026",size:"Major Update. Steam (PC/Mac), PlayStation, Xbox & Epic Games Store immediately (per the notes, Epic users may need to log in again); per captures of the page, the Mac App Store still showed \"in progress\" from 04 to 06.07.2026, and the page now lists it as \"available\". In the Mac App Store, version 1.0.28 (Abyss access for Oongka and Damiane) is recorded on 07.07.2026 per the version history. Console build 1,000,379 (per mp1st)",features:[
-    {cat:"Neuer Content",items:[
+    {cat:"New content",items:[
       "Abyss endgame now also open to Oongka and Damiane",
       "Memory Fragment locations of four rematch bosses were moved as part of the Abyss opening: Corrupted Caliburn, Goyen, Draven the Crowcaller and Clockwork Whitehorn",
       "39 new equipment pieces for Kliff/Oongka: 20 boss equipment pieces from 5 sets (Tarandus, the Ashen 5, Unyielding Hero 5, Knight of Carnage 5, Martial Monk 3, Grand General of Demeniss 2), plus 16 additional armor pieces and 3 headgear pieces",
@@ -1170,7 +1170,7 @@ const PATCHES=[
       "New special attacks added for enemies: Flame Knight, Wyvern Flames, Wild Ripper, Goldscale Bandits",
       "Alchemy Explosive Pack of the Blood Bandits now loses durability with every bomb summon"
     ]},
-    {cat:"Charaktere & Skills",items:[
+    {cat:"Characters & Skills",items:[
       "Clockwork Eagle and Phoenix can now equip the 'Amulet of Valor' (for history see older entries: the unlock had been removed in the revised 1.11.00 notice of 12.06., 1.10.01 had only corrected the item description)",
       "Damiane German 'Schwert des Urteils': spear skill (weapon mastery) unlocked",
       "Damiane 'Himmlischer Ruf': movement sequence improved",
@@ -1190,7 +1190,7 @@ const PATCHES=[
       "Collecting fireflies now yields up to 3 fireflies per node",
       "German 'Tor der Technologie' is now usable even without an equipped Visione"
     ]},
-    {cat:"Steuerung & UI",items:[
+    {cat:"Controls & UI",items:[
       "New option 'Hide Minimap and Status' (Settings > Others > Gameplay): hides the minimap and status HUD",
       "Inventory now closes automatically after using an elixir",
       "Character switch UI for Oongka/Damiane improved",
@@ -1199,7 +1199,7 @@ const PATCHES=[
       "Wyvern egg recovery hints restored; Trust notifications are displayed correctly",
       "Fixed the display of Liberation Gauge percentages; character controls are now disabled during loading screens"
     ]},
-    {cat:"Grafik & Performance",items:[
+    {cat:"Graphics & Performance",items:[
       "PS5: occasional stuttering in certain cutscenes fixed",
       "General loading times optimized",
       "Crash when opening the map fixed",
@@ -1223,7 +1223,7 @@ const PATCHES=[
       "Knowledge descriptions for salmon and burbot revised",
       "Fixed numerous clipping, silhouette, description and localization errors in all languages"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss patch notes 1.13.00 (Notice Board boardNo 105, release 03.07.2026 03:00 UTC). Verified against VULKK, GamesRadar, GameWatcher and MP1st. Console build 1.000.379 per mp1st (third-party source, not in the official notes). Parts count: 39 (Kliff/Oongka) + 8 (Damiane), the 6 Kuku parts separate; the '47' given by some sources is simply 39+8. The official notes do not state the exact new Memory Fragment locations of the four rematch bosses."
     ]}
   ]},
@@ -1233,7 +1233,7 @@ const PATCHES=[
       "Fixed: crash when using Photo Mode after disabling HDR",
       "Fixed: certain sea areas were incorrectly classified as 'No Fishing Zones' (areas where fishing is prohibited)"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss Notice Board boardNo 102 (Patch Notes 1.12.02, All Platforms Hotfix, 24.06.2026 01:15 UTC). Console build 1.000.358 per third-party source mp1st."
     ]}
   ]},
@@ -1245,12 +1245,12 @@ const PATCHES=[
       "Fixed: floating terrain on the way to the Sanctum of Faith repositioned",
       "Fixed: pet 'Skunky' disappeared after being put down in camp"
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official Pearl Abyss Notice Board boardNo 101 (Patch Notes 1.12.01, All Platforms Hotfix, 20.06.2026 02:00 UTC). Console build 1.000.354 per third-party source mp1st (not in the official notes)."
     ]}
   ]},
   {ver:"1.12.00",date:"19.06.2026",size:"Steam (PC/Mac), PlayStation & Xbox; Epic Games Store & Mac App Store to follow later. Released on 19.06.2026 at 06:00 UTC (boardNo 100). The page still lists Epic Games Store and Mac App Store as <em>in preparation</em> (five captures from 19.06. to 26.07.2026 and status as of 01.10.2026).",features:[
-    {cat:"Neuer Content",items:[
+    {cat:"New content",items:[
       "New feature: The outdoor area around your own house can now be decorated ('Decorate the area outside your house')",
       "Two new crafting workbenches added: Workbench (Greymane Camp, Scheitheim Sawmill) and Loom (Hernand Tailor Shop); the new house items are crafted at them",
       "Workbench function per community guides (NOT in the official notes): workbench for wooden furniture, loom for textiles such as banners and carpets",
@@ -1260,7 +1260,7 @@ const PATCHES=[
       "51 new Knowledge entries added in the category 'Sammelgegenstände - Contract'",
       "Previously unavailable Knowledge entries available again: Exploding Bismuth Spider, Jar Stoneback Crab, Skull Knight Followers, Jarad, Dark Conspirator Ghost Soldier, Giant Stonecutter Warthog"
     ]},
-    {cat:"Charaktere & Skills",items:[
+    {cat:"Characters & Skills",items:[
       "Damiane and Oongka can now equip Visiones and read memories",
       "Damiane and Oongka can now use Black Star as a mount",
       "All characters: chain attacks added during sliding for every weapon type",
@@ -1282,7 +1282,7 @@ const PATCHES=[
       "Foul conditions of certain skills in All-Out Duels adjusted",
       "'Pets - Tailoring' renamed to 'Pet Shop'"
     ]},
-    {cat:"Steuerung & UI",items:[
+    {cat:"Controls & UI",items:[
       "While an interaction prompt is displayed during aiming, other inputs are now blocked",
       "Control customizing: fixed a bug where the interaction function was triggered incorrectly when a disabled button and the interaction button were mapped to the same input",
       "Key Guide added for 'Explosiver Ausweichschuss'",
@@ -1290,7 +1290,7 @@ const PATCHES=[
       "Settings menu: jumping directly to the top/bottom of the menu is possible",
       "On first launch, a prompt for setting the minimum font size is now displayed"
     ]},
-    {cat:"Grafik & Performance",items:[
+    {cat:"Graphics & Performance",items:[
       "Character loading screen is now also shown when loading as Oongka or Damiane; loading optimized (slightly shorter loading time)",
       "Improved Wyvern dive animation",
       "Fixed performance drop when riding certain mounts",
@@ -1346,13 +1346,13 @@ const PATCHES=[
       "Oongka: 'Charge' deals consecutive damage with all weapons",
       "Oongka: Fixed fall damage timing of 'Spinning Strike' from a height"
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "Verified against the official Pearl Abyss patch notes 1.12.00 (Notice boardNo 100) as well as VULKK, GameWatcher and DSOGaming. All points officially confirmed; the only exception is the community claim about the workbench function, which is marked as such",
       "Fixed various localization errors and improved localization quality in all languages"
     ]}
   ]},
   {ver:"1.11.00",date:"12.06.2026",size:"Console build 1.000.341 (per MP1st, not officially documented). Released on 12.06.2026 at 03:00 UTC (boardNo 99); the title carries the suffix \"Revised: 2026/06/12\" (time not stated). The English page lists all six platforms with <em>Patch available now</em>, while the German page still lists Xbox as <em>Patch is currently being prepared</em> (as of 01.10.2026).",features:[
-    {cat:"Neuer Content",items:[
+    {cat:"New content",items:[
       "4 new pet challenges unlock additional pet slots: max. 100 registrable pets (summon limit in camp stays at 50)",
       "Added reward items to existing pet challenges — anyone who has already completed them receives the rewards retroactively",
       "Baby Wyverns now have their own map icon",
@@ -1361,7 +1361,7 @@ const PATCHES=[
       "New book 'Ranged Weapons of the World - Bows, Vol. I' at the Hernand Equipment Shop",
       "Knowledge entry 'Irkyn' obtainable after completing the Kiln Repair quest"
     ]},
-    {cat:"Charaktere & Skills",items:[
+    {cat:"Characters & Skills",items:[
       "Damiane and Oongka can now equip 'Mining Drill' and 'Chainsaw'",
       "Damiane/Oongka: Spirit recovery increase when leveling 'Fokus' did not work correctly — fixed",
       "'Explosive Evasion Shot' and 'Will of the Wind' improved — Special Arrows trigger more reliably",
@@ -1405,7 +1405,7 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.10.00",date:"05.06.2026",size:"Console build 1.000.327 (per MP1st, not officially documented). Released on 05.06.2026 at 03:30 UTC (boardNo 96). The page lists Steam (PC), Steam (Mac), PlayStation, Xbox and Epic Games Store with <em>Patch available now</em>, and the Mac App Store with <em>in preparation</em> (as of 01.10.2026).",features:[
-    {cat:"Neuer Content",items:[
+    {cat:"New content",items:[
       "Re-Blockade revised: new phases 'Battle' and 'Reconstruct' added before and after blockades",
       "Large fortresses: players can request 'Protection' via the Contribution Assessor",
       "Fortress liberation now rewards Contribution, provisions, trade goods, and more items",
@@ -1434,13 +1434,13 @@ const PATCHES=[
       "Release function: summoned pets can also be released",
       "Movement/posture animations improved (more natural look of outfits and characters)"
     ]},
-    {cat:"Charaktere & Skills",items:[
+    {cat:"Characters & Skills",items:[
       "New ground attack skill for Black Star",
       "[Damiane] Unarmed skill damage adjusted (balance — patch notes give no numeric values)",
       "[Damiane] Turn/roll animation added while carrying a musket",
       "[Oongka] 'Devastation' skill effect improved"
     ]},
-    {cat:"Steuerung & UI",items:[
+    {cat:"Controls & UI",items:[
       "[Controller] Basic interaction (Y/Triangle) is no longer a long press in the 'Default' preset",
       "[Controller] Axiom Force: buttons now freely remappable",
       "[Keyboard/Mouse] Save error with secondary key bindings fixed",
@@ -1453,7 +1453,7 @@ const PATCHES=[
       "Fix: missing key guide info at the bottom right in certain situations",
       "Fix: overlapping text UI when buying the Writ of Absolution on 5K monitors"
     ]},
-    {cat:"Grafik & Performance",items:[
+    {cat:"Graphics & Performance",items:[
       "Fix: Power Core temporarily did not work after switching to the 'Fleet of Archives' Abyss",
       "Fix: barrier in the 'Fleet of Archives' Abyss was deactivated when approaching it",
       "Fix: rain appeared indoors",
@@ -1501,12 +1501,12 @@ const PATCHES=[
       "[Damiane] Fixed abnormally persisting shield visuals after shield throw",
       "Various localization errors fixed, localization quality improved in all languages"
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "Known issue: Phoenix and Clockwork Eagle cannot equip the 'Amulet of Valor' — no date set for unlocking it (1.10.01 only corrected the item description)"
     ]}
   ]},
   {ver:"1.09.00",date:"29.05.2026",size:"Published on 29.05.2026 at 06:20 UTC (boardNo 94). The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
-    {cat:"Neuer Content",items:[
+    {cat:"New content",items:[
       "Controller remapping: freely assignable button mapping for controllers",
       "~30 more small animal species can be registered as pets (in addition to Patch 1.08)",
       "New abilities for Oongka and Damiane — input identical to Kliff's 'Storm Strike' (heavy attack from Reflect Light)",
@@ -1519,12 +1519,12 @@ const PATCHES=[
       "Keyboard/mouse: cursor now disappears when viewing documents",
       "Certain 2D assets replaced (better alignment with the art direction)"
     ]},
-    {cat:"Charaktere & Skills",items:[
+    {cat:"Characters & Skills",items:[
       "Oongka: stagger buildup of 'Wrath of the Beast' adjusted (balance; patch notes give no damage values)",
       "Kliff fix: 'Evasive Kick' did not consume Spirit when unarmed",
       "Kliff fix: 'Storm Strike' could be used even with insufficient spirit"
     ]},
-    {cat:"Fixes — Content",items:[
+    {cat:"Content fixes",items:[
       "Checking colors when dyeing/customizing was harder depending on the light source",
       "Legendary fish could be donated",
       "Some challenges were not completed despite having obtained the knowledge",
@@ -1532,7 +1532,7 @@ const PATCHES=[
       "Controls were blocked when dying under damage in the pond management menu",
       "Bears tried to eat fish lying on the ground but failed"
     ]},
-    {cat:"Fixes — Steuerung & UI",items:[
+    {cat:"Controls & UI fixes",items:[
       "Photo Mode was triggered while viewing items",
       "Tool use: 'Magic Scythe' with a full inventory, 'Scythe' in safe zones, 'Mining Knuckle Drill' on a wall each blocked — fixed",
       "Comrade count was displayed as 0 in the camp resources UI",
@@ -1541,7 +1541,7 @@ const PATCHES=[
       "'Clean' was also displayed for fish that cannot be gutted",
       "Equipment unintentionally switched to a different weapon when attacking with certain equipped tools"
     ]},
-    {cat:"Fixes — Grafik & Performance",items:[
+    {cat:"Graphics & Performance fixes",items:[
       "PC: shadows of distant objects rendered incorrectly with 'Raytraced Sun/Moon Light Shadows'",
       "Mac: 'Raytraced Sun/Moon Light Shadows' was not applied",
       "Equipment appeared transparent when switching the drawn tool",
@@ -1549,7 +1549,7 @@ const PATCHES=[
       "Fixed crash when switching to the 'Branch' crafting tab",
       "Various animation fixes (landing, dodging while falling, putting down a corpse while swimming)"
     ]},
-    {cat:"Sonstiges",items:[
+    {cat:"Other changes",items:[
       "Audio played while viewing documents (books, wanted posters) with English voice output",
       "Sound effects were missing when cooking with special cooking tool",
       "Localization: translation corrections and improvements",
@@ -1557,7 +1557,7 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.08.00",date:"22.05.2026",size:"Published on 22.05.2026 at 08:05 UTC (boardNo 93); one item about the raytraced shadows of sun and moon carries the note \"Edited: 2026/05/22\". The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
-    {cat:"Neuer Content",items:[
+    {cat:"New content",items:[
       "Tools slot: dedicated equipment slot for tools (wood axe, hammer, shovel, broom, scythe, pickaxe, drill/chainsaw, fan), separate from secondary weapons. Masks & Circlets moved to the Armor tab",
       "Fish Pond: can be built at the pond near Howling Hill + Pailune Camp (completion mission, ~2 in-game days). Fish of the same species breed; Legendary fish stay permanently, cannot be sold or discarded",
       "20 new small animal species as pets + wyvern hatchling (egg in southwest Delesyia, hatches at the nearby nest)"
@@ -1566,7 +1566,7 @@ const PATCHES=[
       "Wild Wyverns can be ridden temporarily as a mount after Subduing",
       "Wyvern Hatchling: mount function planned for later"
     ]},
-    {cat:"Charaktere & Skills",items:[
+    {cat:"Characters & Skills",items:[
       "Kliff can now use muskets and shotguns",
       "Damiane & Oongka: new skill equivalent to the Crow's Sky Kick",
       "Endless Arrows Abyss Gear now also works with bullets and cannonballs",
@@ -1578,7 +1578,7 @@ const PATCHES=[
       "New missions: mass production of paintings / production of high-quality paintings",
       "Logging/Quarry missions now reward lumber & Stones; fish traps functional"
     ]},
-    {cat:"Steuerung",items:[
+    {cat:"Controls",items:[
       "Secondary keybinds for all inputs (mouse & keyboard)",
       "Photo Mode shortcut (default P)",
       "Black Star: camera improvements + Reflect Light now usable while riding",
@@ -1589,7 +1589,7 @@ const PATCHES=[
       "Weapon type filter in the skill menu (search)",
       "Green checkmarks for completed Knowledge categories"
     ]},
-    {cat:"Grafik & Performance",items:[
+    {cat:"Graphics & Performance",items:[
       "Raytraced Sun/Moon Light Shadows (PC, Settings > Graphics)",
       "Reduced GPU load in 4K+ environments",
       "Fixes for DLSS Frame Generation & Intel XeSS; Metal4 default from macOS 26.5+",
@@ -1602,7 +1602,7 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.07.00",date:"15.05.2026",size:"381 MB (Steam/PC, per VULKK; 3DNews states 380 MB; not official) · Console build 1.000.283 (per MP1st, not officially documented). Published on 15.05.2026 at 04:11 UTC (boardNo 92). The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
-    {cat:"Bosse",items:[
+    {cat:"Bosses",items:[
       "5 more rematch bosses via lantern: Muskan (Bonepit), Corrupted Caliburn (Muskete Fortress), Goyen (Peak of the Sun), Draven the Crowcaller (Church of West Demeniss), Clockwork Whitehorn (Gate of Technology)",
       "Abyss bosses are now rematched at land locations"
     ]},
@@ -1651,7 +1651,7 @@ const PATCHES=[
       "Display Sheath toggle (sword sheath on/off)",
       "Night Tone Mode (graphics option, mutes colors + brightens shadows)"
     ]},
-    {cat:"Nachträge der Revision (11.05.2026)",items:[
+    {cat:"Revision notes (11.05.2026)",items:[
       "Kliff can wear some of Oongka's outfits; the 'Greymanes Cloth Cloak' is now also available to Oongka",
       "Dispatch, exploration, and excavation missions at Strongholds as well as support missions of the dye works can be run repeatedly"
     ]}
@@ -1663,7 +1663,7 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.05.00",date:"02.05.2026",size:"Released on 02.05.2026 at 01:30 UTC (boardNo 88); the title carries the suffix \"Revised: 2026/05/02\", and the Re-Block preset is marked \"Edited: 2026/05/02\". The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) as <em>Patch now available</em> (as of 01.10.2026).",features:[
-    {cat:"Bosse",items:[
+    {cat:"Bosses",items:[
       "Boss rematch via lantern + memory fragment at the battle location",
       "Reminisce and Resonate modes",
       "69 bosses starting roster for rematch"
@@ -1673,7 +1673,7 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.04.02",date:"24.04.2026",size:"Hotfix for all platforms, release 24.04.2026 00:00 UTC (boardNo 87; the time looks like a placeholder, the Steam announcement appeared on 24.04.2026 at 11:29 UTC). The most extensive of the previously missing patches: 15 items. Four of them, however, are not fixes of this patch but retroactive clarifications for 1.04.00 that were not documented there, among them the Greymanes contribution shop at Carl and the slightly increased movement speed of the character.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "The <b>\"Minimum Font Size\"</b> and <b>\"Subtitle Font Size\"</b> options were improved so that they now apply immediately in game.",
       "An <b>unselected difficulty level</b> was set when the game is restarted while other save files already exist — fixed.",
       "Some entries in the <b>Help UI</b> were disabled — fixed.",
@@ -1686,19 +1686,19 @@ const PATCHES=[
       "[PlayStation 5 Pro] <b>Screen brightness</b> was unstable when the <b>\"PSSR Image Sharpness\"</b> option was enabled — fixed.",
       "Localization errors in all languages were fixed and the overall quality of the localization was improved."
     ]},
-    {cat:"Nachtrag zu Patch 1.04.00 (keine Änderungen dieses Patches)",items:[
+    {cat:"Addendum to Patch 1.04.00 (no changes in this patch)",items:[
       "<b>Character movement speed</b> was slightly increased. <span style='color:var(--gdim)'>The notes explicitly state that this change was already applied with Patch 1.04.00 and is only documented here retroactively.</span>",
       "Added the <b>Greymanes Contribution shop</b> to <b>Carl</b> in <b>Greymane Camp</b>. <span style='color:var(--gdim)'>Also already active with 1.04.00, added here retroactively.</span>",
       "With the <b>camper expansion</b>, <b>furniture placed in your house is no longer collected</b>. Note: All placed furniture is returned to the inventory if the house structure is changed directly in Housing mode. <span style='color:var(--gdim)'>Also already active with 1.04.00.</span>",
       "When <b>relocating the Greymane Camp to Pailune</b>, furniture placed in the house is now also transferred automatically. <span style='color:var(--gdim)'>Hidden behind a spoiler dropdown on the official page, also already active with 1.04.00.</span>"
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Seven platforms listed, all supported. <span style='color:var(--gdim)'>Quirk of the source: on the German page, of all things, <b>Xbox</b> and <b>Xbox on PC</b> carry the English wording <em>Patch available now</em>, while the other five carry <em>Patch jetzt verfügbar</em>.</span>",
       "Source: official patch notes version 1.04.02 (hotfix for all platforms), Pearl Abyss, 24.04.2026 00:00 UTC (boardNo 87). <span style='color:var(--gdim)'>Addendum of 05.09.2026: This patch was missing from the wiki records and was researched afterwards directly on the official notice page.</span>"
     ]}
   ]},
   {ver:"1.04.01",date:"23.04.2026",size:"Hotfix on the same day as the main patch 1.04.00, release 23.04.2026 14:45 UTC (boardNo 85). 13 items, widely spread from controller mapping to pets to character-specific skills. Contains one of the rare cases where Pearl Abyss provides instructions for recovering lost items.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "[Controller] The button for <b>renaming pets and horses</b> was changed from (R3/RS) to (L3/LS).",
       "Some <b>mounts</b> were not shown in the quick access and could not be summoned — fixed.",
       "[PlayStation/Xbox] The <b>\"Switch Preset\"</b> option is now displayed identically to the display on PC devices.",
@@ -1713,13 +1713,13 @@ const PATCHES=[
       "A <b>visual hit effect</b> was displayed even when attempting to attack a non-attackable NPC while wearing a mask — fixed.",
       "A <b>crash</b> occurred when fighting a certain boss with a character with a customized appearance — fixed. <span style='color:var(--gdim)'>The official page hides the boss name behind a spoiler dropdown: it is <b>Umbra</b>.</span>"
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Six platforms with the status <em>Patch now available</em>: Steam (PC), Steam (Mac), PlayStation, Xbox, Epic Games Store, Mac App Store. Unlike 1.03.01, <em>Xbox on PC</em> is not listed separately here.",
       "Source: official patch notes version 1.04.01 (hotfix for all platforms), Pearl Abyss, 23.04.2026 14:45 UTC (boardNo 85). <span style='color:var(--gdim)'>Addendum of 05.09.2026: This patch was missing from the wiki's records and was researched directly on the official notice page.</span>"
     ]}
   ]},
   {ver:"1.04.00",date:"23.04.2026",size:"Published on 23.04.2026 at 01:48 UTC (boardNo 84); revised on 27.04.2026 (title suffix \"Revised: 2026/04/27\"), individual items carry the addendum notes \"Added: 2026/04/23\" and \"Added: 2026/04/27\". The page lists all six platforms (Steam PC, Steam Mac, PlayStation, Xbox, Epic Games Store, Mac App Store) with <em>Patch now available</em> (as of 01.10.2026).",features:[
-    {cat:"Neuer Content",items:[
+    {cat:"New content",items:[
       "Difficulty levels Easy / Normal / Hard (Easy: longer Lightning Counter/Quick Dodge windows; Hard: stronger enemies, less roll invulnerability, more boss counters)",
       "Massive storage expansion: Sturdy Storage for collectibles (1,000 slots), Kuku food storage, collectibles storage (1,000), wardrobe up to 1,000 outfit slots + 'Select House' layouts",
       "Bird pets throughout Pywel, 5 new cat types, Abyss Heuk-Lang as a pet, pet renaming, pet secret shop in Pororin",
@@ -1727,17 +1727,17 @@ const PATCHES=[
       "World: constabularies in Hernand/Demeniss, livestock Vendor, Cloud Wagon as a permanent mount, item lock function, 13 new tattoos",
       "Revision addenda: mission dispatch menu with separate 'Dispatch' and 'Repeat Mission' buttons (dispatch once or repeatedly; addendum 23.04.); Damiane can also acquire Quick Reload with Abyss Artifacts (addendum 23.04.); a Totem Pole of Binding that disappeared after being placed can be retrieved via Carl's Item Recovery in Greymane Camp (addendum 27.04.)"
     ]},
-    {cat:"Kampf & Skills",items:[
+    {cat:"Combat & Skills",items:[
       "Bosses no longer immune during strong attacks; counter/escape frequency adjusted; elemental damage increased",
       "Pulse fist with three charge levels; Kliff: weapon throw ability; Damiane/Oongka: ambush ability; Oongka: blaster in mid-air",
       "Marni's Mech Horse can sprint and swim"
     ]},
-    {cat:"Steuerung & UI",items:[
+    {cat:"Controls & UI",items:[
       "Preset feature for keyboard/mouse + controller (incl. Classic Preset), expanded keybinding options",
       "Inventory category tabs (All/Documents/Equipment/Food/Materials/Others) with saved sorting",
       "Map: filter/search, customizable markers, Memory Fragment and well icons; shops show owned count + purchase requirements"
     ]},
-    {cat:"Grafik & Accessibility",items:[
+    {cat:"Graphics & Accessibility",items:[
       "Render quality of distant objects/textures improved; Colorblind Mode, Photosensitive Mode options",
       "Mac: MetalFX Denoising Upscaler (macOS Tahoe+), HDR improvements",
       "Bounty system: high bounties lead to arrest instead of handover cutscene"
@@ -1748,12 +1748,12 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.03.01",date:"12.04.2026",size:"Hotfix for all platforms, released 12.04.2026 02:50 UTC (boardNo 83), one day after the main patch 1.03.00. Three items, two of them concerning the ability \"Veil of Wind\". All seven platforms covered.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "<b>Projectiles</b> bounced off or disappeared when the <b>\"Veil of the Wind\"</b> ability was used: fixed. <span style='color:var(--gdim)'>Name note: The English version of the same note calls the ability <em>Nature's Snare</em>. It is the same ability, just localized differently; elsewhere in the wiki it appears under the English name.</span>",
       "[Xbox] When using a <b>wireless controller</b>, the <b>\"Veil of the Wind\"</b> ability sporadically could not be used: fixed.",
       "<b>Loot</b> was occasionally not kept in the <b>private storage</b> when a region was liberated in certain situations: fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Seven platforms with the status <em>Patch now available</em>: Steam (PC), Steam (Mac), PlayStation, Xbox, Xbox on PC, Epic Games Store, Mac App Store.",
       "Source: official patch notes version 1.03.01 (hotfix for all platforms), Pearl Abyss, 12.04.2026 02:50 UTC (boardNo 83). <span style='color:var(--gdim)'>Addendum of 05.09.2026: This patch was missing from the wiki records and was researched directly on the official notice page.</span>"
     ]}
@@ -1763,12 +1763,12 @@ const PATCHES=[
       "Greymane Camp accessibility and NPC placement improved; farm/ranch areas expanded",
       "Fast-forward in normal dialogue scenes; banking services restricted while 'Wanted' status is active; 3 new combat music tracks"
     ]},
-    {cat:"Kampf & Steuerung",items:[
+    {cat:"Combat & Controls",items:[
       "Teleportation now also possible while mounted, falling, swimming, or climbing",
       "New skill 'Sky Kick of the Crow' (Kliff); Damiane/Oongka receive 'Axiom Force' and 'Veil of Wind'",
       "Boss lock-on distance and mechanics improved"
     ]},
-    {cat:"UI & Grafik",items:[
+    {cat:"UI & Graphics",items:[
       "Chest/cave/Abyss icons show collection/exploration status; bulk grouping of items",
       "Intel Arc GPU support, Intel XeSS 3.0 + Frame Generation, AMD Anti-Lag 2; Enhanced Raytracing (PS5 Base/Xbox Series X)",
       "New options under \"Accessibility\": minimum font size (Minimum Font Size) and expanded camera options; under \"Language and Gameplay\": fast forward speed up to 4x plus display of the melee weapons and the ranged weapon (Weapon Display)"
@@ -1783,7 +1783,7 @@ const PATCHES=[
       "Private Storage expandable from 240 to max. 1,000 slots via five-stage camp expansion",
       "New Abyss Nexus in Pailune; new cat armor set + helmet; explosive barrels more visible"
     ]},
-    {cat:"Steuerung & Kampf",items:[
+    {cat:"Controls & Combat",items:[
       "New option 'Movement Controls': 'Basic' (hold to sprint) vs. 'Classic' (press repeatedly)",
       "Flight can be activated by holding jump in the air; jump response after attacks improved",
       "Fixes: lightning counter in focus with two-handed weapon, boss teleport distance, Double Boost, horse speed exploit"
@@ -1793,32 +1793,32 @@ const PATCHES=[
       "Save/Load menus separated with slot numbers; Shop UI prioritizes sellable items",
       "Bank: The investment update display got stuck on 'Refreshing' — fixed (addendum to the revision of 04.04.2026, 05:00 UTC)"
     ]},
-    {cat:"Grafik",items:[
+    {cat:"Graphics",items:[
       "New option \"Display Headgear\" (Headgear Visibility) with four settings: Always Show, Show in Combat, Hide in Cutscenes, Always Hide",
       "FSR quality improved (FSR SDK 2.2 on PC); PS5 Pro: PSSR Sharpen + Native AA; Xbox Series X: 4K upscaling in Performance Mode"
     ]}
   ]},
   {ver:"1.01.03",date:"31.03.2026",size:"Hotfix for all platforms, released 31.03.2026 03:05 UTC (boardNo 79). Exactly one bug fix, but a significant one: stuck bosses. Seven platforms are listed individually as covered; here <em>Xbox on PC</em> appears as a separate entry next to Xbox.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "Some <b>bosses</b> occasionally stopped moving during combat — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Seven platforms with the status <em>Patch now available</em>: Steam (PC), Steam (Mac), PlayStation, Xbox, Xbox on PC, Epic Games Store, Mac App Store.",
       "Source: official patch notes version 1.01.03 (hotfix for all platforms), Pearl Abyss, 31.03.2026 03:05 UTC (boardNo 79). <span style='color:var(--gdim)'>Addendum of 05.09.2026: This patch was missing from the wiki records and was researched directly on the official notice page.</span>"
     ]}
   ]},
   {ver:"1.01.02",date:"30.03.2026",size:"Steam-only hotfix on the same day as 1.01.01, released 30.03.2026 10:05 UTC (boardNo 78). Two items, both about image quality. No update schedule on the page, because the note only concerns Steam.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "The image quality of <b>NVIDIA Ray Reconstruction</b> and <b>DLSS</b> has been partially improved. Pearl Abyss announces it will continue to review and optimize this area.",
       "The image looked <b>blurry</b> in certain environments, and <b>flickering</b> occurred at the transitions between <b>sky and clouds</b> and with <b>smoke effects from chimneys</b> when these effects overlapped with surrounding objects — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "<b>Steam</b> only. The page does not keep an update schedule with platform status.",
       "Source: official patch notes version 1.01.02 (Steam Hotfix), Pearl Abyss, 30.03.2026 10:05 UTC (boardNo 78). <span style='color:var(--gdim)'>Addendum of 05.09.2026: This patch was missing from the wiki records and was researched directly on the official notice page.</span>"
     ]}
   ]},
   {ver:"1.01.01",date:"30.03.2026",size:"First hotfix after the first major patch, released 30.03.2026 00:20 UTC (boardNo 77). Eight bug fixes, focused on mounts and on Damiane and Oongka being unable to do, or being shown, things they were not supposed to. At the time of release, Xbox was the only platform still in preparation.",features:[
-    {cat:"Patch-Details",items:[
+    {cat:"Patch details",items:[
       "The button for using the <b>amulets of the five new mounts</b> was incorrectly displayed for <b>Damiane and Oongka</b> as well — fixed.",
       "The <b>Black Star</b> did not disappear after death but remained standing in the air — fixed.",
       "The <b>A.T.A.G.</b> was not destroyed even when its health dropped to 0 — fixed.",
@@ -1828,7 +1828,7 @@ const PATCHES=[
       "Controls stopped responding during the <b>\"Examine\" interaction with the Constellation Helm</b> — fixed.",
       "<b>Refinement of equipment</b> was not possible with <b>Damiane and Oongka</b> — fixed."
     ]},
-    {cat:"Plattformen und Quelle",items:[
+    {cat:"Platforms and source",items:[
       "Six platforms listed: Steam (PC), Steam (Mac), PlayStation, Epic Games Store and Mac App Store with <em>Patch now available</em>; <b>Xbox</b> was the only one set to <em>Patch is currently being prepared</em>. This is the current state of the German version; the English page lists Xbox on 01.10.2026 with <em>Patch available now</em>.",
       "Source: official patch notes version 1.01.01 (hotfix for all platforms), Pearl Abyss, 30.03.2026 00:20 UTC (boardNo 77). <span style='color:var(--gdim)'>Addendum of 05.09.2026: This patch was missing from the wiki and was researched directly on the official notice page.</span>"
     ]}
@@ -1840,7 +1840,7 @@ const PATCHES=[
       "'Make Now' (instant cooking/crafting) and 'Store all selected items' (bulk transfer)",
       "Photo Mode: greater camera distance + FOV slider; bank money loss on interest refresh fixed"
     ]},
-    {cat:"Steuerung & Kampf",items:[
+    {cat:"Controls & Combat",items:[
       "Sprint selectable via hold/tap; flight: lower Stamina consumption, equipment usable in flight",
       "Inventory interaction reworked (click = select, right-click/double-click = use)",
       "Weak point indicators by element; weapon can be drawn at any time in combat"
@@ -1856,13 +1856,13 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.00.04",date:"23.03.2026",size:"Note: This version number has <b>two separate patch notes</b> under two board numbers, one per platform. The PlayStation hotfix was released on 23.03.2026 at 07:25 UTC (boardNo 74), the Mac Steam hotfix on 24.03.2026 at 16:51 UTC (boardNo 75). Both carry the same version but address different bugs. Here they are combined into one entry and listed separately by platform.",features:[
-    {cat:"PlayStation-Hotfix (23.03.2026, 07:25 UTC)",items:[
+    {cat:"PlayStation hotfix (23.03.2026, 07:25 UTC)",items:[
       "[PS5 Pro, PS5] <b>Movement and interactions</b> did not work properly after <b>switching from another character to Kliff</b> — fixed."
     ]},
-    {cat:"Mac-Steam-Hotfix (24.03.2026, 16:51 UTC)",items:[
+    {cat:"Steam Mac hotfix (24.03.2026, 16:51 UTC)",items:[
       "[Mac Steam] <b>Crashes</b> occasionally occurred when completing quests, launching the game or quitting it — fixed."
     ]},
-    {cat:"Quelle",items:[
+    {cat:"Source",items:[
       "Official patch notes version 1.00.04 (PlayStation Hotfix), boardNo 74, and version 1.00.04 (Mac Steam Hotfix), boardNo 75, Pearl Abyss. <span style='color:var(--gdim)'>Addendum of 05.09.2026: This version was missing from the wiki and was researched directly on both official notice pages. A version number carrying two platform-specific notes occurs on the official board only for 1.00.04 (as of 01.10.2026: 47 versions in 48 patch posts); the only related case is 1.00.02, whose notes mention that PlayStation receives the patch in two parts (1.00.01 and 1.00.02).</span>"
     ]}
   ]},
@@ -1873,12 +1873,12 @@ const PATCHES=[
       "Tree felling made easier; healing effect of ingredients/food increased; Witch shop with daily reset",
       "Food is automatically registered in Quick Slots when obtained; Knowledge/Notifications moved to the journal"
     ]},
-    {cat:"Kampf & Balance",items:[
+    {cat:"Combat & Balance",items:[
       "Health of some early enemies and individual main quest bosses reduced (clarification of the revised notes: health only); T'rukan, the Ascended: attack and health adjusted (addendum 24.03.); Kearush, the Butcher: some attack patterns adjusted (no stat reduction mentioned); Reed Devil ambush easier",
       "Minigames: QTE difficulty lowered for arm wrestling and for holding on to the ground; firearm and bow competition easier; Duo: NPCs no longer caught each other cheating (fixed)",
       "Block stamina cost reduced; more stun buildup on successful parries; boss weak points visible without prior knowledge"
     ]},
-    {cat:"Steuerung & Technik",items:[
+    {cat:"Controls & Technical changes",items:[
       "Menu shortcuts I/K/J/M; better default mouse bindings (Guard/Aim/Dodge); more responsive interaction UI",
       "PS5/Xbox: optional 120 Hz output (HDMI 2.1); Mac crash fixes; PS5 map crash fixed; Xbox offline playability fixed",
       "Carl's healing item prices reduced from 10 to 1 Silver; quest fixes (e.g. 'Reunion', 'Mysterious Pot', 'Turnali's Request')"
@@ -1889,7 +1889,7 @@ const PATCHES=[
     ]}
   ]},
   {ver:"1.00.02",date:"19.03.2026",size:"First patch after release. Released on 19.03.2026 at 22:20 UTC (boardNo 72). Per the update schedule, PlayStation and Epic Games Store followed from 20.03.2026, 01:00 UTC, and Xbox from 21.03.2026, 07:00 UTC (the German version gives 08:00 \"UTC\" for Xbox); the Mac App Store was to follow at a later time according to the page. PlayStation received the patch in two parts (1.00.01 and 1.00.02).",features:[
-    {cat:"Stabilisierung & Balance",items:[
+    {cat:"Stability & Balance",items:[
       "Tutorial quest for the Abyss Gear mechanic added in Chapter 3; various quest progression bugs fixed",
       "QTE difficulty on capture now scales gradually; Bear's instant-kill damage removed",
       "Boss balance adjusted (e.g. Riedteufel); bosses no longer attack during the revive animation",

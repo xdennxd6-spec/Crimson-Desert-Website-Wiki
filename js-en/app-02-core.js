@@ -4687,7 +4687,7 @@ function _thBody(e){
 function _thListe(cat){return _dlcA(()=>WIKI_THEMEN).filter(e=>e.cat===cat);}
 function _thKarten(cat){return _thListe(cat).map(e=>cdFold({id:'th-'+e.id,title:e.t,lead:e.lead,icon:e.icon||'✦',tone:e.tone,chips:e.chips,cls:'dlcq-fold',s:_thS(e),body:()=>_thBody(e)})).join('');}
 function _thFolds(cat,titel){const k=_thKarten(cat);return k?(titel?'<div class="sub-t">'+cdEsc(titel)+'</div>':'')+'<div class="cd-folds" style="margin-top:12px">'+k+'</div>':'';}
-function _thFlach(cat){return _thListe(cat).map(e=>_dlcA_more(e.t,(e.lead?'<p class="dlc-p dlc-p--top">'+_dlcV(e.lead)+'</p>':'')+_thBody(e))).join('');}
+function _thFlach(cat){return _thListe(cat).map(e=>_dlcA_more(e.t,(e.lead?'<p class="dlc-p dlc-p--top">'+_dlcV(e.lead)+'</p>':'')+_thBody(e),null,'th-'+e.id)).join('');}
 /* 2 Schiffe (Abschnitt dlc-b-schiffe, Besitz: sammeln) */
 function _dlcSecSchiffe(){
   const TRADE=_dlcA(()=>DLC_TRADE);
@@ -5105,8 +5105,8 @@ function _dlcA_card(o){
     +'<button class="map-pin-btn" onclick="showMapLoc(\''+escJsStr(o.id)+'\',\''+escJsStr(o.pin)+'\',\''+escJsStr(o.pt)+'\')">'+foBtn(o.id)+'</button></div>';
 }
 /* Aufklapper „Quelle / Notiz“ wie auf den Vorbildseiten; flag = sichtbarer Vermerk in der Kopfzeile, wenn drinnen etwas unbestätigt oder nicht belegt ist. */
-function _dlcA_more(label,rows,flag){
-  return '<details class="item-more"><summary onclick="this.parentElement.removeAttribute(\'data-srch-open\')">'+cdEsc(deT(label))+(flag?' '+_dlcFlag(flag.c,flag.q):'')+'</summary><div class="item-more-body">'+rows+'</div></details>';
+function _dlcA_more(label,rows,flag,id){
+  return '<details class="item-more"'+(id?' id="'+cdEsc(id)+'"':'')+'><summary onclick="this.parentElement.removeAttribute(\'data-srch-open\')">'+cdEsc(deT(label))+(flag?' '+_dlcFlag(flag.c,flag.q):'')+'</summary><div class="item-more-body">'+rows+'</div></details>';
 }
 /* Weitere Ausrüstung (DLC_GEAR_EXTRA): Art als Etikett, Slot/Charakter/Werte als Zeilen, Erhalt und Voraussetzung im Aufklapper. */
 function _dlcA_extraCard(g,img){
@@ -5252,6 +5252,26 @@ function _dlcFoot(){
   const M=DLC_META;
   return cdSrc(DLC_SOURCES.map(s=>({t:s.t,url:s.url})),'Sources')+'<p class="cd-src dlc-checked">Checked on '+cdEsc(deT(M.checked))+(M.recheck&&M.recheck!==M.checked?' (individual pages rechecked on '+cdEsc(deT(M.recheck))+')':'')+'.</p>';
 }
+/* Bei einem Sprung in einen Unterpunkt ermittelt Chrome die Höhe der langen
+   DLC-Karte teils erst nach dem Fokus. Nur diesen Sprung nachführen, solange
+   der Fokus dort bleibt. Die erste eigene Eingabe beendet die Korrektur. */
+function _dlcThemenFokus(e){
+  const kopf=e.target, ziel=kopf.parentElement;
+  if(!kopf.matches('summary')||!ziel.matches('details.item-more[id^="th-"]')||!window.cdMotion||typeof ResizeObserver!=='function')return;
+  const root=e.currentTarget;
+  requestAnimationFrame(()=>{
+    if(!ziel.classList.contains('cd-flash')||document.activeElement!==kopf)return;
+    const abbruch=new AbortController();
+    const beobachter=new ResizeObserver(()=>{
+      if(document.activeElement!==kopf||!ziel.open||!root.closest('.sec.active'))return ende();
+      if(Math.abs(ziel.getBoundingClientRect().top-cdMotion.headerOffset())>4)cdMotion.scrollTo(ziel,{immediate:true});
+    });
+    function ende(){beobachter.disconnect();abbruch.abort();}
+    for(const ev of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(ev,ende,{passive:true,capture:true,signal:abbruch.signal});
+    beobachter.observe(root);
+    setTimeout(ende,1000);
+  });
+}
 /* Sammelt die Abschnitte der Ansicht. Reihenfolge = Reihenfolge auf der Übersicht. Ein Abschnitt steht auf der
    Teilseite, deren DLC_PARTS[..].keys seinen Schlüssel enthält, sonst auf der Übersicht (nie doppelt). */
 function renderDlc(part){
@@ -5270,6 +5290,7 @@ function renderDlc(part){
   if(folds.length)h+='<div class="cd-folds dlc-folds">'+folds.map(o=>cdFold(Object.assign({},o,{s:o.s!=null?o.s:o.title+' '+_dlcPlain(typeof o.body==='function'?'':o.body)}))).join('')+'</div>';
   h+=_dlcFoot();
   root.innerHTML=h;
+  if(!P)root.addEventListener('focusin',_dlcThemenFokus);
   _dlcIslandsProg();
   B.forEach(o=>{if(typeof o.after==='function')try{o.after(root);}catch(e){console.warn('DLC after',e);}});
 }
@@ -11289,16 +11310,16 @@ function renderNpcs(){
    Zusammensetzung nach Art der Änderung. Inhalt lazy, data-s trägt den Volltext. Neuester Patch offen. */
 const _R2B12_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const _R2B12_MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-/* Art der Änderung: nur Stichwort im vorhandenen Kategorienamen, die Überschrift selbst bleibt wortgetreu */
+/* Beide Sprachen benutzen dieselben Gruppen. Überschriften bleiben im jeweiligen Wortlaut erhalten. */
 const _R2B12_KINDS=[
   ['issue',/known issues|bekannte probleme/i,'Known issues','warn'],
-  ['src',/^quelle|plattformen und quelle/i,'Source & Platforms','go'],
-  ['note',/einordnung|nachtrag|nachträge|was enhanced/i,'Assessment','info'],
-  ['fix',/fix|patch-details|stabilisierung|bugfix/i,'Fixes & Details','check'],
-  ['fight',/kampf|combat|skill|charaktere|fähigkeit/i,'Combat & Skills','atk'],
+  ['src',/^quelle|plattformen und quelle|^source|platforms and source/i,'Source & Platforms','go'],
+  ['note',/einordnung|nachtrag|nachträge|was enhanced|^context|^addend|^revision notes|what enhanced/i,'Assessment','info'],
+  ['fix',/fix|patch[ -]details|stabilisierung|stability|fehlerbeheb/i,'Fixes & Details','check'],
+  ['fight',/kampf|combat|skill|charaktere|characters|fähigkeit/i,'Combat & Skills','atk'],
   ['gfx',/grafik|graphics|performance|accessibility/i,'Graphics & Tech','spirit'],
-  ['ctrl',/steuerung|controls|technik|\bui\b|quests & ui/i,'Controls & UI','key'],
-  ['new',/neu|content|inhalt|feature|kernänderung|mounts|crafting|bosse|minigames|forts|damiane|handel/i,'New & Content','neutral'],
+  ['ctrl',/steuerung|controls|technik|technical|\bui\b|quests & ui/i,'Controls & UI','key'],
+  ['new',/neu|new|content|inhalt|feature|kernänderung|core changes|mounts|crafting|bosse|minigames|forts|damiane|handel|trading|improvements|verbesserungen/i,'New & Content','neutral'],
   ['qol',/quality of life|komfort/i,'Quality of Life','stam'],
   ['misc',/./,'Other','pin']
 ];
@@ -11327,9 +11348,10 @@ function _r2b12Ann(h){
 function _r2b12Kind(cat){for(const k of _R2B12_KINDS)if(k[1].test(cat))return k[0];return 'misc';}
 function _r2b12KMeta(k){return _R2B12_KINDS.find(x=>x[0]===k)||_R2B12_KINDS[_R2B12_KINDS.length-1];}
 /* Art aus Versionsnummer (x.yy.00 = Update) und dem Wort „Hotfix“ im Beschreibungstext */
-function _r2b12Art(p){const last=String(p.ver).split('.').pop();if(last==='00')return 'update';return /hotfix/i.test(_r2b12Strip(p.size))?'hotfix':'patch';}
-/* Kurzsatz: erster aussagekräftiger Satz der vorhandenen Beschreibung (wortgetreu), sonst erster Punkt */
+function _r2b12Art(p){if(p.hotfix===false)return 'patch';const last=String(p.ver).split('.').pop();if(last==='00')return 'update';return /hotfix/i.test(_r2b12Strip(p.size))?'hotfix':'patch';}
+/* Kurzfassung, sonst erster aussagekräftiger Satz der Beschreibung oder erster Punkt */
 function _r2b12Lead(p){
+  if(p.kurz)return p.kurz;
   const t=_r2b12Strip(p.size),bor=/^(veröffentlicht am|release \d|konsolen-build|steam \(|die seite führt|nachtrag|stand der seite|der titel trägt|laut update|\d+ mb|hotfix \(all|hotfix, alle|hotfix \(|alle sechs plattformen|sieben plattformen|im mac app store|die englische seite)/i;
   const s=t.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„])/).find(x=>x.length>24&&!bor.test(x));
   if(s)return _r2b12Dash(s,true);
@@ -11347,6 +11369,23 @@ function _r2b12Mix(x){
   const lbl=ks.map(k=>_r2b12KMeta(k)[2]+' '+x.cnt[k]).join(', ');
   return `<span class="r2b12-mix" role="img" aria-label="${cdEsc(deT('Zusammensetzung: '+lbl))}" title="${cdEsc(deT(lbl))}">${ks.map(k=>`<i class="r2b12-k-${k}" style="--w:${(x.cnt[k]/tot*100).toFixed(1)}%"></i>`).join('')}</span>`;
 }
+/* Die Tipps gehören zum jeweiligen Patch, nicht zu den gezählten Änderungen.
+   Titel aus den lokalisierten Themenkarten übernehmen, Sprungziele bleiben sprachneutral. */
+const _R2B12_GUIDES={
+  '2.07.03':[['dlc','winterfest']],
+  '2.07.02':[['camp','koeniglicher-handel'],['npcs','hinterhoflaeden'],['dlc','ehrengraumaehnen']],
+  '2.06.00':[['dlc','einrichtungen']],
+  '2.05.01':[['dlc','schatzkarten']]
+};
+function _r2b12Tipp(p){
+  if(!p.tipp)return '';
+  const links=(_R2B12_GUIDES[p.ver]||[]).map(([sec,id])=>{
+    const ziel=_dlcA(()=>WIKI_THEMEN).find(e=>e.id===id);
+    return ziel?cdGoLink(sec,'th-'+id,ziel.t):'';
+  }).join('');
+  const wege=links?'<div class="r2b12-wege">'+links+'</div>':'';
+  return cdNote({h:cdEsc(p.tipp)+wege},{title:'What does this mean for you?',cls:'r2b12-tipp'});
+}
 function _r2b12Body(x){
   const p=x.p,feats=p.features.map((f,i)=>({f,i,k:_r2b12Kind(f.cat)}));
   feats.sort((a,b)=>_R2B12_KORD.indexOf(a.k)-_R2B12_KORD.indexOf(b.k)||a.i-b.i);
@@ -11359,7 +11398,7 @@ function _r2b12Body(x){
   const intro=p.size?(_r2b12Strip(p.size).length>360
     ?`<div class="r2b12-intro-w"><p class="r2b12-pt-intro r2b12-intro-long" id="${x.id}-intro"><span class="r2b12-intro-txt">${D(p.size)}</span></p><button type="button" class="r2b12-more" aria-expanded="false" aria-controls="${x.id}-intro">${cdIcon('chev')}<span>Show full text</span></button></div>`
     :`<p class="r2b12-pt-intro">${D(p.size)}</p>`):'';
-  return ov+intro
+  return _r2b12Tipp(p)+ov+intro
     +main.map(o=>{const m=_r2b12KMeta(o.k);return `<section class="r2b12-cat r2b12-k-${o.k}"><h4 class="r2b12-cat-h">${cdIcon(m[3])}<span>${cdEsc(deT(D(o.f.cat,true)))}</span><b>${o.f.items.length}</b></h4><ul class="r2b12-items">${o.f.items.map(it=>`<li>${D(it)}</li>`).join('')}</ul></section>`;}).join('')
     +src.map(o=>`<div class="r2b12-srcbox"><span class="cd-src-l">${cdEsc(deT(D(o.f.cat,true)))}</span><ul>${o.f.items.map(it=>`<li>${D(it)}</li>`).join('')}</ul></div>`).join('');
 }
@@ -11367,7 +11406,7 @@ function _r2b12Fold(x,open){
   const p=x.p,a=_R2B12_ART[x.art],chips=[{t:a.t,c:a.c,i:a.i},{v:x.n,t:x.n===1?'Point':'Points',title:x.n+(x.n===1?' single point':' single points')+' in the patch notes'}];
   if(x.enh)chips.unshift({t:'Enhanced',c:'red',g:'★'});
   if(x.cnt.issue)chips.push({h:`<span class="cd-chip r2b12-chip-k r2b12-k-issue">${cdIcon('warn')}<span><span class="r2b12-dt">Known </span>Issues</span></span>`});
-  const s=[p.ver,'patch '+p.ver,p.date,a.t,_r2b12Strip(p.size),...p.features.flatMap(f=>[f.cat,...f.items.map(_r2b12Strip)])].join(' ');
+  const s=[p.ver,'patch '+p.ver,p.date,a.t,p.kurz||'',p.tipp||'',_r2b12Strip(p.size),...p.features.flatMap(f=>[f.cat,...f.items.map(_r2b12Strip)])].join(' ');
   let h=cdFold({title:'Patch '+p.ver,lead:_r2b12Lead(p),chips,icon:'§R2B12§',aside:_r2b12Mix(x),body:()=>_r2b12Body(x),s,open,id:x.id,
     cls:'r2b12-pt r2b12-art-'+x.art,tone:x.enh?'red':a.tone,attrs:{'data-go-id':p.ver,'data-art':x.art}});
   const cal=x.dt?`<span class="cd-fold-ico r2b12-cal" title="${cdEsc(deT(p.date))}"><b>${x.dt.d}</b><small>${_R2B12_MON[x.dt.m]}</small><span class="r2b12-sr">${cdEsc(deT(p.date))}</span></span>`:'<span class="cd-fold-ico r2b12-cal"><b>?</b></span>';

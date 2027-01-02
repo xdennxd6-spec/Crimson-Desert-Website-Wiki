@@ -6511,6 +6511,11 @@ html.cd-motion .r2b11-rule-more .cd-i{transition:transform .3s cubic-bezier(.22,
 .r2b12-mix i{display:block;width:var(--w);min-width:4px;background:var(--k)}
 .r2b12-pt .cd-fold-aside{gap:6px}
 .r2b12-pt[open]{box-shadow:var(--shadow-soft),0 0 0 1px color-mix(in srgb,var(--cd-acc) 22%,transparent)}
+.r2b12-tipp>div{max-width:70ch;overflow-wrap:anywhere}
+.r2b12-wege{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+/* Links stehen hier in eigenen Zeilen. Negative Abstände der Inline-Links würden die Touchflächen überlappen lassen. */
+.r2b12-wege .cd-go{min-height:40px;max-width:100%;line-height:1.45;margin-block:0;padding-block:5px}
+.r2b12-wege .cd-go:focus-visible{outline:2px solid var(--glo);outline-offset:2px}
 .r2b12-pt-intro{margin:0;max-width:74ch;padding:10px 14px;border-left:2px solid color-mix(in srgb,var(--cd-acc) 60%,transparent);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--cd-acc) 6%,transparent);font-size:13px;line-height:1.6;color:var(--dim)}
 .r2b12-cat{display:grid;gap:6px}
 .r2b12-cat-h{display:flex;align-items:center;gap:8px;margin:0;font:700 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
